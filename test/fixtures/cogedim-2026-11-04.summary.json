@@ -1,0 +1,2092 @@
+{
+  "url": "https://www.cogedim.com/programme-immobilier-neuf/",
+  "capturedAt": "2026-11-04T17:55:06.738Z",
+  "scanMode": {
+    "headed": true,
+    "chrome": false
+  },
+  "consentMode": "⚠️ Aucun hit Google avant consentement ; après acceptation 15/55 hits avec gcs → Consent Mode partiel (certains tags sans Consent Mode)",
+  "thirdPartyAfterRefuse": [
+    "a.clarity.ms",
+    "api.privacy-center.org",
+    "assets.kleio.ai",
+    "carte.alentoor.fr",
+    "cdn.jsdelivr.net",
+    "e.clarity.ms",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "lisa.kleio.ai",
+    "map.alentoor.fr",
+    "s.clarity.ms",
+    "scripts.clarity.ms",
+    "sdk.privacy-center.org",
+    "sllwdfw.pa-cd.com",
+    "static.cloudflareinsights.com",
+    "tag.aticdn.net",
+    "tag.imagino.com",
+    "u.clarity.ms",
+    "unpkg.com",
+    "www.clarity.ms",
+    "www.googletagmanager.com"
+  ],
+  "newHostsAfterAccept": [
+    "5277588.fls.doubleclick.net",
+    "ad.doubleclick.net",
+    "adservice.google.com",
+    "api.privacy-center.org",
+    "bat.bing.com",
+    "bzr.openai.com",
+    "bzrcdn.openai.com",
+    "c.bing.com",
+    "c.clarity.ms",
+    "cdn.tagcommander.com",
+    "collect.commander1.com",
+    "connect.facebook.net",
+    "dynamic.criteo.com",
+    "eu-data.kameleoon.io",
+    "files.webyn.ai",
+    "googleads.g.doubleclick.net",
+    "gum.criteo.com",
+    "mug.criteo.com",
+    "pagead2.googlesyndication.com",
+    "r2bf0xkxoj.kameleoon.io",
+    "sslwidget.criteo.com",
+    "www.facebook.com",
+    "www.google.com",
+    "www.google.fr"
+  ],
+  "scenarios": {
+    "preconsent": {
+      "scenario": "preconsent",
+      "cmp": "Didomi",
+      "consent": null,
+      "pages": [
+        "https://www.cogedim.com/programme-immobilier-neuf/",
+        "https://www.cogedim.com/investir/les-outils-pour-preparer-mon-investissement/simulation-lmnp.html",
+        "https://www.cogedim.com/nos-agences/",
+        "https://www.cogedim.com/investir-immobilier-neuf-nos-solutions.html"
+      ],
+      "errors": [],
+      "landingStatus": 200,
+      "cookies": [
+        {
+          "name": "kameleoonVisitorCode",
+          "domain": "www.cogedim.com",
+          "expires": 1825350757.490882,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "didomi_token",
+          "domain": ".cogedim.com",
+          "expires": 1825437158,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_pprv",
+          "domain": ".cogedim.com",
+          "expires": 1827942758,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pcid",
+          "domain": ".cogedim.com",
+          "expires": 1827942758,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pctx",
+          "domain": ".cogedim.com",
+          "expires": 1827942758,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "kleio.userFingerprint",
+          "domain": "lisa.kleio.ai",
+          "expires": 1796406760.362824,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "cf_clearance",
+          "domain": ".kleio.ai",
+          "expires": 1825350760.688065,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "pageviewCount",
+          "domain": ".cogedim.com",
+          "expires": 1827510778,
+          "httpOnly": false,
+          "secure": false
+        }
+      ],
+      "storageKeys": [
+        "imo:deviceID",
+        "utm",
+        "didomi_token"
+      ],
+      "har": "preconsent.har",
+      "initiators": "preconsent.initiators.json",
+      "totalRequests": 908,
+      "thirdPartyHosts": [
+        "assets.kleio.ai",
+        "carte.alentoor.fr",
+        "cdn.jsdelivr.net",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "h.clarity.ms",
+        "i.clarity.ms",
+        "lisa.kleio.ai",
+        "map.alentoor.fr",
+        "scripts.clarity.ms",
+        "sdk.privacy-center.org",
+        "sllwdfw.pa-cd.com",
+        "static.cloudflareinsights.com",
+        "tag.aticdn.net",
+        "tag.imagino.com",
+        "u.clarity.ms",
+        "unpkg.com",
+        "www.clarity.ms",
+        "www.googletagmanager.com"
+      ],
+      "googleHits": []
+    },
+    "refuse": {
+      "scenario": "refuse",
+      "cmp": "Didomi",
+      "consent": {
+        "cmp": "Didomi",
+        "method": "api",
+        "ok": true
+      },
+      "pages": [
+        "https://www.cogedim.com/programme-immobilier-neuf/",
+        "https://www.cogedim.com/investir/les-outils-pour-preparer-mon-investissement/simulation-lmnp.html",
+        "https://www.cogedim.com/nos-agences/",
+        "https://www.cogedim.com/investir-immobilier-neuf-nos-solutions.html"
+      ],
+      "errors": [],
+      "landingStatus": 200,
+      "consentAt": "2026-11-04T17:53:12.052Z",
+      "cookies": [
+        {
+          "name": "kameleoonVisitorCode",
+          "domain": "www.cogedim.com",
+          "expires": 1825350784.454976,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pprv",
+          "domain": ".cogedim.com",
+          "expires": 1827942785,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pcid",
+          "domain": ".cogedim.com",
+          "expires": 1827942785,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pctx",
+          "domain": ".cogedim.com",
+          "expires": 1827942785,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "kleio.userFingerprint",
+          "domain": "lisa.kleio.ai",
+          "expires": 1796406787.162849,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "cf_clearance",
+          "domain": ".kleio.ai",
+          "expires": 1825350787.345634,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "didomi_token",
+          "domain": ".cogedim.com",
+          "expires": 1825437192,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "euconsent-v2",
+          "domain": ".cogedim.com",
+          "expires": 1825437192,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "pageviewCount",
+          "domain": ".cogedim.com",
+          "expires": 1827510832,
+          "httpOnly": false,
+          "secure": false
+        }
+      ],
+      "storageKeys": [
+        "didomi_token",
+        "euconsent-v2",
+        "imo:deviceID",
+        "utm"
+      ],
+      "har": "refuse.har",
+      "initiators": "refuse.initiators.json",
+      "totalRequests": 1169,
+      "thirdPartyHosts": [
+        "a.clarity.ms",
+        "api.privacy-center.org",
+        "assets.kleio.ai",
+        "carte.alentoor.fr",
+        "cdn.jsdelivr.net",
+        "e.clarity.ms",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "lisa.kleio.ai",
+        "map.alentoor.fr",
+        "s.clarity.ms",
+        "scripts.clarity.ms",
+        "sdk.privacy-center.org",
+        "sllwdfw.pa-cd.com",
+        "static.cloudflareinsights.com",
+        "tag.aticdn.net",
+        "tag.imagino.com",
+        "u.clarity.ms",
+        "unpkg.com",
+        "www.clarity.ms",
+        "www.googletagmanager.com"
+      ],
+      "googleHits": []
+    },
+    "accept": {
+      "scenario": "accept",
+      "cmp": "Didomi",
+      "consent": {
+        "cmp": "Didomi",
+        "method": "api",
+        "ok": true
+      },
+      "pages": [
+        "https://www.cogedim.com/programme-immobilier-neuf/",
+        "https://www.cogedim.com/investir/les-outils-pour-preparer-mon-investissement/simulation-lmnp.html",
+        "https://www.cogedim.com/nos-agences/",
+        "https://www.cogedim.com/investir-immobilier-neuf-nos-solutions.html"
+      ],
+      "errors": [],
+      "landingStatus": 200,
+      "consentAt": "2026-11-04T17:54:06.893Z",
+      "cookies": [
+        {
+          "name": "kameleoonVisitorCode",
+          "domain": "www.cogedim.com",
+          "expires": 1825350839.203721,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pcid",
+          "domain": ".cogedim.com",
+          "expires": 1827942839,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pctx",
+          "domain": ".cogedim.com",
+          "expires": 1827942839,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "kleio.userFingerprint",
+          "domain": "lisa.kleio.ai",
+          "expires": 1796406841.994323,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "cf_clearance",
+          "domain": ".kleio.ai",
+          "expires": 1825350842.222599,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "didomi_token",
+          "domain": ".cogedim.com",
+          "expires": 1825437246,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "euconsent-v2",
+          "domain": ".cogedim.com",
+          "expires": 1825437246,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_clck",
+          "domain": ".cogedim.com",
+          "expires": 1825350846,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_gcl_au",
+          "domain": ".cogedim.com",
+          "expires": 1801590847,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_pprv",
+          "domain": ".cogedim.com",
+          "expires": 1827942839,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "__cf_bm",
+          "domain": ".bzrcdn.openai.com",
+          "expires": 1793816646.991356,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "_cfuvid",
+          "domain": ".bzrcdn.openai.com",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "uid",
+          "domain": ".criteo.com",
+          "expires": 1827510847.002282,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "__obref",
+          "domain": ".cogedim.com",
+          "expires": 1825350847.071317,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "kameleoonVisitorCode",
+          "domain": ".cogedim.com",
+          "expires": 1825350900,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "MUID",
+          "domain": ".bing.com",
+          "expires": 1827510848.099413,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "MR",
+          "domain": ".c.bing.com",
+          "expires": 1794419648.099443,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "SRM_B",
+          "domain": ".c.bing.com",
+          "expires": 1827510848.099457,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "SM",
+          "domain": ".c.clarity.ms",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "MUID",
+          "domain": ".clarity.ms",
+          "expires": 1827510847.158629,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "MR",
+          "domain": ".c.clarity.ms",
+          "expires": 1794419647.158651,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "ANONCHK",
+          "domain": ".c.clarity.ms",
+          "expires": 1793815447.158666,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "WID",
+          "domain": ".commander1.com",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "IDE",
+          "domain": ".doubleclick.net",
+          "expires": 1827510847.327839,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "_fbp",
+          "domain": ".cogedim.com",
+          "expires": 1801590900,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "__cf_bm",
+          "domain": ".bzr.openai.com",
+          "expires": 1793816648.490696,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "_cfuvid",
+          "domain": ".bzr.openai.com",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "pageviewCount",
+          "domain": ".cogedim.com",
+          "expires": 1827510900,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_uetsid",
+          "domain": ".cogedim.com",
+          "expires": 1793901300,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_uetvid",
+          "domain": ".cogedim.com",
+          "expires": 1827510900,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "cto_bundle",
+          "domain": ".criteo.com",
+          "expires": 1827510900.55624,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "cto_bundle",
+          "domain": ".cogedim.com",
+          "expires": 1827978900,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_clsk",
+          "domain": ".cogedim.com",
+          "expires": 1793901300,
+          "httpOnly": false,
+          "secure": false
+        }
+      ],
+      "storageKeys": [
+        "_uetvid_exp",
+        "imo:deviceID",
+        "cto_bundle",
+        "lastConsentUpdate",
+        "_gcl_ls",
+        "_uetsid",
+        "kameleoonExperiment-418605",
+        "kameleoonLegalConsent",
+        "lastExternalReferrerTime",
+        "didomi_token",
+        "_uetsid_exp",
+        "utm",
+        "kameleoonExperiment-419110",
+        "kameleoonData-r2bf0xkxoj",
+        "_uetvid",
+        "lastExternalReferrer",
+        "euconsent-v2",
+        "kameleoonExperiment-423930"
+      ],
+      "har": "accept.har",
+      "initiators": "accept.initiators.json",
+      "totalRequests": 1447,
+      "thirdPartyHosts": [
+        "5277588.fls.doubleclick.net",
+        "ad.doubleclick.net",
+        "adservice.google.com",
+        "api.privacy-center.org",
+        "assets.kleio.ai",
+        "bat.bing.com",
+        "bzr.openai.com",
+        "bzrcdn.openai.com",
+        "c.bing.com",
+        "c.clarity.ms",
+        "carte.alentoor.fr",
+        "cdn.jsdelivr.net",
+        "cdn.tagcommander.com",
+        "collect.commander1.com",
+        "connect.facebook.net",
+        "dynamic.criteo.com",
+        "eu-data.kameleoon.io",
+        "files.webyn.ai",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "googleads.g.doubleclick.net",
+        "gum.criteo.com",
+        "lisa.kleio.ai",
+        "map.alentoor.fr",
+        "mug.criteo.com",
+        "pagead2.googlesyndication.com",
+        "r2bf0xkxoj.kameleoon.io",
+        "scripts.clarity.ms",
+        "sdk.privacy-center.org",
+        "sllwdfw.pa-cd.com",
+        "sslwidget.criteo.com",
+        "static.cloudflareinsights.com",
+        "tag.aticdn.net",
+        "tag.imagino.com",
+        "u.clarity.ms",
+        "unpkg.com",
+        "www.clarity.ms",
+        "www.facebook.com",
+        "www.google.com",
+        "www.google.fr",
+        "www.googletagmanager.com"
+      ],
+      "googleHits": [
+        {
+          "time": "2026-11-04T17:54:06.929Z",
+          "host": "pagead2.googlesyndication.com",
+          "path": "/ccm/collect",
+          "tid": null,
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13p3p3p2p5l1",
+          "npa": "1"
+        },
+        {
+          "time": "2026-11-04T17:54:06.930Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": null,
+          "en": "consent_update",
+          "events": [
+            "consent_update"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:54:06.930Z",
+          "host": "ad.doubleclick.net",
+          "path": "/ccm/s/collect",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 204,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:54:07.015Z",
+          "host": "pagead2.googlesyndication.com",
+          "path": "/pagead/js/r20261103/r20110914/elements/html/omrhp.js",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:54:07.061Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/946758111/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:54:07.064Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": "AW-946758111",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:54:07.136Z",
+          "host": "www.google.com",
+          "path": "/pagead/1p-user-list/946758111/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:54:07.136Z",
+          "host": "www.google.fr",
+          "path": "/pagead/1p-user-list/946758111/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:54:07.177Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;src=5277588;type=coged0;cat=landi0;rcb=11;ord=1;num=9585334578666;npa=0;auiddc=419556121.1793814847;u3=SITE_COGEDIM;u4=undefined;u5=undefined;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6b30v9189590276z877774858za20gzb77774858zd77774858xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=3;tcfd=10001;tag_exp=115938465~115938468~117776796~118897920~118897930~120213116~120385423~120412528~120420416~120469145~120469153~121191153~121246026~121246034~123691370~123692834~123814183~123814946;epver=2;dc_random=1793814847_UO3lOnNSim2Nx8DGC3HDT_o2pX_PIgzOHQ;~oref=https%3A%2F%2Fwww.cogedim.com%2Fprogramme-immobilier-neuf%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:54:07.180Z",
+          "host": "5277588.fls.doubleclick.net",
+          "path": "/activityi;src=5277588;type=coged0;cat=landi0;rcb=11;ord=1;num=9585334578666;npa=0;auiddc=419556121.1793814847;u3=SITE_COGEDIM;u4=undefined;u5=undefined;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6b30v9189590276z877774858za20gzb77774858zd77774858xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tcfd=10001;tag_exp=115938465~115938468~117776796~118897920~118897930~120213116~120385423~120412528~120420416~120469145~120469153~121191153~121246026~121246034~123691370~123692834~123814183~123814946;epver=2;dc_random=1793814847_UO3lOnNSim2Nx8DGC3HDT_o2pX_PIgzOHQ;_dc_test=1;~oref=https%3A%2F%2Fwww.cogedim.com%2Fprogramme-immobilier-neuf%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:54:07.256Z",
+          "host": "5277588.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=CNmmjYbx7pcDFWlxQQIdUIsvGA;src=5277588;type=coged0;cat=landi0;rcb=11;ord=1;num=9585334578666;npa=0;auiddc=419556121.1793814847;u3=SITE_COGEDIM;u4=undefined;u5=undefined;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6b30v9189590276z877774858za20gzb77774858zd77774858xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tcfd=10001;tag_exp=115938465~115938468~117776796~118897920~118897930~120213116~120385423~120412528~120420416~120469145~120469153~121191153~121246026~121246034~123691370~123692834~123814183~123814946;epver=2;dc_random=1793814847_UO3lOnNSim2Nx8DGC3HDT_o2pX_PIgzOHQ;_dc_test=1;~oref=https%3A%2F%2Fwww.cogedim.com%2Fprogramme-immobilier-neuf%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:54:27.160Z",
+          "host": "pagead2.googlesyndication.com",
+          "path": "/ccm/collect",
+          "tid": null,
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13p3p3p2p5l1",
+          "npa": "1"
+        },
+        {
+          "time": "2026-11-04T17:54:27.160Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": null,
+          "en": "consent_update",
+          "events": [
+            "consent_update"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:54:27.314Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/946758111/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:54:27.316Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": "AW-946758111",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:54:27.356Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;src=5277588;type=coged0;cat=landi0;rcb=12;ord=1;num=4783443677266;npa=0;auiddc=419556121.1793814847;u3=SITE_COGEDIM;u4=undefined;u5=undefined;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6b30v9189590276z877774858za20gzb77774858zd77774858xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=3;tcfd=10001;tag_exp=115938466~115938468~117776796~118897920~118897930~120213116~120385422~120412526~120420416~120469145~120469153~121191153~121246026~121246034~123691370~123692834~123814183~123814946;epver=2;dc_random=1793814867_NsDIXkS9XHmFa40CIhUm-aHD5P-ILIG9wQ;~oref=https%3A%2F%2Fwww.cogedim.com%2Fprogramme-immobilier-neuf%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:54:27.360Z",
+          "host": "5277588.fls.doubleclick.net",
+          "path": "/activityi;src=5277588;type=coged0;cat=landi0;rcb=12;ord=1;num=4783443677266;npa=0;auiddc=419556121.1793814847;u3=SITE_COGEDIM;u4=undefined;u5=undefined;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6b30v9189590276z877774858za20gzb77774858zd77774858xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tcfd=10001;tag_exp=115938466~115938468~117776796~118897920~118897930~120213116~120385422~120412526~120420416~120469145~120469153~121191153~121246026~121246034~123691370~123692834~123814183~123814946;epver=2;dc_random=1793814867_NsDIXkS9XHmFa40CIhUm-aHD5P-ILIG9wQ;_dc_test=1;~oref=https%3A%2F%2Fwww.cogedim.com%2Fprogramme-immobilier-neuf%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:54:27.378Z",
+          "host": "5277588.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=CP312o_x7pcDFcdJQQIdrMgEJA;src=5277588;type=coged0;cat=landi0;rcb=12;ord=1;num=4783443677266;npa=0;auiddc=419556121.1793814847;u3=SITE_COGEDIM;u4=undefined;u5=undefined;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6b30v9189590276z877774858za20gzb77774858zd77774858xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tcfd=10001;tag_exp=115938466~115938468~117776796~118897920~118897930~120213116~120385422~120412526~120420416~120469145~120469153~121191153~121246026~121246034~123691370~123692834~123814183~123814946;epver=2;dc_random=1793814867_NsDIXkS9XHmFa40CIhUm-aHD5P-ILIG9wQ;_dc_test=1;~oref=https%3A%2F%2Fwww.cogedim.com%2Fprogramme-immobilier-neuf%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:54:27.384Z",
+          "host": "pagead2.googlesyndication.com",
+          "path": "/pagead/js/r20261103/r20110914/elements/html/omrhp.js",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:54:27.417Z",
+          "host": "www.google.com",
+          "path": "/pagead/1p-user-list/946758111/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:54:27.418Z",
+          "host": "www.google.fr",
+          "path": "/pagead/1p-user-list/946758111/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:54:27.838Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;dc_pre=CLTp24_x7pcDFYrEygAd2QwU1A;src=5277588;type=coged0;cat=landi0;rcb=12;ord=1;num=4783443677266;npa=0;auiddc=419556121.1793814847;u3=SITE_COGEDIM;u4=undefined;u5=undefined;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6b30v9189590276z877774858za20gzb77774858zd77774858xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=3;tcfd=10001;tag_exp=115938466~115938468~117776796~118897920~118897930~120213116~120385422~120412526~120420416~120469145~120469153~121191153~121246026~121246034~123691370~123692834~123814183~123814946;epver=2;dc_random=1793814867_NsDIXkS9XHmFa40CIhUm-aHD5P-ILIG9wQ;~oref=https%3A%2F%2Fwww.cogedim.com%2Fprogramme-immobilier-neuf%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:54:47.732Z",
+          "host": "pagead2.googlesyndication.com",
+          "path": "/ccm/collect",
+          "tid": null,
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13p3p3p2p5l1",
+          "npa": "1"
+        },
+        {
+          "time": "2026-11-04T17:54:47.733Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": null,
+          "en": "consent_update",
+          "events": [
+            "consent_update"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:54:47.778Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/946758111/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:54:47.780Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": "AW-946758111",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:54:47.820Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;src=5277588;type=coged0;cat=landi0;rcb=19;ord=1;num=9391884943233;npa=0;auiddc=419556121.1793814847;u3=SITE_COGEDIM;u4=undefined;u5=undefined;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6b30v9189590276z877774858za20gzb77774858zd77774858xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=3;tcfd=10001;tag_exp=115938466~115938469~117776796~118897920~118897930~120213116~120385422~120412528~120420414~120469145~120469153~121191153~121246026~121246034~123691370~123814183~123814946;epver=2;dc_random=1793814887_6OoFbs5avKVtB-k4191AovGSoakz8SP58w;~oref=https%3A%2F%2Fwww.cogedim.com%2Finvestir%2Fles-outils-pour-preparer-mon-investissement%2Fsimulation-lmnp.html",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:54:47.821Z",
+          "host": "5277588.fls.doubleclick.net",
+          "path": "/activityi;src=5277588;type=coged0;cat=landi0;rcb=19;ord=1;num=9391884943233;npa=0;auiddc=419556121.1793814847;u3=SITE_COGEDIM;u4=undefined;u5=undefined;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6b30v9189590276z877774858za20gzb77774858zd77774858xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tcfd=10001;tag_exp=115938466~115938469~117776796~118897920~118897930~120213116~120385422~120412528~120420414~120469145~120469153~121191153~121246026~121246034~123691370~123814183~123814946;epver=2;dc_random=1793814887_6OoFbs5avKVtB-k4191AovGSoakz8SP58w;_dc_test=1;~oref=https%3A%2F%2Fwww.cogedim.com%2Finvestir%2Fles-outils-pour-preparer-mon-investissement%2Fsimulation-lmnp.html",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:54:47.831Z",
+          "host": "pagead2.googlesyndication.com",
+          "path": "/pagead/js/r20261103/r20110914/elements/html/omrhp.js",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:54:47.839Z",
+          "host": "5277588.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=CKTju5nx7pcDFT2cfAYdrV4sWw;src=5277588;type=coged0;cat=landi0;rcb=19;ord=1;num=9391884943233;npa=0;auiddc=419556121.1793814847;u3=SITE_COGEDIM;u4=undefined;u5=undefined;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6b30v9189590276z877774858za20gzb77774858zd77774858xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tcfd=10001;tag_exp=115938466~115938469~117776796~118897920~118897930~120213116~120385422~120412528~120420414~120469145~120469153~121191153~121246026~121246034~123691370~123814183~123814946;epver=2;dc_random=1793814887_6OoFbs5avKVtB-k4191AovGSoakz8SP58w;_dc_test=1;~oref=https%3A%2F%2Fwww.cogedim.com%2Finvestir%2Fles-outils-pour-preparer-mon-investissement%2Fsimulation-lmnp.html",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:54:47.854Z",
+          "host": "www.google.com",
+          "path": "/pagead/1p-user-list/946758111/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:54:47.854Z",
+          "host": "www.google.fr",
+          "path": "/pagead/1p-user-list/946758111/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:54:48.286Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;dc_pre=CMHQvJnx7pcDFSVBIQcdXroYOA;src=5277588;type=coged0;cat=landi0;rcb=19;ord=1;num=9391884943233;npa=0;auiddc=419556121.1793814847;u3=SITE_COGEDIM;u4=undefined;u5=undefined;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6b30v9189590276z877774858za20gzb77774858zd77774858xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=3;tcfd=10001;tag_exp=115938466~115938469~117776796~118897920~118897930~120213116~120385422~120412528~120420414~120469145~120469153~121191153~121246026~121246034~123691370~123814183~123814946;epver=2;dc_random=1793814887_6OoFbs5avKVtB-k4191AovGSoakz8SP58w;~oref=https%3A%2F%2Fwww.cogedim.com%2Finvestir%2Fles-outils-pour-preparer-mon-investissement%2Fsimulation-lmnp.html",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:54:54.066Z",
+          "host": "pagead2.googlesyndication.com",
+          "path": "/ccm/collect",
+          "tid": null,
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13p3p3p2p5l1",
+          "npa": "1"
+        },
+        {
+          "time": "2026-11-04T17:54:54.066Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": null,
+          "en": "consent_update",
+          "events": [
+            "consent_update"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:54:54.115Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/946758111/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:54:54.116Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": "AW-946758111",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:54:54.151Z",
+          "host": "pagead2.googlesyndication.com",
+          "path": "/pagead/js/r20261103/r20110914/elements/html/omrhp.js",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:54:54.160Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;src=5277588;type=coged0;cat=landi0;rcb=11;ord=1;num=6486084220071;npa=0;auiddc=419556121.1793814847;u3=SITE_COGEDIM;u4=undefined;u5=undefined;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6b30v9189590276z877774858za20gzb77774858zd77774858xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=3;tcfd=10001;tag_exp=115616986~115938465~115938468~117776796~118897920~118897930~120213116~120385423~120412528~120420414~120469145~120469153~121191153~121246026~121246034~123691370~123814183~123814946;epver=2;dc_random=1793814894_vwWzOyEdKiaTaZrc7JszxSrHQgHgBhuwQw;~oref=https%3A%2F%2Fwww.cogedim.com%2Fnos-agences%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:54:54.161Z",
+          "host": "5277588.fls.doubleclick.net",
+          "path": "/activityi;src=5277588;type=coged0;cat=landi0;rcb=11;ord=1;num=6486084220071;npa=0;auiddc=419556121.1793814847;u3=SITE_COGEDIM;u4=undefined;u5=undefined;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6b30v9189590276z877774858za20gzb77774858zd77774858xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tcfd=10001;tag_exp=115616986~115938465~115938468~117776796~118897920~118897930~120213116~120385423~120412528~120420414~120469145~120469153~121191153~121246026~121246034~123691370~123814183~123814946;epver=2;dc_random=1793814894_vwWzOyEdKiaTaZrc7JszxSrHQgHgBhuwQw;_dc_test=1;~oref=https%3A%2F%2Fwww.cogedim.com%2Fnos-agences%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:54:54.177Z",
+          "host": "5277588.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=CLLWvpzx7pcDFZU5BgAdGYAVBw;src=5277588;type=coged0;cat=landi0;rcb=11;ord=1;num=6486084220071;npa=0;auiddc=419556121.1793814847;u3=SITE_COGEDIM;u4=undefined;u5=undefined;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6b30v9189590276z877774858za20gzb77774858zd77774858xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tcfd=10001;tag_exp=115616986~115938465~115938468~117776796~118897920~118897930~120213116~120385423~120412528~120420414~120469145~120469153~121191153~121246026~121246034~123691370~123814183~123814946;epver=2;dc_random=1793814894_vwWzOyEdKiaTaZrc7JszxSrHQgHgBhuwQw;_dc_test=1;~oref=https%3A%2F%2Fwww.cogedim.com%2Fnos-agences%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:54:54.180Z",
+          "host": "www.google.com",
+          "path": "/pagead/1p-user-list/946758111/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:54:54.180Z",
+          "host": "www.google.fr",
+          "path": "/pagead/1p-user-list/946758111/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:54:54.630Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;dc_pre=CKDOv5zx7pcDFRnyygAdq7wZ0Q;src=5277588;type=coged0;cat=landi0;rcb=11;ord=1;num=6486084220071;npa=0;auiddc=419556121.1793814847;u3=SITE_COGEDIM;u4=undefined;u5=undefined;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6b30v9189590276z877774858za20gzb77774858zd77774858xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=3;tcfd=10001;tag_exp=115616986~115938465~115938468~117776796~118897920~118897930~120213116~120385423~120412528~120420414~120469145~120469153~121191153~121246026~121246034~123691370~123814183~123814946;epver=2;dc_random=1793814894_vwWzOyEdKiaTaZrc7JszxSrHQgHgBhuwQw;~oref=https%3A%2F%2Fwww.cogedim.com%2Fnos-agences%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:55:00.431Z",
+          "host": "pagead2.googlesyndication.com",
+          "path": "/ccm/collect",
+          "tid": null,
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13p3p3p2p5l1",
+          "npa": "1"
+        },
+        {
+          "time": "2026-11-04T17:55:00.431Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": null,
+          "en": "consent_update",
+          "events": [
+            "consent_update"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:55:00.480Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/946758111/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:55:00.481Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": "AW-946758111",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:55:00.517Z",
+          "host": "pagead2.googlesyndication.com",
+          "path": "/pagead/js/r20261103/r20110914/elements/html/omrhp.js",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:55:00.525Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;src=5277588;type=coged0;cat=landi0;rcb=8;ord=1;num=7770545806971;npa=0;auiddc=419556121.1793814847;u3=SITE_COGEDIM;u4=undefined;u5=undefined;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6b30v9189590276z877774858za20gzb77774858zd77774858xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=3;tcfd=10001;tag_exp=115938465~115938468~117776796~118897920~118897930~120213116~120385422~120412526~120420414~120469145~120469153~121191153~121246026~121246034~123691370~123814183~123814946;epver=2;dc_random=1793814900_tCQwuJmdFpA2MVbXzyno6FaQFqvGomgrPQ;~oref=https%3A%2F%2Fwww.cogedim.com%2Finvestir-immobilier-neuf-nos-solutions.html",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:55:00.527Z",
+          "host": "5277588.fls.doubleclick.net",
+          "path": "/activityi;src=5277588;type=coged0;cat=landi0;rcb=8;ord=1;num=7770545806971;npa=0;auiddc=419556121.1793814847;u3=SITE_COGEDIM;u4=undefined;u5=undefined;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6b30v9189590276z877774858za20gzb77774858zd77774858xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tcfd=10001;tag_exp=115938465~115938468~117776796~118897920~118897930~120213116~120385422~120412526~120420414~120469145~120469153~121191153~121246026~121246034~123691370~123814183~123814946;epver=2;dc_random=1793814900_tCQwuJmdFpA2MVbXzyno6FaQFqvGomgrPQ;_dc_test=1;~oref=https%3A%2F%2Fwww.cogedim.com%2Finvestir-immobilier-neuf-nos-solutions.html",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:55:00.548Z",
+          "host": "5277588.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=CIKbw5_x7pcDFaQsBgAdTfgJhw;src=5277588;type=coged0;cat=landi0;rcb=8;ord=1;num=7770545806971;npa=0;auiddc=419556121.1793814847;u3=SITE_COGEDIM;u4=undefined;u5=undefined;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6b30v9189590276z877774858za20gzb77774858zd77774858xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tcfd=10001;tag_exp=115938465~115938468~117776796~118897920~118897930~120213116~120385422~120412526~120420414~120469145~120469153~121191153~121246026~121246034~123691370~123814183~123814946;epver=2;dc_random=1793814900_tCQwuJmdFpA2MVbXzyno6FaQFqvGomgrPQ;_dc_test=1;~oref=https%3A%2F%2Fwww.cogedim.com%2Finvestir-immobilier-neuf-nos-solutions.html",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:55:00.547Z",
+          "host": "www.google.com",
+          "path": "/pagead/1p-user-list/946758111/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:55:00.547Z",
+          "host": "www.google.fr",
+          "path": "/pagead/1p-user-list/946758111/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:55:00.993Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;dc_pre=CIyOxJ_x7pcDFYrEygAd2QwU1A;src=5277588;type=coged0;cat=landi0;rcb=8;ord=1;num=7770545806971;npa=0;auiddc=419556121.1793814847;u3=SITE_COGEDIM;u4=undefined;u5=undefined;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6b30v9189590276z877774858za20gzb77774858zd77774858xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=3;tcfd=10001;tag_exp=115938465~115938468~117776796~118897920~118897930~120213116~120385422~120412526~120420414~120469145~120469153~121191153~121246026~121246034~123691370~123814183~123814946;epver=2;dc_random=1793814900_tCQwuJmdFpA2MVbXzyno6FaQFqvGomgrPQ;~oref=https%3A%2F%2Fwww.cogedim.com%2Finvestir-immobilier-neuf-nos-solutions.html",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        }
+      ]
+    }
+  },
+  "scenarioChecks": {
+    "preconsent": {
+      "status": "ok",
+      "reasons": [],
+      "label": null
+    },
+    "refuse": {
+      "status": "ok",
+      "reasons": [],
+      "label": null
+    },
+    "accept": {
+      "status": "ok",
+      "reasons": [],
+      "label": null
+    }
+  },
+  "scanComplete": true,
+  "valid": true,
+  "measurement": {
+    "collection": [
+      {
+        "tool": "Piano Analytics",
+        "id": "piano",
+        "kind": "analytics",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "sllwdfw.pa-cd.com",
+        "endpoints": [
+          "sllwdfw.pa-cd.com"
+        ],
+        "path": "/event",
+        "hits": 14,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à sllwdfw.pa-cd.com (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "Floodlight (Campaign Manager)",
+        "id": "floodlight",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "ad.doubleclick.net",
+        "endpoints": [
+          "ad.doubleclick.net",
+          "5277588.fls.doubleclick.net"
+        ],
+        "path": "/ccm/s/collect",
+        "hits": 20,
+        "ids": [
+          "5277588"
+        ],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à ad.doubleclick.net (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "Google Ads",
+        "id": "gads",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "googleads.g.doubleclick.net",
+        "endpoints": [
+          "googleads.g.doubleclick.net"
+        ],
+        "path": "/pagead/viewthroughconversion/946758111/",
+        "hits": 5,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [
+          "gtag.config×5"
+        ],
+        "evidence": "hit envoyé à googleads.g.doubleclick.net (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "Microsoft Ads (UET)",
+        "id": "msads",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "bat.bing.com",
+        "endpoints": [
+          "bat.bing.com"
+        ],
+        "path": "/actionp/0",
+        "hits": 20,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à bat.bing.com (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "Meta Pixel",
+        "id": "meta",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "www.facebook.com",
+        "endpoints": [
+          "www.facebook.com"
+        ],
+        "path": "/tr/",
+        "hits": 10,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à www.facebook.com (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      }
+    ],
+    "pageIp": "31.15.26.43",
+    "ga4Properties": [],
+    "consentDefault": {
+      "ad_storage": {
+        "code": "r",
+        "default": "denied"
+      },
+      "analytics_storage": {
+        "code": "r",
+        "default": "denied"
+      },
+      "ad_user_data": {
+        "code": "r",
+        "default": "denied"
+      },
+      "ad_personalization": {
+        "code": "r",
+        "default": "denied"
+      }
+    },
+    "tags": {
+      "source": "initiateurs réseau (capture)",
+      "containers": [
+        {
+          "id": "GTM-KQWR7L9",
+          "type": "GTM",
+          "host": "www.googletagmanager.com",
+          "loadedBy": "code de la page"
+        },
+        {
+          "id": "AW-946758111",
+          "type": "Google tag",
+          "host": "www.googletagmanager.com",
+          "loadedBy": "GTM-KQWR7L9"
+        },
+        {
+          "id": "Commander Act events.js",
+          "type": "Commander Act",
+          "host": "cdn.tagcommander.com",
+          "loadedBy": "GTM-KQWR7L9"
+        },
+        {
+          "id": "Commander Act events",
+          "type": "Commander Act",
+          "host": "collect.commander1.com",
+          "loadedBy": "Commander Act events.js"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "MS Clarity",
+          "category": "CRO",
+          "loadedBy": "GTM-KQWR7L9"
+        },
+        {
+          "tool": "Piano Analytics",
+          "category": "Analytics",
+          "loadedBy": "GTM-KQWR7L9"
+        },
+        {
+          "tool": "Microsoft Ads (UET)",
+          "category": "Ads",
+          "loadedBy": "GTM-KQWR7L9"
+        },
+        {
+          "tool": "Google Ads",
+          "category": "Ads",
+          "loadedBy": "GTM-KQWR7L9"
+        },
+        {
+          "tool": "Webyn (optimisation IA)",
+          "category": "CRO",
+          "loadedBy": "GTM-KQWR7L9"
+        },
+        {
+          "tool": "Floodlight (Campaign Manager)",
+          "category": "Ads",
+          "loadedBy": "GTM-KQWR7L9"
+        },
+        {
+          "tool": "Criteo",
+          "category": "Ads",
+          "loadedBy": "GTM-KQWR7L9"
+        },
+        {
+          "tool": "Meta Pixel",
+          "category": "Ads",
+          "loadedBy": "GTM-KQWR7L9"
+        },
+        {
+          "tool": "Commanders Act CDP",
+          "category": "Analytics",
+          "loadedBy": "GTM-KQWR7L9"
+        }
+      ]
+    },
+    "consentSequence": {
+      "seq": [
+        {
+          "time": "2026-11-04T17:54:07.061Z",
+          "host": "googleads.g.doubleclick.net",
+          "tid": null,
+          "en": "gtag.config",
+          "gcs": null,
+          "gcd": "13r3r3r2r5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-04T17:54:27.314Z",
+          "host": "googleads.g.doubleclick.net",
+          "tid": null,
+          "en": "gtag.config",
+          "gcs": null,
+          "gcd": "13r3r3r2r5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-04T17:54:47.778Z",
+          "host": "googleads.g.doubleclick.net",
+          "tid": null,
+          "en": "gtag.config",
+          "gcs": null,
+          "gcd": "13r3r3r2r5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-04T17:54:54.115Z",
+          "host": "googleads.g.doubleclick.net",
+          "tid": null,
+          "en": "gtag.config",
+          "gcs": null,
+          "gcd": "13r3r3r2r5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-04T17:55:00.480Z",
+          "host": "googleads.g.doubleclick.net",
+          "tid": null,
+          "en": "gtag.config",
+          "gcs": null,
+          "gcd": "13r3r3r2r5l1",
+          "status": 200
+        }
+      ],
+      "incoherent": []
+    },
+    "harSanitized": false,
+    "acceptApplied": true,
+    "legacyUa": [],
+    "gaEvents": {
+      "invalid": [],
+      "sequence": []
+    },
+    "trackers": {
+      "preConsent": [
+        {
+          "tool": "MS Clarity",
+          "category": "CRO",
+          "hosts": [
+            "www.clarity.ms",
+            "scripts.clarity.ms",
+            "h.clarity.ms",
+            "u.clarity.ms",
+            "i.clarity.ms"
+          ],
+          "gcs": {},
+          "calls": 12,
+          "loads": 8,
+          "cookies": [],
+          "proof": {
+            "time": "2026-11-04T17:52:38.587Z",
+            "afterPageStartMs": 1161,
+            "request": "POST h.clarity.ms/collect",
+            "status": 204
+          },
+          "firstUrl": "https://www.clarity.ms/tag/x17km7m2ua",
+          "urls": [
+            "https://www.clarity.ms/tag/x17km7m2ua",
+            "https://scripts.clarity.ms/0.8.77-beta/clarity.js",
+            "https://h.clarity.ms/collect",
+            "https://h.clarity.ms/collect",
+            "https://h.clarity.ms/collect",
+            "https://www.clarity.ms/tag/x17km7m2ua",
+            "https://scripts.clarity.ms/0.8.77-beta/clarity.js",
+            "https://u.clarity.ms/collect",
+            "https://u.clarity.ms/collect",
+            "https://u.clarity.ms/collect",
+            "https://www.clarity.ms/tag/x17km7m2ua",
+            "https://scripts.clarity.ms/0.8.77-beta/clarity.js",
+            "https://i.clarity.ms/collect",
+            "https://i.clarity.ms/collect",
+            "https://i.clarity.ms/collect",
+            "https://www.clarity.ms/tag/x17km7m2ua",
+            "https://scripts.clarity.ms/0.8.77-beta/clarity.js",
+            "https://u.clarity.ms/collect",
+            "https://u.clarity.ms/collect",
+            "https://u.clarity.ms/collect"
+          ],
+          "anonymized": false,
+          "loadedBy": "GTM-KQWR7L9"
+        },
+        {
+          "tool": "Piano Analytics",
+          "category": "Analytics",
+          "hosts": [
+            "sllwdfw.pa-cd.com"
+          ],
+          "gcs": {},
+          "calls": 11,
+          "loads": 0,
+          "cookies": [
+            "_pcid",
+            "_pctx"
+          ],
+          "proof": {
+            "time": "2026-11-04T17:52:38.241Z",
+            "afterPageStartMs": 815,
+            "request": "POST sllwdfw.pa-cd.com/event?s=630811&idclient=mw2ezpsdfeez0xhw",
+            "status": 204
+          },
+          "firstUrl": "https://sllwdfw.pa-cd.com/event?s=630811&idclient=mw2ezpsdfeez0xhw",
+          "urls": [
+            "https://sllwdfw.pa-cd.com/event?s=630811&idclient=mw2ezpsdfeez0xhw",
+            "https://sllwdfw.pa-cd.com/event?s=630811&idclient=mw2ezpsdfeez0xhw",
+            "https://sllwdfw.pa-cd.com/event?s=630811&idclient=mw2ezpsdfeez0xhw",
+            "https://sllwdfw.pa-cd.com/event?s=630811&idclient=mw2ezpsdfeez0xhw",
+            "https://sllwdfw.pa-cd.com/event?s=630811&idclient=mw2ezpsdfeez0xhw",
+            "https://sllwdfw.pa-cd.com/event?s=630811&idclient=mw2ezpsdfeez0xhw",
+            "https://sllwdfw.pa-cd.com/event?s=630811&idclient=mw2ezpsdfeez0xhw",
+            "https://sllwdfw.pa-cd.com/event?s=630811&idclient=mw2ezpsdfeez0xhw",
+            "https://sllwdfw.pa-cd.com/event?s=630811&idclient=mw2ezpsdfeez0xhw",
+            "https://sllwdfw.pa-cd.com/event?s=630811&idclient=mw2ezpsdfeez0xhw",
+            "https://sllwdfw.pa-cd.com/event?s=630811&idclient=mw2ezpsdfeez0xhw"
+          ],
+          "anonymized": false,
+          "loadedBy": "GTM-KQWR7L9"
+        }
+      ],
+      "preConsentLoadedOnly": [],
+      "preConsentCookielessPings": [],
+      "afterRefuseCookielessPings": [],
+      "afterRefuse": [
+        {
+          "tool": "MS Clarity",
+          "category": "CRO",
+          "hosts": [
+            "www.clarity.ms",
+            "a.clarity.ms",
+            "scripts.clarity.ms",
+            "u.clarity.ms",
+            "s.clarity.ms",
+            "e.clarity.ms"
+          ],
+          "gcs": {},
+          "calls": 14,
+          "loads": 9,
+          "cookies": [],
+          "proof": {
+            "time": "2026-11-04T17:53:12.414Z",
+            "afterPageStartMs": 8013,
+            "request": "POST a.clarity.ms/collect",
+            "status": 204
+          },
+          "firstUrl": "https://www.clarity.ms/tag/x17km7m2ua",
+          "urls": [
+            "https://www.clarity.ms/tag/x17km7m2ua",
+            "https://a.clarity.ms/collect",
+            "https://a.clarity.ms/collect",
+            "https://www.clarity.ms/tag/x17km7m2ua",
+            "https://scripts.clarity.ms/0.8.77-beta/clarity.js",
+            "https://u.clarity.ms/collect",
+            "https://u.clarity.ms/collect",
+            "https://u.clarity.ms/collect",
+            "https://u.clarity.ms/collect",
+            "https://www.clarity.ms/tag/x17km7m2ua",
+            "https://scripts.clarity.ms/0.8.77-beta/clarity.js",
+            "https://s.clarity.ms/collect",
+            "https://s.clarity.ms/collect",
+            "https://www.clarity.ms/tag/x17km7m2ua",
+            "https://scripts.clarity.ms/0.8.77-beta/clarity.js",
+            "https://s.clarity.ms/collect",
+            "https://s.clarity.ms/collect",
+            "https://s.clarity.ms/collect",
+            "https://www.clarity.ms/tag/x17km7m2ua",
+            "https://scripts.clarity.ms/0.8.77-beta/clarity.js",
+            "https://e.clarity.ms/collect",
+            "https://e.clarity.ms/collect",
+            "https://e.clarity.ms/collect"
+          ],
+          "anonymized": false,
+          "loadedBy": "GTM-KQWR7L9"
+        },
+        {
+          "tool": "Piano Analytics",
+          "category": "Analytics",
+          "hosts": [
+            "sllwdfw.pa-cd.com"
+          ],
+          "gcs": {},
+          "calls": 5,
+          "loads": 0,
+          "cookies": [
+            "_pcid",
+            "_pctx"
+          ],
+          "proof": {
+            "time": "2026-11-04T17:53:32.552Z",
+            "afterPageStartMs": 28151,
+            "request": "POST sllwdfw.pa-cd.com/event?s=630811&idclient=mw2f0aikla095dx4",
+            "status": 204
+          },
+          "firstUrl": "https://sllwdfw.pa-cd.com/event?s=630811&idclient=mw2f0aikla095dx4",
+          "urls": [
+            "https://sllwdfw.pa-cd.com/event?s=630811&idclient=mw2f0aikla095dx4",
+            "https://sllwdfw.pa-cd.com/event?s=630811&idclient=mw2f0aikla095dx4",
+            "https://sllwdfw.pa-cd.com/event?s=630811&idclient=mw2f0aikla095dx4",
+            "https://sllwdfw.pa-cd.com/event?s=630811&idclient=mw2f0aikla095dx4",
+            "https://sllwdfw.pa-cd.com/event?s=630811&idclient=mw2f0aikla095dx4"
+          ],
+          "anonymized": false,
+          "loadedBy": "GTM-KQWR7L9"
+        }
+      ],
+      "cookiesPreConsent": [
+        {
+          "tool": "Piano",
+          "names": [
+            "_pcid",
+            "_pctx"
+          ],
+          "domains": [
+            ".cogedim.com"
+          ]
+        }
+      ],
+      "cookiesAfterRefuse": [
+        {
+          "tool": "Piano",
+          "names": [
+            "_pcid",
+            "_pctx"
+          ],
+          "domains": [
+            ".cogedim.com"
+          ]
+        }
+      ]
+    },
+    "loss": {
+      "basedOn": "Piano Analytics",
+      "calibrated": false,
+      "inputs": null,
+      "assumptions": "Hypothèses : moyennes France publiées (refus : Commanders Act 2025 · Safari : StatCounter) · bloqueurs non chiffrés",
+      "byTool": [
+        {
+          "tool": "Piano Analytics",
+          "id": "piano",
+          "scenario": "A",
+          "behavior": "collects",
+          "hint": "mode exempté probable (indices observés), à confirmer",
+          "range": [
+            0,
+            0
+          ],
+          "exposure": "élevée (domaine tiers présent dans les listes de blocage)",
+          "note": "collecte sans consentement : pas de perte (mode exempté probable (indices observés), à confirmer)",
+          "label": "Piano Analytics : ≈ 0 %"
+        }
+      ],
+      "visits": {
+        "value": 0,
+        "range": [
+          0,
+          0
+        ],
+        "blockersCounted": false,
+        "label": "≈ 0 % de visites perdues par refus sur Piano Analytics (collecte sans consentement) · bloqueurs non chiffrés",
+        "detail": [
+          "Refus de consentement : 22 % (Commanders Act, Privacy Barometer 2025) — effet propre à chaque outil (voir détail par outil)",
+          "Bloqueurs : non chiffré, aucune source fiable · exposition élevée (domaine tiers présent dans les listes de blocage) (mode A)",
+          "Safari / iOS : 20 % du trafic (StatCounter France), ID visiteur limité à 7 jours"
+        ]
+      },
+      "cookieless": null,
+      "visitorId": {
+        "share": 0.2,
+        "trafficShare": 0.2,
+        "source": "StatCounter France",
+        "label": "≈ 20 % du trafic (Safari / iOS, StatCounter France) : ID visiteur limité à 7 jours",
+        "impact": "Nouveaux visiteurs surestimés, revisites et LTV sous-estimées"
+      },
+      "attribution": {
+        "label": "Fragile : fenêtre d'attribution ramenée à 7 j sur Safari, click IDs supprimés en navigation privée / liens Mail-Messages",
+        "impact": "Hausse du trafic direct / non attribué, ROAS sous-évalué sur les canaux payants"
+      },
+      "caveat": "Moyennes France publiées : à recaler avec les chiffres du client (stats CMP, GA4 navigateurs).",
+      "model": {
+        "consentMode": "partial",
+        "scenario": "A",
+        "blockExposure": "élevée (domaine tiers présent dans les listes de blocage)",
+        "safariCapped": true,
+        "tools": [
+          {
+            "tool": "Piano Analytics",
+            "id": "piano",
+            "scenario": "A",
+            "hits": 14,
+            "behavior": "collects",
+            "hint": "mode exempté probable (indices observés), à confirmer"
+          }
+        ],
+        "refuseCaptured": true
+      }
+    },
+    "combo": {
+      "checks": [
+        {
+          "id": "cmp",
+          "label": "CMP en place",
+          "status": "ok",
+          "evidence": "CMP détectée : Didomi"
+        },
+        {
+          "id": "consent_mode",
+          "label": "Consent Mode v2 (Basic ou Advanced selon DPO)",
+          "status": "partiel",
+          "evidence": "⚠️ Aucun hit Google avant consentement ; après acceptation 15/55 hits avec gcs → Consent Mode partiel (certains tags sans Consent Mode)"
+        },
+        {
+          "id": "consent_default",
+          "label": "Consent Mode : refusé par défaut",
+          "status": "ok",
+          "evidence": "gcd=13r3r3r2r5l1 → refusé par défaut puis mis à jour ✓"
+        },
+        {
+          "id": "collect_reliable",
+          "label": "Endpoint de collecte fiable",
+          "status": "ok",
+          "evidence": "Aucune erreur HTTP sur 69 hits"
+        },
+        {
+          "id": "event_names",
+          "label": "Noms d'events et ID de mesure valides",
+          "status": "n/a",
+          "evidence": "Pas de hit GA4"
+        },
+        {
+          "id": "legacy_ua",
+          "label": "Aucune balise Universal Analytics résiduelle",
+          "status": "ok",
+          "evidence": "Aucun hit Universal Analytics"
+        },
+        {
+          "id": "pre_consent",
+          "label": "Aucun tracker avant consentement",
+          "status": "ko",
+          "evidence": "Cookies posés avant tout choix : Piano (_pcid, _pctx). Clarity collecte sans cookie _clck (mode sans cookie probable). Avant tout choix : MS Clarity via GTM-KQWR7L9 (+1,2 s), Piano Analytics (exempt probable : cookie _pprv présent, _pcid ≤ 13 mois — à confirmer) via GTM-KQWR7L9 (+0,8 s, cookie _pcid/_pctx)"
+        },
+        {
+          "id": "compliance",
+          "label": "Aucun tracker après refus",
+          "status": "ko",
+          "evidence": "Collecte après le clic \"refuser\" : MS Clarity via GTM-KQWR7L9, Piano Analytics (exempt probable : cookie _pprv présent, _pcid ≤ 13 mois — à confirmer) via GTM-KQWR7L9 — cookies présents en fin de scénario refus : Piano (_pcid, _pctx)"
+        },
+        {
+          "id": "first_party",
+          "label": "Collecte sur même IP / même origine (D, E ou S3)",
+          "status": "ko",
+          "evidence": "Piano Analytics : A (principal)"
+        },
+        {
+          "id": "server_side",
+          "label": "Server-side tagging",
+          "status": "ko",
+          "evidence": "Hits envoyés directement aux éditeurs"
+        },
+        {
+          "id": "visitor_id",
+          "label": "ID visiteur serveur conservé 13 mois sur Safari",
+          "status": "ko",
+          "evidence": "_pcid : 395 j, posé en JS (aucun Set-Cookie observé) → plafonné à 7 j sur Safari"
+        },
+        {
+          "id": "enhanced_conversions",
+          "label": "Enhanced Conversions Google",
+          "status": "à vérifier",
+          "evidence": "Non observé (n'apparaît qu'au moment d'une conversion, aucune faite pendant le scan) — à vérifier dans Google Ads ou avec un parcours enregistré"
+        },
+        {
+          "id": "meta_capi",
+          "label": "Meta Conversions API + déduplication",
+          "status": "partiel",
+          "evidence": "event_id présent sur le pixel : déduplication possible si l'API Conversions est en place (envoi serveur invisible depuis le navigateur, à confirmer)"
+        },
+        {
+          "id": "utm_governance",
+          "label": "Gouvernance UTM / capture source côté serveur",
+          "status": "à vérifier",
+          "evidence": "Non observable en crawl — atelier"
+        }
+      ],
+      "score": "5/11",
+      "scoring": "✅ = 1 point, 🟠 = 0,5, ❌ = 0 ; ❔ et ➖ hors barème"
+    },
+    "offers": [
+      {
+        "id": "consent_compliance",
+        "title": "Mise en conformité consentement",
+        "promise": "Plus aucun tag avant consentement, Consent Mode v2 branché sur la CMP (Basic ou Advanced selon la politique du DPO)",
+        "deliverables": [
+          "Audit CMP ↔ TMS",
+          "Paramétrage Consent Mode v2 (4 signaux)",
+          "Recette accept / refus / sans choix"
+        ],
+        "duration": null,
+        "triggers": [
+          "cmp",
+          "consent_mode",
+          "consent_default",
+          "pre_consent",
+          "compliance"
+        ],
+        "because": [
+          "Consent Mode v2 (Basic ou Advanced selon DPO)",
+          "Aucun tracker avant consentement",
+          "Aucun tracker après refus"
+        ]
+      },
+      {
+        "id": "first_party_collection",
+        "title": "Collecte first-party & server-side",
+        "promise": "Récupérer les visites bloquées et un ID visiteur 13 mois sur Safari",
+        "deliverables": [
+          "sGTM sur même origine ou même IP (Stape, Addingwell, Google tag gateway)",
+          "ID visiteur serveur HttpOnly",
+          "Recette multi-navigateurs (Safari, Firefox strict, Brave)"
+        ],
+        "duration": null,
+        "triggers": [
+          "first_party",
+          "server_side",
+          "visitor_id",
+          "collect_reliable"
+        ],
+        "because": [
+          "Collecte sur même IP / même origine (D, E ou S3)",
+          "Server-side tagging",
+          "ID visiteur serveur conservé 13 mois sur Safari"
+        ]
+      },
+      {
+        "id": "ads_signals",
+        "title": "Signaux de conversion publicitaires",
+        "promise": "Mieux nourrir les algorithmes Google et Meta malgré la perte de cookies",
+        "deliverables": [
+          "Enhanced Conversions Google",
+          "Meta Conversions API + déduplication",
+          "Contrôle des taux de match"
+        ],
+        "duration": null,
+        "triggers": [
+          "enhanced_conversions",
+          "meta_capi"
+        ],
+        "because": [
+          "Enhanced Conversions Google",
+          "Meta Conversions API + déduplication"
+        ]
+      },
+      {
+        "id": "attribution_governance",
+        "title": "Gouvernance des campagnes & attribution",
+        "promise": "Réduire le trafic direct / non attribué",
+        "deliverables": [
+          "Charte UTM",
+          "Capture de la source côté serveur",
+          "KPIs taux d'arrivée par navigateur"
+        ],
+        "duration": null,
+        "triggers": [
+          "utm_governance"
+        ],
+        "because": [
+          "Gouvernance UTM / capture source côté serveur"
+        ]
+      },
+      {
+        "id": "tracking_plan",
+        "title": "Plan de marquage & recette",
+        "promise": "Des events business fiables et documentés, multi-outils",
+        "deliverables": [
+          "Plan de marquage (reverse-PDM)",
+          "dataLayer W3C/GA4",
+          "Recette automatisée"
+        ],
+        "duration": null,
+        "triggers": [
+          "*"
+        ],
+        "because": []
+      }
+    ],
+    "sources": [
+      {
+        "source": "StatCounter Global Stats — France, all platforms, Sept. 2026",
+        "url": "https://gs.statcounter.com/browser-market-share/all/france"
+      },
+      {
+        "source": "Commanders Act — Privacy Barometer 2025 (France, 78 % acceptation / 22 % refus)",
+        "url": "https://www.commandersact.com/the-quantum-lounge/trends/privacy-barometer-2025/"
+      }
+    ],
+    "benchmarksUpdatedAt": "2026-10-07"
+  }
+}

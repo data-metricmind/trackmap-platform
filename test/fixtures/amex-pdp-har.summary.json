@@ -1,0 +1,85 @@
+{
+  "url": "https://www.americanexpress.com/fr-fr/carte-de-paiement/carte-platinum-americanexpress/",
+  "capturedAt": "2026-11-19T09:53:50Z",
+  "source": "HAR relevé à la main (fiche Platinum, session ayant accepté), signaux lus par core/cro.js scanBody",
+  "scenarios": {
+    "accept": {
+      "scenario": "accept",
+      "thirdPartyHosts": [
+        "www.aexp-static.com",
+        "icm.aexp-static.com",
+        "ct.contentsquare.net",
+        "www.googletagmanager.com",
+        "alb.reddit.com",
+        "creativecdn.com",
+        "px.ads.linkedin.com",
+        "pixel.quantserve.com",
+        "secure.adnxs.com",
+        "track.adform.net",
+        "ib.adnxs.com",
+        "insight.adsrvr.org",
+        "www.facebook.com",
+        "aax-eu.amazon-adsystem.com",
+        "ct.pinterest.com",
+        "s1933033461.t.eloqua.com",
+        "sslwidget.criteo.com",
+        "analytics.twitter.com",
+        "t.co",
+        "t.teads.tv",
+        "googleads.g.doubleclick.net",
+        "c.contentsquare.net",
+        "k-aus1.contentsquare.net",
+        "www.googleadservices.com",
+        "www.google.com",
+        "ad.doubleclick.net",
+        "px4.ads.linkedin.com",
+        "www.google.fr"
+      ],
+      "cro": [
+        {
+          "url": "https://www.aexp-static.com/cdaas/dxt-vendor-shared-scripts/enterprise-experimentation-wrapper/v1.9.0/enterprise-experimentation-wrapper.js",
+          "keys": [
+            "Statsig"
+          ]
+        },
+        {
+          "url": "https://ct.contentsquare.net/ss/3776/58f9bb16-be1c-40a4-a9f6-764647d60c8c/75/uxa.js",
+          "integrations": [
+            "Dynatrace",
+            "Qualtrics",
+            "VWO"
+          ]
+        },
+        {
+          "url": "https://functions.americanexpress.com/ReadExperimentationClientInitData.v1",
+          "init": {
+            "tool": "Statsig",
+            "sdk": "statsig-server-core-java",
+            "serverSide": true,
+            "gates": 0,
+            "experiments": [
+              {
+                "name": "MX_AA_VARIANT",
+                "group": "Control",
+                "inExperiment": true
+              },
+              {
+                "name": "JP_PDP_VARIANT",
+                "group": "Control",
+                "inExperiment": true
+              }
+            ],
+            "recording": {
+              "allowed": true,
+              "rate": 1,
+              "privacy": "min"
+            }
+          }
+        }
+      ],
+      "errors": [
+        "Missing consent to fetch experiments"
+      ]
+    }
+  }
+}

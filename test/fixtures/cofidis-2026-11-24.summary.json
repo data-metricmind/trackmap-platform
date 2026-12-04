@@ -1,0 +1,854 @@
+{
+  "url": "https://www.cofidis.fr/",
+  "capturedAt": "2026-11-24T14:57:25.984Z",
+  "scanMode": {
+    "headed": true,
+    "chrome": false
+  },
+  "consentMode": "Aucun hit Google avant ni après consentement → pas de tag Google détecté",
+  "thirdPartyAfterRefuse": [
+    "api-nc.e-i.com",
+    "cdnii.e-i.com",
+    "cdnwmii.e-i.com",
+    "cdnwmsi.e-i.com",
+    "widget.trustpilot.com",
+    "zkkwkzt.pa-cd.com"
+  ],
+  "newHostsAfterAccept": [],
+  "scenarios": {
+    "preconsent": {
+      "scenario": "preconsent",
+      "cmp": null,
+      "consent": null,
+      "pages": [
+        "https://www.cofidis.fr/",
+        "https://www.cofidis.fr/fr/credit/simulation-credit.html",
+        "https://www.cofidis.fr/fr/credit.html"
+      ],
+      "errors": [],
+      "landingStatus": 200,
+      "cookies": [
+        {
+          "name": "nid",
+          "domain": "www.cofidis.fr",
+          "expires": 1827068133.70419,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "pa_privacy",
+          "domain": "www.cofidis.fr",
+          "expires": 1829660134,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pcid",
+          "domain": "www.cofidis.fr",
+          "expires": 1829660134,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pctx",
+          "domain": "www.cofidis.fr",
+          "expires": 1829660134,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "CAID",
+          "domain": ".cofidis.fr",
+          "expires": 1829660134,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "cofCtx",
+          "domain": "www.cofidis.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "msgs-authent-state",
+          "domain": "www.cofidis.fr",
+          "expires": 1795535757,
+          "httpOnly": false,
+          "secure": true
+        }
+      ],
+      "storageKeys": [
+        "cha2-prospect-id",
+        "msgs-genesys-source-escalation",
+        "page_name_at_page_precedente",
+        "cha2-custom-config-virtual-assistant",
+        "cha2-previous-language"
+      ],
+      "har": "preconsent.har",
+      "initiators": "preconsent.initiators.json",
+      "totalRequests": 166,
+      "thirdPartyHosts": [
+        "api-nc.e-i.com",
+        "cdnii.e-i.com",
+        "cdnwmii.e-i.com",
+        "cdnwmsi.e-i.com",
+        "widget.trustpilot.com",
+        "zkkwkzt.pa-cd.com"
+      ],
+      "googleHits": []
+    },
+    "refuse": {
+      "scenario": "refuse",
+      "cmp": null,
+      "consent": {
+        "cmp": "unknown",
+        "method": "text-fallback",
+        "label": "Continuer sans accepter",
+        "ok": true
+      },
+      "pages": [
+        "https://www.cofidis.fr/",
+        "https://www.cofidis.fr/fr/credit/simulation-credit.html",
+        "https://www.cofidis.fr/fr/credit.html"
+      ],
+      "errors": [],
+      "landingStatus": 200,
+      "consentAt": "2026-11-24T14:56:20.494Z",
+      "cookies": [
+        {
+          "name": "nid",
+          "domain": "www.cofidis.fr",
+          "expires": 1827068163.218282,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "pa_privacy",
+          "domain": "www.cofidis.fr",
+          "expires": 1829660163,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pcid",
+          "domain": "www.cofidis.fr",
+          "expires": 1829660163,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pctx",
+          "domain": "www.cofidis.fr",
+          "expires": 1829660163,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "cofCtx",
+          "domain": "www.cofidis.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "msgs-authent-state",
+          "domain": "www.cofidis.fr",
+          "expires": 1795535797,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "eu-consent",
+          "domain": "www.cofidis.fr",
+          "expires": 1811084180.479605,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "CAID",
+          "domain": ".cofidis.fr",
+          "expires": 1829660185,
+          "httpOnly": false,
+          "secure": true
+        }
+      ],
+      "storageKeys": [
+        "cha2-prospect-id",
+        "msgs-genesys-source-escalation",
+        "page_name_at_page_precedente",
+        "cha2-custom-config-virtual-assistant",
+        "cha2-previous-language"
+      ],
+      "har": "refuse.har",
+      "initiators": "refuse.initiators.json",
+      "totalRequests": 248,
+      "thirdPartyHosts": [
+        "api-nc.e-i.com",
+        "cdnii.e-i.com",
+        "cdnwmii.e-i.com",
+        "cdnwmsi.e-i.com",
+        "widget.trustpilot.com",
+        "zkkwkzt.pa-cd.com"
+      ],
+      "googleHits": []
+    },
+    "accept": {
+      "scenario": "accept",
+      "cmp": null,
+      "consent": {
+        "cmp": null,
+        "method": "manuel",
+        "ok": true
+      },
+      "pages": [
+        "https://www.cofidis.fr/",
+        "https://www.cofidis.fr/fr/credit/simulation-credit.html",
+        "https://www.cofidis.fr/fr/credit.html"
+      ],
+      "errors": [],
+      "landingStatus": 200,
+      "consentAt": "2026-11-24T14:57:00.581Z",
+      "cookies": [
+        {
+          "name": "nid",
+          "domain": "www.cofidis.fr",
+          "expires": 1827068203.788668,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "pa_privacy",
+          "domain": "www.cofidis.fr",
+          "expires": 1829660204,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pcid",
+          "domain": "www.cofidis.fr",
+          "expires": 1829660204,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pctx",
+          "domain": "www.cofidis.fr",
+          "expires": 1829660204,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "CAID",
+          "domain": ".cofidis.fr",
+          "expires": 1829660204,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "cofCtx",
+          "domain": "www.cofidis.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "msgs-authent-state",
+          "domain": "www.cofidis.fr",
+          "expires": 1795535840,
+          "httpOnly": false,
+          "secure": true
+        }
+      ],
+      "storageKeys": [
+        "cha2-prospect-id",
+        "msgs-genesys-source-escalation",
+        "page_name_at_page_precedente",
+        "cha2-custom-config-virtual-assistant",
+        "cha2-previous-language"
+      ],
+      "har": "accept.har",
+      "initiators": "accept.initiators.json",
+      "totalRequests": 226,
+      "thirdPartyHosts": [
+        "api-nc.e-i.com",
+        "cdnii.e-i.com",
+        "cdnwmii.e-i.com",
+        "cdnwmsi.e-i.com",
+        "widget.trustpilot.com",
+        "zkkwkzt.pa-cd.com"
+      ],
+      "googleHits": []
+    }
+  },
+  "scenarioChecks": {
+    "preconsent": {
+      "status": "ok",
+      "reasons": [],
+      "label": null
+    },
+    "refuse": {
+      "status": "ok",
+      "reasons": [],
+      "label": "Continuer sans accepter"
+    },
+    "accept": {
+      "status": "warn",
+      "reasons": [
+        "choix non enregistré après acceptation : le cookie de consentement posé après le refus (eu-consent) est absent (clic fait à la main)",
+        "aucune balise publicitaire vue après acceptation : site sans publicité, ou acceptation sans effet"
+      ],
+      "label": null
+    }
+  },
+  "cmp": {
+    "name": "propriétaire (non identifiée)",
+    "identified": false,
+    "evidence": "Bandeau de consentement maison : choix « Continuer sans accepter » enregistré, cookie(s) eu-consent posé(s) après le clic"
+  },
+  "scanComplete": false,
+  "valid": true,
+  "measurement": {
+    "collection": [
+      {
+        "tool": "Piano Analytics",
+        "id": "piano",
+        "kind": "analytics",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "zkkwkzt.pa-cd.com",
+        "endpoints": [
+          "zkkwkzt.pa-cd.com"
+        ],
+        "path": "/event",
+        "hits": 8,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à zkkwkzt.pa-cd.com (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      }
+    ],
+    "pageIp": "145.226.174.99",
+    "ga4Properties": [],
+    "consentDefault": null,
+    "consentByDestination": {
+      "destinations": {},
+      "mixed": false,
+      "advanced": [],
+      "basic": [],
+      "faulty": [],
+      "text": "",
+      "source": "gcd décodé selon thyngster.com (nov. 2026), rétro-ingénierie non documentée par Google"
+    },
+    "tags": {
+      "source": "initiateurs réseau (capture)",
+      "containers": [
+        {
+          "id": "Commander Act tc_CofidisCible.js",
+          "type": "Commander Act",
+          "host": "cdnwmsi.e-i.com",
+          "loadedBy": "code de la page"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "Piano Analytics",
+          "category": "Analytics",
+          "loadedBy": null
+        }
+      ]
+    },
+    "consentSequence": {
+      "seq": [],
+      "incoherent": []
+    },
+    "harSanitized": false,
+    "acceptApplied": true,
+    "legacyUa": [],
+    "gaEvents": {
+      "invalid": [],
+      "sequence": []
+    },
+    "trackers": {
+      "preConsent": [
+        {
+          "tool": "Piano Analytics",
+          "category": "Analytics",
+          "hosts": [
+            "zkkwkzt.pa-cd.com"
+          ],
+          "gcs": {},
+          "calls": 6,
+          "loads": 0,
+          "cookies": [
+            "_pcid",
+            "_pctx"
+          ],
+          "proof": {
+            "time": "2026-11-24T14:55:34.177Z",
+            "afterPageStartMs": 568,
+            "request": "POST zkkwkzt.pa-cd.com/event?s=622477&idclient=mwuth1j3nq3uod6f",
+            "status": 204,
+            "page": "cofidis.fr"
+          },
+          "firstUrl": "https://zkkwkzt.pa-cd.com/event?s=622477&idclient=mwuth1j3nq3uod6f",
+          "urls": [
+            "https://zkkwkzt.pa-cd.com/event?s=622477&idclient=mwuth1j3nq3uod6f",
+            "https://zkkwkzt.pa-cd.com/event?s=622477&idclient=mwuth1j3nq3uod6f",
+            "https://zkkwkzt.pa-cd.com/event?s=622477&idclient=mwuth1j3nq3uod6f",
+            "https://zkkwkzt.pa-cd.com/event?s=622477&idclient=mwuth1j3nq3uod6f",
+            "https://zkkwkzt.pa-cd.com/event?s=622477&idclient=mwuth1j3nq3uod6f",
+            "https://zkkwkzt.pa-cd.com/event?s=622477&idclient=mwuth1j3nq3uod6f"
+          ],
+          "anonymized": false,
+          "pages": [
+            "cofidis.fr"
+          ],
+          "loadedBy": null
+        }
+      ],
+      "preConsentLoadedOnly": [],
+      "preConsentCookielessPings": [],
+      "afterRefuseCookielessPings": [],
+      "afterRefuse": [
+        {
+          "tool": "Piano Analytics",
+          "category": "Analytics",
+          "hosts": [
+            "zkkwkzt.pa-cd.com"
+          ],
+          "gcs": {},
+          "calls": 3,
+          "loads": 0,
+          "cookies": [
+            "_pcid",
+            "_pctx"
+          ],
+          "proof": {
+            "time": "2026-11-24T14:56:25.776Z",
+            "afterPageStartMs": 22651,
+            "request": "POST zkkwkzt.pa-cd.com/event?s=622477&idclient=mwutho9zau889nwd",
+            "status": 204,
+            "page": "cofidis.fr"
+          },
+          "firstUrl": "https://zkkwkzt.pa-cd.com/event?s=622477&idclient=mwutho9zau889nwd",
+          "urls": [
+            "https://zkkwkzt.pa-cd.com/event?s=622477&idclient=mwutho9zau889nwd",
+            "https://zkkwkzt.pa-cd.com/event?s=622477&idclient=mwutho9zau889nwd",
+            "https://zkkwkzt.pa-cd.com/event?s=622477&idclient=mwutho9zau889nwd"
+          ],
+          "anonymized": false,
+          "pages": [
+            "cofidis.fr"
+          ],
+          "loadedBy": null
+        }
+      ],
+      "cookiesPreConsent": [
+        {
+          "tool": "Piano",
+          "names": [
+            "_pcid",
+            "_pctx"
+          ],
+          "domains": [
+            "www.cofidis.fr"
+          ]
+        }
+      ],
+      "cookiesAfterRefuse": [
+        {
+          "tool": "Piano",
+          "names": [
+            "_pcid",
+            "_pctx"
+          ],
+          "domains": [
+            "www.cofidis.fr"
+          ]
+        }
+      ]
+    },
+    "loss": {
+      "basedOn": "Piano Analytics",
+      "calibrated": false,
+      "inputs": null,
+      "assumptions": "Hypothèses : moyennes France publiées (refus : Commanders Act 2025 · Safari : StatCounter) · bloqueurs non chiffrés",
+      "byTool": [
+        {
+          "tool": "Piano Analytics",
+          "id": "piano",
+          "scenario": "A",
+          "behavior": "collects",
+          "hint": "exempté CNIL ou non conforme, à vérifier",
+          "range": [
+            0,
+            0
+          ],
+          "exposure": "élevée (domaine tiers présent dans les listes de blocage)",
+          "note": "collecte sans consentement : pas de perte (exempté CNIL ou non conforme, à vérifier)",
+          "label": "Piano Analytics : ≈ 0 %"
+        }
+      ],
+      "visits": {
+        "value": 0,
+        "range": [
+          0,
+          0
+        ],
+        "blockersCounted": false,
+        "label": "≈ 0 % de visites perdues par refus sur Piano Analytics (collecte sans consentement) · bloqueurs non chiffrés",
+        "detail": [
+          "Refus de consentement : 22 % (Commanders Act, Privacy Barometer 2025) — effet propre à chaque outil (voir détail par outil)",
+          "Bloqueurs : non chiffré, aucune source fiable · exposition élevée (domaine tiers présent dans les listes de blocage) (mode A)",
+          "Safari / iOS : 20 % du trafic (StatCounter France), ID visiteur limité à 7 jours"
+        ]
+      },
+      "cookieless": null,
+      "visitorId": {
+        "share": 0.2,
+        "trafficShare": 0.2,
+        "source": "StatCounter France",
+        "label": "≈ 20 % du trafic (Safari / iOS, StatCounter France) : ID visiteur limité à 7 jours",
+        "impact": "Nouveaux visiteurs surestimés, revisites et LTV sous-estimées"
+      },
+      "attribution": {
+        "label": "Fragile : fenêtre d'attribution ramenée à 7 j sur Safari, click IDs supprimés en navigation privée / liens Mail-Messages",
+        "impact": "Hausse du trafic direct / non attribué, ROAS sous-évalué sur les canaux payants"
+      },
+      "caveat": "Moyennes France publiées : à recaler avec les chiffres du client (stats CMP, GA4 navigateurs).",
+      "model": {
+        "consentMode": "none",
+        "scenario": "A",
+        "blockExposure": "élevée (domaine tiers présent dans les listes de blocage)",
+        "safariCapped": true,
+        "tools": [
+          {
+            "tool": "Piano Analytics",
+            "id": "piano",
+            "scenario": "A",
+            "hits": 8,
+            "behavior": "collects",
+            "hint": "exempté CNIL ou non conforme, à vérifier"
+          }
+        ],
+        "refuseCaptured": true
+      }
+    },
+    "combo": {
+      "checks": [
+        {
+          "id": "cmp",
+          "label": "CMP en place",
+          "status": "ok",
+          "evidence": "CMP détectée : propriétaire (non identifiée)"
+        },
+        {
+          "id": "consent_mode",
+          "label": "Consent Mode v2 (Basic attendu, Advanced à valider avec le DPO)",
+          "status": "n/a",
+          "evidence": "Aucun hit Google avant ni après consentement → pas de tag Google détecté"
+        },
+        {
+          "id": "consent_default",
+          "label": "Consent Mode : refusé par défaut",
+          "status": "n/a",
+          "evidence": "Pas de paramètre gcd observé"
+        },
+        {
+          "id": "collect_reliable",
+          "label": "Endpoint de collecte fiable",
+          "status": "ok",
+          "evidence": "Aucune erreur HTTP sur 8 hits"
+        },
+        {
+          "id": "event_names",
+          "label": "Noms d'events et ID de mesure valides",
+          "status": "n/a",
+          "evidence": "Pas de hit GA4"
+        },
+        {
+          "id": "legacy_ua",
+          "label": "Aucune balise Universal Analytics résiduelle",
+          "status": "ok",
+          "evidence": "Aucun hit Universal Analytics"
+        },
+        {
+          "id": "pre_consent",
+          "label": "Aucun tracker avant consentement",
+          "status": "ko",
+          "evidence": "Cookies posés avant tout choix : Piano (_pcid, _pctx). Avant tout choix : Piano Analytics (mode exempt ?) sur cofidis.fr (+0,6 s, cookie _pcid/_pctx)"
+        },
+        {
+          "id": "compliance",
+          "label": "Aucun tracker après refus",
+          "status": "ko",
+          "evidence": "Collecte après le clic \"refuser\" : Piano Analytics (mode exempt ?) sur cofidis.fr — cookies présents en fin de scénario refus : Piano (_pcid, _pctx)"
+        },
+        {
+          "id": "first_party",
+          "label": "Collecte sur même IP / même origine (D, E ou S3)",
+          "status": "ko",
+          "evidence": "Piano Analytics : A (principal)"
+        },
+        {
+          "id": "server_side",
+          "label": "Server-side tagging",
+          "status": "ko",
+          "evidence": "Hits envoyés directement aux éditeurs"
+        },
+        {
+          "id": "visitor_id",
+          "label": "ID visiteur serveur conservé 13 mois sur Safari",
+          "status": "ko",
+          "evidence": "_pcid : 395 j, posé en JS (aucun Set-Cookie observé) → plafonné à 7 j sur Safari"
+        },
+        {
+          "id": "enhanced_conversions",
+          "label": "Enhanced Conversions Google",
+          "status": "n/a",
+          "evidence": "Non observé (n'apparaît qu'au moment d'une conversion, aucune faite pendant le scan) — à vérifier dans Google Ads ou avec un parcours enregistré"
+        },
+        {
+          "id": "meta_capi",
+          "label": "Meta Conversions API + déduplication",
+          "status": "n/a",
+          "evidence": "Pas de pixel Meta"
+        },
+        {
+          "id": "utm_governance",
+          "label": "Gouvernance UTM / capture source côté serveur",
+          "status": "à vérifier",
+          "evidence": "Non observable en crawl — atelier"
+        }
+      ],
+      "score": "3/8",
+      "scoring": "✅ = 1 point, 🟠 = 0,5, ❌ = 0 ; ❔ et ➖ hors barème"
+    },
+    "offers": [
+      {
+        "id": "consent_compliance",
+        "title": "Mise en conformité consentement",
+        "promise": "Plus aucun tag avant consentement, Consent Mode v2 branché sur la CMP (Basic ou Advanced selon la politique du DPO)",
+        "deliverables": [
+          "Audit CMP ↔ TMS",
+          "Paramétrage Consent Mode v2 (4 signaux)",
+          "Recette accept / refus / sans choix"
+        ],
+        "duration": null,
+        "triggers": [
+          "cmp",
+          "consent_mode",
+          "consent_default",
+          "pre_consent",
+          "compliance"
+        ],
+        "because": [
+          "Aucun tracker avant consentement",
+          "Aucun tracker après refus"
+        ]
+      },
+      {
+        "id": "first_party_collection",
+        "title": "Collecte first-party & server-side",
+        "promise": "Récupérer les visites bloquées et un ID visiteur 13 mois sur Safari",
+        "deliverables": [
+          "sGTM sur même origine ou même IP (Stape, Addingwell, Google tag gateway)",
+          "ID visiteur serveur HttpOnly",
+          "Recette multi-navigateurs (Safari, Firefox strict, Brave)"
+        ],
+        "duration": null,
+        "triggers": [
+          "first_party",
+          "server_side",
+          "visitor_id",
+          "collect_reliable"
+        ],
+        "because": [
+          "Collecte sur même IP / même origine (D, E ou S3)",
+          "Server-side tagging",
+          "ID visiteur serveur conservé 13 mois sur Safari"
+        ]
+      },
+      {
+        "id": "attribution_governance",
+        "title": "Gouvernance des campagnes & attribution",
+        "promise": "Réduire le trafic direct / non attribué",
+        "deliverables": [
+          "Charte UTM",
+          "Capture de la source côté serveur",
+          "KPIs taux d'arrivée par navigateur"
+        ],
+        "duration": null,
+        "triggers": [
+          "utm_governance"
+        ],
+        "because": [
+          "Gouvernance UTM / capture source côté serveur"
+        ]
+      },
+      {
+        "id": "tracking_plan",
+        "title": "Plan de marquage & recette",
+        "promise": "Des events business fiables et documentés, multi-outils",
+        "deliverables": [
+          "Plan de marquage (reverse-PDM)",
+          "dataLayer W3C/GA4",
+          "Recette automatisée"
+        ],
+        "duration": null,
+        "triggers": [
+          "*"
+        ],
+        "because": []
+      }
+    ],
+    "sources": [
+      {
+        "source": "StatCounter Global Stats — France, all platforms, Sept. 2026",
+        "url": "https://gs.statcounter.com/browser-market-share/all/france"
+      },
+      {
+        "source": "Commanders Act — Privacy Barometer 2025 (France, 78 % acceptation / 22 % refus)",
+        "url": "https://www.commandersact.com/the-quantum-lounge/trends/privacy-barometer-2025/"
+      }
+    ],
+    "benchmarksUpdatedAt": "2026-10-07"
+  },
+  "perf": {
+    "method": "transfer-v2",
+    "scenarios": {
+      "preconsent": {
+        "requests": 166,
+        "requests3p": 96,
+        "bytes": 2080373,
+        "bytes3p": 859451,
+        "scripts3p": 50,
+        "scriptBytes3p": 524374,
+        "toolScripts": 0,
+        "toolBytes": 0,
+        "share3p": 0.58,
+        "ttfbMs": 91,
+        "pages": 1,
+        "categories": [
+          {
+            "category": "Domaines non identifiés",
+            "scripts": 50,
+            "bytes": 524374,
+            "tools": [
+              "cdnii.e-i.com",
+              "cdnwmsi.e-i.com",
+              "widget.trustpilot.com"
+            ]
+          }
+        ],
+        "beforeDisplay": [],
+        "beforeLoad": [],
+        "tools": [
+          {
+            "tool": "Piano Analytics",
+            "category": "Mesure d'audience",
+            "requests": 6,
+            "bytes": 1963,
+            "scripts": 0
+          }
+        ]
+      },
+      "refuse": {
+        "requests": 248,
+        "requests3p": 133,
+        "bytes": 2437033,
+        "bytes3p": 914013,
+        "scripts3p": 68,
+        "scriptBytes3p": 524427,
+        "toolScripts": 0,
+        "toolBytes": 0,
+        "share3p": 0.54,
+        "ttfbMs": 70,
+        "pages": 1,
+        "categories": [
+          {
+            "category": "Domaines non identifiés",
+            "scripts": 68,
+            "bytes": 524427,
+            "tools": [
+              "cdnii.e-i.com",
+              "cdnwmsi.e-i.com",
+              "widget.trustpilot.com"
+            ]
+          }
+        ],
+        "beforeDisplay": [],
+        "beforeLoad": [],
+        "tools": [
+          {
+            "tool": "Piano Analytics",
+            "category": "Mesure d'audience",
+            "requests": 6,
+            "bytes": 1950,
+            "scripts": 0
+          }
+        ]
+      },
+      "accept": {
+        "requests": 226,
+        "requests3p": 132,
+        "bytes": 2129222,
+        "bytes3p": 861881,
+        "scripts3p": 68,
+        "scriptBytes3p": 524339,
+        "toolScripts": 0,
+        "toolBytes": 0,
+        "share3p": 0.58,
+        "ttfbMs": 77,
+        "pages": 1,
+        "categories": [
+          {
+            "category": "Domaines non identifiés",
+            "scripts": 68,
+            "bytes": 524339,
+            "tools": [
+              "cdnii.e-i.com",
+              "cdnwmsi.e-i.com",
+              "widget.trustpilot.com"
+            ]
+          }
+        ],
+        "beforeDisplay": [],
+        "beforeLoad": [],
+        "tools": [
+          {
+            "tool": "Piano Analytics",
+            "category": "Mesure d'audience",
+            "requests": 8,
+            "bytes": 2614,
+            "scripts": 0
+          }
+        ]
+      }
+    },
+    "acceptDelta": {
+      "requests3p": -1,
+      "toolScripts": 0,
+      "toolBytes": 0,
+      "from": "refuse"
+    },
+    "experimentationBeforeDisplay": [],
+    "limits": "Une visite par situation, un seul navigateur et un seul réseau : ordres de grandeur, pas des Core Web Vitals terrain."
+  },
+  "cro": {
+    "experimentation": [],
+    "stack": [],
+    "integrationsConfigured": []
+  }
+}

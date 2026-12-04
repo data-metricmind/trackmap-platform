@@ -1,0 +1,24 @@
+{
+  "url": "https://exemple.test/",
+  "source": "cas synthétique : configuration ContentSquare citant 3 outils, dont Qualtrics réellement chargé",
+  "scenarios": {
+    "accept": {
+      "scenario": "accept",
+      "thirdPartyHosts": [
+        "c.contentsquare.net",
+        "siteintercept.qualtrics.com"
+      ],
+      "cro": [
+        {
+          "url": "https://ct.contentsquare.net/ss/1/uxa.js",
+          "integrations": [
+            "Dynatrace",
+            "Qualtrics",
+            "VWO"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  }
+}

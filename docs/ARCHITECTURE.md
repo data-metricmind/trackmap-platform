@@ -1,0 +1,149 @@
+# TrackMap — Architecture
+
+État au 4 décembre 2026 (v0.37.25). Ce document décrit le code tel qu'il est. La structure cible et les chantiers de rangement sont en fin de document.
+
+## 1. Vue d'ensemble
+
+Application Node.js locale, sans framework ni étape de build. Deux dépendances : `playwright` (navigateur des scans) et `exceljs` (export Excel des plans de marquage).
+
+```
+                   ┌───────────────────────────── cli/server.js (comptes, core/auth.js)
+Navigateur ──HTTP──┤
+                   └── cli/ui.js : API /api/* + fichiers de ui/ (index.html = toute l'interface)
+                              │ lance en tâche de fond
+                              ▼
+ cli/capture.js ──► captures/<site>_<date>/  preconsent|refuse|accept .har + summary.json
+ cli/journey.js ──► captures/<id>/journey.json (parcours de conversion)
+                              │ lu à chaque affichage
+                              ▼
+ core/report.js  buildReport(summary, profil) ─► constats, axes, points d'attention, recos, offres
+                 applyReview(review.json)     ─► ce que Malick a écarté avant envoi
+                 renderReport                  ─► HTML du rapport client (imprimé en PDF)
+ core/prospect.js  topFindings + mail d'approche
+```
+
+Principe : **la capture enregistre, l'analyse établit les faits, le rapport les formule.** Le rapport se recalcule à chaque affichage à partir du `summary.json` : corriger une règle du rapport ne demande pas de refaire les scans.
+
+## 2. Les modules
+
+### 2.1 Prospection (le moteur utilisé tous les jours)
+
+| Étape | Fichier | Rôle |
+|---|---|---|
+| Capture | `cli/capture.js` | Playwright : 3 situations, pages supplémentaires, UTM de contrôle, HAR, initiateurs réseau ; écrit `summary.json` (dont `trackmapVersion`, `analyzedAt`) |
+| | `core/cmp.js` | Détection de la CMP, clic accepter / refuser, vérification que le choix est enregistré |
+| | `core/antibot.js` | Pages de challenge (DataDome, Cloudflare, PerimeterX, hCaptcha) : aucun verdict si non résolu |
+| | `core/vendors.js` | Base de 120+ outils : domaines, cookies, catégorie |
+| Analyse | `core/measurement.js` | Mode de collecte (tiers, CNAME, même IP, server-side), contrôles, outils avant choix / après refus, combo |
+| | `core/consent.js` | Consent Mode v2 : décodage gcs / gcd, verdict par destination Google |
+| | `core/arrival.js` | Taux d'arrivée : UTM conservés, page d'arrivée mesurée après acceptation |
+| | `core/perf.js`, `core/psi.js` | Poids des balises tierces ; Core Web Vitals (PageSpeed Insights) |
+| | `core/cro.js`, `core/uxpack.js` | Outils de test et de personnalisation ; matière UX / CRO |
+| | `core/loss.js`, `core/benchmarks.js` | Perte de mesure estimée, hypothèses de marché sourcées et datées |
+| Rapport | `core/report.js` | Constats, axes, points d'attention, recommandations, rendu HTML, version courte / détaillée, validation (`applyReview`) |
+| | `core/conversion.js` | Bloc « Parcours de conversion » à partir de `journey.json` |
+| | `core/compare.js` | Évolution entre deux audits d'un même site |
+| | `core/croprep.js` | Fiche interne « Préparer un rendez-vous CRO » (jamais envoyée) |
+| Commercial | `core/profile.js` (+ `findings-perf.js`) | Registre des constats `FINDINGS` (libellé client, axe, niveau), profil agence, offres et déclencheurs |
+| | `core/prospect.js` | Sélection des constats du mail (`topFindings`), phrases `EMAIL_TXT`, mail d'approche |
+| | `core/objectives.js` | « Ce que le site mesure » par objectif business |
+| Parcours | `cli/journey.js`, `core/journey.js` | Fenêtre visible, le consultant navigue ; chronologie des poussées dataLayer et des envois |
+
+### 2.2 Missions (plan de marquage)
+
+| Fichier | Rôle |
+|---|---|
+| `cli/reverse-pdm.js`, `core/reversePdm.js` | Pipeline : découverte des pages → extraction → typage → vertical → events proposés → écart avec l'existant |
+| `core/extract.js`, `core/classify.js` | Signaux d'une page, type de page et vertical (règles, sans IA) |
+| `core/library.js`, `core/tools.js`, `core/snippets.js`, `core/properties.js` | Events par vertical, traduction par outil (GA4, Adobe AppMeasurement / Web SDK, Commander Act, Piano), code cible, dictionnaire des variables |
+| `core/equivalence.js`, `core/merge.js`, `core/categorize.js`, `core/decisions.js` | Rapprochement avec ce que le site envoie, events propres au site, arbitrage |
+| `core/tms.js`, `core/gtmExport.js`, `core/containerImport.js` | Lecture des TMS publiés et des conteneurs importés |
+| `core/reference.js` | Plan existant du client (Excel / CSV) |
+| `core/checks.js`, `core/xlsx.js` | Contrôles avant export, Excel au format PDM Metricmind |
+| `cli/brief-pdm.js`, `core/brief.js` | Plan depuis brief + maquettes (seul endroit où l'IA lit des entrées ; elle ne produit aucun verdict) |
+| `cli/adobe-grid.js` | Grille Adobe du client (eVar / prop / events) |
+| `schema/` | Contrat de sortie versionné du plan (`tracking-spec.schema.json`) et exemple |
+
+### 2.3 Application
+
+| Fichier | Rôle |
+|---|---|
+| `cli/server.js` | Point d'entrée `npm run ui` : passe chaque requête par `core/auth.js`, puis par `cli/ui.js` |
+| `core/auth.js`, `ui/login.html`, `ui/auth-ui.js` | Comptes (admin / consultant), mots de passe scrypt, session en cookie HttpOnly |
+| `cli/ui.js` | Serveur HTTP sans framework : 59 routes `/api/*`, file des scans (un à la fois), suivi des sites, validation avant envoi, import CSV, ré-analyse |
+| `ui/index.html` | Toute l'interface : styles, routeur par `#hash`, écrans `view*` (suivi, audit, valider, parcours, plan, brief, profil, lot) |
+
+### 2.4 Configuration
+
+| Fichier | Contenu |
+|---|---|
+| `config/profile.default.json` | Profil agence par défaut : offres, déclencheurs (ids de constats), mail type |
+| `config/policy.json` | `consentModeTarget: "basic"` (politique Consent Mode) |
+| `config/sources.json` | Sources datées citées dans les rapports (alerte au-delà de 90 jours) |
+| `config/versions.json` | `{ analysis, report }` : version minimale d'analyse et de rapport ; plus ancien = « à ré-analyser » / « à régénérer » |
+| `config/offers.json` | Ancien catalogue (checklist « combo » de `measurement.js`) ; les offres du rapport viennent du profil |
+| `config/suivi.seed.json` | Sites de départ du suivi au premier lancement |
+
+Variables d'environnement : `PORT`, `TRACKMAP_AUTH=off`, `TRACKMAP_NO_OPEN`, `TRACKMAP_CHROMIUM_ARGS`, `TRACKMAP_BATCH_TIMEOUT`, `TRACKMAP_PSI_KEY`, `TRACKMAP_MODEL`, `TRACKMAP_BRIEF_MOCK`.
+
+## 3. Règles à ne jamais casser
+
+1. **Pas de preuve, pas de constat.** Un constat naît d'une requête, d'un cookie ou d'un paramètre lu dans le `summary.json`. Un script chargé n'est pas une collecte. Une déduction s'écrit « à vérifier » et n'entre pas dans le mail.
+2. **Déterministe** : le code établit les constats et leur niveau. Aucune IA dans les verdicts.
+3. **Rien d'inventé** : aucun chiffre sans source datée ou fourni par le client ; aucun score ni méthode exposés au prospect (ni TrackMap, ni scan, ni HAR).
+4. **Consent Mode** : Basic = conforme ; Advanced = « à valider avec votre DPO » ; jamais de recommandation de passer en Advanced.
+5. **Verdict par destination** (GA4, Google Ads, Floodlight, Meta…), jamais global.
+6. **Rétro-compatibilité** : un ancien `summary.json` produit toujours un rapport (champ absent = contrôle partiel, jamais une erreur).
+7. Langage client dans le rapport et le mail ; identifiants techniques seulement dans les tableaux de détail.
+
+Ces règles viennent du socle Metricmind (skill `metricmind-foundation`) : en cas de doute, il fait foi.
+
+## 4. Ajouter ou modifier un constat
+
+Aujourd'hui un constat est réparti sur trois fichiers (dette, voir §7) :
+1. le calcul et sa preuve (`detail`) dans `core/report.js` (ou le module de son axe) ;
+2. l'entrée dans `FINDINGS` de `core/profile.js` : id, libellé client, axe, niveau ;
+3. la phrase de mail dans `EMAIL_TXT` de `core/prospect.js`, si le constat peut sortir dans le mail ;
+4. les offres qu'il déclenche (`triggers` dans `config/profile.default.json`) ;
+5. un scan de test qui le déclenche et un qui ne doit pas le déclencher.
+
+## 5. Tests
+
+`npm test` lance `test/regression.js` sur les scans de `test/fixtures/*.summary.json`, avec les attentes de `test/expected.json` : `findings`, `notFindings`, `detailHas`, `htmlHas`, `htmlHasNot`, `recoHas`, et une `note` qui explique le cas.
+
+**Chaque erreur relevée sur un vrai site devient un scan de test**, avec l'attente qui l'aurait attrapée. Rien ne part tant que tout n'est pas vert. Au 4 décembre : 360 contrôles sur 24 scans.
+
+Non couvert par les tests : la capture elle-même (Playwright) et l'interface.
+
+## 6. Livrer une version
+
+1. Une branche ou des commits clairs ; une version = un thème.
+2. `npm test` vert.
+3. `CHANGELOG.md` : en tête, en langage clair (ce que l'utilisateur voit changer).
+4. `package.json` : version.
+5. `config/versions.json` : monter `report` si le rapport change pour un même scan, `analysis` si le `summary.json` produit change.
+6. Commit, tag `vX.Y.Z`, push. Les utilisateurs font `git pull`.
+
+Jusqu'à la v0.37.24, les versions étaient livrées par scripts `apply-vX.Y.Z.js` (modifications ciblées, copies dans `backup-*`). Ils sont archivés hors du dépôt ; Git les remplace.
+
+## 7. Dette connue et structure cible
+
+| Dette | Effet | Chantier |
+|---|---|---|
+| Un constat sur trois fichiers (`report.js`, `profile.js`, `prospect.js`) | Oubli d'un des trois = constat incohérent | Registre unique : calcul, libellé, niveau, phrase de mail, offres |
+| `core/report.js` : 890 lignes, `buildReport` de 430 lignes, fonctions empilées (`withConversion(buildReportCro(...))`) | L'ordre réel du calcul ne se lit plus | Un fichier par axe, pipeline explicite |
+| `report.js` ↔ `prospect.js` s'appellent mutuellement | Chargement retardé obligatoire | Supprimé par le registre unique |
+| `ui/index.html` : 2 300 lignes, 229 Ko | Difficile à reprendre | Un fichier CSS, un fichier par écran |
+| `cli/ui.js` : 1 000 lignes, 59 routes | Idem | Routes par sujet (suivi, audits, validation, plans) |
+| Deux catalogues d'offres (`config/offers.json`, profil) | Confusion | Un seul catalogue |
+
+Structure visée, atteinte par étapes sans changer les résultats (tests verts à chaque étape) :
+
+```
+trackmap/
+  app/        serveur, comptes, routes par sujet
+  ui/         index.html léger, css/, js/views/
+  audit/      capture/, analyse/, constats/ (un fichier par axe + registre), rapport/
+  missions/   reverse-PDM, brief, conteneurs, Excel
+  config/  test/  docs/
+```

@@ -1,0 +1,3908 @@
+{
+  "url": "https://www.macif.fr/",
+  "capturedAt": "2026-11-19T15:35:28.522Z",
+  "scanMode": {
+    "headed": true,
+    "chrome": false
+  },
+  "consentMode": "Hits Google cookieless avant consentement (gcs=G100) → Advanced Consent Mode",
+  "thirdPartyAfterRefuse": [
+    "api-js.datadome.co",
+    "api.eu.zetaglobal.net",
+    "bf86293sqr.bf.dynatrace.com",
+    "cdn.cookielaw.org",
+    "cdn.eu.zetaglobal.net",
+    "d30o4d63vvluug.cloudfront.net",
+    "dcinfos-cache.abtasty.com",
+    "euhosted.live.rezync.com",
+    "events.api.eu.zetaglobal.net",
+    "forms.zetaglobal.net",
+    "js.datadome.co",
+    "onsiterecs.api.eu.zetaglobal.net",
+    "people.api.eu.zetaglobal.net",
+    "privacyportal-eu.onetrust.com",
+    "tag.aticdn.net",
+    "try.abtasty.com",
+    "www.googletagmanager.com",
+    "www.lightboxcdn.com"
+  ],
+  "newHostsAfterAccept": [
+    "11451212.fls.doubleclick.net",
+    "ad.doubleclick.net",
+    "adservice.google.com",
+    "amplify.outbrain.com",
+    "analytics-ipv6.tiktokw.us",
+    "analytics.tiktok.com",
+    "ariane.abtasty.com",
+    "bat.bing.com",
+    "c.contentsquare.net",
+    "connect.facebook.net",
+    "googleads.g.doubleclick.net",
+    "k6-e4e4123be8e54363900a90353991ca93.ecs.us-west-1.on.aws",
+    "px.ads.linkedin.com",
+    "px4.ads.linkedin.com",
+    "sc-static.net",
+    "snap.licdn.com",
+    "t.contentsquare.net",
+    "tr.outbrain.com",
+    "tr.snapchat.com",
+    "tr6.snapchat.com",
+    "wave.outbrain.com",
+    "www.facebook.com",
+    "www.google.com",
+    "www.google.fr"
+  ],
+  "scenarios": {
+    "preconsent": {
+      "scenario": "preconsent",
+      "cmp": "OneTrust",
+      "consent": null,
+      "pages": [
+        "https://www.macif.fr/",
+        "https://www.macif.fr/assurance/particuliers/banque-credit-epargne/simulateur-retraite",
+        "https://agence.macif.fr/assurance/",
+        "https://www.macif.fr/assurance/particuliers/assurance-auto-moto-scooter"
+      ],
+      "errors": [
+        "Uncaught (in promise) undefined"
+      ],
+      "cro": [
+        {
+          "url": "https://try.abtasty.com/8a2608ef78f5f1cb6cfb8e7541dc3aff.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://try.abtasty.com/8a2608ef78f5f1cb6cfb8e7541dc3aff/main.3086bae69c4d882823ae.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://try.abtasty.com/shared/analytics.af6e404c966366bfc5e8.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://try.abtasty.com/8a2608ef78f5f1cb6cfb8e7541dc3aff/main.3086bae69c4d882823ae.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://try.abtasty.com/shared/analytics.af6e404c966366bfc5e8.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://try.abtasty.com/8a2608ef78f5f1cb6cfb8e7541dc3aff/main.3086bae69c4d882823ae.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://try.abtasty.com/shared/analytics.af6e404c966366bfc5e8.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        }
+      ],
+      "landingStatus": 200,
+      "protection": "DataDome",
+      "cookies": [
+        {
+          "name": "navid",
+          "domain": "www.macif.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "TS01dc4fc6",
+          "domain": "www.macif.fr",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "TS0134b0ba",
+          "domain": ".macif.fr",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "TS01dc4fc6",
+          "domain": "code-design.macif.fr",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "_scid",
+          "domain": ".macif.fr",
+          "expires": 1826638359.428357,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "TS01dc4fc6",
+          "domain": "data.macif.fr",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "TS01f70ed4",
+          "domain": ".macif.fr",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "_cs_mk_pa",
+          "domain": ".macif.fr",
+          "expires": 1795104160,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "zync-uuid",
+          "domain": ".rezync.com",
+          "expires": 1810654383.07566,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pprv",
+          "domain": ".macif.fr",
+          "expires": 1829230360,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pcid",
+          "domain": ".macif.fr",
+          "expires": 1829230360,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pctx",
+          "domain": ".macif.fr",
+          "expires": 1829230360,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "wzuid",
+          "domain": ".macif.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "wzsid",
+          "domain": ".macif.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "wzcnst",
+          "domain": ".macif.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_bts",
+          "domain": ".macif.fr",
+          "expires": 1795105983,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_bti",
+          "domain": ".macif.fr",
+          "expires": 1826638383,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "__cf_bm",
+          "domain": ".lightboxcdn.com",
+          "expires": 1795104160.923256,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "__cf_bm",
+          "domain": ".forms.zetaglobal.net",
+          "expires": 1795104160.996232,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "__cflb",
+          "domain": "privacyportal-eu.onetrust.com",
+          "expires": 1795104165.184509,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "JSESSIONID",
+          "domain": "www.macif.fr",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "dtCookie",
+          "domain": ".macif.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "datadome",
+          "domain": ".macif.fr",
+          "expires": 1826638381.973012,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "OptanonConsent",
+          "domain": ".macif.fr",
+          "expires": 1810654382,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "sd-session-id",
+          "domain": "euhosted.live.rezync.com",
+          "expires": 1810654383.075697,
+          "httpOnly": true,
+          "secure": true
+        }
+      ],
+      "storageKeys": [
+        "dgdr",
+        "xdibx",
+        "dtCFG_zgi8aga4_26a1551f1a2ca937"
+      ],
+      "har": "preconsent.har",
+      "initiators": "preconsent.initiators.json",
+      "totalRequests": 443,
+      "thirdPartyHosts": [
+        "api-js.datadome.co",
+        "api.eu.zetaglobal.net",
+        "bf86293sqr.bf.dynatrace.com",
+        "cdn.cookielaw.org",
+        "cdn.eu.zetaglobal.net",
+        "d30o4d63vvluug.cloudfront.net",
+        "dcinfos-cache.abtasty.com",
+        "euhosted.live.rezync.com",
+        "events.api.eu.zetaglobal.net",
+        "forms.zetaglobal.net",
+        "js.datadome.co",
+        "onsiterecs.api.eu.zetaglobal.net",
+        "people.api.eu.zetaglobal.net",
+        "privacyportal-eu.onetrust.com",
+        "tag.aticdn.net",
+        "try.abtasty.com",
+        "www.googletagmanager.com",
+        "www.lightboxcdn.com"
+      ],
+      "googleHits": [
+        {
+          "time": "2026-11-19T15:32:39.180Z",
+          "host": "data.macif.fr",
+          "path": "/g/collect",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13q3q3m2m5l1",
+          "npa": "1"
+        },
+        {
+          "time": "2026-11-19T15:32:45.896Z",
+          "host": "data.macif.fr",
+          "path": "/g/collect",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13q3q3m2m5l1",
+          "npa": "1"
+        },
+        {
+          "time": "2026-11-19T15:33:02.098Z",
+          "host": "data.macif.fr",
+          "path": "/g/collect",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13q3q3m2m5l1",
+          "npa": "1"
+        }
+      ]
+    },
+    "refuse": {
+      "scenario": "refuse",
+      "cmp": "OneTrust",
+      "consent": {
+        "cmp": "OneTrust",
+        "method": "api",
+        "ok": true
+      },
+      "pages": [
+        "https://www.macif.fr/",
+        "https://www.macif.fr/assurance/particuliers/banque-credit-epargne/simulateur-retraite",
+        "https://agence.macif.fr/assurance/",
+        "https://www.macif.fr/assurance/particuliers/assurance-auto-moto-scooter"
+      ],
+      "errors": [
+        "Uncaught (in promise) undefined"
+      ],
+      "cro": [
+        {
+          "url": "https://try.abtasty.com/8a2608ef78f5f1cb6cfb8e7541dc3aff.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://try.abtasty.com/8a2608ef78f5f1cb6cfb8e7541dc3aff/main.3086bae69c4d882823ae.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://try.abtasty.com/shared/analytics.af6e404c966366bfc5e8.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://try.abtasty.com/8a2608ef78f5f1cb6cfb8e7541dc3aff/main.3086bae69c4d882823ae.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://try.abtasty.com/shared/analytics.af6e404c966366bfc5e8.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://try.abtasty.com/8a2608ef78f5f1cb6cfb8e7541dc3aff/main.3086bae69c4d882823ae.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://try.abtasty.com/shared/analytics.af6e404c966366bfc5e8.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://try.abtasty.com/8a2608ef78f5f1cb6cfb8e7541dc3aff/main.3086bae69c4d882823ae.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://try.abtasty.com/shared/analytics.af6e404c966366bfc5e8.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        }
+      ],
+      "landingStatus": 200,
+      "protection": "DataDome",
+      "consentAt": "2026-11-19T15:33:15.776Z",
+      "cookies": [
+        {
+          "name": "navid",
+          "domain": "www.macif.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "TS01dc4fc6",
+          "domain": "www.macif.fr",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "TS0134b0ba",
+          "domain": ".macif.fr",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "TS01dc4fc6",
+          "domain": "code-design.macif.fr",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "_scid",
+          "domain": ".macif.fr",
+          "expires": 1826638389.828745,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "TS01dc4fc6",
+          "domain": "data.macif.fr",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "TS01f70ed4",
+          "domain": ".macif.fr",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "_cs_mk_pa",
+          "domain": ".macif.fr",
+          "expires": 1795104190,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pprv",
+          "domain": ".macif.fr",
+          "expires": 1829230390,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "zync-uuid",
+          "domain": ".rezync.com",
+          "expires": 1810654423.961348,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pcid",
+          "domain": ".macif.fr",
+          "expires": 1829230390,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pctx",
+          "domain": ".macif.fr",
+          "expires": 1829230390,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "wzuid",
+          "domain": ".macif.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "wzsid",
+          "domain": ".macif.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_bts",
+          "domain": ".macif.fr",
+          "expires": 1795106023,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_bti",
+          "domain": ".macif.fr",
+          "expires": 1826638423,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "__cf_bm",
+          "domain": ".lightboxcdn.com",
+          "expires": 1795104191.318794,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "__cf_bm",
+          "domain": ".forms.zetaglobal.net",
+          "expires": 1795104191.401939,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "OptanonAlertBoxClosed",
+          "domain": ".macif.fr",
+          "expires": 1810654395,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "wzcnst",
+          "domain": ".macif.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "JSESSIONID",
+          "domain": "www.macif.fr",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "OptanonConsent",
+          "domain": ".macif.fr",
+          "expires": 1810654422,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "datadome",
+          "domain": ".macif.fr",
+          "expires": 1826638422.902089,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "sd-session-id",
+          "domain": "euhosted.live.rezync.com",
+          "expires": 1810654423.961389,
+          "httpOnly": true,
+          "secure": true
+        }
+      ],
+      "storageKeys": [
+        "dgdr",
+        "xdibx",
+        "dtCFG_zgi8aga4_26a1551f1a2ca937"
+      ],
+      "har": "refuse.har",
+      "initiators": "refuse.initiators.json",
+      "totalRequests": 580,
+      "thirdPartyHosts": [
+        "api-js.datadome.co",
+        "api.eu.zetaglobal.net",
+        "bf86293sqr.bf.dynatrace.com",
+        "cdn.cookielaw.org",
+        "cdn.eu.zetaglobal.net",
+        "d30o4d63vvluug.cloudfront.net",
+        "dcinfos-cache.abtasty.com",
+        "euhosted.live.rezync.com",
+        "events.api.eu.zetaglobal.net",
+        "forms.zetaglobal.net",
+        "js.datadome.co",
+        "onsiterecs.api.eu.zetaglobal.net",
+        "people.api.eu.zetaglobal.net",
+        "privacyportal-eu.onetrust.com",
+        "tag.aticdn.net",
+        "try.abtasty.com",
+        "www.googletagmanager.com",
+        "www.lightboxcdn.com"
+      ],
+      "googleHits": [
+        {
+          "time": "2026-11-19T15:33:09.590Z",
+          "host": "data.macif.fr",
+          "path": "/g/collect",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13q3q3m2m5l1",
+          "npa": "1"
+        },
+        {
+          "time": "2026-11-19T15:33:21.288Z",
+          "host": "data.macif.fr",
+          "path": "/g/collect",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13q3q3m2m5l1",
+          "npa": "1"
+        },
+        {
+          "time": "2026-11-19T15:33:29.490Z",
+          "host": "data.macif.fr",
+          "path": "/g/collect",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13q3q3m2m5l1",
+          "npa": "1"
+        },
+        {
+          "time": "2026-11-19T15:33:42.982Z",
+          "host": "data.macif.fr",
+          "path": "/g/collect",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13q3q3m2m5l1",
+          "npa": "1"
+        }
+      ]
+    },
+    "accept": {
+      "scenario": "accept",
+      "cmp": "OneTrust",
+      "consent": {
+        "cmp": "OneTrust",
+        "method": "api",
+        "ok": true
+      },
+      "pages": [
+        "https://www.macif.fr/",
+        "https://www.macif.fr/assurance/particuliers/banque-credit-epargne/simulateur-retraite",
+        "https://agence.macif.fr/assurance/",
+        "https://www.macif.fr/assurance/particuliers/assurance-auto-moto-scooter"
+      ],
+      "errors": [
+        "Uncaught (in promise) undefined"
+      ],
+      "cro": [
+        {
+          "url": "https://try.abtasty.com/8a2608ef78f5f1cb6cfb8e7541dc3aff.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://try.abtasty.com/8a2608ef78f5f1cb6cfb8e7541dc3aff/main.3086bae69c4d882823ae.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://try.abtasty.com/shared/analytics.af6e404c966366bfc5e8.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://try.abtasty.com/8a2608ef78f5f1cb6cfb8e7541dc3aff/main.3086bae69c4d882823ae.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://try.abtasty.com/shared/analytics.af6e404c966366bfc5e8.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://t.contentsquare.net/uxa/c9a906bfaf8ef.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://try.abtasty.com/8a2608ef78f5f1cb6cfb8e7541dc3aff/main.3086bae69c4d882823ae.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://try.abtasty.com/shared/analytics.af6e404c966366bfc5e8.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://t.contentsquare.net/uxa/c9a906bfaf8ef.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://t.contentsquare.net/uxa/c9a906bfaf8ef.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://try.abtasty.com/8a2608ef78f5f1cb6cfb8e7541dc3aff/main.3086bae69c4d882823ae.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://try.abtasty.com/shared/analytics.af6e404c966366bfc5e8.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://t.contentsquare.net/uxa/c9a906bfaf8ef.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        }
+      ],
+      "landingStatus": 200,
+      "protection": "DataDome",
+      "consentAt": "2026-11-19T15:33:56.110Z",
+      "cookies": [
+        {
+          "name": "X-AB",
+          "domain": "sc-static.net",
+          "expires": 1795188836.236405,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "navid",
+          "domain": "www.macif.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "TS01dc4fc6",
+          "domain": "www.macif.fr",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "TS0134b0ba",
+          "domain": ".macif.fr",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "TS01dc4fc6",
+          "domain": "code-design.macif.fr",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "mcvvvid",
+          "domain": "www.macif.fr",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": false
+        },
+        {
+          "name": "TS01dc4fc6",
+          "domain": "data.macif.fr",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "TS01f70ed4",
+          "domain": ".macif.fr",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "_cs_mk_pa",
+          "domain": ".macif.fr",
+          "expires": 1795104230,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "zync-uuid",
+          "domain": ".rezync.com",
+          "expires": 1810654466.461252,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pcid",
+          "domain": ".macif.fr",
+          "expires": 1829230431,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pctx",
+          "domain": ".macif.fr",
+          "expires": 1829230431,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "wzuid",
+          "domain": ".macif.fr",
+          "expires": 1826638436,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "wzsid",
+          "domain": ".macif.fr",
+          "expires": 1795106036,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_bts",
+          "domain": ".macif.fr",
+          "expires": 1795106066,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_bti",
+          "domain": ".macif.fr",
+          "expires": 1826638466,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "__cf_bm",
+          "domain": ".lightboxcdn.com",
+          "expires": 1795104231.760073,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "__cf_bm",
+          "domain": ".forms.zetaglobal.net",
+          "expires": 1795104231.839753,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "OptanonAlertBoxClosed",
+          "domain": ".macif.fr",
+          "expires": 1810654436,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "rxVisitor",
+          "domain": ".macif.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_ga",
+          "domain": ".macif.fr",
+          "expires": 1829662458.932973,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "wzcnst",
+          "domain": ".macif.fr",
+          "expires": 1795106036,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "FPID",
+          "domain": ".macif.fr",
+          "expires": 1829662465.587522,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "FPLC",
+          "domain": ".macif.fr",
+          "expires": 1795174436.153025,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "uid",
+          "domain": "tk.macif.fr",
+          "expires": 1826638436.161447,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "FPAU",
+          "domain": ".macif.fr",
+          "expires": 1802878435.58225,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pprv",
+          "domain": ".macif.fr",
+          "expires": 1829230431,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_scid",
+          "domain": ".macif.fr",
+          "expires": 1829230436,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_fbp",
+          "domain": ".macif.fr",
+          "expires": 1802878465,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_ttp",
+          "domain": ".tiktok.com",
+          "expires": 1802878465.639036,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "MUID",
+          "domain": ".bing.com",
+          "expires": 1828798437.358921,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_tt_enable_cookie",
+          "domain": ".macif.fr",
+          "expires": 1802878465,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_ttp",
+          "domain": ".macif.fr",
+          "expires": 1802878465,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "bcookie",
+          "domain": ".linkedin.com",
+          "expires": 1826638436.47925,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "li_gc",
+          "domain": ".linkedin.com",
+          "expires": 1810654436.479289,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "lidc",
+          "domain": ".linkedin.com",
+          "expires": 1795188836.479344,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "dtCookie",
+          "domain": ".macif.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "dtSa",
+          "domain": ".macif.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "ABTastySession",
+          "domain": ".www.macif.fr",
+          "expires": 1795104265,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "IDE",
+          "domain": ".doubleclick.net",
+          "expires": 1828798441.838811,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "_cs_c",
+          "domain": ".macif.fr",
+          "expires": 1829266442,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "dicbo_id",
+          "domain": "www.macif.fr",
+          "expires": 1795102743,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_gcl_au",
+          "domain": ".macif.fr",
+          "expires": 1802878450,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "JSESSIONID",
+          "domain": "www.macif.fr",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "ABTasty",
+          "domain": ".www.macif.fr",
+          "expires": 1829230441,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "OptanonConsent",
+          "domain": ".macif.fr",
+          "expires": 1810654465,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "datadome",
+          "domain": ".macif.fr",
+          "expires": 1826638465.418386,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_ga_XXXXXXXX",
+          "domain": ".macif.fr",
+          "expires": 1829662465.542534,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_scid_r",
+          "domain": ".macif.fr",
+          "expires": 1829230465,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "ttcsid_CLGF2PBC77UCAMOVL90G",
+          "domain": ".macif.fr",
+          "expires": 1802878465,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "__cf_bm",
+          "domain": ".linkedin.com",
+          "expires": 1795104265.94745,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "rxvt",
+          "domain": ".macif.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "dtPC",
+          "domain": ".macif.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "sd-session-id",
+          "domain": "euhosted.live.rezync.com",
+          "expires": 1810654466.461313,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "_uetsid",
+          "domain": ".macif.fr",
+          "expires": 1795188866,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_uetvid",
+          "domain": ".macif.fr",
+          "expires": 1828798466,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_cs_id",
+          "domain": ".macif.fr",
+          "expires": 1829266443,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_cs_s",
+          "domain": ".macif.fr",
+          "expires": 1795104266,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_cs_s_ctx",
+          "domain": ".macif.fr",
+          "expires": 1795104266,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "ttcsid",
+          "domain": ".macif.fr",
+          "expires": 1802878468,
+          "httpOnly": false,
+          "secure": false
+        }
+      ],
+      "storageKeys": [
+        "u_sclid",
+        "dgdr",
+        "wzts",
+        "_uetvid_exp",
+        "_gcl_ls",
+        "dtCFG_zgi8aga4_26a1551f1a2ca937",
+        "_uetsid",
+        "wzuid",
+        "u_sclid_r",
+        "dtCM_zgi8aga4",
+        "lastExternalReferrerTime",
+        "_uetsid_exp",
+        "ABTastyData",
+        "_uetvid",
+        "lastExternalReferrer",
+        "_cs_cu",
+        "xdibx"
+      ],
+      "har": "accept.har",
+      "initiators": "accept.initiators.json",
+      "totalRequests": 781,
+      "thirdPartyHosts": [
+        "11451212.fls.doubleclick.net",
+        "ad.doubleclick.net",
+        "adservice.google.com",
+        "amplify.outbrain.com",
+        "analytics-ipv6.tiktokw.us",
+        "analytics.tiktok.com",
+        "api-js.datadome.co",
+        "api.eu.zetaglobal.net",
+        "ariane.abtasty.com",
+        "bat.bing.com",
+        "bf86293sqr.bf.dynatrace.com",
+        "c.contentsquare.net",
+        "cdn.cookielaw.org",
+        "cdn.eu.zetaglobal.net",
+        "connect.facebook.net",
+        "d30o4d63vvluug.cloudfront.net",
+        "dcinfos-cache.abtasty.com",
+        "euhosted.live.rezync.com",
+        "events.api.eu.zetaglobal.net",
+        "forms.zetaglobal.net",
+        "googleads.g.doubleclick.net",
+        "js.datadome.co",
+        "k6-e4e4123be8e54363900a90353991ca93.ecs.us-west-1.on.aws",
+        "onsiterecs.api.eu.zetaglobal.net",
+        "people.api.eu.zetaglobal.net",
+        "privacyportal-eu.onetrust.com",
+        "px.ads.linkedin.com",
+        "px4.ads.linkedin.com",
+        "sc-static.net",
+        "snap.licdn.com",
+        "t.contentsquare.net",
+        "tag.aticdn.net",
+        "tr.outbrain.com",
+        "tr.snapchat.com",
+        "tr6.snapchat.com",
+        "try.abtasty.com",
+        "wave.outbrain.com",
+        "www.facebook.com",
+        "www.google.com",
+        "www.google.fr",
+        "www.googletagmanager.com",
+        "www.lightboxcdn.com"
+      ],
+      "googleHits": [
+        {
+          "time": "2026-11-19T15:33:50.100Z",
+          "host": "data.macif.fr",
+          "path": "/g/collect",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13q3q3m2m5l1",
+          "npa": "1"
+        },
+        {
+          "time": "2026-11-19T15:33:56.097Z",
+          "host": "data.macif.fr",
+          "path": "/g/collect",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3m2m5l1",
+          "npa": "1"
+        },
+        {
+          "time": "2026-11-19T15:33:56.106Z",
+          "host": "data.macif.fr",
+          "path": "/g/collect",
+          "tid": "G-XXXXXXXX",
+          "en": "user_engagement",
+          "events": [
+            "user_engagement"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3m2m5l1",
+          "npa": "1"
+        },
+        {
+          "time": "2026-11-19T15:33:56.121Z",
+          "host": "data.macif.fr",
+          "path": "/g/collect",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-19T15:33:56.137Z",
+          "host": "data.macif.fr",
+          "path": "/g/collect",
+          "tid": "G-XXXXXXXX",
+          "en": "user_engagement",
+          "events": [
+            "user_engagement"
+          ],
+          "status": 200,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-19T15:33:56.166Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/1070631927/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-19T15:33:56.256Z",
+          "host": "www.google.com",
+          "path": "/pagead/1p-user-list/1070631927/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-19T15:33:56.280Z",
+          "host": "www.google.fr",
+          "path": "/pagead/1p-user-list/1070631927/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-19T15:34:01.712Z",
+          "host": "data.macif.fr",
+          "path": "/g/collect",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-19T15:34:01.791Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/1070631927/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-19T15:34:01.803Z",
+          "host": "data.macif.fr",
+          "path": "/g/collect",
+          "tid": "G-XXXXXXXX",
+          "en": "user_engagement",
+          "events": [
+            "user_engagement"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3n2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-19T15:34:01.839Z",
+          "host": "www.google.com",
+          "path": "/pagead/1p-user-list/1070631927/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-19T15:34:01.866Z",
+          "host": "www.google.fr",
+          "path": "/pagead/1p-user-list/1070631927/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-19T15:34:10.632Z",
+          "host": "data.macif.fr",
+          "path": "/g/collect",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-19T15:34:10.636Z",
+          "host": "data.macif.fr",
+          "path": "/g/collect",
+          "tid": "G-XXXXXXXX",
+          "en": "user_engagement",
+          "events": [
+            "user_engagement"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3n2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-19T15:34:10.681Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/1070631927/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-19T15:34:10.725Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;src=11451212;type=invmedia;cat=macif00;rcb=12;ord=238193859903;npa=0;auiddc=83692096.1795102451;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtm=45fe6bh1v9181805130z89117585955za20gzb9117585955zd854392702xeaxf1;gcs=G110;gcd=13r3qPn2n5l1;dma_cps=a;dma=1;dc_fmt=3;tag_exp=115938466~115938468~118897920~118897930~120213116~120385423~120469145~120469153~121246026~121246034~123785233;epver=2;dc_random=1795102450_QUS9xDE8BRw8hsEg6KgR_lY0XsTZgFF_yw;~oref=https%3A%2F%2Fwww.macif.fr%2Fassurance%2Fparticuliers%2Fbanque-credit-epargne%2Fsimulateur-retraite",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-19T15:34:10.728Z",
+          "host": "11451212.fls.doubleclick.net",
+          "path": "/activityi;src=11451212;type=invmedia;cat=macif00;rcb=12;ord=238193859903;npa=0;auiddc=83692096.1795102451;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtm=45fe6bh1v9181805130z89117585955za20gzb9117585955zd854392702xeaxf1;gcs=G110;gcd=13r3qPn2n5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938466~115938468~118897920~118897930~120213116~120385423~120469145~120469153~121246026~121246034~123785233;epver=2;dc_random=1795102450_QUS9xDE8BRw8hsEg6KgR_lY0XsTZgFF_yw;_dc_test=1;~oref=https%3A%2F%2Fwww.macif.fr%2Fassurance%2Fparticuliers%2Fbanque-credit-epargne%2Fsimulateur-retraite",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-19T15:34:10.729Z",
+          "host": "www.google.com",
+          "path": "/pagead/1p-user-list/1070631927/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-19T15:34:10.756Z",
+          "host": "www.google.fr",
+          "path": "/pagead/1p-user-list/1070631927/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-19T15:34:10.793Z",
+          "host": "11451212.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=CNH8qt-tlJgDFcHSUwgdrk0Fxw;src=11451212;type=invmedia;cat=macif00;rcb=12;ord=238193859903;npa=0;auiddc=83692096.1795102451;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtm=45fe6bh1v9181805130z89117585955za20gzb9117585955zd854392702xeaxf1;gcs=G110;gcd=13r3qPn2n5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938466~115938468~118897920~118897930~120213116~120385423~120469145~120469153~121246026~121246034~123785233;epver=2;dc_random=1795102450_QUS9xDE8BRw8hsEg6KgR_lY0XsTZgFF_yw;_dc_test=1;~oref=https%3A%2F%2Fwww.macif.fr%2Fassurance%2Fparticuliers%2Fbanque-credit-epargne%2Fsimulateur-retraite",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-19T15:34:25.538Z",
+          "host": "data.macif.fr",
+          "path": "/g/collect",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-19T15:34:25.544Z",
+          "host": "data.macif.fr",
+          "path": "/g/collect",
+          "tid": "G-XXXXXXXX",
+          "en": "user_engagement",
+          "events": [
+            "user_engagement"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3n2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-19T15:34:25.590Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/1070631927/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-19T15:34:25.625Z",
+          "host": "www.google.com",
+          "path": "/pagead/1p-user-list/1070631927/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-19T15:34:25.657Z",
+          "host": "www.google.fr",
+          "path": "/pagead/1p-user-list/1070631927/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "npa": "0"
+        }
+      ]
+    }
+  },
+  "scenarioChecks": {
+    "preconsent": {
+      "status": "ok",
+      "reasons": [],
+      "label": null
+    },
+    "refuse": {
+      "status": "ok",
+      "reasons": [],
+      "label": null
+    },
+    "accept": {
+      "status": "ok",
+      "reasons": [],
+      "label": null
+    }
+  },
+  "cmp": {
+    "name": "OneTrust",
+    "identified": true,
+    "evidence": "CMP détectée : OneTrust"
+  },
+  "ux": {
+    "capturedAt": "2026-11-19T15:35:28.302Z",
+    "consent": "après acceptation (bandeau fermé)",
+    "pages": [
+      {
+        "url": "https://www.macif.fr/",
+        "desktop": "ux/01-accueil-desktop.jpg",
+        "mobile": "ux/01-accueil-mobile.jpg",
+        "html": "ux/01-accueil.html",
+        "title": "MACIF : assurance en ligne pour particuliers, PRO et asso CSE",
+        "desktopCut": false,
+        "mobileCut": false
+      },
+      {
+        "url": "https://www.macif.fr/assurance/particuliers/banque-credit-epargne/simulateur-retraite",
+        "desktop": "ux/02-assurance-particuliers-banque-credit-epargne-simul-desktop.jpg",
+        "mobile": "ux/02-assurance-particuliers-banque-credit-epargne-simul-mobile.jpg",
+        "html": "ux/02-assurance-particuliers-banque-credit-epargne-simul.html",
+        "title": "Simulateur de retraite en ligne : calculer sa retraite - Macif",
+        "desktopCut": false,
+        "mobileCut": false
+      },
+      {
+        "url": "https://agence.macif.fr/assurance/",
+        "desktop": "ux/03-assurance-desktop.jpg",
+        "mobile": "ux/03-assurance-mobile.jpg",
+        "html": "ux/03-assurance.html",
+        "title": "Trouvez l'agence d'assurance près de chez vous - Macif",
+        "desktopCut": false,
+        "mobileCut": false
+      },
+      {
+        "url": "https://www.macif.fr/assurance/particuliers/assurance-auto-moto-scooter",
+        "desktop": "ux/04-assurance-particuliers-assurance-auto-moto-scooter-desktop.jpg",
+        "mobile": "ux/04-assurance-particuliers-assurance-auto-moto-scooter-mobile.jpg",
+        "html": "ux/04-assurance-particuliers-assurance-auto-moto-scooter.html",
+        "title": "Assurance véhicules et deux roues - Macif",
+        "desktopCut": false,
+        "mobileCut": false
+      }
+    ],
+    "errors": []
+  },
+  "scanComplete": true,
+  "valid": true,
+  "measurement": {
+    "collection": [
+      {
+        "tool": "GA4",
+        "id": "ga4",
+        "kind": "analytics",
+        "scenario": "S3",
+        "clientScenario": "D",
+        "serverSide": true,
+        "endpoint": "data.macif.fr",
+        "endpoints": [
+          "data.macif.fr"
+        ],
+        "path": "/g/collect",
+        "hits": 11,
+        "ids": [
+          "G-XXXXXXXX"
+        ],
+        "genericIds": [
+          "G-XXXXXXXX"
+        ],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [
+          "page_view×6",
+          "user_engagement×5"
+        ],
+        "evidence": "data.macif.fr → IP 159.60.132.120 (même plage que le site 159.60.132.120)",
+        "label": "Sous-domaine, même IP",
+        "visits": "Préservé",
+        "safariId": "13 mois (si cookie serveur HttpOnly)",
+        "campaign": "Préservé"
+      },
+      {
+        "tool": "Piano Analytics",
+        "id": "piano",
+        "kind": "analytics",
+        "scenario": "B",
+        "clientScenario": "B",
+        "serverSide": false,
+        "endpoint": "orchestre.macif.fr",
+        "endpoints": [
+          "orchestre.macif.fr"
+        ],
+        "path": "/event",
+        "hits": 5,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "orchestre.macif.fr → CNAME orchestre-macif-fr-cddc.at-o.net",
+        "label": "Sous-domaine CNAME",
+        "visits": "Partiel",
+        "safariId": "7 jours max",
+        "campaign": "Fenêtre 7 j"
+      },
+      {
+        "tool": "Wizaly (attribution)",
+        "id": "wizaly",
+        "kind": "analytics",
+        "scenario": "B",
+        "clientScenario": "B",
+        "serverSide": false,
+        "endpoint": "tk.macif.fr",
+        "endpoints": [
+          "tk.macif.fr"
+        ],
+        "path": "/anonymize/t/cnst.gif",
+        "hits": 10,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "tk.macif.fr → CNAME tk-macif-fr.wizaly.com",
+        "label": "Sous-domaine CNAME",
+        "visits": "Partiel",
+        "safariId": "7 jours max",
+        "campaign": "Fenêtre 7 j"
+      },
+      {
+        "tool": "TikTok Pixel",
+        "id": "tiktok",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "analytics.tiktok.com",
+        "endpoints": [
+          "analytics.tiktok.com"
+        ],
+        "path": "/i18n/pixel/events.js",
+        "hits": 17,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à analytics.tiktok.com (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "Google Ads",
+        "id": "gads",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "googleads.g.doubleclick.net",
+        "endpoints": [
+          "googleads.g.doubleclick.net"
+        ],
+        "path": "/pagead/viewthroughconversion/1070631927/",
+        "hits": 4,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à googleads.g.doubleclick.net (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "LinkedIn Insight",
+        "id": "linkedin",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "px.ads.linkedin.com",
+        "endpoints": [
+          "px.ads.linkedin.com"
+        ],
+        "path": "/collect",
+        "hits": 8,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à px.ads.linkedin.com (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "Meta Conversions API Gateway",
+        "id": "meta_capig",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": "partiel",
+        "endpoint": "k6-e4e4123be8e54363900a90353991ca93.ecs.us-west-1.on.aws",
+        "endpoints": [
+          "k6-e4e4123be8e54363900a90353991ca93.ecs.us-west-1.on.aws"
+        ],
+        "path": "/events",
+        "hits": 4,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à k6-e4e4123be8e54363900a90353991ca93.ecs.us-west-1.on.aws (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "Meta Pixel",
+        "id": "meta",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": "partiel",
+        "endpoint": "www.facebook.com",
+        "endpoints": [
+          "www.facebook.com"
+        ],
+        "path": "/tr/",
+        "hits": 4,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à www.facebook.com (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "Microsoft Ads (UET)",
+        "id": "msads",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "bat.bing.com",
+        "endpoints": [
+          "bat.bing.com"
+        ],
+        "path": "/actionp/0",
+        "hits": 12,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à bat.bing.com (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "Floodlight (Campaign Manager)",
+        "id": "floodlight",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "ad.doubleclick.net",
+        "endpoints": [
+          "ad.doubleclick.net",
+          "11451212.fls.doubleclick.net"
+        ],
+        "path": "/activity",
+        "hits": 3,
+        "ids": [
+          "11451212"
+        ],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à ad.doubleclick.net (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      }
+    ],
+    "pageIp": "159.60.132.120",
+    "ga4Properties": [
+      "G-XXXXXXXX"
+    ],
+    "consentDefault": {
+      "ad_storage": {
+        "code": "q",
+        "default": "denied"
+      },
+      "analytics_storage": {
+        "code": "q",
+        "default": "denied"
+      },
+      "ad_user_data": {
+        "code": "m",
+        "default": "absent"
+      },
+      "ad_personalization": {
+        "code": "m",
+        "default": "absent"
+      }
+    },
+    "consentByDestination": {
+      "destinations": {
+        "GA4": {
+          "dest": "GA4",
+          "verdict": "advanced",
+          "label": "Advanced",
+          "ids": [
+            "G-XXXXXXXX"
+          ],
+          "pre": 3,
+          "refuse": 3,
+          "accept": 11,
+          "refusePings": 3,
+          "refuseBad": 0,
+          "mechanismHidden": false,
+          "notes": []
+        },
+        "Google Ads": {
+          "dest": "Google Ads",
+          "verdict": "basic",
+          "label": "Basic",
+          "ids": [
+            "1070631927"
+          ],
+          "pre": 0,
+          "refuse": 0,
+          "accept": 12,
+          "refusePings": 0,
+          "refuseBad": 0,
+          "mechanismHidden": true,
+          "notes": []
+        },
+        "Floodlight": {
+          "dest": "Floodlight",
+          "verdict": "basic",
+          "label": "Basic",
+          "ids": [],
+          "pre": 0,
+          "refuse": 0,
+          "accept": 3,
+          "refusePings": 0,
+          "refuseBad": 0,
+          "mechanismHidden": true,
+          "notes": []
+        }
+      },
+      "mixed": true,
+      "advanced": [
+        "GA4"
+      ],
+      "basic": [
+        "Google Ads",
+        "Floodlight"
+      ],
+      "faulty": [],
+      "text": "GA4 : Advanced · Google Ads : Basic · Floodlight : Basic",
+      "source": "gcd décodé selon thyngster.com (nov. 2026), rétro-ingénierie non documentée par Google"
+    },
+    "tags": {
+      "source": "initiateurs réseau (capture)",
+      "containers": [
+        {
+          "id": "GTM-KB4Z6L5",
+          "type": "GTM",
+          "host": "www.googletagmanager.com",
+          "loadedBy": "code de la page"
+        },
+        {
+          "id": "GTM-54W5QSP",
+          "type": "GTM",
+          "host": "www.googletagmanager.com",
+          "loadedBy": "GTM-KB4Z6L5"
+        },
+        {
+          "id": "GTM-MN9P3KN",
+          "type": "GTM",
+          "host": "www.googletagmanager.com",
+          "loadedBy": "GTM-KB4Z6L5"
+        },
+        {
+          "id": "GTM-MQSCHQ5T",
+          "type": "GTM",
+          "host": "www.googletagmanager.com",
+          "loadedBy": "GTM-KB4Z6L5"
+        },
+        {
+          "id": "GTM-5BC6ZWP4",
+          "type": "GTM",
+          "host": "www.googletagmanager.com",
+          "loadedBy": "GTM-KB4Z6L5"
+        },
+        {
+          "id": "GTM-W644MRP",
+          "type": "GTM",
+          "host": "www.googletagmanager.com",
+          "loadedBy": "GTM-KB4Z6L5"
+        },
+        {
+          "id": "G-XXXXXXXX",
+          "type": "Google tag",
+          "host": "www.googletagmanager.com",
+          "loadedBy": "GTM-MN9P3KN"
+        },
+        {
+          "id": "GTM-PV3KG336",
+          "type": "GTM",
+          "host": "www.googletagmanager.com",
+          "loadedBy": "GTM-KB4Z6L5"
+        },
+        {
+          "id": "GTM-N5FXFF6X",
+          "type": "GTM",
+          "host": "www.googletagmanager.com",
+          "loadedBy": "GTM-KB4Z6L5"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "Zeta Global",
+          "category": "CRM/Email",
+          "loadedBy": "GTM-MQSCHQ5T"
+        },
+        {
+          "tool": "Piano Analytics (endpoint first-party)",
+          "category": "Analytics",
+          "loadedBy": "GTM-54W5QSP"
+        },
+        {
+          "tool": "Wizaly (attribution) (endpoint first-party)",
+          "category": "Analytics",
+          "loadedBy": "GTM-5BC6ZWP4"
+        },
+        {
+          "tool": "AB Tasty",
+          "category": "CRO",
+          "loadedBy": "code de la page"
+        },
+        {
+          "tool": "GA4 (endpoint first-party)",
+          "category": "Analytics",
+          "loadedBy": "G-XXXXXXXX"
+        },
+        {
+          "tool": "Snapchat Ads",
+          "category": "Ads",
+          "loadedBy": "GTM-MN9P3KN"
+        },
+        {
+          "tool": "Microsoft Ads (UET)",
+          "category": "Ads",
+          "loadedBy": "GTM-MQSCHQ5T"
+        },
+        {
+          "tool": "Meta Pixel",
+          "category": "Ads",
+          "loadedBy": "GTM-MQSCHQ5T"
+        },
+        {
+          "tool": "LinkedIn Insight",
+          "category": "Ads",
+          "loadedBy": "GTM-MQSCHQ5T"
+        },
+        {
+          "tool": "TikTok Pixel",
+          "category": "Ads",
+          "loadedBy": "GTM-MN9P3KN"
+        },
+        {
+          "tool": "Google Ads",
+          "category": "Ads",
+          "loadedBy": "GTM / Google tag (paramètre gtm=, container non résolu)"
+        },
+        {
+          "tool": "Meta Conversions API Gateway",
+          "category": "Ads",
+          "loadedBy": "GTM-MQSCHQ5T"
+        },
+        {
+          "tool": "Outbrain",
+          "category": "Ads",
+          "loadedBy": "GTM-MN9P3KN"
+        },
+        {
+          "tool": "ContentSquare",
+          "category": "CRO",
+          "loadedBy": "GTM-W644MRP"
+        },
+        {
+          "tool": "Floodlight (Campaign Manager)",
+          "category": "Ads",
+          "loadedBy": "G-XXXXXXXX"
+        }
+      ]
+    },
+    "consentSequence": {
+      "seq": [
+        {
+          "time": "2026-11-19T15:33:50.100Z",
+          "host": "data.macif.fr",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "gcs": "G100",
+          "gcd": "13q3q3m2m5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-19T15:33:56.097Z",
+          "host": "data.macif.fr",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "gcs": "G111",
+          "gcd": "13r3r3m2m5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-19T15:33:56.106Z",
+          "host": "data.macif.fr",
+          "tid": "G-XXXXXXXX",
+          "en": "user_engagement",
+          "gcs": "G111",
+          "gcd": "13r3r3m2m5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-19T15:33:56.121Z",
+          "host": "data.macif.fr",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-19T15:33:56.137Z",
+          "host": "data.macif.fr",
+          "tid": "G-XXXXXXXX",
+          "en": "user_engagement",
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-19T15:33:56.166Z",
+          "host": "googleads.g.doubleclick.net",
+          "tid": null,
+          "en": null,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "status": 302
+        },
+        {
+          "time": "2026-11-19T15:34:01.712Z",
+          "host": "data.macif.fr",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-19T15:34:01.791Z",
+          "host": "googleads.g.doubleclick.net",
+          "tid": null,
+          "en": null,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "status": 302
+        },
+        {
+          "time": "2026-11-19T15:34:01.803Z",
+          "host": "data.macif.fr",
+          "tid": "G-XXXXXXXX",
+          "en": "user_engagement",
+          "gcs": "G111",
+          "gcd": "13r3r3n2n5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-19T15:34:10.632Z",
+          "host": "data.macif.fr",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-19T15:34:10.636Z",
+          "host": "data.macif.fr",
+          "tid": "G-XXXXXXXX",
+          "en": "user_engagement",
+          "gcs": "G111",
+          "gcd": "13r3r3n2n5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-19T15:34:10.681Z",
+          "host": "googleads.g.doubleclick.net",
+          "tid": null,
+          "en": null,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "status": 302
+        },
+        {
+          "time": "2026-11-19T15:34:25.538Z",
+          "host": "data.macif.fr",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-19T15:34:25.544Z",
+          "host": "data.macif.fr",
+          "tid": "G-XXXXXXXX",
+          "en": "user_engagement",
+          "gcs": "G111",
+          "gcd": "13r3r3n2n5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-19T15:34:25.590Z",
+          "host": "googleads.g.doubleclick.net",
+          "tid": null,
+          "en": null,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "status": 302
+        }
+      ],
+      "incoherent": [
+        {
+          "time": "2026-11-19T15:33:56.121Z",
+          "host": "data.macif.fr",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-19T15:33:56.137Z",
+          "host": "data.macif.fr",
+          "tid": "G-XXXXXXXX",
+          "en": "user_engagement",
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-19T15:33:56.166Z",
+          "host": "googleads.g.doubleclick.net",
+          "tid": null,
+          "en": null,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "status": 302
+        },
+        {
+          "time": "2026-11-19T15:34:01.712Z",
+          "host": "data.macif.fr",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-19T15:34:01.791Z",
+          "host": "googleads.g.doubleclick.net",
+          "tid": null,
+          "en": null,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "status": 302
+        },
+        {
+          "time": "2026-11-19T15:34:10.632Z",
+          "host": "data.macif.fr",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-19T15:34:10.681Z",
+          "host": "googleads.g.doubleclick.net",
+          "tid": null,
+          "en": null,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "status": 302
+        },
+        {
+          "time": "2026-11-19T15:34:25.538Z",
+          "host": "data.macif.fr",
+          "tid": "G-XXXXXXXX",
+          "en": "page_view",
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-19T15:34:25.590Z",
+          "host": "googleads.g.doubleclick.net",
+          "tid": null,
+          "en": null,
+          "gcs": "G110",
+          "gcd": "13r3q3n2n5l1",
+          "status": 302
+        }
+      ]
+    },
+    "harSanitized": false,
+    "acceptApplied": true,
+    "legacyUa": [],
+    "gaEvents": {
+      "invalid": [],
+      "sequence": [
+        {
+          "en": "page_view",
+          "status": 200
+        },
+        {
+          "en": "page_view",
+          "status": 200
+        },
+        {
+          "en": "user_engagement",
+          "status": 200
+        },
+        {
+          "en": "page_view",
+          "status": 200
+        },
+        {
+          "en": "user_engagement",
+          "status": 200
+        },
+        {
+          "en": "page_view",
+          "status": 200
+        },
+        {
+          "en": "user_engagement",
+          "status": 200
+        },
+        {
+          "en": "page_view",
+          "status": 200
+        },
+        {
+          "en": "user_engagement",
+          "status": 200
+        },
+        {
+          "en": "page_view",
+          "status": 200
+        },
+        {
+          "en": "user_engagement",
+          "status": 200
+        }
+      ]
+    },
+    "trackers": {
+      "preConsent": [
+        {
+          "tool": "Zeta Global",
+          "category": "CRM/Email",
+          "hosts": [
+            "euhosted.live.rezync.com",
+            "cdn.eu.zetaglobal.net",
+            "people.api.eu.zetaglobal.net",
+            "onsiterecs.api.eu.zetaglobal.net",
+            "events.api.eu.zetaglobal.net",
+            "www.lightboxcdn.com",
+            "forms.zetaglobal.net",
+            "api.eu.zetaglobal.net"
+          ],
+          "gcs": {},
+          "calls": 3,
+          "loads": 47,
+          "cookies": [
+            "zync-uuid",
+            "_bts",
+            "_bti",
+            "sd-session-id"
+          ],
+          "proof": {
+            "time": "2026-11-19T15:32:40.401Z",
+            "afterPageStartMs": 2518,
+            "request": "POST events.api.eu.zetaglobal.net/event/track",
+            "status": 200
+          },
+          "firstUrl": "https://euhosted.live.rezync.com/sync?c=16b6410431b6374e780104abb0443ca8&p=7c1d2ed75b710d98fd2fd798af70a34c&k=macif-fr-pixel-1861&zmpID=macif-fr&custom1=Page%20d%27accueil%20-%20Accueil%20Cible%20-%20Particuliers&custom2=Contenu%20Acquisition&custom3=Accueil%20Cible&custom4=Particuliers&custom5=AUCUNE&custom6=NA&custom7=NA&custom8=NA&custom9=NA&custom10=NA&custom11=false&custom12=fb080e8b-9d73-3e30-817a-cdc266493583&custom23=false",
+          "urls": [
+            "https://euhosted.live.rezync.com/sync?c=16b6410431b6374e780104abb0443ca8&p=7c1d2ed75b710d98fd2fd798af70a34c&k=macif-fr-pixel-1861&zmpID=macif-fr&custom1=Page%20d%27accueil%20-%20Accueil%20Cible%20-%20Particuliers&custom2=Contenu%20Acquisition&custom3=Accueil%20Cible&custom4=Particuliers&custom5=AUCUNE&custom6=NA&custom7=NA&custom8=NA&custom9=NA&custom10=NA&custom11=false&custom12=fb080e8b-9d73-3e30-817a-cdc266493583&custom23=false",
+            "https://cdn.eu.zetaglobal.net/p13n/macif-fr/p13n.min.js",
+            "https://people.api.eu.zetaglobal.net/identify/resolve?data=eyJjb29raWUiOnsiYnNpbiI6IiJ9LCJxdWVyeXN0cmluZyI6e30sImV4dGVybmFsX2lkcyI6eyJ6eW5jIjoiODE3YzA5YjktODU1Mi00Y2Y2LTkzYzYtYTQzMjQ1M2M0YmE1OjE3OTUxMDIzNjAuMTc5MDAwNiJ9fQ%3D%3D&site_id=macif-fr",
+            "https://onsiterecs.api.eu.zetaglobal.net/api/v1/selectors?url=https%3A%2F%2Fwww.macif.fr%2F&site_id=macif-fr",
+            "https://events.api.eu.zetaglobal.net/event/track",
+            "https://www.lightboxcdn.com/vendor/44ed8abc-ee4c-4877-bcf8-2b8380e56daf/lightbox.js?mb=1795102360655",
+            "https://forms.zetaglobal.net/eu-w37htfhcq2/vendor/44ed8abc-ee4c-4877-bcf8-2b8380e56daf/user.js?cb=638974885728909824",
+            "https://forms.zetaglobal.net/eu-w37htfhcq2/vendor/44ed8abc-ee4c-4877-bcf8-2b8380e56daf/custom.js?cb=E5F9FEC37998D66F9652C4BFB59610D4",
+            "https://forms.zetaglobal.net/eu-w37htfhcq2/vendor/44ed8abc-ee4c-4877-bcf8-2b8380e56daf/main.js?cb=7FEC8217EEC003E940FB5DC9C860AA1F",
+            "https://forms.zetaglobal.net/eu-w37htfhcq2/static/fb_lightbox.2.1.5.css?cb=20240725",
+            "https://forms.zetaglobal.net/eu-a4flkt7l2b/z9gd/800037/www.macif.fr/jsonp/z?cb=1795102361091&dre=l&callback=jQuery1124033080165724706_1795102361086&_=1795102361087",
+            "https://forms.zetaglobal.net/eu-w37htfhcq2/z9g/digibox.gif?c=1795102361090&h=www.macif.fr&e=p&u=800037",
+            "https://people.api.eu.zetaglobal.net/v1/scores/engagement?data=eyJzaXRlX2lkIjoibWFjaWYtZnIiLCJic2luIjoiZDljSXQ3MCs3MGp5NExhVFFORjFBQmEzYnpqMlR2bGpSNUN6QWpVZWh1RXY3OWNvaGlZaHZ0NERiNkZmdWFhWFZ5dGdmTEx2c1ArdGwzLzdybytYYnc9PSJ9&site_id=macif-fr",
+            "https://forms.zetaglobal.net/eu-w37htfhcq2/z9g/digibox.gif?c=1795102361798&h=www.macif.fr&e=p&u=800037",
+            "https://api.eu.zetaglobal.net/people/d9cIt70%2B70jy4LaTQNF1ABa3bzj2TvljR5CzAjUehuEv79cohiYhvt4Db6FfuaaXVytgfLLvsP%2Btl3%2F7ro%2BXbw%3D%3D/segments?site_id=macif-fr",
+            "https://forms.zetaglobal.net/eu-w37htfhcq2/z9g/digibox.gif?c=1795102361994&h=www.macif.fr&e=p&u=800037",
+            "https://api.eu.zetaglobal.net/people/d9cIt70%2B70jy4LaTQNF1ABa3bzj2TvljR5CzAjUehuEv79cohiYhvt4Db6FfuaaXVytgfLLvsP%2Btl3%2F7ro%2BXbw%3D%3D/segments?site_id=macif-fr",
+            "https://people.api.eu.zetaglobal.net/v1/scores/engagement?data=eyJzaXRlX2lkIjoibWFjaWYtZnIiLCJic2luIjoiZDljSXQ3MCs3MGp5NExhVFFORjFBQmEzYnpqMlR2bGpSNUN6QWpVZWh1RXY3OWNvaGlZaHZ0NERiNkZmdWFhWFZ5dGdmTEx2c1ArdGwzLzdybytYYnc9PSJ9&site_id=macif-fr",
+            "https://euhosted.live.rezync.com/sync?c=16b6410431b6374e780104abb0443ca8&p=7c1d2ed75b710d98fd2fd798af70a34c&k=macif-fr-pixel-1861&zmpID=macif-fr&custom1=Simulateur%20de%20retraite%20-%20Simulateur%20-%20Finance%20Epargne%20-%20Particuliers&custom2=Conversion&custom3=Simulateur&custom4=Particuliers&custom5=Finance%20Epargne&custom6=Epargne&custom7=NA&custom8=NA&custom9=NA&custom10=NA&custom11=false&custom12=fb080e8b-9d73-3e30-817a-cdc266493583&custom23=false",
+            "https://cdn.eu.zetaglobal.net/p13n/macif-fr/p13n.min.js",
+            "https://onsiterecs.api.eu.zetaglobal.net/api/v1/selectors?url=https%3A%2F%2Fwww.macif.fr%2Fassurance%2Fparticuliers%2Fbanque-credit-epargne%2Fsimulateur-retraite&site_id=macif-fr",
+            "https://events.api.eu.zetaglobal.net/event/track",
+            "https://www.lightboxcdn.com/vendor/44ed8abc-ee4c-4877-bcf8-2b8380e56daf/lightbox.js?mb=1795102367250",
+            "https://forms.zetaglobal.net/eu-w37htfhcq2/vendor/44ed8abc-ee4c-4877-bcf8-2b8380e56daf/user.js?cb=638974885728909824",
+            "https://forms.zetaglobal.net/eu-w37htfhcq2/vendor/44ed8abc-ee4c-4877-bcf8-2b8380e56daf/custom.js?cb=E5F9FEC37998D66F9652C4BFB59610D4"
+          ],
+          "anonymized": false,
+          "loadedBy": "GTM-MQSCHQ5T"
+        },
+        {
+          "tool": "Piano Analytics (endpoint first-party)",
+          "category": "Analytics",
+          "hosts": [
+            "orchestre.macif.fr"
+          ],
+          "gcs": {},
+          "calls": 4,
+          "loads": 0,
+          "cookies": [
+            "_pcid",
+            "_pctx"
+          ],
+          "proof": {
+            "time": "2026-11-19T15:32:40.178Z",
+            "afterPageStartMs": 2295,
+            "request": "POST orchestre.macif.fr/event?s=634436&idclient=mwnplht2ahcn68z7",
+            "status": 204
+          },
+          "firstUrl": "https://orchestre.macif.fr/event?s=634436&idclient=mwnplht2ahcn68z7",
+          "urls": [
+            "https://orchestre.macif.fr/event?s=634436&idclient=mwnplht2ahcn68z7",
+            "https://orchestre.macif.fr/event?s=634436&idclient=mwnplht2ahcn68z7",
+            "https://orchestre.macif.fr/event?s=634436&idclient=mwnplht2ahcn68z7",
+            "https://orchestre.macif.fr/event?s=634436&idclient=mwnplht2ahcn68z7"
+          ],
+          "anonymized": false,
+          "loadedBy": "GTM-54W5QSP"
+        },
+        {
+          "tool": "Wizaly (attribution) (endpoint first-party)",
+          "category": "Analytics",
+          "hosts": [
+            "tk.macif.fr"
+          ],
+          "gcs": {},
+          "calls": 6,
+          "loads": 0,
+          "cookies": [
+            "wzuid",
+            "wzsid"
+          ],
+          "proof": {
+            "time": "2026-11-19T15:32:40.208Z",
+            "afterPageStartMs": 2325,
+            "request": "GET tk.macif.fr/anonymize/t/cnst.gif?esvid=A50274&esvtid=1&esvlv=5&esvtv=98&esvr=d1f80641&esvts=1795102360208&tsid=1…",
+            "status": 200
+          },
+          "firstUrl": "https://tk.macif.fr/anonymize/t/cnst.gif?esvid=A50274&esvtid=1&esvlv=5&esvtv=98&esvr=d1f80641&esvts=1795102360208&tsid=1795102360208&count=1&count_ok=0&esvsite=FR&esvfrom=https%3A%2F%2Fwww.macif.fr",
+          "urls": [
+            "https://tk.macif.fr/anonymize/t/cnst.gif?esvid=A50274&esvtid=1&esvlv=5&esvtv=98&esvr=d1f80641&esvts=1795102360208&tsid=1795102360208&count=1&count_ok=0&esvsite=FR&esvfrom=https%3A%2F%2Fwww.macif.fr",
+            "https://tk.macif.fr/anonymize/t/s.gif?esvid=A50274&esvtid=1&esvlv=5&esvtv=98&esvr=33eca810&esvts=1795102360208&esvuid=6cd2984b1a1f470428f&esvccid=5c6ccb729b556aff1698&tsid=1795102360207&esvrsl=1440x900&esvbis=0&nu=1&esvsite=FR&esvfrom=https%3A%2F%2Fwww.macif.fr%2F&wiz_cnst=3",
+            "https://tk.macif.fr/anonymize/p/v.gif?esvid=A50274&esvtid=1&esvlv=5&esvtv=98&esvr=c5ddf591&esvts=1795102360209&esvuid=6cd2984b1a1f470428f&esvccid=5c6ccb729b556aff1698&tsid=1795102360209&esvsite=FR&url=https%3A%2F%2Fwww.macif.fr%2F&gt_ms=581&action_name=MACIF%20%3A%20assurance%20en%20ligne%20pour%20particuliers%2C%20PRO%20et%20asso%20CSE&pagecategory=Home&pagetype=HOME&wiz_cnst=3",
+            "https://tk.macif.fr/anonymize/p/v.gif?esvid=A50274&esvtid=1&esvlv=5&esvtv=98&esvr=9f0a914f&esvts=1795102366737&esvuid=6cd2984b1a1f470428f&esvccid=5c6ccb729b556aff1698&tsid=1795102366736&esvsite=FR&url=https%3A%2F%2Fwww.macif.fr%2Fassurance%2Fparticuliers%2Fbanque-credit-epargne%2Fsimulateur-retraite&gt_ms=489&action_name=Simulateur%20de%20retraite%20en%20ligne%20%3A%20calculer%20sa%20retraite%20-%20Macif&pagecategory=Simulateur&pagetype=SEARCH&wiz_cnst=3",
+            "https://tk.macif.fr/anonymize/p/v.gif?esvid=A50274&esvtid=1&esvlv=5&esvtv=98&esvr=c6e00184&esvts=1795102374926&esvuid=6cd2984b1a1f470428f&esvccid=5c6ccb729b556aff1698&tsid=1795102374926&esvsite=FR&url=https%3A%2F%2Fagences.macif.fr%2F&gt_ms=3153&action_name=Trouvez%20l%27agence%20d%27assurance%20pr%C3%A8s%20de%20chez%20vous%20-%20Macif&pagecategory=Store%20Locator&pagetype=SEARCH&wiz_cnst=3",
+            "https://tk.macif.fr/anonymize/p/v.gif?esvid=A50274&esvtid=1&esvlv=5&esvtv=98&esvr=8234b682&esvts=1795102383074&esvuid=6cd2984b1a1f470428f&esvccid=5c6ccb729b556aff1698&tsid=1795102383074&esvsite=FR&url=https%3A%2F%2Fwww.macif.fr%2Fassurance%2Fparticuliers%2Fassurance-auto-moto-scooter&gt_ms=1228&action_name=Assurance%20v%C3%A9hicules%20et%20deux%20roues%20-%20Macif&wiz_cnst=3"
+          ],
+          "anonymized": true,
+          "loadedBy": "GTM-5BC6ZWP4"
+        }
+      ],
+      "preConsentLoadedOnly": [
+        "AB Tasty"
+      ],
+      "preConsentCookielessPings": [
+        {
+          "tool": "GA4 (endpoint first-party)",
+          "pings": 3,
+          "loadedBy": "G-XXXXXXXX"
+        }
+      ],
+      "afterRefuseCookielessPings": [
+        {
+          "tool": "GA4 (endpoint first-party)",
+          "pings": 3
+        }
+      ],
+      "afterRefuse": [
+        {
+          "tool": "Wizaly (attribution) (endpoint first-party)",
+          "category": "Analytics",
+          "hosts": [
+            "tk.macif.fr"
+          ],
+          "gcs": {},
+          "calls": 6,
+          "loads": 0,
+          "cookies": [
+            "wzuid",
+            "wzsid"
+          ],
+          "proof": {
+            "time": "2026-11-19T15:33:15.793Z",
+            "afterPageStartMs": 7171,
+            "request": "GET tk.macif.fr/anonymize/t/s.gif?esvid=A50274&esvtid=1&esvlv=5&esvtv=98&esvr=17dcceff&esvts=1795102395792&wiz_rf…",
+            "status": 200
+          },
+          "firstUrl": "https://tk.macif.fr/anonymize/t/s.gif?esvid=A50274&esvtid=1&esvlv=5&esvtv=98&esvr=17dcceff&esvts=1795102395792&wiz_rfir=1&esvuid=e6122db81a1f470b95b&esvccid=5c6ccb7273856aff16b6&tsid=1795102390619&esvrsl=1440x900&esvbis=0&nu=1&esvsite=FR&esvfrom=https%3A%2F%2Fwww.macif.fr%2F&wiz_cnst=2",
+          "urls": [
+            "https://tk.macif.fr/anonymize/t/s.gif?esvid=A50274&esvtid=1&esvlv=5&esvtv=98&esvr=17dcceff&esvts=1795102395792&wiz_rfir=1&esvuid=e6122db81a1f470b95b&esvccid=5c6ccb7273856aff16b6&tsid=1795102390619&esvrsl=1440x900&esvbis=0&nu=1&esvsite=FR&esvfrom=https%3A%2F%2Fwww.macif.fr%2F&wiz_cnst=2",
+            "https://tk.macif.fr/anonymize/p/v.gif?esvid=A50274&esvtid=1&esvlv=5&esvtv=98&esvr=135c4ff8&esvts=1795102395792&wiz_rfir=1&esvuid=e6122db81a1f470b95b&esvccid=5c6ccb7273856aff16b6&tsid=1795102390621&esvsite=FR&url=https%3A%2F%2Fwww.macif.fr%2F&gt_ms=583&action_name=MACIF%20%3A%20assurance%20en%20ligne%20pour%20particuliers%2C%20PRO%20et%20asso%20CSE&pagecategory=Home&pagetype=HOME&wiz_cnst=2",
+            "https://tk.macif.fr/anonymize/p/v.gif?esvid=A50274&esvtid=1&esvlv=5&esvtv=98&esvr=c0555f5a&esvts=1795102402371&esvuid=e6122db81a1f470b95b&esvccid=5c6ccb7273856aff16b6&tsid=1795102402370&esvsite=FR&url=https%3A%2F%2Fwww.macif.fr%2F&gt_ms=407&action_name=MACIF%20%3A%20assurance%20en%20ligne%20pour%20particuliers%2C%20PRO%20et%20asso%20CSE&pagecategory=Home&pagetype=HOME&wiz_cnst=2",
+            "https://tk.macif.fr/anonymize/p/v.gif?esvid=A50274&esvtid=1&esvlv=5&esvtv=98&esvr=f5d34ed3&esvts=1795102410439&esvuid=e6122db81a1f470b95b&esvccid=5c6ccb7273856aff16b6&tsid=1795102410439&esvsite=FR&url=https%3A%2F%2Fwww.macif.fr%2Fassurance%2Fparticuliers%2Fbanque-credit-epargne%2Fsimulateur-retraite&gt_ms=2268&action_name=Simulateur%20de%20retraite%20en%20ligne%20%3A%20calculer%20sa%20retraite%20-%20Macif&pagecategory=Simulateur&pagetype=SEARCH&wiz_cnst=2",
+            "https://tk.macif.fr/anonymize/p/v.gif?esvid=A50274&esvtid=1&esvlv=5&esvtv=98&esvr=9c738d70&esvts=1795102416785&esvuid=e6122db81a1f470b95b&esvccid=5c6ccb7273856aff16b6&tsid=1795102416785&esvsite=FR&url=https%3A%2F%2Fagences.macif.fr%2F&gt_ms=1474&action_name=Trouvez%20l%27agence%20d%27assurance%20pr%C3%A8s%20de%20chez%20vous%20-%20Macif&pagecategory=Store%20Locator&pagetype=SEARCH&wiz_cnst=2",
+            "https://tk.macif.fr/anonymize/p/v.gif?esvid=A50274&esvtid=1&esvlv=5&esvtv=98&esvr=87f01173&esvts=1795102423952&esvuid=e6122db81a1f470b95b&esvccid=5c6ccb7273856aff16b6&tsid=1795102423952&esvsite=FR&url=https%3A%2F%2Fwww.macif.fr%2Fassurance%2Fparticuliers%2Fassurance-auto-moto-scooter&gt_ms=342&action_name=Assurance%20v%C3%A9hicules%20et%20deux%20roues%20-%20Macif&wiz_cnst=2"
+          ],
+          "anonymized": true,
+          "loadedBy": "code de la page"
+        },
+        {
+          "tool": "Zeta Global",
+          "category": "CRM/Email",
+          "hosts": [
+            "events.api.eu.zetaglobal.net",
+            "euhosted.live.rezync.com",
+            "cdn.eu.zetaglobal.net",
+            "onsiterecs.api.eu.zetaglobal.net",
+            "www.lightboxcdn.com",
+            "forms.zetaglobal.net",
+            "people.api.eu.zetaglobal.net",
+            "api.eu.zetaglobal.net"
+          ],
+          "gcs": {},
+          "calls": 4,
+          "loads": 45,
+          "cookies": [
+            "zync-uuid",
+            "_bts",
+            "_bti",
+            "sd-session-id"
+          ],
+          "proof": {
+            "time": "2026-11-19T15:33:15.817Z",
+            "afterPageStartMs": 7195,
+            "request": "POST events.api.eu.zetaglobal.net/event/track",
+            "status": 200
+          },
+          "firstUrl": "https://events.api.eu.zetaglobal.net/event/track",
+          "urls": [
+            "https://events.api.eu.zetaglobal.net/event/track",
+            "https://euhosted.live.rezync.com/sync?c=16b6410431b6374e780104abb0443ca8&p=7c1d2ed75b710d98fd2fd798af70a34c&k=macif-fr-pixel-1861&zmpID=macif-fr&custom1=Page%20d%27accueil%20-%20Accueil%20Cible%20-%20Particuliers&custom2=Contenu%20Acquisition&custom3=Accueil%20Cible&custom4=Particuliers&custom5=AUCUNE&custom6=NA&custom7=NA&custom8=NA&custom9=NA&custom10=NA&custom11=false&custom12=675a5e1a-8b09-39a1-8fd5-4f85feed4513&custom23=false",
+            "https://cdn.eu.zetaglobal.net/p13n/macif-fr/p13n.min.js",
+            "https://onsiterecs.api.eu.zetaglobal.net/api/v1/selectors?url=https%3A%2F%2Fwww.macif.fr%2F&site_id=macif-fr",
+            "https://events.api.eu.zetaglobal.net/event/track",
+            "https://www.lightboxcdn.com/vendor/44ed8abc-ee4c-4877-bcf8-2b8380e56daf/lightbox.js?mb=1795102402883",
+            "https://forms.zetaglobal.net/eu-w37htfhcq2/vendor/44ed8abc-ee4c-4877-bcf8-2b8380e56daf/user.js?cb=638974885728909824",
+            "https://forms.zetaglobal.net/eu-w37htfhcq2/vendor/44ed8abc-ee4c-4877-bcf8-2b8380e56daf/custom.js?cb=E5F9FEC37998D66F9652C4BFB59610D4",
+            "https://forms.zetaglobal.net/eu-w37htfhcq2/vendor/44ed8abc-ee4c-4877-bcf8-2b8380e56daf/main.js?cb=7FEC8217EEC003E940FB5DC9C860AA1F",
+            "https://forms.zetaglobal.net/eu-w37htfhcq2/static/fb_lightbox.2.1.5.css?cb=20240725",
+            "https://forms.zetaglobal.net/eu-w37htfhcq2/z9g/digibox.gif?c=1795102403093&h=www.macif.fr&e=p&u=800037",
+            "https://people.api.eu.zetaglobal.net/v1/scores/engagement?data=eyJzaXRlX2lkIjoibWFjaWYtZnIiLCJic2luIjoialRiWUpHaFdHZHFqS3YyVEkwOHdMU2Y3RmNUMnZLK2IvUGhrcUFDY1FLS0o2RVFrUThScWpKK1dOWE83SlRaci82cWhRMzR1WGlDMWZueStFNnBXSWc9PSJ9&site_id=macif-fr",
+            "https://forms.zetaglobal.net/eu-w37htfhcq2/z9g/digibox.gif?c=1795102403672&h=www.macif.fr&e=p&u=800037",
+            "https://api.eu.zetaglobal.net/people/jTbYJGhWGdqjKv2TI08wLSf7FcT2vK%2Bb%2FPhkqACcQKKJ6EQkQ8RqjJ%2BWNXO7JTZr%2F6qhQ34uXiC1fny%2BE6pWIg%3D%3D/segments?site_id=macif-fr",
+            "https://forms.zetaglobal.net/eu-w37htfhcq2/z9g/digibox.gif?c=1795102403768&h=www.macif.fr&e=p&u=800037",
+            "https://api.eu.zetaglobal.net/people/jTbYJGhWGdqjKv2TI08wLSf7FcT2vK%2Bb%2FPhkqACcQKKJ6EQkQ8RqjJ%2BWNXO7JTZr%2F6qhQ34uXiC1fny%2BE6pWIg%3D%3D/segments?site_id=macif-fr",
+            "https://people.api.eu.zetaglobal.net/v1/scores/engagement?data=eyJzaXRlX2lkIjoibWFjaWYtZnIiLCJic2luIjoialRiWUpHaFdHZHFqS3YyVEkwOHdMU2Y3RmNUMnZLK2IvUGhrcUFDY1FLS0o2RVFrUThScWpKK1dOWE83SlRaci82cWhRMzR1WGlDMWZueStFNnBXSWc9PSJ9&site_id=macif-fr",
+            "https://euhosted.live.rezync.com/sync?c=16b6410431b6374e780104abb0443ca8&p=7c1d2ed75b710d98fd2fd798af70a34c&k=macif-fr-pixel-1861&zmpID=macif-fr&custom1=Simulateur%20de%20retraite%20-%20Simulateur%20-%20Finance%20Epargne%20-%20Particuliers&custom2=Conversion&custom3=Simulateur&custom4=Particuliers&custom5=Finance%20Epargne&custom6=Epargne&custom7=NA&custom8=NA&custom9=NA&custom10=NA&custom11=false&custom12=675a5e1a-8b09-39a1-8fd5-4f85feed4513&custom23=false",
+            "https://cdn.eu.zetaglobal.net/p13n/macif-fr/p13n.min.js",
+            "https://onsiterecs.api.eu.zetaglobal.net/api/v1/selectors?url=https%3A%2F%2Fwww.macif.fr%2Fassurance%2Fparticuliers%2Fbanque-credit-epargne%2Fsimulateur-retraite&site_id=macif-fr",
+            "https://events.api.eu.zetaglobal.net/event/track",
+            "https://www.lightboxcdn.com/vendor/44ed8abc-ee4c-4877-bcf8-2b8380e56daf/lightbox.js?mb=1795102410963",
+            "https://forms.zetaglobal.net/eu-w37htfhcq2/vendor/44ed8abc-ee4c-4877-bcf8-2b8380e56daf/user.js?cb=638974885728909824",
+            "https://forms.zetaglobal.net/eu-w37htfhcq2/vendor/44ed8abc-ee4c-4877-bcf8-2b8380e56daf/custom.js?cb=E5F9FEC37998D66F9652C4BFB59610D4",
+            "https://forms.zetaglobal.net/eu-w37htfhcq2/vendor/44ed8abc-ee4c-4877-bcf8-2b8380e56daf/main.js?cb=7FEC8217EEC003E940FB5DC9C860AA1F"
+          ],
+          "anonymized": false,
+          "loadedBy": "GTM-MQSCHQ5T"
+        },
+        {
+          "tool": "Piano Analytics (endpoint first-party)",
+          "category": "Analytics",
+          "hosts": [
+            "orchestre.macif.fr"
+          ],
+          "gcs": {},
+          "calls": 4,
+          "loads": 0,
+          "cookies": [
+            "_pcid",
+            "_pctx"
+          ],
+          "proof": {
+            "time": "2026-11-19T15:33:22.381Z",
+            "afterPageStartMs": 13759,
+            "request": "POST orchestre.macif.fr/event?s=634436&idclient=mwnpm59fissdid1e",
+            "status": 204
+          },
+          "firstUrl": "https://orchestre.macif.fr/event?s=634436&idclient=mwnpm59fissdid1e",
+          "urls": [
+            "https://orchestre.macif.fr/event?s=634436&idclient=mwnpm59fissdid1e",
+            "https://orchestre.macif.fr/event?s=634436&idclient=mwnpm59fissdid1e",
+            "https://orchestre.macif.fr/event?s=634436&idclient=mwnpm59fissdid1e",
+            "https://orchestre.macif.fr/event?s=634436&idclient=mwnpm59fissdid1e"
+          ],
+          "anonymized": false,
+          "loadedBy": "GTM-54W5QSP"
+        }
+      ],
+      "cookiesPreConsent": [
+        {
+          "tool": "Snapchat",
+          "names": [
+            "_scid"
+          ],
+          "domains": [
+            ".macif.fr"
+          ]
+        },
+        {
+          "tool": "Contentsquare",
+          "names": [
+            "_cs_mk_pa"
+          ],
+          "domains": [
+            ".macif.fr"
+          ]
+        },
+        {
+          "tool": "Zeta Global",
+          "names": [
+            "zync-uuid",
+            "_bts",
+            "_bti",
+            "sd-session-id"
+          ],
+          "domains": [
+            ".rezync.com",
+            ".macif.fr",
+            "euhosted.live.rezync.com"
+          ]
+        },
+        {
+          "tool": "Piano",
+          "names": [
+            "_pcid",
+            "_pctx"
+          ],
+          "domains": [
+            ".macif.fr"
+          ]
+        },
+        {
+          "tool": "Wizaly",
+          "names": [
+            "wzuid",
+            "wzsid"
+          ],
+          "domains": [
+            ".macif.fr"
+          ]
+        }
+      ],
+      "cookiesAfterRefuse": [
+        {
+          "tool": "Snapchat",
+          "names": [
+            "_scid"
+          ],
+          "domains": [
+            ".macif.fr"
+          ]
+        },
+        {
+          "tool": "Contentsquare",
+          "names": [
+            "_cs_mk_pa"
+          ],
+          "domains": [
+            ".macif.fr"
+          ]
+        },
+        {
+          "tool": "Zeta Global",
+          "names": [
+            "zync-uuid",
+            "_bts",
+            "_bti",
+            "sd-session-id"
+          ],
+          "domains": [
+            ".rezync.com",
+            ".macif.fr",
+            "euhosted.live.rezync.com"
+          ]
+        },
+        {
+          "tool": "Piano",
+          "names": [
+            "_pcid",
+            "_pctx"
+          ],
+          "domains": [
+            ".macif.fr"
+          ]
+        },
+        {
+          "tool": "Wizaly",
+          "names": [
+            "wzuid",
+            "wzsid"
+          ],
+          "domains": [
+            ".macif.fr"
+          ]
+        }
+      ]
+    },
+    "loss": {
+      "basedOn": "GA4",
+      "calibrated": false,
+      "inputs": null,
+      "assumptions": "Hypothèses : moyennes France publiées (refus : Commanders Act 2025 · Safari : StatCounter) · bloqueurs non chiffrés",
+      "byTool": [
+        {
+          "tool": "GA4",
+          "id": "ga4",
+          "scenario": "D",
+          "behavior": "cookieless",
+          "hint": null,
+          "range": [
+            0,
+            0
+          ],
+          "exposure": "faible",
+          "note": "refus 22 % : mesurés sans cookie (Consent Mode Advanced), modélisés par GA4",
+          "label": "GA4 : ≈ 0 %"
+        },
+        {
+          "tool": "Wizaly (attribution)",
+          "id": "wizaly",
+          "scenario": "B",
+          "behavior": "collects",
+          "hint": "mode exempté probable (indices observés), à confirmer",
+          "range": [
+            0,
+            0
+          ],
+          "exposure": "moyenne (CNAME démasqué par certains bloqueurs)",
+          "note": "collecte sans consentement : pas de perte (mode exempté probable (indices observés), à confirmer)",
+          "label": "Wizaly (attribution) : ≈ 0 %"
+        },
+        {
+          "tool": "Piano Analytics",
+          "id": "piano",
+          "scenario": "B",
+          "behavior": "collects",
+          "hint": "mode exempté probable (indices observés), à confirmer",
+          "range": [
+            0,
+            0
+          ],
+          "exposure": "moyenne (CNAME démasqué par certains bloqueurs)",
+          "note": "collecte sans consentement : pas de perte (mode exempté probable (indices observés), à confirmer)",
+          "label": "Piano Analytics : ≈ 0 %"
+        }
+      ],
+      "visits": {
+        "value": 0,
+        "range": [
+          0,
+          0
+        ],
+        "blockersCounted": false,
+        "label": "≈ 0 % de visites perdues par refus sur GA4 (Consent Mode Advanced) · bloqueurs non chiffrés",
+        "detail": [
+          "Refus de consentement : 22 % (Commanders Act, Privacy Barometer 2025) — effet propre à chaque outil (voir détail par outil)",
+          "Bloqueurs : non chiffré, aucune source fiable · exposition faible (mode D)",
+          "Safari / iOS : 20 % du trafic (StatCounter France), ID visiteur préservé (cookie serveur même IP)"
+        ]
+      },
+      "cookieless": {
+        "range": [
+          0.22,
+          0.22
+        ],
+        "label": "≈ 22 % des visites mesurées sans cookie (refusants, Commanders Act, Privacy Barometer 2025), complétées par la modélisation GA4"
+      },
+      "visitorId": {
+        "share": 0,
+        "trafficShare": 0.2,
+        "source": "StatCounter France",
+        "label": "Safari / iOS = 20 % du trafic (StatCounter France) : ID visiteur posé par le serveur du site, 13 mois préservés",
+        "impact": null
+      },
+      "attribution": {
+        "label": "Préservée hors suppression des click IDs (navigation privée Safari, Firefox strict, Brave)",
+        "impact": "Hausse du trafic direct / non attribué, ROAS sous-évalué sur les canaux payants"
+      },
+      "caveat": "Moyennes France publiées : à recaler avec les chiffres du client (stats CMP, GA4 navigateurs).",
+      "model": {
+        "consentMode": "advanced",
+        "scenario": "D",
+        "blockExposure": "faible",
+        "safariCapped": false,
+        "tools": [
+          {
+            "tool": "GA4",
+            "id": "ga4",
+            "scenario": "D",
+            "hits": 11,
+            "behavior": "cookieless",
+            "hint": null
+          },
+          {
+            "tool": "Wizaly (attribution)",
+            "id": "wizaly",
+            "scenario": "B",
+            "hits": 10,
+            "behavior": "collects",
+            "hint": "mode exempté probable (indices observés), à confirmer"
+          },
+          {
+            "tool": "Piano Analytics",
+            "id": "piano",
+            "scenario": "B",
+            "hits": 5,
+            "behavior": "collects",
+            "hint": "mode exempté probable (indices observés), à confirmer"
+          }
+        ],
+        "refuseCaptured": true
+      }
+    },
+    "combo": {
+      "checks": [
+        {
+          "id": "cmp",
+          "label": "CMP en place",
+          "status": "ok",
+          "evidence": "CMP détectée : OneTrust"
+        },
+        {
+          "id": "consent_mode",
+          "label": "Consent Mode v2 (Basic attendu, Advanced à valider avec le DPO)",
+          "status": "partiel",
+          "evidence": "Hits Google cookieless avant consentement (gcs=G100) → Advanced Consent Mode — par balise : GA4 (G-XXXXXXXX) : Advanced, 3 ping(s) sans cookie avant choix et 3 après refus : configuration attendue ? à valider avec le DPO · Google Ads (1070631927) : Basic, aucun envoi sans consentement : conforme à la règle · Floodlight : Basic, aucun envoi sans consentement : conforme à la règle — état par défaut incomplet (voir contrôle suivant) — séquence incohérente après acceptation : G110 (page_view), G110 (user_engagement), G110 après un G111"
+        },
+        {
+          "id": "consent_default",
+          "label": "Consent Mode : refusé par défaut",
+          "status": "partiel",
+          "evidence": "gcd=13q3q3m2m5l1 → default incomplet : 2/4 signaux définis, manquants : ad_user_data, ad_personalization — sur les pages suivantes, la commande default n'est plus envoyée avant les balises (gcd=13r3r3m2m5l1, état fixé seulement par la mise à jour) : à corriger pour que chaque page déclare le default"
+        },
+        {
+          "id": "collect_reliable",
+          "label": "Endpoint de collecte fiable",
+          "status": "ok",
+          "evidence": "Aucune erreur HTTP sur 78 hits"
+        },
+        {
+          "id": "event_names",
+          "label": "Noms d'events et ID de mesure valides",
+          "status": "ko",
+          "evidence": "ID de mesure générique (G-XXXXXXXX, cookie _ga_XXXXXXXX) : ID masqué ou non renseigné, à confirmer"
+        },
+        {
+          "id": "legacy_ua",
+          "label": "Aucune balise Universal Analytics résiduelle",
+          "status": "ok",
+          "evidence": "Aucun hit Universal Analytics"
+        },
+        {
+          "id": "pre_consent",
+          "label": "Aucun tracker avant consentement",
+          "status": "ko",
+          "evidence": "Cookies posés avant tout choix : Snapchat (_scid) ; Contentsquare (_cs_mk_pa) ; Zeta Global (zync-uuid, _bts, _bti, sd-session-id) ; Piano (_pcid, _pctx) ; Wizaly (wzuid, wzsid). Avant tout choix : Zeta Global via GTM-MQSCHQ5T (+2,5 s, cookie zync-uuid/_bts/_bti), Piano Analytics (endpoint first-party) (exempt probable : cookie _pprv présent, _pcid ≤ 13 mois — à confirmer) via GTM-54W5QSP (+2,3 s, cookie _pcid/_pctx), Wizaly (attribution) (endpoint first-party) (mode anonymisé /anonymize/ : exempt possible, à confirmer) via GTM-5BC6ZWP4 (+2,3 s, cookie wzuid/wzsid) — pings sans cookie (Consent Mode Advanced, gcs=G100) : GA4 (endpoint first-party) ×3 : aucun cookie lu ni déposé, envoi à valider avec le DPO — chargés sans collecte observée : AB Tasty"
+        },
+        {
+          "id": "compliance",
+          "label": "Aucun tracker après refus",
+          "status": "ko",
+          "evidence": "Collecte après le clic \"refuser\" : Wizaly (attribution) (endpoint first-party) (mode anonymisé /anonymize/ : exempt possible, à confirmer), Zeta Global via GTM-MQSCHQ5T, Piano Analytics (endpoint first-party) (exempt probable : cookie _pprv présent, _pcid ≤ 13 mois — à confirmer) via GTM-54W5QSP — cookies présents en fin de scénario refus : Snapchat (_scid) ; Contentsquare (_cs_mk_pa) ; Zeta Global (zync-uuid, _bts, _bti, sd-session-id) ; Piano (_pcid, _pctx) ; Wizaly (wzuid, wzsid)"
+        },
+        {
+          "id": "first_party",
+          "label": "Collecte sur même IP / même origine (D, E ou S3)",
+          "status": "ok",
+          "evidence": "GA4 G-XXXXXXXX : S3 (principal) · Piano Analytics : B · Wizaly (attribution) : B"
+        },
+        {
+          "id": "server_side",
+          "label": "Server-side tagging",
+          "status": "ok",
+          "evidence": "sGTM détecté (hit GA4 envoyé à un sous-domaine 1st-party)"
+        },
+        {
+          "id": "visitor_id",
+          "label": "ID visiteur serveur conservé 13 mois sur Safari",
+          "status": "ok",
+          "evidence": "FPID : 400 j, posé par le serveur (data.macif.fr, Set-Cookie) → 13 mois conservés sur Safari"
+        },
+        {
+          "id": "enhanced_conversions",
+          "label": "Enhanced Conversions Google",
+          "status": "à vérifier",
+          "evidence": "Non observé (n'apparaît qu'au moment d'une conversion, aucune faite pendant le scan) — à vérifier dans Google Ads ou avec un parcours enregistré"
+        },
+        {
+          "id": "meta_capi",
+          "label": "Meta Conversions API + déduplication",
+          "status": "partiel",
+          "evidence": "Passerelle Conversions API détectée (k6-e4e4123be8e54363900a90353991ca93.ecs.us-west-1.on.aws/events?cee=, 4 requête(s)) : Meta en server-side partiel, le pixel navigateur reste la source principale · event_id (eid) présent sur le pixel : déduplication possible"
+        },
+        {
+          "id": "utm_governance",
+          "label": "Gouvernance UTM / capture source côté serveur",
+          "status": "à vérifier",
+          "evidence": "Non observable en crawl — atelier"
+        }
+      ],
+      "score": "7,5/12",
+      "scoring": "✅ = 1 point, 🟠 = 0,5, ❌ = 0 ; ❔ et ➖ hors barème"
+    },
+    "offers": [
+      {
+        "id": "consent_compliance",
+        "title": "Mise en conformité consentement",
+        "promise": "Plus aucun tag avant consentement, Consent Mode v2 branché sur la CMP (Basic ou Advanced selon la politique du DPO)",
+        "deliverables": [
+          "Audit CMP ↔ TMS",
+          "Paramétrage Consent Mode v2 (4 signaux)",
+          "Recette accept / refus / sans choix"
+        ],
+        "duration": null,
+        "triggers": [
+          "cmp",
+          "consent_mode",
+          "consent_default",
+          "pre_consent",
+          "compliance"
+        ],
+        "because": [
+          "Consent Mode v2 (Basic attendu, Advanced à valider avec le DPO)",
+          "Consent Mode : refusé par défaut",
+          "Aucun tracker avant consentement",
+          "Aucun tracker après refus"
+        ]
+      },
+      {
+        "id": "ads_signals",
+        "title": "Signaux de conversion publicitaires",
+        "promise": "Mieux nourrir les algorithmes Google et Meta malgré la perte de cookies",
+        "deliverables": [
+          "Enhanced Conversions Google",
+          "Meta Conversions API + déduplication",
+          "Contrôle des taux de match"
+        ],
+        "duration": null,
+        "triggers": [
+          "enhanced_conversions",
+          "meta_capi"
+        ],
+        "because": [
+          "Enhanced Conversions Google",
+          "Meta Conversions API + déduplication"
+        ]
+      },
+      {
+        "id": "attribution_governance",
+        "title": "Gouvernance des campagnes & attribution",
+        "promise": "Réduire le trafic direct / non attribué",
+        "deliverables": [
+          "Charte UTM",
+          "Capture de la source côté serveur",
+          "KPIs taux d'arrivée par navigateur"
+        ],
+        "duration": null,
+        "triggers": [
+          "utm_governance"
+        ],
+        "because": [
+          "Gouvernance UTM / capture source côté serveur"
+        ]
+      },
+      {
+        "id": "tracking_plan",
+        "title": "Plan de marquage & recette",
+        "promise": "Des events business fiables et documentés, multi-outils",
+        "deliverables": [
+          "Plan de marquage (reverse-PDM)",
+          "dataLayer W3C/GA4",
+          "Recette automatisée"
+        ],
+        "duration": null,
+        "triggers": [
+          "*"
+        ],
+        "because": []
+      }
+    ],
+    "sources": [
+      {
+        "source": "StatCounter Global Stats — France, all platforms, Sept. 2026",
+        "url": "https://gs.statcounter.com/browser-market-share/all/france"
+      },
+      {
+        "source": "Commanders Act — Privacy Barometer 2025 (France, 78 % acceptation / 22 % refus)",
+        "url": "https://www.commandersact.com/the-quantum-lounge/trends/privacy-barometer-2025/"
+      }
+    ],
+    "benchmarksUpdatedAt": "2026-10-07"
+  },
+  "perf": {
+    "scenarios": {
+      "preconsent": {
+        "requests": 440,
+        "requests3p": 134,
+        "bytes": 22995971,
+        "bytes3p": 13834862,
+        "scripts3p": 75,
+        "scriptBytes3p": 12508089,
+        "toolScripts": 72,
+        "toolBytes": 12459745,
+        "share3p": 0.3,
+        "ttfbMs": 187,
+        "pages": 1,
+        "categories": [
+          {
+            "category": "Gestion des balises",
+            "scripts": 26,
+            "bytes": 7829227,
+            "tools": [
+              "GTM",
+              "Piano TMS"
+            ]
+          },
+          {
+            "category": "Gestion du consentement",
+            "scripts": 8,
+            "bytes": 2093920,
+            "tools": [
+              "OneTrust"
+            ]
+          },
+          {
+            "category": "CRM et e-mail",
+            "scripts": 19,
+            "bytes": 1484032,
+            "tools": [
+              "Zeta Global"
+            ]
+          },
+          {
+            "category": "Tests et expérimentation",
+            "scripts": 16,
+            "bytes": 710069,
+            "tools": [
+              "AB Tasty"
+            ]
+          },
+          {
+            "category": "Security",
+            "scripts": 3,
+            "bytes": 342497,
+            "tools": [
+              "DataDome"
+            ]
+          },
+          {
+            "category": "Domaines non identifiés",
+            "scripts": 3,
+            "bytes": 48344,
+            "tools": [
+              "d30o4d63vvluug.cloudfront.net"
+            ]
+          }
+        ],
+        "beforeDisplay": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "bytes": 5258730
+          },
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "bytes": 2093920
+          },
+          {
+            "tool": "Zeta Global",
+            "category": "CRM et e-mail",
+            "bytes": 861560
+          },
+          {
+            "tool": "AB Tasty",
+            "category": "Tests et expérimentation",
+            "bytes": 710069
+          },
+          {
+            "tool": "DataDome",
+            "category": "Security",
+            "bytes": 342497
+          },
+          {
+            "tool": "Piano TMS",
+            "category": "Gestion des balises",
+            "bytes": 28910
+          }
+        ],
+        "beforeLoad": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "bytes": 7800317
+          },
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "bytes": 2093920
+          },
+          {
+            "tool": "Zeta Global",
+            "category": "CRM et e-mail",
+            "bytes": 861560
+          },
+          {
+            "tool": "AB Tasty",
+            "category": "Tests et expérimentation",
+            "bytes": 710069
+          },
+          {
+            "tool": "DataDome",
+            "category": "Security",
+            "bytes": 342497
+          },
+          {
+            "tool": "Piano TMS",
+            "category": "Gestion des balises",
+            "bytes": 28910
+          }
+        ],
+        "tools": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "requests": 25,
+            "bytes": 7800317,
+            "scripts": 25
+          },
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "requests": 25,
+            "bytes": 3390163,
+            "scripts": 8
+          },
+          {
+            "tool": "Zeta Global",
+            "category": "CRM et e-mail",
+            "requests": 50,
+            "bytes": 1505905,
+            "scripts": 19
+          },
+          {
+            "tool": "AB Tasty",
+            "category": "Tests et expérimentation",
+            "requests": 23,
+            "bytes": 717199,
+            "scripts": 16
+          },
+          {
+            "tool": "DataDome",
+            "category": "Security",
+            "requests": 6,
+            "bytes": 343794,
+            "scripts": 3
+          },
+          {
+            "tool": "Piano TMS",
+            "category": "Gestion des balises",
+            "requests": 1,
+            "bytes": 28910,
+            "scripts": 1
+          },
+          {
+            "tool": "Dynatrace",
+            "category": "Analyse, écoute client et performance",
+            "requests": 1,
+            "bytes": 230,
+            "scripts": 0
+          }
+        ]
+      },
+      "refuse": {
+        "requests": 576,
+        "requests3p": 178,
+        "bytes": 30999361,
+        "bytes3p": 18919144,
+        "scripts3p": 98,
+        "scriptBytes3p": 17170418,
+        "toolScripts": 94,
+        "toolBytes": 17100478,
+        "share3p": 0.31,
+        "ttfbMs": 197,
+        "pages": 1,
+        "categories": [
+          {
+            "category": "Gestion des balises",
+            "scripts": 33,
+            "bytes": 10746523,
+            "tools": [
+              "GTM",
+              "Piano TMS"
+            ]
+          },
+          {
+            "category": "Gestion du consentement",
+            "scripts": 10,
+            "bytes": 2738411,
+            "tools": [
+              "OneTrust"
+            ]
+          },
+          {
+            "category": "CRM et e-mail",
+            "scripts": 25,
+            "bytes": 2105037,
+            "tools": [
+              "Zeta Global"
+            ]
+          },
+          {
+            "category": "Tests et expérimentation",
+            "scripts": 22,
+            "bytes": 1022328,
+            "tools": [
+              "AB Tasty"
+            ]
+          },
+          {
+            "category": "Security",
+            "scripts": 4,
+            "bytes": 488179,
+            "tools": [
+              "DataDome"
+            ]
+          },
+          {
+            "category": "Domaines non identifiés",
+            "scripts": 4,
+            "bytes": 69940,
+            "tools": [
+              "d30o4d63vvluug.cloudfront.net"
+            ]
+          }
+        ],
+        "beforeDisplay": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "bytes": 8176026
+          },
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "bytes": 2738411
+          },
+          {
+            "tool": "Zeta Global",
+            "category": "CRM et e-mail",
+            "bytes": 1482565
+          },
+          {
+            "tool": "AB Tasty",
+            "category": "Tests et expérimentation",
+            "bytes": 1022328
+          },
+          {
+            "tool": "DataDome",
+            "category": "Security",
+            "bytes": 488179
+          },
+          {
+            "tool": "Piano TMS",
+            "category": "Gestion des balises",
+            "bytes": 28910
+          }
+        ],
+        "beforeLoad": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "bytes": 10717613
+          },
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "bytes": 2738411
+          },
+          {
+            "tool": "Zeta Global",
+            "category": "CRM et e-mail",
+            "bytes": 1482565
+          },
+          {
+            "tool": "AB Tasty",
+            "category": "Tests et expérimentation",
+            "bytes": 1022328
+          },
+          {
+            "tool": "DataDome",
+            "category": "Security",
+            "bytes": 488179
+          },
+          {
+            "tool": "Piano TMS",
+            "category": "Gestion des balises",
+            "bytes": 28910
+          }
+        ],
+        "tools": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "requests": 32,
+            "bytes": 10717613,
+            "scripts": 32
+          },
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "requests": 31,
+            "bytes": 4443100,
+            "scripts": 10
+          },
+          {
+            "tool": "Zeta Global",
+            "category": "CRM et e-mail",
+            "requests": 67,
+            "bytes": 2135492,
+            "scripts": 25
+          },
+          {
+            "tool": "AB Tasty",
+            "category": "Tests et expérimentation",
+            "requests": 32,
+            "bytes": 1033290,
+            "scripts": 22
+          },
+          {
+            "tool": "DataDome",
+            "category": "Security",
+            "requests": 9,
+            "bytes": 490340,
+            "scripts": 4
+          },
+          {
+            "tool": "Piano TMS",
+            "category": "Gestion des balises",
+            "requests": 1,
+            "bytes": 28910,
+            "scripts": 1
+          },
+          {
+            "tool": "Dynatrace",
+            "category": "Analyse, écoute client et performance",
+            "requests": 2,
+            "bytes": 459,
+            "scripts": 0
+          }
+        ]
+      },
+      "accept": {
+        "requests": 777,
+        "requests3p": 356,
+        "bytes": 38149580,
+        "bytes3p": 25906641,
+        "scripts3p": 155,
+        "scriptBytes3p": 24134650,
+        "toolScripts": 147,
+        "toolBytes": 24062824,
+        "share3p": 0.46,
+        "ttfbMs": 33,
+        "pages": 1,
+        "categories": [
+          {
+            "category": "Gestion des balises",
+            "scripts": 34,
+            "bytes": 10896614,
+            "tools": [
+              "GTM",
+              "Piano TMS"
+            ]
+          },
+          {
+            "category": "Publicité",
+            "scripts": 44,
+            "bytes": 4849396,
+            "tools": [
+              "Meta Ads",
+              "TikTok Ads",
+              "LinkedIn Ads",
+              "Snapchat Ads",
+              "Bing Ads",
+              "Outbrain"
+            ]
+          },
+          {
+            "category": "Gestion du consentement",
+            "scripts": 10,
+            "bytes": 2738410,
+            "tools": [
+              "OneTrust"
+            ]
+          },
+          {
+            "category": "CRM et e-mail",
+            "scripts": 25,
+            "bytes": 2106375,
+            "tools": [
+              "Zeta Global"
+            ]
+          },
+          {
+            "category": "Analyse, écoute client et performance",
+            "scripts": 8,
+            "bytes": 1961526,
+            "tools": [
+              "ContentSquare"
+            ]
+          },
+          {
+            "category": "Tests et expérimentation",
+            "scripts": 22,
+            "bytes": 1022326,
+            "tools": [
+              "AB Tasty"
+            ]
+          },
+          {
+            "category": "Security",
+            "scripts": 4,
+            "bytes": 488177,
+            "tools": [
+              "DataDome"
+            ]
+          },
+          {
+            "category": "Domaines non identifiés",
+            "scripts": 8,
+            "bytes": 71826,
+            "tools": [
+              "d30o4d63vvluug.cloudfront.net",
+              "px4.ads.linkedin.com"
+            ]
+          }
+        ],
+        "beforeDisplay": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "bytes": 8326116
+          },
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "bytes": 2738410
+          },
+          {
+            "tool": "Meta Ads",
+            "category": "Publicité",
+            "bytes": 1816863
+          },
+          {
+            "tool": "Zeta Global",
+            "category": "CRM et e-mail",
+            "bytes": 1483200
+          },
+          {
+            "tool": "ContentSquare",
+            "category": "Analyse, écoute client et performance",
+            "bytes": 1364982
+          },
+          {
+            "tool": "AB Tasty",
+            "category": "Tests et expérimentation",
+            "bytes": 1022326
+          },
+          {
+            "tool": "TikTok Ads",
+            "category": "Publicité",
+            "bytes": 814656
+          },
+          {
+            "tool": "DataDome",
+            "category": "Security",
+            "bytes": 488177
+          },
+          {
+            "tool": "Snapchat Ads",
+            "category": "Publicité",
+            "bytes": 147476
+          },
+          {
+            "tool": "LinkedIn Ads",
+            "category": "Publicité",
+            "bytes": 147065
+          },
+          {
+            "tool": "Bing Ads",
+            "category": "Publicité",
+            "bytes": 135150
+          },
+          {
+            "tool": "Outbrain",
+            "category": "Publicité",
+            "bytes": 80503
+          },
+          {
+            "tool": "Piano TMS",
+            "category": "Gestion des balises",
+            "bytes": 28911
+          }
+        ],
+        "beforeLoad": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "bytes": 10867703
+          },
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "bytes": 2738410
+          },
+          {
+            "tool": "Meta Ads",
+            "category": "Publicité",
+            "bytes": 2628322
+          },
+          {
+            "tool": "Zeta Global",
+            "category": "CRM et e-mail",
+            "bytes": 1483200
+          },
+          {
+            "tool": "TikTok Ads",
+            "category": "Publicité",
+            "bytes": 1468260
+          },
+          {
+            "tool": "ContentSquare",
+            "category": "Analyse, écoute client et performance",
+            "bytes": 1364982
+          },
+          {
+            "tool": "AB Tasty",
+            "category": "Tests et expérimentation",
+            "bytes": 1022326
+          },
+          {
+            "tool": "DataDome",
+            "category": "Security",
+            "bytes": 488177
+          },
+          {
+            "tool": "LinkedIn Ads",
+            "category": "Publicité",
+            "bytes": 209615
+          },
+          {
+            "tool": "Snapchat Ads",
+            "category": "Publicité",
+            "bytes": 207996
+          },
+          {
+            "tool": "Bing Ads",
+            "category": "Publicité",
+            "bytes": 135150
+          },
+          {
+            "tool": "Outbrain",
+            "category": "Publicité",
+            "bytes": 80503
+          },
+          {
+            "tool": "Piano TMS",
+            "category": "Gestion des balises",
+            "bytes": 28911
+          }
+        ],
+        "tools": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "requests": 33,
+            "bytes": 10867703,
+            "scripts": 33
+          },
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "requests": 31,
+            "bytes": 4443303,
+            "scripts": 10
+          },
+          {
+            "tool": "Meta Ads",
+            "category": "Publicité",
+            "requests": 12,
+            "bytes": 2628393,
+            "scripts": 8
+          },
+          {
+            "tool": "Zeta Global",
+            "category": "CRM et e-mail",
+            "requests": 69,
+            "bytes": 2137264,
+            "scripts": 25
+          },
+          {
+            "tool": "ContentSquare",
+            "category": "Analyse, écoute client et performance",
+            "requests": 18,
+            "bytes": 1962080,
+            "scripts": 8
+          },
+          {
+            "tool": "TikTok Ads",
+            "category": "Publicité",
+            "requests": 17,
+            "bytes": 1475845,
+            "scripts": 9
+          },
+          {
+            "tool": "AB Tasty",
+            "category": "Tests et expérimentation",
+            "requests": 34,
+            "bytes": 1033494,
+            "scripts": 22
+          },
+          {
+            "tool": "DataDome",
+            "category": "Security",
+            "requests": 9,
+            "bytes": 490338,
+            "scripts": 4
+          },
+          {
+            "tool": "LinkedIn Ads",
+            "category": "Publicité",
+            "requests": 12,
+            "bytes": 209615,
+            "scripts": 4
+          },
+          {
+            "tool": "Snapchat Ads",
+            "category": "Publicité",
+            "requests": 23,
+            "bytes": 208437,
+            "scripts": 8
+          },
+          {
+            "tool": "Bing Ads",
+            "category": "Publicité",
+            "requests": 20,
+            "bytes": 195946,
+            "scripts": 8
+          },
+          {
+            "tool": "Outbrain",
+            "category": "Publicité",
+            "requests": 10,
+            "bytes": 142133,
+            "scripts": 7
+          },
+          {
+            "tool": "Piano TMS",
+            "category": "Gestion des balises",
+            "requests": 1,
+            "bytes": 28911,
+            "scripts": 1
+          },
+          {
+            "tool": "Dynatrace",
+            "category": "Analyse, écoute client et performance",
+            "requests": 29,
+            "bytes": 8729,
+            "scripts": 0
+          },
+          {
+            "tool": "Floodlight (Campaign Manager)",
+            "category": "Publicité",
+            "requests": 3,
+            "bytes": 683,
+            "scripts": 0
+          },
+          {
+            "tool": "Google Ads",
+            "category": "Publicité",
+            "requests": 5,
+            "bytes": 231,
+            "scripts": 0
+          },
+          {
+            "tool": "Meta Conversions API Gateway",
+            "category": "Publicité",
+            "requests": 4,
+            "bytes": 0,
+            "scripts": 0
+          }
+        ]
+      }
+    },
+    "acceptDelta": {
+      "requests3p": 178,
+      "toolScripts": 53,
+      "toolBytes": 6962346,
+      "from": "refuse"
+    },
+    "experimentationBeforeDisplay": [
+      "AB Tasty"
+    ],
+    "limits": "Une visite par situation, un seul navigateur et un seul réseau : ordres de grandeur, pas des Core Web Vitals terrain."
+  },
+  "psi": {
+    "source": "PageSpeed Insights (Chrome UX Report : visiteurs réels, 75e percentile sur 28 jours ; Lighthouse : test labo)",
+    "withKey": false,
+    "results": [
+      {
+        "url": "https://www.macif.fr/assurance/particuliers/assurance-auto-moto-scooter",
+        "strategy": "mobile",
+        "error": "429 : Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for co"
+      },
+      {
+        "url": "https://www.macif.fr/assurance/particuliers/assurance-auto-moto-scooter",
+        "strategy": "desktop",
+        "error": "429 : Quota exceeded for quota metric 'Queries' and limit 'Queries per day' of service 'pagespeedonline.googleapis.com' for co"
+      }
+    ]
+  },
+  "cro": {
+    "experimentation": [
+      {
+        "tool": "AB Tasty",
+        "seen": {
+          "preconsent": true,
+          "refuse": true,
+          "accept": true
+        },
+        "kind": {
+          "preconsent": "script",
+          "refuse": "script",
+          "accept": "collecte"
+        },
+        "loadedBy": "code de la page",
+        "loading": "script de l'éditeur, chargé en direct par la page",
+        "assignment": "navigateur",
+        "waitsConsent": true,
+        "consentEvidence": "script chargé sans choix du visiteur, aucun envoi ni cookie avant acceptation",
+        "experiments": [],
+        "recording": null,
+        "sdk": null
+      }
+    ],
+    "stack": [
+      {
+        "category": "Analyse comportementale / replay",
+        "tool": "ContentSquare",
+        "seen": {
+          "preconsent": false,
+          "refuse": false,
+          "accept": "collecte"
+        },
+        "loadedBy": "GTM-W644MRP",
+        "beforeChoice": false,
+        "loadedOnlyBeforeChoice": false
+      },
+      {
+        "category": "Performance réelle (RUM)",
+        "tool": "Dynatrace",
+        "seen": {
+          "preconsent": "collecte",
+          "refuse": "collecte",
+          "accept": "collecte"
+        },
+        "loadedBy": null,
+        "beforeChoice": true,
+        "loadedOnlyBeforeChoice": false
+      }
+    ],
+    "integrationsConfigured": []
+  }
+}

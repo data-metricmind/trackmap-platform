@@ -1,0 +1,21 @@
+{
+  "name": "trackmap",
+  "version": "0.37.25",
+  "description": "TrackMap — pré-audit consentement, tracking et signaux publicitaires ; plans de marquage (Metricmind)",
+  "main": "cli/server.js",
+  "scripts": {
+    "setup": "npm install && npx playwright install chromium",
+    "ui": "node cli/server.js",
+    "ui:sans-connexion": "node cli/ui.js",
+    "capture": "node cli/capture.js",
+    "reverse-pdm": "node cli/reverse-pdm.js",
+    "adobe-grid": "node cli/adobe-grid.js",
+    "test:regression": "node test/regression.js",
+    "test": "node test/regression.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "playwright": "^1.55.0"
+  },
+  "private": true
+}

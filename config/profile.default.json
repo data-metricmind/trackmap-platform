@@ -1,0 +1,131 @@
+{
+  "_comment": "Profil agence par défaut. L'interface (Profil agence) enregistre vos réglages dans config/profile.json, qui n'est jamais écrasé par une mise à jour. triggers = constats (core/profile.js, FINDINGS) qui déclenchent l'offre ; '*' = toujours proposée (aucune offre par défaut ne l'utilise). price = votre prix, null = non affiché : aucune valeur par défaut.",
+  "name": "Metricmind",
+  "signature": "Metricmind",
+  "angle": "media",
+  "email": {
+    "intro": "",
+    "closing": ""
+  },
+  "offers": [
+    {
+      "id": "ads_signals",
+      "title": "Signaux de conversion publicitaires",
+      "promise": "Mieux nourrir les algorithmes Google et Meta malgré les refus de cookies et les limites des navigateurs",
+      "deliverables": [
+        "Signal de consentement transmis à Google, à étudier avec votre DPO",
+        "Conversions Google Ads et Meta envoyées aussi depuis votre serveur, sans doublon",
+        "Vérification que les conversions remontent bien dans les comptes publicitaires"
+      ],
+      "price": null,
+      "triggers": [
+        "consent_signals_missing",
+        "consent_default_missing",
+        "consent_update_incoherent",
+        "consent_mode_absent",
+        "consent_mode_partial",
+        "meta_no_dedup",
+        "meta_capi_unverified",
+        "ec_unverified",
+        "consent_tags_unset",
+        "conv_not_sent",
+        "conv_dup",
+        "conv_no_value",
+        "conv_ads_missing"
+      ]
+    },
+    {
+      "id": "first_party_collection",
+      "title": "Collecte first-party et server-side",
+      "promise": "Récupérer les signaux bloqués et conserver l'identifiant visiteur 13 mois sur Safari",
+      "deliverables": [
+        "Mesure servie depuis votre propre domaine, moins exposée aux bloqueurs",
+        "Identifiant visiteur conservé 13 mois, y compris sur Safari",
+        "Contrôle sur Safari, Firefox et Brave"
+      ],
+      "price": null,
+      "triggers": [
+        "no_first_party",
+        "safari_id",
+        "collect_errors",
+        "tms_third_party",
+        "sgtm_other_ip"
+      ]
+    },
+    {
+      "id": "consent_compliance",
+      "title": "Mise en conformité du consentement",
+      "promise": "Aucune balise avant le choix du visiteur, sans perdre la mesure utile",
+      "deliverables": [
+        "Revue du bandeau cookies et du déclenchement des balises",
+        "Aucune balise avant le choix du visiteur, ni après un refus",
+        "Contrôle des trois situations : sans choix, après refus, après acceptation",
+        "Note de synthèse pour votre DPO"
+      ],
+      "price": null,
+      "triggers": [
+        "ads_no_consent",
+        "crm_no_consent",
+        "other_no_consent",
+        "analytics_exemption",
+        "advanced_to_validate",
+        "youtube_cookies",
+        "tests_without_consent",
+        "ga4_no_consent"
+      ]
+    },
+    {
+      "id": "media_governance",
+      "title": "Gouvernance du plan média et de l'attribution",
+      "promise": "Moins de partenaires inutiles, un trafic payant mieux attribué",
+      "deliverables": [
+        "Revue des partenaires publicitaires réellement utiles",
+        "Règles de nommage des campagnes",
+        "Source du trafic enregistrée côté serveur"
+      ],
+      "price": null,
+      "triggers": [
+        "ads_partners_many",
+        "many_containers",
+        "utm_lost"
+      ]
+    },
+    {
+      "id": "tracking_plan",
+      "title": "Plan de marquage et recette",
+      "promise": "Des conversions business fiables et documentées, multi-outils",
+      "deliverables": [
+        "Plan de marquage des conversions business",
+        "Couche de données documentée pour vos développeurs",
+        "Recette avant mise en production"
+      ],
+      "price": null,
+      "triggers": [
+        "no_conversion_seen",
+        "invalid_events",
+        "legacy_ua",
+        "landing_unmeasured",
+        "conv_not_sent",
+        "conv_dup"
+      ]
+    },
+    {
+      "id": "perf_cro",
+      "title": "Fiabilité des tests et allègement des balises",
+      "promise": "Des tests dont les résultats sont fiables, et des balises qui ne ralentissent pas le site",
+      "deliverables": [
+        "Fiabilisation de l'outil de test et de sa mesure : consentement, Safari, clignotement",
+        "Nettoyage et décalage des balises dans le gestionnaire de balises",
+        "Analyse UX des pages clés et backlog de tests priorisé"
+      ],
+      "price": null,
+      "triggers": [
+        "perf_heavy_third_party",
+        "tests_consent_only",
+        "test_safari_reassign",
+        "test_flicker_risk",
+        "replay_sample_partial"
+      ]
+    }
+  ]
+}

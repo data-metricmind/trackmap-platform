@@ -1,0 +1,2693 @@
+{
+  "url": "https://www.thoiry.net/",
+  "capturedAt": "2026-11-23T17:50:08.389Z",
+  "scanMode": {
+    "headed": true,
+    "chrome": false
+  },
+  "consentMode": "⚠️ 2 hit(s) Google partent AVANT consentement (2 sans gcs) alors que le Consent Mode est présent après acceptation → tags non conditionnés au consentement",
+  "thirdPartyAfterRefuse": [
+    "cdn.jsdelivr.net",
+    "cdnjs.cloudflare.com",
+    "code.jquery.com",
+    "consent.cookiebot.com",
+    "consentcdn.cookiebot.com",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "region1.analytics.google.com",
+    "static.lyra.com",
+    "stats.g.doubleclick.net",
+    "thoi-zcmp.maillist-manage.eu",
+    "wowgroupe-booking.myasterio.com",
+    "www.google.fr",
+    "www.googletagmanager.com"
+  ],
+  "newHostsAfterAccept": [
+    "12314816.fls.doubleclick.net",
+    "641871fc283b20001e33c706.tracker.adotmob.com",
+    "8520907.fls.doubleclick.net",
+    "aa.agkn.com",
+    "acdn.adnxs.com",
+    "ad.360yield.com",
+    "ad.doubleclick.net",
+    "ad.yieldlab.net",
+    "adservice.google.com",
+    "c.bing.com",
+    "cm.g.doubleclick.net",
+    "connect.facebook.net",
+    "criteo-partners.tremorhub.com",
+    "criteo-sync.teads.tv",
+    "cs.media.net",
+    "dis.criteo.com",
+    "dpm.demdex.net",
+    "dynamic.criteo.com",
+    "eb2.3lift.com",
+    "exchange.mediavine.com",
+    "googleads.g.doubleclick.net",
+    "gum.criteo.com",
+    "ib.adnxs.com",
+    "id5-sync.com",
+    "jadserve.postrelease.com",
+    "mug.criteo.com",
+    "r.casalemedia.com",
+    "rtb-csync.smartadserver.com",
+    "secure.adnxs.com",
+    "simage2.pubmatic.com",
+    "simage4.pubmatic.com",
+    "sslwidget.criteo.com",
+    "sync-t1.taboola.com",
+    "sync.1rx.io",
+    "sync.outbrain.com",
+    "sync.targeting.unrulymedia.com",
+    "thoi-zcmp.maillist-manage.eu",
+    "www.facebook.com",
+    "www.google.com",
+    "x.bidswitch.net"
+  ],
+  "scenarios": {
+    "preconsent": {
+      "scenario": "preconsent",
+      "cmp": "Cookiebot",
+      "consent": null,
+      "pages": [
+        "https://www.thoiry.net/",
+        "https://lesnuits.thoiry.net/",
+        "https://billetterie.thoiry.net/"
+      ],
+      "errors": [
+        "jQuery is not defined",
+        "referenceSetter is not defined"
+      ],
+      "landingStatus": 200,
+      "cro": [
+        {
+          "url": "https://static.lyra.com/static/js/krypton-client/V4.0/stable/kr-payment-form.min.js",
+          "keys": [
+            "Statsig"
+          ]
+        }
+      ],
+      "cookies": [
+        {
+          "name": "JSESSIONID",
+          "domain": "wowgroupe-booking.myasterio.com",
+          "expires": 1796419663.52299,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "AWSALBCORS",
+          "domain": "wowgroupe-booking.myasterio.com",
+          "expires": 1796060863.522956,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "thoy25session",
+          "domain": ".billetterie.thoiry.net",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "_ga_TB3XVSJ12T",
+          "domain": ".thoiry.net",
+          "expires": 1830016071.244192,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_ga",
+          "domain": ".thoiry.net",
+          "expires": 1830016071.244438,
+          "httpOnly": false,
+          "secure": false
+        }
+      ],
+      "storageKeys": [],
+      "har": "preconsent.har",
+      "initiators": "preconsent.initiators.json",
+      "totalRequests": 230,
+      "thirdPartyHosts": [
+        "cdn.jsdelivr.net",
+        "cdnjs.cloudflare.com",
+        "code.jquery.com",
+        "consent.cookiebot.com",
+        "consentcdn.cookiebot.com",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "region1.analytics.google.com",
+        "static.lyra.com",
+        "stats.g.doubleclick.net",
+        "wowgroupe-booking.myasterio.com",
+        "www.google.fr",
+        "www.googletagmanager.com"
+      ],
+      "googleHits": [
+        {
+          "time": "2026-11-23T17:47:51.246Z",
+          "host": "region1.analytics.google.com",
+          "path": "/g/collect",
+          "tid": "G-TB3XVSJ12T",
+          "en": "view_item_list",
+          "events": [
+            "view_item_list"
+          ],
+          "status": 204,
+          "gcs": null,
+          "gcd": "13l3lPl2l1l1",
+          "npa": "1"
+        },
+        {
+          "time": "2026-11-23T17:47:51.247Z",
+          "host": "stats.g.doubleclick.net",
+          "path": "/g/collect",
+          "tid": "G-TB3XVSJ12T",
+          "en": null,
+          "events": [],
+          "status": 204,
+          "gcs": null,
+          "gcd": "13l3lPl2l1l1",
+          "npa": "1"
+        }
+      ]
+    },
+    "refuse": {
+      "scenario": "refuse",
+      "cmp": "Cookiebot",
+      "consent": {
+        "cmp": "Cookiebot",
+        "method": "api",
+        "ok": true
+      },
+      "pages": [
+        "https://www.thoiry.net/",
+        "https://lesnuits.thoiry.net/",
+        "https://billetterie.thoiry.net/"
+      ],
+      "errors": [
+        "jQuery is not defined",
+        "referenceSetter is not defined",
+        "jQuery is not defined",
+        "referenceSetter is not defined"
+      ],
+      "landingStatus": 200,
+      "consentAt": "2026-11-23T17:48:19.370Z",
+      "cro": [
+        {
+          "url": "https://static.lyra.com/static/js/krypton-client/V4.0/stable/kr-payment-form.min.js",
+          "keys": [
+            "Statsig"
+          ]
+        }
+      ],
+      "cookies": [
+        {
+          "name": "CookieConsent",
+          "domain": "www.thoiry.net",
+          "expires": 1826992099,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "JSESSIONID",
+          "domain": "wowgroupe-booking.myasterio.com",
+          "expires": 1796419727.094075,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "AWSALBCORS",
+          "domain": "wowgroupe-booking.myasterio.com",
+          "expires": 1796060927.094035,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "thoy25session",
+          "domain": ".billetterie.thoiry.net",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "_ga_TB3XVSJ12T",
+          "domain": ".thoiry.net",
+          "expires": 1830016134.490641,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_ga",
+          "domain": ".thoiry.net",
+          "expires": 1830016134.490936,
+          "httpOnly": false,
+          "secure": false
+        }
+      ],
+      "storageKeys": [],
+      "har": "refuse.har",
+      "initiators": "refuse.initiators.json",
+      "totalRequests": 299,
+      "thirdPartyHosts": [
+        "cdn.jsdelivr.net",
+        "cdnjs.cloudflare.com",
+        "code.jquery.com",
+        "consent.cookiebot.com",
+        "consentcdn.cookiebot.com",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "region1.analytics.google.com",
+        "static.lyra.com",
+        "stats.g.doubleclick.net",
+        "thoi-zcmp.maillist-manage.eu",
+        "wowgroupe-booking.myasterio.com",
+        "www.google.fr",
+        "www.googletagmanager.com"
+      ],
+      "googleHits": [
+        {
+          "time": "2026-11-23T17:48:54.492Z",
+          "host": "region1.analytics.google.com",
+          "path": "/g/collect",
+          "tid": "G-TB3XVSJ12T",
+          "en": "view_item_list",
+          "events": [
+            "view_item_list"
+          ],
+          "status": 204,
+          "gcs": null,
+          "gcd": "13l3lPl2l1l1",
+          "npa": "1"
+        },
+        {
+          "time": "2026-11-23T17:48:54.493Z",
+          "host": "stats.g.doubleclick.net",
+          "path": "/g/collect",
+          "tid": "G-TB3XVSJ12T",
+          "en": null,
+          "events": [],
+          "status": 204,
+          "gcs": null,
+          "gcd": "13l3lPl2l1l1",
+          "npa": "1"
+        }
+      ]
+    },
+    "accept": {
+      "scenario": "accept",
+      "cmp": "Cookiebot",
+      "consent": {
+        "cmp": "Cookiebot",
+        "method": "api",
+        "ok": true
+      },
+      "pages": [
+        "https://www.thoiry.net/",
+        "https://lesnuits.thoiry.net/",
+        "https://billetterie.thoiry.net/"
+      ],
+      "errors": [
+        "jQuery is not defined",
+        "referenceSetter is not defined"
+      ],
+      "landingStatus": 200,
+      "consentAt": "2026-11-23T17:49:21.953Z",
+      "cro": [
+        {
+          "url": "https://static.lyra.com/static/js/krypton-client/V4.0/stable/kr-payment-form.min.js",
+          "keys": [
+            "Statsig"
+          ]
+        }
+      ],
+      "cookies": [
+        {
+          "name": "CookieConsent",
+          "domain": "www.thoiry.net",
+          "expires": 1826992162,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_gcl_au",
+          "domain": ".thoiry.net",
+          "expires": 1803232162,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_ga",
+          "domain": ".thoiry.net",
+          "expires": 1830016197.028169,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "uid",
+          "domain": ".criteo.com",
+          "expires": 1829152163.396569,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "IDE",
+          "domain": ".doubleclick.net",
+          "expires": 1829152162.441936,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "_fbp",
+          "domain": ".thoiry.net",
+          "expires": 1803232197,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "uid",
+          "domain": ".adotmob.com",
+          "expires": 1811008162.203831,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "uuid",
+          "domain": ".adotmob.com",
+          "expires": 1811008162.204041,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "pixel",
+          "domain": ".641871fc283b20001e33c706.tracker.adotmob.com",
+          "expires": 1811008162.156059,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "CMID",
+          "domain": ".casalemedia.com",
+          "expires": 1826992172.765589,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "CMPS",
+          "domain": ".casalemedia.com",
+          "expires": 1803232172.731526,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "CMPRO",
+          "domain": ".casalemedia.com",
+          "expires": 1803232172.765621,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "KADUSERCOOKIE",
+          "domain": ".pubmatic.com",
+          "expires": 1826992172.758241,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "SPugT",
+          "domain": ".pubmatic.com",
+          "expires": 1798048172.75829,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "criteo",
+          "domain": "exchange.mediavine.com",
+          "expires": 1796665772.841326,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "am_tokens",
+          "domain": "exchange.mediavine.com",
+          "expires": 1796665772.841361,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "am_tokens_eu-v1",
+          "domain": "exchange.mediavine.com",
+          "expires": 1796665772.841371,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "demdex",
+          "domain": ".demdex.net",
+          "expires": 1811008172.868352,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_rxuuid",
+          "domain": ".1rx.io",
+          "expires": 1826992172.841827,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "MUID",
+          "domain": ".bing.com",
+          "expires": 1829152172.864266,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "MR",
+          "domain": ".c.bing.com",
+          "expires": 1796060972.8643,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "dpm",
+          "domain": ".dpm.demdex.net",
+          "expires": 1811008172.868377,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "pid",
+          "domain": ".smartadserver.com",
+          "expires": 1803232172.943498,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "TestIfCookieP",
+          "domain": ".smartadserver.com",
+          "expires": 1829584172.94382,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "csync",
+          "domain": ".smartadserver.com",
+          "expires": 1798048172.943911,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_rxuuid",
+          "domain": ".targeting.unrulymedia.com",
+          "expires": 1826992172.945764,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "tvid",
+          "domain": ".tremorhub.com",
+          "expires": 1827013072.977882,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "tv_UICR",
+          "domain": ".tremorhub.com",
+          "expires": 1798048172.978188,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "opt_out",
+          "domain": ".postrelease.com",
+          "expires": 1826992173.101153,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "JSESSIONID",
+          "domain": "wowgroupe-booking.myasterio.com",
+          "expires": 1796419789.697309,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "AWSALBCORS",
+          "domain": "wowgroupe-booking.myasterio.com",
+          "expires": 1796060989.697278,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "thoy25session",
+          "domain": ".billetterie.thoiry.net",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "CookieConsent",
+          "domain": "billetterie.thoiry.net",
+          "expires": 1826992197,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "cto_bundle",
+          "domain": ".criteo.com",
+          "expires": 1829152198.378806,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "cto_bundle",
+          "domain": ".thoiry.net",
+          "expires": 1829620197,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "cto_session",
+          "domain": ".thoiry.net",
+          "expires": 1795458002,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_ga_TB3XVSJ12T",
+          "domain": ".thoiry.net",
+          "expires": 1829646203,
+          "httpOnly": false,
+          "secure": false
+        }
+      ],
+      "storageKeys": [
+        "_gcl_ls",
+        "cto_bundle",
+        "cto_session"
+      ],
+      "har": "accept.har",
+      "initiators": "accept.initiators.json",
+      "totalRequests": 477,
+      "thirdPartyHosts": [
+        "12314816.fls.doubleclick.net",
+        "641871fc283b20001e33c706.tracker.adotmob.com",
+        "8520907.fls.doubleclick.net",
+        "aa.agkn.com",
+        "acdn.adnxs.com",
+        "ad.360yield.com",
+        "ad.doubleclick.net",
+        "ad.yieldlab.net",
+        "adservice.google.com",
+        "c.bing.com",
+        "cdn.jsdelivr.net",
+        "cdnjs.cloudflare.com",
+        "cm.g.doubleclick.net",
+        "code.jquery.com",
+        "connect.facebook.net",
+        "consent.cookiebot.com",
+        "consentcdn.cookiebot.com",
+        "criteo-partners.tremorhub.com",
+        "criteo-sync.teads.tv",
+        "cs.media.net",
+        "dis.criteo.com",
+        "dpm.demdex.net",
+        "dynamic.criteo.com",
+        "eb2.3lift.com",
+        "exchange.mediavine.com",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "googleads.g.doubleclick.net",
+        "gum.criteo.com",
+        "ib.adnxs.com",
+        "id5-sync.com",
+        "jadserve.postrelease.com",
+        "mug.criteo.com",
+        "r.casalemedia.com",
+        "region1.analytics.google.com",
+        "rtb-csync.smartadserver.com",
+        "secure.adnxs.com",
+        "simage2.pubmatic.com",
+        "simage4.pubmatic.com",
+        "sslwidget.criteo.com",
+        "static.lyra.com",
+        "stats.g.doubleclick.net",
+        "sync-t1.taboola.com",
+        "sync.1rx.io",
+        "sync.outbrain.com",
+        "sync.targeting.unrulymedia.com",
+        "thoi-zcmp.maillist-manage.eu",
+        "wowgroupe-booking.myasterio.com",
+        "www.facebook.com",
+        "www.google.com",
+        "www.google.fr",
+        "www.googletagmanager.com",
+        "x.bidswitch.net"
+      ],
+      "googleHits": [
+        {
+          "time": "2026-11-23T17:49:22.061Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": null,
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13n3n3n2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:22.061Z",
+          "host": "ad.doubleclick.net",
+          "path": "/ccm/s/collect",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 204,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:22.179Z",
+          "host": "region1.analytics.google.com",
+          "path": "/g/collect",
+          "tid": "G-TB3XVSJ12T",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 204,
+          "gcs": "G111",
+          "gcd": "13n3nPn2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:22.179Z",
+          "host": "stats.g.doubleclick.net",
+          "path": "/g/collect",
+          "tid": "G-TB3XVSJ12T",
+          "en": null,
+          "events": [],
+          "status": 204,
+          "gcs": "G111",
+          "gcd": "13n3nPn2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:22.235Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;src=8520907;type=thoiry18;cat=lpzdtts;rcb=0;ord=1;num=654184925201;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6bi0h2v9181638306z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=3;tag_exp=115616985~115938466~115938468~120213116~120385422~120469145~120469153~121246026~121246034~123322203;epver=2;dc_random=1795456162_nUHiPvy2VRIaxGOPqymAe9oU_FmEu1nEHg;~oref=https%3A%2F%2Fwww.thoiry.net%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:22.240Z",
+          "host": "8520907.fls.doubleclick.net",
+          "path": "/activityi;src=8520907;type=thoiry18;cat=lpzdtts;rcb=0;ord=1;num=654184925201;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6bi0h2v9181638306z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115616985~115938466~115938468~120213116~120385422~120469145~120469153~121246026~121246034~123322203;epver=2;dc_random=1795456162_nUHiPvy2VRIaxGOPqymAe9oU_FmEu1nEHg;_dc_test=1;~oref=https%3A%2F%2Fwww.thoiry.net%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:22.239Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": "DC-8520907",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13n3nPn2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:22.283Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/767339893/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13n3nPn2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:22.286Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": "AW-767339893",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13n3nPn2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:22.309Z",
+          "host": "8520907.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=CN_njrbTnpgDFYEfpggdgs0HGw;src=8520907;type=thoiry18;cat=lpzdtts;rcb=0;ord=1;num=654184925201;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6bi0h2v9181638306z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115616985~115938466~115938468~120213116~120385422~120469145~120469153~121246026~121246034~123322203;epver=2;dc_random=1795456162_nUHiPvy2VRIaxGOPqymAe9oU_FmEu1nEHg;_dc_test=1;~oref=https%3A%2F%2Fwww.thoiry.net%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:22.360Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;src=12314816;type=lp;cat=allpage;rcb=8;ord=4590692691699;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtm=45fe6bi0h2v9181805658z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=3;tag_exp=115938466~115938469~120213116~120385422~120469145~120469153~121246026~121246034~123322203~123785232;epver=2;dc_random=1795456162_16Cnts552N3AZK76tqrJTW_9b_e6kZztTA;~oref=https%3A%2F%2Fwww.thoiry.net%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:22.363Z",
+          "host": "12314816.fls.doubleclick.net",
+          "path": "/activityi;src=12314816;type=lp;cat=allpage;rcb=8;ord=4590692691699;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtm=45fe6bi0h2v9181805658z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938466~115938469~120213116~120385422~120469145~120469153~121246026~121246034~123322203~123785232;epver=2;dc_random=1795456162_16Cnts552N3AZK76tqrJTW_9b_e6kZztTA;_dc_test=1;~oref=https%3A%2F%2Fwww.thoiry.net%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:22.363Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;src=12314816;type=lp;cat=homepage;rcb=8;ord=2397330571057;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtm=45fe6bi0h2v9181805658z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=3;tag_exp=115938466~115938469~120213116~120385422~120469145~120469153~121246026~121246034~123322203~123785232;epver=2;dc_random=1795456162_JxEhy3kUw4AOboes-7BakRn1_cYGBRbF0g;~oref=https%3A%2F%2Fwww.thoiry.net%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:22.366Z",
+          "host": "12314816.fls.doubleclick.net",
+          "path": "/activityi;src=12314816;type=lp;cat=homepage;rcb=8;ord=2397330571057;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtm=45fe6bi0h2v9181805658z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938466~115938469~120213116~120385422~120469145~120469153~121246026~121246034~123322203~123785232;epver=2;dc_random=1795456162_JxEhy3kUw4AOboes-7BakRn1_cYGBRbF0g;_dc_test=1;~oref=https%3A%2F%2Fwww.thoiry.net%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:22.371Z",
+          "host": "www.google.com",
+          "path": "/pagead/1p-user-list/767339893/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13n3nPn2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:22.371Z",
+          "host": "www.google.fr",
+          "path": "/pagead/1p-user-list/767339893/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13n3nPn2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:22.404Z",
+          "host": "12314816.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=CJz2lLbTnpgDFbAMpggdoqIlIw;src=12314816;type=lp;cat=homepage;rcb=8;ord=2397330571057;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtm=45fe6bi0h2v9181805658z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938466~115938469~120213116~120385422~120469145~120469153~121246026~121246034~123322203~123785232;epver=2;dc_random=1795456162_JxEhy3kUw4AOboes-7BakRn1_cYGBRbF0g;_dc_test=1;~oref=https%3A%2F%2Fwww.thoiry.net%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:22.404Z",
+          "host": "12314816.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=CLH5lLbTnpgDFbQUpggdy_sgdw;src=12314816;type=lp;cat=allpage;rcb=8;ord=4590692691699;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtm=45fe6bi0h2v9181805658z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938466~115938469~120213116~120385422~120469145~120469153~121246026~121246034~123322203~123785232;epver=2;dc_random=1795456162_16Cnts552N3AZK76tqrJTW_9b_e6kZztTA;_dc_test=1;~oref=https%3A%2F%2Fwww.thoiry.net%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:27.572Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": null,
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13n3n3n2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:27.626Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/767339893/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13n3nPn2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:27.627Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": "AW-767339893",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13n3nPn2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:27.640Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": "DC-8520907",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13n3nPn2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:27.648Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;src=8520907;type=thoiry18;cat=lpzdtts;rcb=0;ord=1;num=2380781519162;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6bi0h2v9181638306z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=3;tag_exp=115616986~115938466~115938469~120213116~120385423~120469145~120469153~121246026~121246034~123322203~124411062;epver=2;dc_random=1795456167_yJ78pnL5ej6teN2T0pJCisGLtJ6C18HttA;~oref=https%3A%2F%2Fwww.thoiry.net%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:27.650Z",
+          "host": "8520907.fls.doubleclick.net",
+          "path": "/activityi;src=8520907;type=thoiry18;cat=lpzdtts;rcb=0;ord=1;num=2380781519162;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6bi0h2v9181638306z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115616986~115938466~115938469~120213116~120385423~120469145~120469153~121246026~121246034~123322203~124411062;epver=2;dc_random=1795456167_yJ78pnL5ej6teN2T0pJCisGLtJ6C18HttA;_dc_test=1;~oref=https%3A%2F%2Fwww.thoiry.net%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:27.675Z",
+          "host": "8520907.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=COSw1rjTnpgDFe0cpggdS6A6qw;src=8520907;type=thoiry18;cat=lpzdtts;rcb=0;ord=1;num=2380781519162;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6bi0h2v9181638306z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115616986~115938466~115938469~120213116~120385423~120469145~120469153~121246026~121246034~123322203~124411062;epver=2;dc_random=1795456167_yJ78pnL5ej6teN2T0pJCisGLtJ6C18HttA;_dc_test=1;~oref=https%3A%2F%2Fwww.thoiry.net%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:27.693Z",
+          "host": "region1.analytics.google.com",
+          "path": "/g/collect",
+          "tid": "G-TB3XVSJ12T",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 204,
+          "gcs": "G111",
+          "gcd": "13n3nPn2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:27.703Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;src=12314816;type=lp;cat=allpage;rcb=7;ord=3316945447145;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtm=45fe6bi0h2v9181805658z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=3;tag_exp=115938466~115938469~120213116~120385422~120469145~120469153~121246026~121246034~123322203;epver=2;dc_random=1795456167_ToSPDWCGy_J6B6wiY21HJJ5W-ZL86C_HqA;~oref=https%3A%2F%2Fwww.thoiry.net%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:27.705Z",
+          "host": "12314816.fls.doubleclick.net",
+          "path": "/activityi;src=12314816;type=lp;cat=allpage;rcb=7;ord=3316945447145;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtm=45fe6bi0h2v9181805658z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938466~115938469~120213116~120385422~120469145~120469153~121246026~121246034~123322203;epver=2;dc_random=1795456167_ToSPDWCGy_J6B6wiY21HJJ5W-ZL86C_HqA;_dc_test=1;~oref=https%3A%2F%2Fwww.thoiry.net%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:27.706Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;src=12314816;type=lp;cat=homepage;rcb=7;ord=9068214062795;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtm=45fe6bi0h2v9181805658z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=3;tag_exp=115938466~115938469~120213116~120385422~120469145~120469153~121246026~121246034~123322203;epver=2;dc_random=1795456167_MhnNn1If5eajPD-ea54tL8xO-ht1Inh8oA;~oref=https%3A%2F%2Fwww.thoiry.net%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:27.708Z",
+          "host": "12314816.fls.doubleclick.net",
+          "path": "/activityi;src=12314816;type=lp;cat=homepage;rcb=7;ord=9068214062795;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtm=45fe6bi0h2v9181805658z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938466~115938469~120213116~120385422~120469145~120469153~121246026~121246034~123322203;epver=2;dc_random=1795456167_MhnNn1If5eajPD-ea54tL8xO-ht1Inh8oA;_dc_test=1;~oref=https%3A%2F%2Fwww.thoiry.net%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:27.726Z",
+          "host": "12314816.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=CM762bjTnpgDFe8cpggdyk8uOQ;src=12314816;type=lp;cat=homepage;rcb=7;ord=9068214062795;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtm=45fe6bi0h2v9181805658z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938466~115938469~120213116~120385422~120469145~120469153~121246026~121246034~123322203;epver=2;dc_random=1795456167_MhnNn1If5eajPD-ea54tL8xO-ht1Inh8oA;_dc_test=1;~oref=https%3A%2F%2Fwww.thoiry.net%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:27.727Z",
+          "host": "12314816.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=CL7p2bjTnpgDFTsQpggdR2E9Hg;src=12314816;type=lp;cat=allpage;rcb=7;ord=3316945447145;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtm=45fe6bi0h2v9181805658z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938466~115938469~120213116~120385422~120469145~120469153~121246026~121246034~123322203;epver=2;dc_random=1795456167_ToSPDWCGy_J6B6wiY21HJJ5W-ZL86C_HqA;_dc_test=1;~oref=https%3A%2F%2Fwww.thoiry.net%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:27.786Z",
+          "host": "www.google.com",
+          "path": "/pagead/1p-user-list/767339893/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13n3nPn2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:27.786Z",
+          "host": "www.google.fr",
+          "path": "/pagead/1p-user-list/767339893/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13n3nPn2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:32.695Z",
+          "host": "region1.analytics.google.com",
+          "path": "/g/collect",
+          "tid": "G-TB3XVSJ12T",
+          "en": "scroll",
+          "events": [
+            "scroll"
+          ],
+          "status": 204,
+          "gcs": "G111",
+          "gcd": "13n3nPn2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:57.087Z",
+          "host": "region1.analytics.google.com",
+          "path": "/g/collect",
+          "tid": "G-TB3XVSJ12T",
+          "en": "view_item_list",
+          "events": [
+            "view_item_list"
+          ],
+          "status": 204,
+          "gcs": null,
+          "gcd": "13l3lPl2l1l1",
+          "npa": "1"
+        },
+        {
+          "time": "2026-11-23T17:49:57.087Z",
+          "host": "region1.analytics.google.com",
+          "path": "/g/collect",
+          "tid": "G-TB3XVSJ12T",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 204,
+          "gcs": "G111",
+          "gcd": "13n3nPn2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:57.093Z",
+          "host": "region1.analytics.google.com",
+          "path": "/g/collect",
+          "tid": "G-TB3XVSJ12T",
+          "en": "funnel___entrée",
+          "events": [
+            "funnel___entrée"
+          ],
+          "status": 204,
+          "gcs": "G111",
+          "gcd": "13n3nPn2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:57.094Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": null,
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13n3n3n2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:57.094Z",
+          "host": "ad.doubleclick.net",
+          "path": "/ccm/s/collect",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 204,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:57.188Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;src=8520907;type=thoiry18;cat=lpzdtts;rcb=5;ord=1;num=6334207864523;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6bi0h2v9181638306z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=3;tag_exp=115938465~115938469~120213116~120385423~120469145~120469153~121246026~121246034~123322203;epver=2;ref=https%3A%2F%2Fbilletterie.thoiry.net%2F;dc_random=1795456197_GpbM1zxelGiSUxsPAuXHbgonExfic37GeA;~oref=https%3A%2F%2Fbilletterie.thoiry.net%2Fbin%2Findex.php",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:57.190Z",
+          "host": "8520907.fls.doubleclick.net",
+          "path": "/activityi;src=8520907;type=thoiry18;cat=lpzdtts;rcb=5;ord=1;num=6334207864523;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6bi0h2v9181638306z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938465~115938469~120213116~120385423~120469145~120469153~121246026~121246034~123322203;epver=2;ref=https%3A%2F%2Fbilletterie.thoiry.net%2F;dc_random=1795456197_GpbM1zxelGiSUxsPAuXHbgonExfic37GeA;_dc_test=1;~oref=https%3A%2F%2Fbilletterie.thoiry.net%2Fbin%2Findex.php",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:57.190Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": "DC-8520907",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13n3nPn2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:57.208Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/767339893/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13n3nPn2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:57.210Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": "AW-767339893",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13n3nPn2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:57.225Z",
+          "host": "8520907.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=CLHy4cbTnpgDFYskpggdfCwTYg;src=8520907;type=thoiry18;cat=lpzdtts;rcb=5;ord=1;num=6334207864523;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KJA;gtm=45fe6bi0h2v9181638306z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938465~115938469~120213116~120385423~120469145~120469153~121246026~121246034~123322203;epver=2;ref=https%3A%2F%2Fbilletterie.thoiry.net%2F;dc_random=1795456197_GpbM1zxelGiSUxsPAuXHbgonExfic37GeA;_dc_test=1;~oref=https%3A%2F%2Fbilletterie.thoiry.net%2Fbin%2Findex.php",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:57.255Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;src=12314816;type=lp;cat=allpage;rcb=1;ord=5162748715151;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtm=45fe6bi0h2v9181805658z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=3;tag_exp=115938465~115938468~120213116~120385422~120469145~120469153~121246026~121246034~123322203~123785234;epver=2;ref=https%3A%2F%2Fbilletterie.thoiry.net%2F;dc_random=1795456197_H8O2DK5ezBz_UrZlOPjyQ486xQNXtOYzKQ;~oref=https%3A%2F%2Fbilletterie.thoiry.net%2Fbin%2Findex.php",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:57.258Z",
+          "host": "12314816.fls.doubleclick.net",
+          "path": "/activityi;src=12314816;type=lp;cat=allpage;rcb=1;ord=5162748715151;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtm=45fe6bi0h2v9181805658z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938465~115938468~120213116~120385422~120469145~120469153~121246026~121246034~123322203~123785234;epver=2;ref=https%3A%2F%2Fbilletterie.thoiry.net%2F;dc_random=1795456197_H8O2DK5ezBz_UrZlOPjyQ486xQNXtOYzKQ;_dc_test=1;~oref=https%3A%2F%2Fbilletterie.thoiry.net%2Fbin%2Findex.php",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:49:57.264Z",
+          "host": "www.google.com",
+          "path": "/pagead/1p-user-list/767339893/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13n3nPn2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:57.264Z",
+          "host": "www.google.fr",
+          "path": "/pagead/1p-user-list/767339893/",
+          "tid": null,
+          "en": "gtag.config",
+          "events": [
+            "gtag.config"
+          ],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13n3nPn2n5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-23T17:49:57.281Z",
+          "host": "12314816.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=COjb5cbTnpgDFSQkpggdmYwbHQ;src=12314816;type=lp;cat=allpage;rcb=1;ord=5162748715151;npa=0;auiddc=308963057.1795456162;gdid=dMWZhNz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=KFA;gtm=45fe6bi0h2v9181805658z876451389za20gzb76451389zd76451389xeaxf1;gcs=G111;gcd=13n3nPn2n5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938465~115938468~120213116~120385422~120469145~120469153~121246026~121246034~123322203~123785234;epver=2;ref=https%3A%2F%2Fbilletterie.thoiry.net%2F;dc_random=1795456197_H8O2DK5ezBz_UrZlOPjyQ486xQNXtOYzKQ;_dc_test=1;~oref=https%3A%2F%2Fbilletterie.thoiry.net%2Fbin%2Findex.php",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:50:02.166Z",
+          "host": "8520907.fls.doubleclick.net",
+          "path": "/activityi;src=8520907;type=tunvente;cat=vthoiry0;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;ord=1;num=929546017160.896",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-23T17:50:02.190Z",
+          "host": "8520907.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=CP2wkcnTnpgDFYUdpggdQBofhg;src=8520907;type=tunvente;cat=vthoiry0;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;ord=1;num=929546017160.896",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        }
+      ]
+    }
+  },
+  "scenarioChecks": {
+    "preconsent": {
+      "status": "ok",
+      "reasons": [],
+      "label": null
+    },
+    "refuse": {
+      "status": "ok",
+      "reasons": [],
+      "label": null
+    },
+    "accept": {
+      "status": "ok",
+      "reasons": [],
+      "label": null
+    }
+  },
+  "cmp": {
+    "name": "Cookiebot",
+    "identified": true,
+    "evidence": "CMP détectée : Cookiebot"
+  },
+  "scanComplete": true,
+  "valid": true,
+  "measurement": {
+    "collection": [
+      {
+        "tool": "Floodlight (Campaign Manager)",
+        "id": "floodlight",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "ad.doubleclick.net",
+        "endpoints": [
+          "ad.doubleclick.net",
+          "8520907.fls.doubleclick.net",
+          "12314816.fls.doubleclick.net"
+        ],
+        "path": "/ccm/s/collect",
+        "hits": 28,
+        "ids": [
+          "8520907",
+          "12314816"
+        ],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à ad.doubleclick.net (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "Floodlight (Campaign Manager)",
+        "id": "floodlight",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "www.google.com",
+        "endpoints": [
+          "www.google.com"
+        ],
+        "path": "/ccm/collect",
+        "hits": 3,
+        "ids": [
+          "DC-8520907"
+        ],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [
+          "page_view×3"
+        ],
+        "evidence": "hit envoyé à www.google.com (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "GA4",
+        "id": "ga4",
+        "kind": "analytics",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "region1.analytics.google.com",
+        "endpoints": [
+          "region1.analytics.google.com"
+        ],
+        "path": "/g/collect",
+        "hits": 6,
+        "ids": [
+          "G-TB3XVSJ12T"
+        ],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [
+          "page_view×3",
+          "scroll×1",
+          "view_item_list×1",
+          "funnel___entrée×1"
+        ],
+        "evidence": "hit envoyé à region1.analytics.google.com (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "GA4 Google Signals",
+        "id": "ga4_signals",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "stats.g.doubleclick.net",
+        "endpoints": [
+          "stats.g.doubleclick.net"
+        ],
+        "path": "/g/collect",
+        "hits": 1,
+        "ids": [
+          "G-TB3XVSJ12T"
+        ],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à stats.g.doubleclick.net (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "Google Ads",
+        "id": "gads",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "googleads.g.doubleclick.net",
+        "endpoints": [
+          "googleads.g.doubleclick.net"
+        ],
+        "path": "/pagead/viewthroughconversion/767339893/",
+        "hits": 3,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [
+          "gtag.config×3"
+        ],
+        "evidence": "hit envoyé à googleads.g.doubleclick.net (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "Meta Pixel",
+        "id": "meta",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "www.facebook.com",
+        "endpoints": [
+          "www.facebook.com"
+        ],
+        "path": "/tr/",
+        "hits": 7,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à www.facebook.com (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      }
+    ],
+    "pageIp": "164.132.79.92",
+    "ga4Properties": [
+      "G-TB3XVSJ12T"
+    ],
+    "consentDefault": {
+      "ad_storage": {
+        "code": "n",
+        "default": "absent"
+      },
+      "analytics_storage": {
+        "code": "n",
+        "default": "absent"
+      },
+      "ad_user_data": {
+        "code": "n",
+        "default": "absent"
+      },
+      "ad_personalization": {
+        "code": "n",
+        "default": "absent"
+      }
+    },
+    "consentByDestination": {
+      "destinations": {
+        "GA4": {
+          "dest": "GA4",
+          "verdict": "not_conditioned",
+          "label": "non conditionnée",
+          "ids": [
+            "G-TB3XVSJ12T"
+          ],
+          "pre": 2,
+          "refuse": 2,
+          "accept": 7,
+          "refusePings": 0,
+          "refuseBad": 2,
+          "mechanismHidden": false,
+          "notes": [
+            "2 envoi(s) après refus avec un consentement accordé ou sans état de consentement"
+          ]
+        },
+        "Floodlight": {
+          "dest": "Floodlight",
+          "verdict": "basic",
+          "label": "Basic",
+          "ids": [
+            "DC-8520907"
+          ],
+          "pre": 0,
+          "refuse": 0,
+          "accept": 31,
+          "refusePings": 0,
+          "refuseBad": 0,
+          "mechanismHidden": true,
+          "notes": []
+        },
+        "Google Ads": {
+          "dest": "Google Ads",
+          "verdict": "basic",
+          "label": "Basic",
+          "ids": [
+            "767339893",
+            "AW-767339893"
+          ],
+          "pre": 0,
+          "refuse": 0,
+          "accept": 12,
+          "refusePings": 0,
+          "refuseBad": 0,
+          "mechanismHidden": true,
+          "notes": []
+        }
+      },
+      "mixed": true,
+      "advanced": [],
+      "basic": [
+        "Floodlight",
+        "Google Ads"
+      ],
+      "faulty": [
+        "GA4"
+      ],
+      "text": "GA4 : non conditionnée · Floodlight : Basic · Google Ads : Basic",
+      "source": "gcd décodé selon thyngster.com (nov. 2026), rétro-ingénierie non documentée par Google"
+    },
+    "tags": {
+      "source": "initiateurs réseau (capture)",
+      "containers": [
+        {
+          "id": "GTM-KZCM7PQ",
+          "type": "GTM",
+          "host": "www.googletagmanager.com",
+          "loadedBy": "code de la page"
+        },
+        {
+          "id": "G-TB3XVSJ12T",
+          "type": "Google tag",
+          "host": "www.googletagmanager.com",
+          "loadedBy": "GTM-KZCM7PQ"
+        },
+        {
+          "id": "AW-767339893",
+          "type": "Google tag",
+          "host": "www.googletagmanager.com",
+          "loadedBy": "GTM-KZCM7PQ"
+        },
+        {
+          "id": "DC-8520907",
+          "type": "Google tag",
+          "host": "www.googletagmanager.com",
+          "loadedBy": "GTM-KZCM7PQ"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "GA4",
+          "category": "Analytics",
+          "loadedBy": "GTM-KZCM7PQ"
+        },
+        {
+          "tool": "Meta Pixel",
+          "category": "Ads",
+          "loadedBy": "GTM-KZCM7PQ"
+        },
+        {
+          "tool": "Criteo",
+          "category": "Ads",
+          "loadedBy": "GTM-KZCM7PQ"
+        },
+        {
+          "tool": "Floodlight (Campaign Manager)",
+          "category": "Ads",
+          "loadedBy": "GTM-KZCM7PQ"
+        },
+        {
+          "tool": "Xandr",
+          "category": "Ads",
+          "loadedBy": null
+        },
+        {
+          "tool": "Google Ads",
+          "category": "Ads",
+          "loadedBy": "AW-767339893"
+        },
+        {
+          "tool": "PubMatic",
+          "category": "Ads",
+          "loadedBy": null
+        },
+        {
+          "tool": "Teads",
+          "category": "Ads",
+          "loadedBy": null
+        },
+        {
+          "tool": "Microsoft Ads (UET)",
+          "category": "Ads",
+          "loadedBy": null
+        },
+        {
+          "tool": "Outbrain",
+          "category": "Ads",
+          "loadedBy": null
+        },
+        {
+          "tool": "Smart AdServer",
+          "category": "Ads",
+          "loadedBy": null
+        },
+        {
+          "tool": "Taboola",
+          "category": "Ads",
+          "loadedBy": null
+        },
+        {
+          "tool": "Adobe Audience Manager",
+          "category": "Ads",
+          "loadedBy": null
+        },
+        {
+          "tool": "Neustar/Aggregate Knowledge",
+          "category": "Ads",
+          "loadedBy": null
+        }
+      ]
+    },
+    "consentSequence": {
+      "seq": [
+        {
+          "time": "2026-11-23T17:49:22.179Z",
+          "host": "region1.analytics.google.com",
+          "tid": "G-TB3XVSJ12T",
+          "en": "page_view",
+          "gcs": "G111",
+          "gcd": "13n3nPn2n5l1",
+          "status": 204
+        },
+        {
+          "time": "2026-11-23T17:49:22.239Z",
+          "host": "www.google.com",
+          "tid": "DC-8520907",
+          "en": "page_view",
+          "gcs": "G111",
+          "gcd": "13n3nPn2n5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-23T17:49:22.283Z",
+          "host": "googleads.g.doubleclick.net",
+          "tid": null,
+          "en": "gtag.config",
+          "gcs": null,
+          "gcd": "13n3nPn2n5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-23T17:49:27.626Z",
+          "host": "googleads.g.doubleclick.net",
+          "tid": null,
+          "en": "gtag.config",
+          "gcs": null,
+          "gcd": "13n3nPn2n5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-23T17:49:27.640Z",
+          "host": "www.google.com",
+          "tid": "DC-8520907",
+          "en": "page_view",
+          "gcs": "G111",
+          "gcd": "13n3nPn2n5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-23T17:49:27.693Z",
+          "host": "region1.analytics.google.com",
+          "tid": "G-TB3XVSJ12T",
+          "en": "page_view",
+          "gcs": "G111",
+          "gcd": "13n3nPn2n5l1",
+          "status": 204
+        },
+        {
+          "time": "2026-11-23T17:49:32.695Z",
+          "host": "region1.analytics.google.com",
+          "tid": "G-TB3XVSJ12T",
+          "en": "scroll",
+          "gcs": "G111",
+          "gcd": "13n3nPn2n5l1",
+          "status": 204
+        },
+        {
+          "time": "2026-11-23T17:49:57.087Z",
+          "host": "region1.analytics.google.com",
+          "tid": "G-TB3XVSJ12T",
+          "en": "view_item_list",
+          "gcs": null,
+          "gcd": "13l3lPl2l1l1",
+          "status": 204
+        },
+        {
+          "time": "2026-11-23T17:49:57.087Z",
+          "host": "region1.analytics.google.com",
+          "tid": "G-TB3XVSJ12T",
+          "en": "page_view",
+          "gcs": "G111",
+          "gcd": "13n3nPn2n5l1",
+          "status": 204
+        },
+        {
+          "time": "2026-11-23T17:49:57.093Z",
+          "host": "region1.analytics.google.com",
+          "tid": "G-TB3XVSJ12T",
+          "en": "funnel___entrée",
+          "gcs": "G111",
+          "gcd": "13n3nPn2n5l1",
+          "status": 204
+        },
+        {
+          "time": "2026-11-23T17:49:57.190Z",
+          "host": "www.google.com",
+          "tid": "DC-8520907",
+          "en": "page_view",
+          "gcs": "G111",
+          "gcd": "13n3nPn2n5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-23T17:49:57.208Z",
+          "host": "googleads.g.doubleclick.net",
+          "tid": null,
+          "en": "gtag.config",
+          "gcs": null,
+          "gcd": "13n3nPn2n5l1",
+          "status": 200
+        }
+      ],
+      "incoherent": []
+    },
+    "harSanitized": false,
+    "acceptApplied": true,
+    "legacyUa": [],
+    "gaEvents": {
+      "invalid": [],
+      "sequence": [
+        {
+          "en": "page_view",
+          "status": 204
+        },
+        {
+          "en": "page_view",
+          "status": 204
+        },
+        {
+          "en": "scroll",
+          "status": 204
+        },
+        {
+          "en": "view_item_list",
+          "status": 204
+        },
+        {
+          "en": "page_view",
+          "status": 204
+        },
+        {
+          "en": "funnel___entrée",
+          "status": 204
+        }
+      ]
+    },
+    "trackers": {
+      "preConsent": [
+        {
+          "tool": "GA4",
+          "category": "Analytics",
+          "hosts": [
+            "region1.analytics.google.com",
+            "stats.g.doubleclick.net"
+          ],
+          "gcs": {},
+          "calls": 2,
+          "loads": 0,
+          "cookies": [
+            "_ga_TB3XVSJ12T",
+            "_ga"
+          ],
+          "proof": {
+            "time": "2026-11-23T17:47:51.246Z",
+            "afterPageStartMs": 31443,
+            "request": "POST region1.analytics.google.com/g/collect?v=2&tid=G-TB3XVSJ12T&gtm=45je6bh1v9117600736z876451389za20gzb76451389zd76451389…",
+            "status": 204
+          },
+          "firstUrl": "https://region1.analytics.google.com/g/collect?v=2&tid=G-TB3XVSJ12T&gtm=45je6bh1v9117600736z876451389za20gzb76451389zd76451389xf1&_p=1795456070782&_gaz=1&gcd=13l3lPl2l1l1&npa=1&dma_cps=a&dma=1&_eu=MAAAAGAC&_ng=1&cid=162515089.1795456071&frm=0&ir=1&pscdl=noapi&rcb=10&sr=1440x900&uaa=arm&uab=64&uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0&uam=&uamb=0&uap=macOS&uapv=15.6.1&uaw=0&ul=fr-fr&gaf=2&_s=1&tag_exp=115616985~115938465~115938468~119793974~120213116~120385423~120469145~120469153",
+          "urls": [
+            "https://region1.analytics.google.com/g/collect?v=2&tid=G-TB3XVSJ12T&gtm=45je6bh1v9117600736z876451389za20gzb76451389zd76451389xf1&_p=1795456070782&_gaz=1&gcd=13l3lPl2l1l1&npa=1&dma_cps=a&dma=1&_eu=MAAAAGAC&_ng=1&cid=162515089.1795456071&frm=0&ir=1&pscdl=noapi&rcb=10&sr=1440x900&uaa=arm&uab=64&uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0&uam=&uamb=0&uap=macOS&uapv=15.6.1&uaw=0&ul=fr-fr&gaf=2&_s=1&tag_exp=115616985~115938465~115938468~119793974~120213116~120385423~120469145~120469153",
+            "https://stats.g.doubleclick.net/g/collect?v=2&_ng=1&tid=G-TB3XVSJ12T&cid=162515089.1795456071&gtm=45je6bh1v9117600736z876451389za20gzb76451389zd76451389xf1&rcb=10&aip=1&dma=1&dma_cps=a&gcd=13l3lPl2l1l1&npa=1&frm=0&tag_exp=115616985~115938465~115938468~119793974~120213116~120385423~120469145~120469153~121246026~121246034~123785233"
+          ],
+          "anonymized": false,
+          "gtmParam": "45je6bh1v9117600736z876451389za20gzb76451389zd76451389xf1",
+          "loadedBy": "GTM-KZCM7PQ"
+        }
+      ],
+      "preConsentLoadedOnly": [],
+      "preConsentCookielessPings": [],
+      "afterRefuseCookielessPings": [],
+      "afterRefuse": [
+        {
+          "tool": "GA4",
+          "category": "Analytics",
+          "hosts": [
+            "region1.analytics.google.com",
+            "stats.g.doubleclick.net"
+          ],
+          "gcs": {},
+          "calls": 2,
+          "loads": 0,
+          "cookies": [
+            "_ga_TB3XVSJ12T",
+            "_ga"
+          ],
+          "proof": {
+            "time": "2026-11-23T17:48:54.492Z",
+            "afterPageStartMs": 57430,
+            "request": "POST region1.analytics.google.com/g/collect?v=2&tid=G-TB3XVSJ12T&gtm=45je6bh1h1v9117600736z876451389za20gzb76451389zd764513…",
+            "status": 204
+          },
+          "firstUrl": "https://region1.analytics.google.com/g/collect?v=2&tid=G-TB3XVSJ12T&gtm=45je6bh1h1v9117600736z876451389za20gzb76451389zd76451389xf1&_p=1795456133951&_gaz=1&gcd=13l3lPl2l1l1&npa=1&dma_cps=a&dma=1&_eu=MAAAAGAC&_ng=1&cid=1325041056.1795456134&frm=0&ir=1&pscdl=noapi&rcb=11&sr=1440x900&uaa=arm&uab=64&uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0&uam=&uamb=0&uap=macOS&uapv=15.6.1&uaw=0&ul=fr-fr&gaf=2&_s=1&tag_exp=115938465~115938468~120213116~120385422~120469145~120469153~121246026~121246",
+          "urls": [
+            "https://region1.analytics.google.com/g/collect?v=2&tid=G-TB3XVSJ12T&gtm=45je6bh1h1v9117600736z876451389za20gzb76451389zd76451389xf1&_p=1795456133951&_gaz=1&gcd=13l3lPl2l1l1&npa=1&dma_cps=a&dma=1&_eu=MAAAAGAC&_ng=1&cid=1325041056.1795456134&frm=0&ir=1&pscdl=noapi&rcb=11&sr=1440x900&uaa=arm&uab=64&uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0&uam=&uamb=0&uap=macOS&uapv=15.6.1&uaw=0&ul=fr-fr&gaf=2&_s=1&tag_exp=115938465~115938468~120213116~120385422~120469145~120469153~121246026~121246",
+            "https://stats.g.doubleclick.net/g/collect?v=2&_ng=1&tid=G-TB3XVSJ12T&cid=1325041056.1795456134&gtm=45je6bh1h1v9117600736z876451389za20gzb76451389zd76451389xf1&rcb=11&aip=1&dma=1&dma_cps=a&gcd=13l3lPl2l1l1&npa=1&frm=0&tag_exp=115938465~115938468~120213116~120385422~120469145~120469153~121246026~121246034"
+          ],
+          "anonymized": false,
+          "gtmParam": "45je6bh1h1v9117600736z876451389za20gzb76451389zd76451389xf1",
+          "loadedBy": "GTM-KZCM7PQ"
+        }
+      ],
+      "cookiesPreConsent": [
+        {
+          "tool": "Google Analytics",
+          "names": [
+            "_ga_TB3XVSJ12T",
+            "_ga"
+          ],
+          "domains": [
+            ".thoiry.net"
+          ]
+        }
+      ],
+      "cookiesAfterRefuse": [
+        {
+          "tool": "Google Analytics",
+          "names": [
+            "_ga_TB3XVSJ12T",
+            "_ga"
+          ],
+          "domains": [
+            ".thoiry.net"
+          ]
+        }
+      ]
+    },
+    "loss": {
+      "basedOn": "GA4",
+      "calibrated": false,
+      "inputs": null,
+      "assumptions": "Hypothèses : moyennes France publiées (refus : Commanders Act 2025 · Safari : StatCounter) · bloqueurs non chiffrés",
+      "byTool": [
+        {
+          "tool": "GA4",
+          "id": "ga4",
+          "scenario": "A",
+          "behavior": "collects",
+          "hint": "Consent Mode absent ou non appliqué",
+          "range": [
+            0,
+            0
+          ],
+          "exposure": "élevée (domaine tiers présent dans les listes de blocage)",
+          "note": "collecte sans consentement : pas de perte (Consent Mode absent ou non appliqué)",
+          "label": "GA4 : ≈ 0 %"
+        }
+      ],
+      "visits": {
+        "value": 0,
+        "range": [
+          0,
+          0
+        ],
+        "blockersCounted": false,
+        "label": "≈ 0 % de visites perdues par refus sur GA4 (collecte sans consentement) · bloqueurs non chiffrés",
+        "detail": [
+          "Refus de consentement : 22 % (Commanders Act, Privacy Barometer 2025) — effet propre à chaque outil (voir détail par outil)",
+          "Bloqueurs : non chiffré, aucune source fiable · exposition élevée (domaine tiers présent dans les listes de blocage) (mode A)",
+          "Safari / iOS : 20 % du trafic (StatCounter France), ID visiteur limité à 7 jours"
+        ]
+      },
+      "cookieless": null,
+      "visitorId": {
+        "share": 0.2,
+        "trafficShare": 0.2,
+        "source": "StatCounter France",
+        "label": "≈ 20 % du trafic (Safari / iOS, StatCounter France) : ID visiteur limité à 7 jours",
+        "impact": "Nouveaux visiteurs surestimés, revisites et LTV sous-estimées"
+      },
+      "attribution": {
+        "label": "Fragile : fenêtre d'attribution ramenée à 7 j sur Safari, click IDs supprimés en navigation privée / liens Mail-Messages",
+        "impact": "Hausse du trafic direct / non attribué, ROAS sous-évalué sur les canaux payants"
+      },
+      "caveat": "Moyennes France publiées : à recaler avec les chiffres du client (stats CMP, GA4 navigateurs).",
+      "model": {
+        "consentMode": "fires_before",
+        "scenario": "A",
+        "blockExposure": "élevée (domaine tiers présent dans les listes de blocage)",
+        "safariCapped": true,
+        "tools": [
+          {
+            "tool": "GA4",
+            "id": "ga4",
+            "scenario": "A",
+            "hits": 6,
+            "behavior": "collects",
+            "hint": "Consent Mode absent ou non appliqué"
+          }
+        ],
+        "refuseCaptured": true
+      }
+    },
+    "combo": {
+      "checks": [
+        {
+          "id": "cmp",
+          "label": "CMP en place",
+          "status": "ok",
+          "evidence": "CMP détectée : Cookiebot"
+        },
+        {
+          "id": "consent_mode",
+          "label": "Consent Mode v2 (Basic attendu, Advanced à valider avec le DPO)",
+          "status": "ko",
+          "evidence": "⚠️ 2 hit(s) Google partent AVANT consentement (2 sans gcs) alors que le Consent Mode est présent après acceptation → tags non conditionnés au consentement — par balise : GA4 (G-TB3XVSJ12T) : 2 envoi(s) avant choix sans état de consentement · 2 envoi(s) après refus non conformes · Floodlight (DC-8520907) : Basic, aucun envoi sans consentement : conforme à la règle · Google Ads (767339893, AW-767339893) : Basic, aucun envoi sans consentement : conforme à la règle"
+        },
+        {
+          "id": "consent_default",
+          "label": "Consent Mode : refusé par défaut",
+          "status": "ko",
+          "evidence": "gcd=13n3nPn2n5l1 → aucun état par défaut (commande default absente)"
+        },
+        {
+          "id": "collect_reliable",
+          "label": "Endpoint de collecte fiable",
+          "status": "ok",
+          "evidence": "Aucune erreur HTTP sur 48 hits"
+        },
+        {
+          "id": "event_names",
+          "label": "Noms d'events et ID de mesure valides",
+          "status": "ok",
+          "evidence": "4 noms d'events, tous valides"
+        },
+        {
+          "id": "legacy_ua",
+          "label": "Aucune balise Universal Analytics résiduelle",
+          "status": "ok",
+          "evidence": "Aucun hit Universal Analytics"
+        },
+        {
+          "id": "pre_consent",
+          "label": "Aucun tracker avant consentement",
+          "status": "ko",
+          "evidence": "Cookies posés avant tout choix : Google Analytics (_ga_TB3XVSJ12T, _ga). Avant tout choix : GA4 via GTM-KZCM7PQ (+31,4 s, cookie _ga_TB3XVSJ12T/_ga)"
+        },
+        {
+          "id": "compliance",
+          "label": "Aucun tracker après refus",
+          "status": "ko",
+          "evidence": "Collecte après le clic \"refuser\" : GA4 via GTM-KZCM7PQ — cookies présents en fin de scénario refus : Google Analytics (_ga_TB3XVSJ12T, _ga)"
+        },
+        {
+          "id": "first_party",
+          "label": "Collecte sur même IP / même origine (D, E ou S3)",
+          "status": "ko",
+          "evidence": "GA4 G-TB3XVSJ12T : A (principal)"
+        },
+        {
+          "id": "server_side",
+          "label": "Server-side tagging",
+          "status": "ko",
+          "evidence": "Hits envoyés directement aux éditeurs"
+        },
+        {
+          "id": "visitor_id",
+          "label": "ID visiteur serveur conservé 13 mois sur Safari",
+          "status": "ko",
+          "evidence": "_ga : 400 j, posé en JS (aucun Set-Cookie observé) → plafonné à 7 j sur Safari"
+        },
+        {
+          "id": "enhanced_conversions",
+          "label": "Enhanced Conversions Google",
+          "status": "à vérifier",
+          "evidence": "Non observé (n'apparaît qu'au moment d'une conversion, aucune faite pendant le scan) — à vérifier dans Google Ads ou avec un parcours enregistré"
+        },
+        {
+          "id": "meta_capi",
+          "label": "Meta Conversions API + déduplication",
+          "status": "ko",
+          "evidence": "Pixel sans event_id → pas de déduplication CAPI (un envoi serveur éventuel n'est pas vérifiable en crawl)"
+        },
+        {
+          "id": "utm_governance",
+          "label": "Gouvernance UTM / capture source côté serveur",
+          "status": "à vérifier",
+          "evidence": "Non observable en crawl — atelier"
+        }
+      ],
+      "score": "4/12",
+      "scoring": "✅ = 1 point, 🟠 = 0,5, ❌ = 0 ; ❔ et ➖ hors barème"
+    },
+    "offers": [
+      {
+        "id": "consent_compliance",
+        "title": "Mise en conformité consentement",
+        "promise": "Plus aucun tag avant consentement, Consent Mode v2 branché sur la CMP (Basic ou Advanced selon la politique du DPO)",
+        "deliverables": [
+          "Audit CMP ↔ TMS",
+          "Paramétrage Consent Mode v2 (4 signaux)",
+          "Recette accept / refus / sans choix"
+        ],
+        "duration": null,
+        "triggers": [
+          "cmp",
+          "consent_mode",
+          "consent_default",
+          "pre_consent",
+          "compliance"
+        ],
+        "because": [
+          "Consent Mode v2 (Basic attendu, Advanced à valider avec le DPO)",
+          "Consent Mode : refusé par défaut",
+          "Aucun tracker avant consentement",
+          "Aucun tracker après refus"
+        ]
+      },
+      {
+        "id": "first_party_collection",
+        "title": "Collecte first-party & server-side",
+        "promise": "Récupérer les visites bloquées et un ID visiteur 13 mois sur Safari",
+        "deliverables": [
+          "sGTM sur même origine ou même IP (Stape, Addingwell, Google tag gateway)",
+          "ID visiteur serveur HttpOnly",
+          "Recette multi-navigateurs (Safari, Firefox strict, Brave)"
+        ],
+        "duration": null,
+        "triggers": [
+          "first_party",
+          "server_side",
+          "visitor_id",
+          "collect_reliable"
+        ],
+        "because": [
+          "Collecte sur même IP / même origine (D, E ou S3)",
+          "Server-side tagging",
+          "ID visiteur serveur conservé 13 mois sur Safari"
+        ]
+      },
+      {
+        "id": "ads_signals",
+        "title": "Signaux de conversion publicitaires",
+        "promise": "Mieux nourrir les algorithmes Google et Meta malgré la perte de cookies",
+        "deliverables": [
+          "Enhanced Conversions Google",
+          "Meta Conversions API + déduplication",
+          "Contrôle des taux de match"
+        ],
+        "duration": null,
+        "triggers": [
+          "enhanced_conversions",
+          "meta_capi"
+        ],
+        "because": [
+          "Enhanced Conversions Google",
+          "Meta Conversions API + déduplication"
+        ]
+      },
+      {
+        "id": "attribution_governance",
+        "title": "Gouvernance des campagnes & attribution",
+        "promise": "Réduire le trafic direct / non attribué",
+        "deliverables": [
+          "Charte UTM",
+          "Capture de la source côté serveur",
+          "KPIs taux d'arrivée par navigateur"
+        ],
+        "duration": null,
+        "triggers": [
+          "utm_governance"
+        ],
+        "because": [
+          "Gouvernance UTM / capture source côté serveur"
+        ]
+      },
+      {
+        "id": "tracking_plan",
+        "title": "Plan de marquage & recette",
+        "promise": "Des events business fiables et documentés, multi-outils",
+        "deliverables": [
+          "Plan de marquage (reverse-PDM)",
+          "dataLayer W3C/GA4",
+          "Recette automatisée"
+        ],
+        "duration": null,
+        "triggers": [
+          "*"
+        ],
+        "because": []
+      }
+    ],
+    "sources": [
+      {
+        "source": "StatCounter Global Stats — France, all platforms, Sept. 2026",
+        "url": "https://gs.statcounter.com/browser-market-share/all/france"
+      },
+      {
+        "source": "Commanders Act — Privacy Barometer 2025 (France, 78 % acceptation / 22 % refus)",
+        "url": "https://www.commandersact.com/the-quantum-lounge/trends/privacy-barometer-2025/"
+      }
+    ],
+    "benchmarksUpdatedAt": "2026-10-07"
+  },
+  "perf": {
+    "method": "transfer-v2",
+    "scenarios": {
+      "preconsent": {
+        "requests": 230,
+        "requests3p": 127,
+        "bytes": 66551079,
+        "bytes3p": 2541495,
+        "scripts3p": 65,
+        "scriptBytes3p": 2012693,
+        "toolScripts": 14,
+        "toolBytes": 908386,
+        "share3p": 0.55,
+        "ttfbMs": 380,
+        "pages": 1,
+        "categories": [
+          {
+            "category": "Domaines non identifiés",
+            "scripts": 51,
+            "bytes": 1104307,
+            "tools": [
+              "static.lyra.com",
+              "wowgroupe-booking.myasterio.com",
+              "code.jquery.com",
+              "cdn.jsdelivr.net",
+              "cdnjs.cloudflare.com"
+            ]
+          },
+          {
+            "category": "Gestion des balises",
+            "scripts": 4,
+            "bytes": 567879,
+            "tools": [
+              "GTM"
+            ]
+          },
+          {
+            "category": "Gestion du consentement",
+            "scripts": 10,
+            "bytes": 340507,
+            "tools": [
+              "Cookiebot"
+            ]
+          }
+        ],
+        "beforeDisplay": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "bytes": 567879
+          },
+          {
+            "tool": "Cookiebot",
+            "category": "Gestion du consentement",
+            "bytes": 340507
+          }
+        ],
+        "beforeLoad": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "bytes": 567879
+          },
+          {
+            "tool": "Cookiebot",
+            "category": "Gestion du consentement",
+            "bytes": 340507
+          }
+        ],
+        "tools": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "requests": 4,
+            "bytes": 567879,
+            "scripts": 4
+          },
+          {
+            "tool": "Cookiebot",
+            "category": "Gestion du consentement",
+            "requests": 16,
+            "bytes": 344027,
+            "scripts": 10
+          },
+          {
+            "tool": "GA4 (proxy)",
+            "category": "Mesure d'audience",
+            "requests": 1,
+            "bytes": 553,
+            "scripts": 0
+          },
+          {
+            "tool": "GA4",
+            "category": "Mesure d'audience",
+            "requests": 1,
+            "bytes": 0,
+            "scripts": 0
+          }
+        ]
+      },
+      "refuse": {
+        "requests": 299,
+        "requests3p": 142,
+        "bytes": 68551319,
+        "bytes3p": 2568851,
+        "scripts3p": 74,
+        "scriptBytes3p": 2038761,
+        "toolScripts": 22,
+        "toolBytes": 914880,
+        "share3p": 0.47,
+        "ttfbMs": 484,
+        "pages": 1,
+        "categories": [
+          {
+            "category": "Domaines non identifiés",
+            "scripts": 52,
+            "bytes": 1123881,
+            "tools": [
+              "static.lyra.com",
+              "wowgroupe-booking.myasterio.com",
+              "code.jquery.com",
+              "cdn.jsdelivr.net",
+              "thoi-zcmp.maillist-manage.eu",
+              "cdnjs.cloudflare.com"
+            ]
+          },
+          {
+            "category": "Gestion des balises",
+            "scripts": 5,
+            "bytes": 567884,
+            "tools": [
+              "GTM"
+            ]
+          },
+          {
+            "category": "Gestion du consentement",
+            "scripts": 17,
+            "bytes": 346996,
+            "tools": [
+              "Cookiebot"
+            ]
+          }
+        ],
+        "beforeDisplay": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "bytes": 567884
+          },
+          {
+            "tool": "Cookiebot",
+            "category": "Gestion du consentement",
+            "bytes": 346996
+          }
+        ],
+        "beforeLoad": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "bytes": 567884
+          },
+          {
+            "tool": "Cookiebot",
+            "category": "Gestion du consentement",
+            "bytes": 346996
+          }
+        ],
+        "tools": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "requests": 5,
+            "bytes": 567884,
+            "scripts": 5
+          },
+          {
+            "tool": "Cookiebot",
+            "category": "Gestion du consentement",
+            "requests": 25,
+            "bytes": 351965,
+            "scripts": 17
+          },
+          {
+            "tool": "GA4 (proxy)",
+            "category": "Mesure d'audience",
+            "requests": 1,
+            "bytes": 554,
+            "scripts": 0
+          },
+          {
+            "tool": "GA4",
+            "category": "Mesure d'audience",
+            "requests": 1,
+            "bytes": 0,
+            "scripts": 0
+          }
+        ]
+      },
+      "accept": {
+        "requests": 477,
+        "requests3p": 320,
+        "bytes": 70389834,
+        "bytes3p": 4407364,
+        "scripts3p": 117,
+        "scriptBytes3p": 3827851,
+        "toolScripts": 61,
+        "toolBytes": 2680246,
+        "share3p": 0.67,
+        "ttfbMs": 433,
+        "pages": 1,
+        "categories": [
+          {
+            "category": "Gestion des balises",
+            "scripts": 16,
+            "bytes": 1685189,
+            "tools": [
+              "GTM"
+            ]
+          },
+          {
+            "category": "Domaines non identifiés",
+            "scripts": 56,
+            "bytes": 1147605,
+            "tools": [
+              "static.lyra.com",
+              "wowgroupe-booking.myasterio.com",
+              "thoi-zcmp.maillist-manage.eu",
+              "code.jquery.com",
+              "cdn.jsdelivr.net",
+              "cdnjs.cloudflare.com"
+            ]
+          },
+          {
+            "category": "Publicité",
+            "scripts": 26,
+            "bytes": 641630,
+            "tools": [
+              "Meta Ads",
+              "Criteo",
+              "Xandr",
+              "Google Ads"
+            ]
+          },
+          {
+            "category": "Gestion du consentement",
+            "scripts": 19,
+            "bytes": 353427,
+            "tools": [
+              "Cookiebot"
+            ]
+          }
+        ],
+        "beforeDisplay": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "bytes": 1227479
+          },
+          {
+            "tool": "Cookiebot",
+            "category": "Gestion du consentement",
+            "bytes": 346989
+          },
+          {
+            "tool": "Meta Ads",
+            "category": "Publicité",
+            "bytes": 281349
+          },
+          {
+            "tool": "Criteo",
+            "category": "Publicité",
+            "bytes": 32038
+          },
+          {
+            "tool": "Xandr",
+            "category": "Publicité",
+            "bytes": 9169
+          },
+          {
+            "tool": "Google Ads",
+            "category": "Publicité",
+            "bytes": 6004
+          }
+        ],
+        "beforeLoad": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "bytes": 1685189
+          },
+          {
+            "tool": "Meta Ads",
+            "category": "Publicité",
+            "bytes": 562134
+          },
+          {
+            "tool": "Cookiebot",
+            "category": "Gestion du consentement",
+            "bytes": 348135
+          },
+          {
+            "tool": "Criteo",
+            "category": "Publicité",
+            "bytes": 60750
+          },
+          {
+            "tool": "Xandr",
+            "category": "Publicité",
+            "bytes": 9169
+          },
+          {
+            "tool": "Google Ads",
+            "category": "Publicité",
+            "bytes": 9029
+          }
+        ],
+        "tools": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "requests": 25,
+            "bytes": 1685189,
+            "scripts": 16
+          },
+          {
+            "tool": "Meta Ads",
+            "category": "Publicité",
+            "requests": 17,
+            "bytes": 562191,
+            "scripts": 14
+          },
+          {
+            "tool": "Cookiebot",
+            "category": "Gestion du consentement",
+            "requests": 27,
+            "bytes": 358397,
+            "scripts": 19
+          },
+          {
+            "tool": "Criteo",
+            "category": "Publicité",
+            "requests": 18,
+            "bytes": 81114,
+            "scripts": 6
+          },
+          {
+            "tool": "Xandr",
+            "category": "Publicité",
+            "requests": 12,
+            "bytes": 13465,
+            "scripts": 3
+          },
+          {
+            "tool": "Google Ads",
+            "category": "Publicité",
+            "requests": 23,
+            "bytes": 10249,
+            "scripts": 3
+          },
+          {
+            "tool": "Floodlight (Campaign Manager)",
+            "category": "Publicité",
+            "requests": 33,
+            "bytes": 8511,
+            "scripts": 0
+          },
+          {
+            "tool": "Adobe Audience Manager",
+            "category": "Publicité",
+            "requests": 2,
+            "bytes": 705,
+            "scripts": 0
+          },
+          {
+            "tool": "Microsoft Ads (UET)",
+            "category": "Publicité",
+            "requests": 1,
+            "bytes": 692,
+            "scripts": 0
+          },
+          {
+            "tool": "PubMatic",
+            "category": "Publicité",
+            "requests": 2,
+            "bytes": 648,
+            "scripts": 0
+          },
+          {
+            "tool": "Smart AdServer",
+            "category": "Publicité",
+            "requests": 1,
+            "bytes": 586,
+            "scripts": 0
+          },
+          {
+            "tool": "GA4 (proxy)",
+            "category": "Mesure d'audience",
+            "requests": 1,
+            "bytes": 549,
+            "scripts": 0
+          },
+          {
+            "tool": "Neustar/Aggregate Knowledge",
+            "category": "Publicité",
+            "requests": 1,
+            "bytes": 308,
+            "scripts": 0
+          },
+          {
+            "tool": "Teads",
+            "category": "Publicité",
+            "requests": 1,
+            "bytes": 281,
+            "scripts": 0
+          },
+          {
+            "tool": "Outbrain",
+            "category": "Publicité",
+            "requests": 1,
+            "bytes": 218,
+            "scripts": 0
+          },
+          {
+            "tool": "Taboola",
+            "category": "Publicité",
+            "requests": 1,
+            "bytes": 94,
+            "scripts": 0
+          },
+          {
+            "tool": "GA4",
+            "category": "Mesure d'audience",
+            "requests": 7,
+            "bytes": 0,
+            "scripts": 0
+          }
+        ]
+      }
+    },
+    "acceptDelta": {
+      "requests3p": 178,
+      "toolScripts": 39,
+      "toolBytes": 1765366,
+      "from": "refuse"
+    },
+    "experimentationBeforeDisplay": [],
+    "limits": "Une visite par situation, un seul navigateur et un seul réseau : ordres de grandeur, pas des Core Web Vitals terrain."
+  },
+  "cro": {
+    "experimentation": [],
+    "stack": [],
+    "integrationsConfigured": [
+      {
+        "tool": "Statsig",
+        "via": "code de kr-payment-form.min.js",
+        "status": "intégration configurée, non chargée"
+      }
+    ]
+  }
+}

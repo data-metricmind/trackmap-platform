@@ -1,0 +1,4 @@
+{
+  "_comment": "Politique Consent Mode. consentModeTarget : 'basic' (défaut : Basic = conforme, aucun envoi sans consentement ; Advanced = configuration attendue ? à valider avec le DPO), 'either' (Basic ou Advanced validés), 'advanced' (modélisation Google privilégiée)",
+  "consentModeTarget": "basic"
+}

@@ -1,0 +1,1799 @@
+{
+  "url": "https://www.generali.fr/",
+  "capturedAt": "2026-11-04T17:48:47.984Z",
+  "scanMode": {
+    "headed": true,
+    "chrome": false
+  },
+  "consentMode": "⚠️ 2 hit(s) Google partent AVANT consentement (2 sans gcs) alors que le Consent Mode est présent après acceptation → tags non conditionnés au consentement",
+  "thirdPartyAfterRefuse": [
+    "cdn.trustcommander.net",
+    "cl-pbr.cxr.skeepers.io",
+    "dc.services.visualstudio.com",
+    "dcinfos-cache.abtasty.com",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "googleads.g.doubleclick.net",
+    "i.ytimg.com",
+    "jnn-pa.googleapis.com",
+    "js.monitor.azure.com",
+    "logs1412.xiti.com",
+    "privacy.trustcommander.net",
+    "sdk.inbenta.io",
+    "static.addtoany.com",
+    "static.doubleclick.net",
+    "try.abtasty.com",
+    "widgets.rr.skeepers.io",
+    "www.google.com",
+    "www.youtube.com"
+  ],
+  "newHostsAfterAccept": [
+    "9803730.fls.doubleclick.net",
+    "actor.cxr.skeepers.io",
+    "ad.doubleclick.net",
+    "adservice.google.com",
+    "ariane.abtasty.com",
+    "bat.bing.com",
+    "c.contentsquare.net",
+    "cdn.evgnet.com",
+    "collect.commander1.com",
+    "connect.facebook.net",
+    "dcinfos-cache.abtasty.com",
+    "generalivie.germany-2.evergage.com",
+    "privacy.commander1.com",
+    "px.ads.linkedin.com",
+    "px4.ads.linkedin.com",
+    "snap.licdn.com",
+    "t.contentsquare.net",
+    "try.abtasty.com",
+    "www.facebook.com",
+    "www.googletagmanager.com"
+  ],
+  "scenarios": {
+    "preconsent": {
+      "scenario": "preconsent",
+      "cmp": "TrustCommander (Commander Act)",
+      "consent": null,
+      "pages": [
+        "https://www.generali.fr/",
+        "https://www.generali.fr/devis-simulateurs-assurance-epargne/",
+        "https://www.generali.fr/points-contact/",
+        "https://www.generali.fr/assurance-habitation/"
+      ],
+      "errors": [],
+      "landingStatus": 200,
+      "cookies": [
+        {
+          "name": "visid_incap_2927291",
+          "domain": ".generali.fr",
+          "expires": 1825281299.516681,
+          "httpOnly": true,
+          "secure": false
+        },
+        {
+          "name": "incap_ses_969_2927291",
+          "domain": ".generali.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "has_visited",
+          "domain": "www.generali.fr",
+          "expires": 1796406329.611388,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "d0edc89d51a505608d837d9d6e0934507c5b0b3d9631c1f594060d866517c9f5",
+          "domain": "api-goth.generali.fr",
+          "expires": 1793817918.906426,
+          "httpOnly": true,
+          "secure": false
+        },
+        {
+          "name": "713a8820a67598f3cef6946f5ecac84d4144a68a3dc4c6eb4ee1f7f7619ac0d1",
+          "domain": "api-goth.generali.fr",
+          "expires": 1793817951.906748,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "ai_user",
+          "domain": "www.generali.fr",
+          "expires": 1825350329.742431,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "atuserid",
+          "domain": ".generali.fr",
+          "expires": 1828115129,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "TCPID",
+          "domain": ".generali.fr",
+          "expires": 1827769529,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "session_duration",
+          "domain": "www.generali.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "__Secure-YNID",
+          "domain": ".youtube.com",
+          "expires": 1809366351.439111,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "YSC",
+          "domain": ".youtube.com",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "__Secure-ROLLOUT_TOKEN",
+          "domain": ".youtube.com",
+          "expires": 1809366351.439856,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "VISITOR_INFO1_LIVE",
+          "domain": ".youtube.com",
+          "expires": 1809366351.439892,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "VISITOR_PRIVACY_METADATA",
+          "domain": ".youtube.com",
+          "expires": 1809366351.439917,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "ai_session",
+          "domain": "www.generali.fr",
+          "expires": 1793816151.738,
+          "httpOnly": false,
+          "secure": true
+        }
+      ],
+      "storageKeys": [],
+      "har": "preconsent.har",
+      "initiators": "preconsent.initiators.json",
+      "totalRequests": 190,
+      "thirdPartyHosts": [
+        "cdn.trustcommander.net",
+        "cl-pbr.cxr.skeepers.io",
+        "dc.services.visualstudio.com",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "googleads.g.doubleclick.net",
+        "i.ytimg.com",
+        "jnn-pa.googleapis.com",
+        "js.monitor.azure.com",
+        "logs1412.xiti.com",
+        "privacy.trustcommander.net",
+        "sdk.inbenta.io",
+        "static.addtoany.com",
+        "static.doubleclick.net",
+        "widgets.rr.skeepers.io",
+        "www.google.com",
+        "www.youtube.com"
+      ],
+      "googleHits": [
+        {
+          "time": "2026-11-04T17:45:51.581Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/id",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:45:51.623Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/id",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        }
+      ]
+    },
+    "refuse": {
+      "scenario": "refuse",
+      "cmp": "TrustCommander (Commander Act)",
+      "consent": {
+        "cmp": "TrustCommander (Commander Act)",
+        "method": "button:#popin_tc_privacy_button_2",
+        "label": "Continuer sans accepter",
+        "ok": true
+      },
+      "pages": [
+        "https://www.generali.fr/",
+        "https://www.generali.fr/devis-simulateurs-assurance-epargne/",
+        "https://www.generali.fr/points-contact/",
+        "https://www.generali.fr/assurance-habitation/"
+      ],
+      "errors": [],
+      "landingStatus": 200,
+      "consentAt": "2026-11-04T17:46:07.209Z",
+      "cookies": [
+        {
+          "name": "visid_incap_2927291",
+          "domain": ".generali.fr",
+          "expires": 1825281299.377277,
+          "httpOnly": true,
+          "secure": false
+        },
+        {
+          "name": "incap_ses_969_2927291",
+          "domain": ".generali.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "has_visited",
+          "domain": "www.generali.fr",
+          "expires": 1796406358.504377,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "d0edc89d51a505608d837d9d6e0934507c5b0b3d9631c1f594060d866517c9f5",
+          "domain": "api-goth.generali.fr",
+          "expires": 1793817957.531508,
+          "httpOnly": true,
+          "secure": false
+        },
+        {
+          "name": "713a8820a67598f3cef6946f5ecac84d4144a68a3dc4c6eb4ee1f7f7619ac0d1",
+          "domain": "api-goth.generali.fr",
+          "expires": 1793817991.531561,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "atuserid",
+          "domain": ".generali.fr",
+          "expires": 1828115158,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "TCPID",
+          "domain": ".generali.fr",
+          "expires": 1827769558,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "ai_user",
+          "domain": "www.generali.fr",
+          "expires": 1825350358.678732,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "TC_PRIVACY",
+          "domain": ".generali.fr",
+          "expires": 1809366367,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "TC_PRIVACY_CENTER",
+          "domain": ".generali.fr",
+          "expires": 1809366367,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "session_duration",
+          "domain": "www.generali.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "__Secure-YNID",
+          "domain": ".youtube.com",
+          "expires": 1809366391.06718,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "YSC",
+          "domain": ".youtube.com",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "__Secure-ROLLOUT_TOKEN",
+          "domain": ".youtube.com",
+          "expires": 1809366391.067294,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "VISITOR_INFO1_LIVE",
+          "domain": ".youtube.com",
+          "expires": 1809366391.067323,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "VISITOR_PRIVACY_METADATA",
+          "domain": ".youtube.com",
+          "expires": 1809366391.067339,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "ai_session",
+          "domain": "www.generali.fr",
+          "expires": 1793816191.314901,
+          "httpOnly": false,
+          "secure": true
+        }
+      ],
+      "storageKeys": [],
+      "har": "refuse.har",
+      "initiators": "refuse.initiators.json",
+      "totalRequests": 277,
+      "thirdPartyHosts": [
+        "cdn.trustcommander.net",
+        "cl-pbr.cxr.skeepers.io",
+        "dc.services.visualstudio.com",
+        "dcinfos-cache.abtasty.com",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "googleads.g.doubleclick.net",
+        "i.ytimg.com",
+        "jnn-pa.googleapis.com",
+        "js.monitor.azure.com",
+        "logs1412.xiti.com",
+        "privacy.trustcommander.net",
+        "sdk.inbenta.io",
+        "static.addtoany.com",
+        "static.doubleclick.net",
+        "try.abtasty.com",
+        "widgets.rr.skeepers.io",
+        "www.google.com",
+        "www.youtube.com"
+      ],
+      "googleHits": [
+        {
+          "time": "2026-11-04T17:46:31.242Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/id",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:46:31.331Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/id",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        }
+      ]
+    },
+    "accept": {
+      "scenario": "accept",
+      "cmp": "TrustCommander (Commander Act)",
+      "consent": {
+        "cmp": "TrustCommander (Commander Act)",
+        "method": "manuel",
+        "ok": true
+      },
+      "pages": [
+        "https://www.generali.fr/",
+        "https://www.generali.fr/devis-simulateurs-assurance-epargne/",
+        "https://www.generali.fr/points-contact/",
+        "https://www.generali.fr/assurance-habitation/"
+      ],
+      "errors": [],
+      "landingStatus": 200,
+      "consentAt": "2026-11-04T17:47:59.773Z",
+      "cookies": [
+        {
+          "name": "visid_incap_2927291",
+          "domain": ".generali.fr",
+          "expires": 1825281299.620161,
+          "httpOnly": true,
+          "secure": false
+        },
+        {
+          "name": "incap_ses_969_2927291",
+          "domain": ".generali.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "has_visited",
+          "domain": "www.generali.fr",
+          "expires": 1796406397.693294,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "atuserid",
+          "domain": ".generali.fr",
+          "expires": 1828115197,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "TCPID",
+          "domain": ".generali.fr",
+          "expires": 1827769597,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "d0edc89d51a505608d837d9d6e0934507c5b0b3d9631c1f594060d866517c9f5",
+          "domain": "api-goth.generali.fr",
+          "expires": 1793818088.058835,
+          "httpOnly": true,
+          "secure": false
+        },
+        {
+          "name": "713a8820a67598f3cef6946f5ecac84d4144a68a3dc4c6eb4ee1f7f7619ac0d1",
+          "domain": "api-goth.generali.fr",
+          "expires": 1793818122.058891,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "ai_user",
+          "domain": "www.generali.fr",
+          "expires": 1825350397.866443,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "TC_PRIVACY",
+          "domain": ".generali.fr",
+          "expires": 1809366481,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "TC_PRIVACY_CENTER",
+          "domain": ".generali.fr",
+          "expires": 1809366481,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "WID",
+          "domain": ".commander1.com",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "_evga_90a2",
+          "domain": ".generali.fr",
+          "expires": 1828374521.711018,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_sfid_2a40",
+          "domain": ".generali.fr",
+          "expires": 1828374521.675171,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_cs_c",
+          "domain": ".generali.fr",
+          "expires": 1827978481,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "MUID",
+          "domain": ".bing.com",
+          "expires": 1827510481.280874,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_fbp",
+          "domain": ".generali.fr",
+          "expires": 1801590521,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "bcookie",
+          "domain": ".linkedin.com",
+          "expires": 1825350481.4606,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "li_gc",
+          "domain": ".linkedin.com",
+          "expires": 1809366481.460645,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "lidc",
+          "domain": ".linkedin.com",
+          "expires": 1793900881.460659,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "tc_id_unique",
+          "domain": ".generali.fr",
+          "expires": 1796406487,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_gcl_au",
+          "domain": ".generali.fr",
+          "expires": 1801590488,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "IDE",
+          "domain": ".doubleclick.net",
+          "expires": 1827510498.123126,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "full_partnerid",
+          "domain": ".www.generali.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "session_duration",
+          "domain": "www.generali.fr",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "__Secure-YNID",
+          "domain": ".youtube.com",
+          "expires": 1809366521.480657,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "YSC",
+          "domain": ".youtube.com",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "VISITOR_INFO1_LIVE",
+          "domain": ".youtube.com",
+          "expires": 1809366521.480856,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "VISITOR_PRIVACY_METADATA",
+          "domain": ".youtube.com",
+          "expires": 1809366521.480877,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "__Secure-ROLLOUT_TOKEN",
+          "domain": ".youtube.com",
+          "expires": 1809366521.480893,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "ABTastySession",
+          "domain": ".generali.fr",
+          "expires": 1793816321,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "ABTasty",
+          "domain": ".generali.fr",
+          "expires": 1827942487,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_MFB_",
+          "domain": ".generali.fr",
+          "expires": 1824918521,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_cs_id",
+          "domain": ".generali.fr",
+          "expires": 1827978481,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_cs_s",
+          "domain": ".generali.fr",
+          "expires": 1793816321,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "ai_session",
+          "domain": "www.generali.fr",
+          "expires": 1793816321.618905,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_uetsid",
+          "domain": ".generali.fr",
+          "expires": 1793900921,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_uetvid",
+          "domain": ".generali.fr",
+          "expires": 1827510521,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "AWSALBTGCORS",
+          "domain": "generalivie.germany-2.evergage.com",
+          "expires": 1794419321.729109,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "__cf_bm",
+          "domain": ".linkedin.com",
+          "expires": 1793816322.15796,
+          "httpOnly": true,
+          "secure": true
+        }
+      ],
+      "storageKeys": [
+        "_uetvid_exp",
+        "mfb.actor.beta.s.ttl",
+        "mfb.actor.beta.s.selectors",
+        "mfb.actor.beta.s.startDateTimeOnSite",
+        "mfb.actor.beta.s.pagesVisited",
+        "eai_session_cst",
+        "_gcl_ls",
+        "_uetsid",
+        "mfb.actor.beta.s.nbp",
+        "lastExternalReferrerTime",
+        "mfb.actor.beta.s.session__Mfb_ud",
+        "_uetsid_exp",
+        "ABTastyData",
+        "eai_data_collect_start_timestamp",
+        "_uetvid",
+        "lastExternalReferrer",
+        "mfb.actor.beta.pagesHistory"
+      ],
+      "har": "accept.har",
+      "initiators": "accept.initiators.json",
+      "totalRequests": 445,
+      "thirdPartyHosts": [
+        "9803730.fls.doubleclick.net",
+        "actor.cxr.skeepers.io",
+        "ad.doubleclick.net",
+        "adservice.google.com",
+        "ariane.abtasty.com",
+        "bat.bing.com",
+        "c.contentsquare.net",
+        "cdn.evgnet.com",
+        "cdn.trustcommander.net",
+        "cl-pbr.cxr.skeepers.io",
+        "collect.commander1.com",
+        "connect.facebook.net",
+        "dc.services.visualstudio.com",
+        "dcinfos-cache.abtasty.com",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com",
+        "generalivie.germany-2.evergage.com",
+        "googleads.g.doubleclick.net",
+        "i.ytimg.com",
+        "jnn-pa.googleapis.com",
+        "js.monitor.azure.com",
+        "logs1412.xiti.com",
+        "privacy.commander1.com",
+        "privacy.trustcommander.net",
+        "px.ads.linkedin.com",
+        "px4.ads.linkedin.com",
+        "sdk.inbenta.io",
+        "snap.licdn.com",
+        "static.addtoany.com",
+        "static.doubleclick.net",
+        "t.contentsquare.net",
+        "try.abtasty.com",
+        "widgets.rr.skeepers.io",
+        "www.facebook.com",
+        "www.google.com",
+        "www.googletagmanager.com",
+        "www.youtube.com"
+      ],
+      "googleHits": [
+        {
+          "time": "2026-11-04T17:48:08.049Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;src=9803730;type=emea_00-;cat=emea_0;rcb=4;ord=1;num=9689197162065;npa=0;auiddc=1272743855.1793814488;u4=;u5=;u6=homepage;gdid=dOWVhY2;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=IJA;gtm=45fe6b30v9190727865za200zd9190727865xecxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=3;tag_exp=115938466~115938468~117776795~118897920~118897930~120213116~120385423~120412528~120420416~120469145~120469153~121191155~121246026~121246034~123691370~123692835~123814183~123814946;epver=2;dc_random=1793814488__cR1Kk43LyBcF1qQdfx5aW_L09HMjyv5QQ;~oref=https%3A%2F%2Fwww.generali.fr%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:48:08.052Z",
+          "host": "9803730.fls.doubleclick.net",
+          "path": "/activityi;src=9803730;type=emea_00-;cat=emea_0;rcb=4;ord=1;num=9689197162065;npa=0;auiddc=1272743855.1793814488;u4=;u5=;u6=homepage;gdid=dOWVhY2;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=IJA;gtm=45fe6b30v9190727865za200zd9190727865xecxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938466~115938468~117776795~118897920~118897930~120213116~120385423~120412528~120420416~120469145~120469153~121191155~121246026~121246034~123691370~123692835~123814183~123814946;epver=2;dc_random=1793814488__cR1Kk43LyBcF1qQdfx5aW_L09HMjyv5QQ;_dc_test=1;~oref=https%3A%2F%2Fwww.generali.fr%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:48:08.052Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": "DC-9803730",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:48:08.052Z",
+          "host": "ad.doubleclick.net",
+          "path": "/ccm/s/collect",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 204,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:48:08.112Z",
+          "host": "9803730.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=CI6X7trv7pcDFdh9QQIdyRsK7A;src=9803730;type=emea_00-;cat=emea_0;rcb=4;ord=1;num=9689197162065;npa=0;auiddc=1272743855.1793814488;u4=;u5=;u6=homepage;gdid=dOWVhY2;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=IJA;gtm=45fe6b30v9190727865za200zd9190727865xecxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938466~115938468~117776795~118897920~118897930~120213116~120385423~120412528~120420416~120469145~120469153~121191155~121246026~121246034~123691370~123692835~123814183~123814946;epver=2;dc_random=1793814488__cR1Kk43LyBcF1qQdfx5aW_L09HMjyv5QQ;_dc_test=1;~oref=https%3A%2F%2Fwww.generali.fr%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:48:17.760Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;src=9803730;type=emea_00-;cat=emea_001;rcb=4;ord=1;num=8429518514015;npa=0;auiddc=1272743855.1793814488;u4=;u5=;u6=homepage;gdid=dOWVhY2;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=IJA;gtm=45fe6b30v9190727865za200zd9190727865xecxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=3;tag_exp=115938466~115938468~117776795~118897920~118897930~120213116~120385423~120412528~120420416~120469145~120469153~121191155~121246026~121246034~123691370~123692835~123814183~123814946;epver=2;dc_random=1793814497_RMcyL4yiT_Vcs87ry7n2rsIeMxRHgeFMZg;~oref=https%3A%2F%2Fwww.generali.fr%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:48:17.766Z",
+          "host": "9803730.fls.doubleclick.net",
+          "path": "/activityi;src=9803730;type=emea_00-;cat=emea_001;rcb=4;ord=1;num=8429518514015;npa=0;auiddc=1272743855.1793814488;u4=;u5=;u6=homepage;gdid=dOWVhY2;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=IJA;gtm=45fe6b30v9190727865za200zd9190727865xecxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938466~115938468~117776795~118897920~118897930~120213116~120385423~120412528~120420416~120469145~120469153~121191155~121246026~121246034~123691370~123692835~123814183~123814946;epver=2;dc_random=1793814497_RMcyL4yiT_Vcs87ry7n2rsIeMxRHgeFMZg;_dc_test=1;~oref=https%3A%2F%2Fwww.generali.fr%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:48:17.797Z",
+          "host": "9803730.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=COPvvN_v7pcDFdh9QQIdyRsK7A;src=9803730;type=emea_00-;cat=emea_001;rcb=4;ord=1;num=8429518514015;npa=0;auiddc=1272743855.1793814488;u4=;u5=;u6=homepage;gdid=dOWVhY2;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=IJA;gtm=45fe6b30v9190727865za200zd9190727865xecxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938466~115938468~117776795~118897920~118897930~120213116~120385423~120412528~120420416~120469145~120469153~121191155~121246026~121246034~123691370~123692835~123814183~123814946;epver=2;dc_random=1793814497_RMcyL4yiT_Vcs87ry7n2rsIeMxRHgeFMZg;_dc_test=1;~oref=https%3A%2F%2Fwww.generali.fr%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:48:18.371Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;dc_pre=CM3Cvd_v7pcDFWfyygAdSyISLA;src=9803730;type=emea_00-;cat=emea_001;rcb=4;ord=1;num=8429518514015;npa=0;auiddc=1272743855.1793814488;u4=;u5=;u6=homepage;gdid=dOWVhY2;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=IJA;gtm=45fe6b30v9190727865za200zd9190727865xecxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=3;tag_exp=115938466~115938468~117776795~118897920~118897930~120213116~120385423~120412528~120420416~120469145~120469153~121191155~121246026~121246034~123691370~123692835~123814183~123814946;epver=2;dc_random=1793814497_RMcyL4yiT_Vcs87ry7n2rsIeMxRHgeFMZg;~oref=https%3A%2F%2Fwww.generali.fr%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:48:28.446Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;src=9803730;type=emea_00-;cat=emea_0;rcb=0;ord=1;num=5127457797889;npa=0;auiddc=1272743855.1793814488;u4=;u5=particulier;u6=page_simple;gdid=dOWVhY2;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=IJA;gtm=45fe6b30v9190727865za200zd9190727865xecxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=3;tag_exp=115938465~115938469~117776795~118897920~118897930~120213116~120385422~120412526~120420416~120469145~120469153~121191155~121246026~121246034~123691370~123814185~123814944;epver=2;dc_random=1793814508_JBhRyko6Oso5E--W_vlKSLZA_b3NVsYlWA;~oref=https%3A%2F%2Fwww.generali.fr%2Fdevis-simulateurs-assurance-epargne%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:48:28.450Z",
+          "host": "9803730.fls.doubleclick.net",
+          "path": "/activityi;src=9803730;type=emea_00-;cat=emea_0;rcb=0;ord=1;num=5127457797889;npa=0;auiddc=1272743855.1793814488;u4=;u5=particulier;u6=page_simple;gdid=dOWVhY2;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=IJA;gtm=45fe6b30v9190727865za200zd9190727865xecxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938465~115938469~117776795~118897920~118897930~120213116~120385422~120412526~120420416~120469145~120469153~121191155~121246026~121246034~123691370~123814185~123814944;epver=2;dc_random=1793814508_JBhRyko6Oso5E--W_vlKSLZA_b3NVsYlWA;_dc_test=1;~oref=https%3A%2F%2Fwww.generali.fr%2Fdevis-simulateurs-assurance-epargne%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:48:28.448Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": "DC-9803730",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:48:28.475Z",
+          "host": "9803730.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=CPyYyeTv7pcDFU93QQIdh8sVcg;src=9803730;type=emea_00-;cat=emea_0;rcb=0;ord=1;num=5127457797889;npa=0;auiddc=1272743855.1793814488;u4=;u5=particulier;u6=page_simple;gdid=dOWVhY2;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=IJA;gtm=45fe6b30v9190727865za200zd9190727865xecxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938465~115938469~117776795~118897920~118897930~120213116~120385422~120412526~120420416~120469145~120469153~121191155~121246026~121246034~123691370~123814185~123814944;epver=2;dc_random=1793814508_JBhRyko6Oso5E--W_vlKSLZA_b3NVsYlWA;_dc_test=1;~oref=https%3A%2F%2Fwww.generali.fr%2Fdevis-simulateurs-assurance-epargne%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:48:28.946Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;dc_pre=CIX8yeTv7pcDFSJBIQcdnIgEqA;src=9803730;type=emea_00-;cat=emea_0;rcb=0;ord=1;num=5127457797889;npa=0;auiddc=1272743855.1793814488;u4=;u5=particulier;u6=page_simple;gdid=dOWVhY2;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=IJA;gtm=45fe6b30v9190727865za200zd9190727865xecxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=3;tag_exp=115938465~115938469~117776795~118897920~118897930~120213116~120385422~120412526~120420416~120469145~120469153~121191155~121246026~121246034~123691370~123814185~123814944;epver=2;dc_random=1793814508_JBhRyko6Oso5E--W_vlKSLZA_b3NVsYlWA;~oref=https%3A%2F%2Fwww.generali.fr%2Fdevis-simulateurs-assurance-epargne%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:48:34.942Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;src=9803730;type=emea_00-;cat=emea_0;rcb=17;ord=1;num=1915241009836;npa=0;auiddc=1272743855.1793814488;u4=;u5=particulier;u6=page_simple;gdid=dOWVhY2;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=IJA;gtm=45fe6b30v9190727865za200zd9190727865xecxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=3;tag_exp=115938466~115938469~117776795~118897920~118897930~120213116~120385423~120412526~120420414~120469145~120469153~121191155~121246026~121246034~123691370~123814185~123814944;epver=2;dc_random=1793814514_Jj7SIy9aBYbNHhifDm-BO0WdPdCQFLg_Yw;~oref=https%3A%2F%2Fwww.generali.fr%2Fpoints-contact%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:48:34.944Z",
+          "host": "9803730.fls.doubleclick.net",
+          "path": "/activityi;src=9803730;type=emea_00-;cat=emea_0;rcb=17;ord=1;num=1915241009836;npa=0;auiddc=1272743855.1793814488;u4=;u5=particulier;u6=page_simple;gdid=dOWVhY2;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=IJA;gtm=45fe6b30v9190727865za200zd9190727865xecxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938466~115938469~117776795~118897920~118897930~120213116~120385423~120412526~120420414~120469145~120469153~121191155~121246026~121246034~123691370~123814185~123814944;epver=2;dc_random=1793814514_Jj7SIy9aBYbNHhifDm-BO0WdPdCQFLg_Yw;_dc_test=1;~oref=https%3A%2F%2Fwww.generali.fr%2Fpoints-contact%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:48:34.943Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": "DC-9803730",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:48:34.960Z",
+          "host": "9803730.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=CLyY1efv7pcDFakEBgAd0-EaYA;src=9803730;type=emea_00-;cat=emea_0;rcb=17;ord=1;num=1915241009836;npa=0;auiddc=1272743855.1793814488;u4=;u5=particulier;u6=page_simple;gdid=dOWVhY2;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=IJA;gtm=45fe6b30v9190727865za200zd9190727865xecxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938466~115938469~117776795~118897920~118897930~120213116~120385423~120412526~120420414~120469145~120469153~121191155~121246026~121246034~123691370~123814185~123814944;epver=2;dc_random=1793814514_Jj7SIy9aBYbNHhifDm-BO0WdPdCQFLg_Yw;_dc_test=1;~oref=https%3A%2F%2Fwww.generali.fr%2Fpoints-contact%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:48:35.406Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;dc_pre=COqF1ufv7pcDFYz5ygAd6KkoIw;src=9803730;type=emea_00-;cat=emea_0;rcb=17;ord=1;num=1915241009836;npa=0;auiddc=1272743855.1793814488;u4=;u5=particulier;u6=page_simple;gdid=dOWVhY2;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=IJA;gtm=45fe6b30v9190727865za200zd9190727865xecxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=3;tag_exp=115938466~115938469~117776795~118897920~118897930~120213116~120385423~120412526~120420414~120469145~120469153~121191155~121246026~121246034~123691370~123814185~123814944;epver=2;dc_random=1793814514_Jj7SIy9aBYbNHhifDm-BO0WdPdCQFLg_Yw;~oref=https%3A%2F%2Fwww.generali.fr%2Fpoints-contact%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:48:41.599Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;src=9803730;type=emea_00-;cat=emea_0;rcb=7;ord=1;num=4673844931131;npa=0;auiddc=1272743855.1793814488;u4=generali_habitation;u5=particulier;u6=produit;gdid=dOWVhY2;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=IJA;gtm=45fe6b30v9190727865za200zd9190727865xecxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=3;tag_exp=115616985~115938466~115938468~117776795~118897920~118897930~120213116~120385422~120412526~120420414~120469145~120469153~121191155~121246026~121246034~123691370~123692835~123814183~123814946;epver=2;dc_random=1793814521__pi1LDfx8vFQ2UOk1YFNzc5dFBlgZuuE7Q;~oref=https%3A%2F%2Fwww.generali.fr%2Fassurance-habitation%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:48:41.601Z",
+          "host": "9803730.fls.doubleclick.net",
+          "path": "/activityi;src=9803730;type=emea_00-;cat=emea_0;rcb=7;ord=1;num=4673844931131;npa=0;auiddc=1272743855.1793814488;u4=generali_habitation;u5=particulier;u6=produit;gdid=dOWVhY2;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=IJA;gtm=45fe6b30v9190727865za200zd9190727865xecxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115616985~115938466~115938468~117776795~118897920~118897930~120213116~120385422~120412526~120420414~120469145~120469153~121191155~121246026~121246034~123691370~123692835~123814183~123814946;epver=2;dc_random=1793814521__pi1LDfx8vFQ2UOk1YFNzc5dFBlgZuuE7Q;_dc_test=1;~oref=https%3A%2F%2Fwww.generali.fr%2Fassurance-habitation%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:48:41.601Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": "DC-9803730",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-04T17:48:41.621Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/id",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:48:41.635Z",
+          "host": "9803730.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=CN2S7Orv7pcDFTloQQIdhSQtHg;src=9803730;type=emea_00-;cat=emea_0;rcb=7;ord=1;num=4673844931131;npa=0;auiddc=1272743855.1793814488;u4=generali_habitation;u5=particulier;u6=produit;gdid=dOWVhY2;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=IJA;gtm=45fe6b30v9190727865za200zd9190727865xecxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115616985~115938466~115938468~117776795~118897920~118897930~120213116~120385422~120412526~120420414~120469145~120469153~121191155~121246026~121246034~123691370~123692835~123814183~123814946;epver=2;dc_random=1793814521__pi1LDfx8vFQ2UOk1YFNzc5dFBlgZuuE7Q;_dc_test=1;~oref=https%3A%2F%2Fwww.generali.fr%2Fassurance-habitation%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-04T17:48:42.067Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;dc_pre=CNDI7Orv7pcDFZBAIQcd9H4Vsg;src=9803730;type=emea_00-;cat=emea_0;rcb=7;ord=1;num=4673844931131;npa=0;auiddc=1272743855.1793814488;u4=generali_habitation;u5=particulier;u6=produit;gdid=dOWVhY2;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=0;_tu=IJA;gtm=45fe6b30v9190727865za200zd9190727865xecxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=3;tag_exp=115616985~115938466~115938468~117776795~118897920~118897930~120213116~120385422~120412526~120420414~120469145~120469153~121191155~121246026~121246034~123691370~123692835~123814183~123814946;epver=2;dc_random=1793814521__pi1LDfx8vFQ2UOk1YFNzc5dFBlgZuuE7Q;~oref=https%3A%2F%2Fwww.generali.fr%2Fassurance-habitation%2F",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        }
+      ]
+    }
+  },
+  "scenarioChecks": {
+    "preconsent": {
+      "status": "ok",
+      "reasons": [],
+      "label": null
+    },
+    "refuse": {
+      "status": "ok",
+      "reasons": [],
+      "label": "Continuer sans accepter"
+    },
+    "accept": {
+      "status": "ok",
+      "reasons": [],
+      "label": null
+    }
+  },
+  "scanComplete": true,
+  "valid": true,
+  "measurement": {
+    "collection": [
+      {
+        "tool": "Piano Analytics",
+        "id": "piano",
+        "kind": "analytics",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "logs1412.xiti.com",
+        "endpoints": [
+          "logs1412.xiti.com"
+        ],
+        "path": "/hit.xiti",
+        "hits": 14,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à logs1412.xiti.com (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "LinkedIn Insight",
+        "id": "linkedin",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "px.ads.linkedin.com",
+        "endpoints": [
+          "px.ads.linkedin.com"
+        ],
+        "path": "/collect",
+        "hits": 10,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à px.ads.linkedin.com (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "Microsoft Ads (UET)",
+        "id": "msads",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "bat.bing.com",
+        "endpoints": [
+          "bat.bing.com"
+        ],
+        "path": "/actionp/0",
+        "hits": 14,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à bat.bing.com (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "Meta Pixel",
+        "id": "meta",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "www.facebook.com",
+        "endpoints": [
+          "www.facebook.com"
+        ],
+        "path": "/tr/",
+        "hits": 15,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à www.facebook.com (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "Floodlight (Campaign Manager)",
+        "id": "floodlight",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "ad.doubleclick.net",
+        "endpoints": [
+          "ad.doubleclick.net",
+          "9803730.fls.doubleclick.net"
+        ],
+        "path": "/activity",
+        "hits": 20,
+        "ids": [
+          "9803730"
+        ],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à ad.doubleclick.net (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "Google Ads",
+        "id": "gads",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "googleads.g.doubleclick.net",
+        "endpoints": [
+          "googleads.g.doubleclick.net"
+        ],
+        "path": "/pagead/id",
+        "hits": 1,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à googleads.g.doubleclick.net (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      }
+    ],
+    "pageIp": "45.223.167.17",
+    "ga4Properties": [],
+    "consentDefault": null,
+    "tags": {
+      "source": "initiateurs réseau (capture)",
+      "containers": [
+        {
+          "id": "Commander Act tc_Generali_1.js",
+          "type": "Commander Act",
+          "host": "www.generali.fr",
+          "loadedBy": "code de la page"
+        },
+        {
+          "id": "Commander Act tc_Generali_3.js",
+          "type": "Commander Act",
+          "host": "www.generali.fr",
+          "loadedBy": "code de la page"
+        },
+        {
+          "id": "Commander Act privacy-consent",
+          "type": "Commander Act",
+          "host": "privacy.commander1.com",
+          "loadedBy": "Commander Act tc_Generali_1.js"
+        },
+        {
+          "id": "Commander Act events",
+          "type": "Commander Act",
+          "host": "collect.commander1.com",
+          "loadedBy": "Commander Act tc_Generali_1.js"
+        },
+        {
+          "id": "DC-9803730",
+          "type": "Google tag",
+          "host": "www.googletagmanager.com",
+          "loadedBy": "Commander Act tc_Generali_3.js"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "Piano Analytics",
+          "category": "Analytics",
+          "loadedBy": "code de la page"
+        },
+        {
+          "tool": "Google Ads",
+          "category": "Ads",
+          "loadedBy": null
+        },
+        {
+          "tool": "ContentSquare",
+          "category": "CRO",
+          "loadedBy": "Commander Act tc_Generali_3.js"
+        },
+        {
+          "tool": "Microsoft Ads (UET)",
+          "category": "Ads",
+          "loadedBy": "Commander Act tc_Generali_3.js"
+        },
+        {
+          "tool": "Meta Pixel",
+          "category": "Ads",
+          "loadedBy": "Commander Act tc_Generali_3.js"
+        },
+        {
+          "tool": "LinkedIn Insight",
+          "category": "Ads",
+          "loadedBy": "Commander Act tc_Generali_3.js"
+        },
+        {
+          "tool": "AB Tasty",
+          "category": "CRO",
+          "loadedBy": "Commander Act tc_Generali_1.js"
+        },
+        {
+          "tool": "Floodlight (Campaign Manager)",
+          "category": "Ads",
+          "loadedBy": "DC-9803730"
+        }
+      ]
+    },
+    "consentSequence": {
+      "seq": [],
+      "incoherent": []
+    },
+    "harSanitized": false,
+    "acceptApplied": true,
+    "legacyUa": [],
+    "gaEvents": {
+      "invalid": [],
+      "sequence": []
+    },
+    "trackers": {
+      "preConsent": [
+        {
+          "tool": "Piano Analytics",
+          "category": "Analytics",
+          "hosts": [
+            "logs1412.xiti.com"
+          ],
+          "gcs": {},
+          "calls": 10,
+          "loads": 0,
+          "cookies": [
+            "atuserid"
+          ],
+          "proof": {
+            "time": "2026-11-04T17:45:29.828Z",
+            "afterPageStartMs": 544,
+            "request": "GET logs1412.xiti.com/hit.xiti?s=626200&idclient=8f31a8c4-a6c3-4d6a-9ea1-53ed63810954&col=2&mh=1-2-18452990362…",
+            "status": 200
+          },
+          "firstUrl": "https://logs1412.xiti.com/hit.xiti?s=626200&idclient=8f31a8c4-a6c3-4d6a-9ea1-53ed63810954&col=2&mh=1-2-1845299036254&ts=1793814329826&vtag=5.29.4&ptag=js&r=1440x900x24x24&re=1440x900&hl=18x45x29&lng=fr-FR&context=%5B%7B%22data%22%3A%7B%22page%22%3A%7B%22url%22%3A%22https%253A%252F%252Fwww.generali.fr%252F%22%7D%7D%7D%5D&events=%5B%7B%22name%22%3A%22page.display%22%2C%22data%22%3A%7B%22page%22%3A%7B%22%24%22%3A%22https%3A%2F%2Fwww.generali.fr%2F%22%2C%22chapter1%22%3A%22homepage%22%2C%22chapter2%",
+          "urls": [
+            "https://logs1412.xiti.com/hit.xiti?s=626200&idclient=8f31a8c4-a6c3-4d6a-9ea1-53ed63810954&col=2&mh=1-2-1845299036254&ts=1793814329826&vtag=5.29.4&ptag=js&r=1440x900x24x24&re=1440x900&hl=18x45x29&lng=fr-FR&context=%5B%7B%22data%22%3A%7B%22page%22%3A%7B%22url%22%3A%22https%253A%252F%252Fwww.generali.fr%252F%22%7D%7D%7D%5D&events=%5B%7B%22name%22%3A%22page.display%22%2C%22data%22%3A%7B%22page%22%3A%7B%22%24%22%3A%22https%3A%2F%2Fwww.generali.fr%2F%22%2C%22chapter1%22%3A%22homepage%22%2C%22chapter2%",
+            "https://logs1412.xiti.com/hit.xiti?s=626200&idclient=8f31a8c4-a6c3-4d6a-9ea1-53ed63810954&col=2&mh=2-2-1845299036254&events=%2C%22profession%22%3A%22%22%2C%22form%22%3A%7B%22type%22%3A%22%22%2C%22name%22%3A%22%22%2C%22step%22%3A%22%22%7D%2C%22site%22%3A%7B%22env%22%3A%22prod%22%7D%2C%22adpi%22%3A%7B%22form%22%3A%7B%22path%22%3A%22%22%7D%7D%7D%7D%5D&ref=",
+            "https://logs1412.xiti.com/hit.xiti?s=626200&idclient=8f31a8c4-a6c3-4d6a-9ea1-53ed63810954&col=2&mh=1-2-1845389095734&ts=1793814338987&vtag=5.29.4&ptag=js&r=1440x900x24x24&re=1440x900&hl=18x45x38&lng=fr-FR&context=%5B%7B%22data%22%3A%7B%22page%22%3A%7B%22url%22%3A%22https%253A%252F%252Fwww.generali.fr%252Fdevis-simulateurs-assurance-epargne%252F%22%7D%7D%7D%5D&events=%5B%7B%22name%22%3A%22page.display%22%2C%22data%22%3A%7B%22page%22%3A%7B%22%24%22%3A%22https%3A%2F%2Fwww.generali.fr%2Fdevis-simula",
+            "https://logs1412.xiti.com/hit.xiti?s=626200&idclient=8f31a8c4-a6c3-4d6a-9ea1-53ed63810954&col=2&mh=2-2-1845389095734&events=%2C%22template%22%3A%22page_simple%22%7D%2C%22partner%22%3A%7B%22id%22%3A%22%22%7D%2C%22topic%22%3A%22%22%2C%22profession%22%3A%22%22%2C%22form%22%3A%7B%22type%22%3A%22%22%2C%22name%22%3A%22%22%2C%22step%22%3A%22%22%7D%2C%22site%22%3A%7B%22env%22%3A%22prod%22%7D%2C%22adpi%22%3A%7B%22form%22%3A%7B%22path%22%3A%22%22%7D%7D%7D%7D%5D&ref=",
+            "https://logs1412.xiti.com/hit.xiti?s=626200&idclient=8f31a8c4-a6c3-4d6a-9ea1-53ed63810954&col=2&mh=1-2-1845453400669&ts=1793814345066&vtag=5.29.4&ptag=js&r=1440x900x24x24&re=1440x900&hl=18x45x45&lng=fr-FR&context=%5B%7B%22data%22%3A%7B%22page%22%3A%7B%22url%22%3A%22https%253A%252F%252Fwww.generali.fr%252Fpoints-contact%252F%22%7D%7D%7D%5D&events=%5B%7B%22name%22%3A%22page.display%22%2C%22data%22%3A%7B%22page%22%3A%7B%22%24%22%3A%22https%3A%2F%2Fwww.generali.fr%2Fpoints-contact%2F%22%2C%22chapter",
+            "https://logs1412.xiti.com/hit.xiti?s=626200&idclient=8f31a8c4-a6c3-4d6a-9ea1-53ed63810954&col=2&mh=2-2-1845453400669&events=%2C%22env%22%3A%7B%22site%22%3A%22public_generali_fr%22%2C%22template%22%3A%22page_simple%22%7D%2C%22partner%22%3A%7B%22id%22%3A%22%22%7D%2C%22topic%22%3A%22%22%2C%22profession%22%3A%22%22%2C%22form%22%3A%7B%22type%22%3A%22%22%2C%22name%22%3A%22%22%2C%22step%22%3A%22%22%7D%2C%22site%22%3A%7B%22env%22%3A%22prod%22%7D%2C%22adpi%22%3A%7B%22form%22%3A%7B%22path%22%3A%22%22%7D%7",
+            "https://logs1412.xiti.com/hit.xiti?s=626200&idclient=8f31a8c4-a6c3-4d6a-9ea1-53ed63810954&col=2&mh=1-2-1845514612197&ts=1793814351382&vtag=5.29.4&ptag=js&r=1440x900x24x24&re=1440x900&hl=18x45x51&lng=fr-FR&context=%5B%7B%22data%22%3A%7B%22page%22%3A%7B%22url%22%3A%22https%253A%252F%252Fwww.generali.fr%252Fassurance-habitation%252F%22%7D%7D%7D%5D&events=%5B%7B%22name%22%3A%22page.display%22%2C%22data%22%3A%7B%22page%22%3A%7B%22%24%22%3A%22https%3A%2F%2Fwww.generali.fr%2Fassurance-habitation%2F%22%",
+            "https://logs1412.xiti.com/hit.xiti?s=626200&idclient=8f31a8c4-a6c3-4d6a-9ea1-53ed63810954&col=2&mh=2-2-1845514612197&events=%2C%22env%22%3A%7B%22site%22%3A%22public_generali_fr%22%2C%22template%22%3A%22produit%22%7D%2C%22partner%22%3A%7B%22id%22%3A%22%22%7D%2C%22topic%22%3A%22%22%2C%22profession%22%3A%22%22%2C%22form%22%3A%7B%22type%22%3A%22%22%2C%22name%22%3A%22%22%2C%22step%22%3A%22%22%7D%2C%22site%22%3A%7B%22env%22%3A%22prod%22%7D%2C%22adpi%22%3A%7B%22form%22%3A%7B%22path%22%3A%22%22%7D%7D%7D",
+            "https://logs1412.xiti.com/hit.xiti?s=626200&idclient=8f31a8c4-a6c3-4d6a-9ea1-53ed63810954&col=2&mh=1-2-1845512995178&ts=1793814351801&vtag=5.29.4&ptag=js&r=1440x900x24x24&re=1440x900&hl=18x45x51&lng=fr-FR&context=%5B%7B%22data%22%3A%7B%22page%22%3A%7B%22url%22%3A%22https%253A%252F%252Fwww.generali.fr%252Fassurance-habitation%252F%22%7D%7D%7D%5D&events=%5B%7B%22name%22%3A%22click.navigation%22%2C%22data%22%3A%7B%22action%22%3A%22affichage_bandeau_reduction%22%2C%22click%22%3A%22%22%2C%22value%22%",
+            "https://logs1412.xiti.com/hit.xiti?s=626200&idclient=8f31a8c4-a6c3-4d6a-9ea1-53ed63810954&col=2&mh=2-2-1845512995178&events=%2C%22names%22%3A%7B%22holding%22%3A%22%22%7D%2C%22categories%22%3A%7B%22holding%22%3A%22%22%7D%7D%2C%22marche%22%3A%22particulier%22%2C%22env%22%3A%7B%22site%22%3A%22public_generali_fr%22%2C%22template%22%3A%22produit%22%7D%2C%22topic%22%3A%22%22%2C%22profession%22%3A%22%22%2C%22form%22%3A%7B%22type%22%3A%22%22%2C%22name%22%3A%22%22%2C%22step%22%3A%22%22%7D%2C%22site%22%3A"
+          ],
+          "anonymized": false,
+          "loadedBy": "code de la page"
+        },
+        {
+          "tool": "Google Ads",
+          "category": "Ads",
+          "hosts": [
+            "googleads.g.doubleclick.net",
+            "static.doubleclick.net"
+          ],
+          "gcs": {},
+          "calls": 2,
+          "loads": 1,
+          "cookies": [],
+          "proof": {
+            "time": "2026-11-04T17:45:51.581Z",
+            "afterPageStartMs": 22297,
+            "request": "GET googleads.g.doubleclick.net/pagead/id",
+            "status": 302
+          },
+          "firstUrl": "https://googleads.g.doubleclick.net/pagead/id",
+          "urls": [
+            "https://googleads.g.doubleclick.net/pagead/id",
+            "https://static.doubleclick.net/instream/ad_status.js",
+            "https://googleads.g.doubleclick.net/pagead/id?slf_rd=1"
+          ],
+          "anonymized": false,
+          "loadedBy": null
+        }
+      ],
+      "preConsentLoadedOnly": [],
+      "preConsentCookielessPings": [],
+      "afterRefuseCookielessPings": [],
+      "afterRefuse": [
+        {
+          "tool": "Piano Analytics",
+          "category": "Analytics",
+          "hosts": [
+            "logs1412.xiti.com"
+          ],
+          "gcs": {},
+          "calls": 10,
+          "loads": 0,
+          "cookies": [
+            "atuserid"
+          ],
+          "proof": {
+            "time": "2026-11-04T17:46:12.470Z",
+            "afterPageStartMs": 14293,
+            "request": "GET logs1412.xiti.com/hit.xiti?s=626200&idclient=5c9e2620-202a-4c3f-8896-1ecdc2b09589&col=2&mh=1-2-18461230082…",
+            "status": 200
+          },
+          "firstUrl": "https://logs1412.xiti.com/hit.xiti?s=626200&idclient=5c9e2620-202a-4c3f-8896-1ecdc2b09589&col=2&mh=1-2-1846123008267&ts=1793814372469&vtag=5.29.4&ptag=js&r=1440x900x24x24&re=1440x900&hl=18x46x12&lng=fr-FR&context=%5B%7B%22data%22%3A%7B%22page%22%3A%7B%22url%22%3A%22https%253A%252F%252Fwww.generali.fr%252F%22%7D%7D%7D%5D&events=%5B%7B%22name%22%3A%22page.display%22%2C%22data%22%3A%7B%22page%22%3A%7B%22%24%22%3A%22https%3A%2F%2Fwww.generali.fr%2F%22%2C%22chapter1%22%3A%22homepage%22%2C%22chapter2%",
+          "urls": [
+            "https://logs1412.xiti.com/hit.xiti?s=626200&idclient=5c9e2620-202a-4c3f-8896-1ecdc2b09589&col=2&mh=1-2-1846123008267&ts=1793814372469&vtag=5.29.4&ptag=js&r=1440x900x24x24&re=1440x900&hl=18x46x12&lng=fr-FR&context=%5B%7B%22data%22%3A%7B%22page%22%3A%7B%22url%22%3A%22https%253A%252F%252Fwww.generali.fr%252F%22%7D%7D%7D%5D&events=%5B%7B%22name%22%3A%22page.display%22%2C%22data%22%3A%7B%22page%22%3A%7B%22%24%22%3A%22https%3A%2F%2Fwww.generali.fr%2F%22%2C%22chapter1%22%3A%22homepage%22%2C%22chapter2%",
+            "https://logs1412.xiti.com/hit.xiti?s=626200&idclient=5c9e2620-202a-4c3f-8896-1ecdc2b09589&col=2&mh=2-2-1846123008267&events=%2C%22profession%22%3A%22%22%2C%22form%22%3A%7B%22type%22%3A%22%22%2C%22name%22%3A%22%22%2C%22step%22%3A%22%22%7D%2C%22site%22%3A%7B%22env%22%3A%22prod%22%7D%2C%22adpi%22%3A%7B%22form%22%3A%7B%22path%22%3A%22%22%7D%7D%7D%7D%5D&ref=",
+            "https://logs1412.xiti.com/hit.xiti?s=626200&idclient=5c9e2620-202a-4c3f-8896-1ecdc2b09589&col=2&mh=1-2-1846182914221&ts=1793814378691&vtag=5.29.4&ptag=js&r=1440x900x24x24&re=1440x900&hl=18x46x18&lng=fr-FR&context=%5B%7B%22data%22%3A%7B%22page%22%3A%7B%22url%22%3A%22https%253A%252F%252Fwww.generali.fr%252Fdevis-simulateurs-assurance-epargne%252F%22%7D%7D%7D%5D&events=%5B%7B%22name%22%3A%22page.display%22%2C%22data%22%3A%7B%22page%22%3A%7B%22%24%22%3A%22https%3A%2F%2Fwww.generali.fr%2Fdevis-simula",
+            "https://logs1412.xiti.com/hit.xiti?s=626200&idclient=5c9e2620-202a-4c3f-8896-1ecdc2b09589&col=2&mh=2-2-1846182914221&events=%2C%22template%22%3A%22page_simple%22%7D%2C%22partner%22%3A%7B%22id%22%3A%22%22%7D%2C%22topic%22%3A%22%22%2C%22profession%22%3A%22%22%2C%22form%22%3A%7B%22type%22%3A%22%22%2C%22name%22%3A%22%22%2C%22step%22%3A%22%22%7D%2C%22site%22%3A%7B%22env%22%3A%22prod%22%7D%2C%22adpi%22%3A%7B%22form%22%3A%7B%22path%22%3A%22%22%7D%7D%7D%7D%5D&ref=",
+            "https://logs1412.xiti.com/hit.xiti?s=626200&idclient=5c9e2620-202a-4c3f-8896-1ecdc2b09589&col=2&mh=1-2-1846248960282&ts=1793814384815&vtag=5.29.4&ptag=js&r=1440x900x24x24&re=1440x900&hl=18x46x24&lng=fr-FR&context=%5B%7B%22data%22%3A%7B%22page%22%3A%7B%22url%22%3A%22https%253A%252F%252Fwww.generali.fr%252Fpoints-contact%252F%22%7D%7D%7D%5D&events=%5B%7B%22name%22%3A%22page.display%22%2C%22data%22%3A%7B%22page%22%3A%7B%22%24%22%3A%22https%3A%2F%2Fwww.generali.fr%2Fpoints-contact%2F%22%2C%22chapter",
+            "https://logs1412.xiti.com/hit.xiti?s=626200&idclient=5c9e2620-202a-4c3f-8896-1ecdc2b09589&col=2&mh=2-2-1846248960282&events=%2C%22env%22%3A%7B%22site%22%3A%22public_generali_fr%22%2C%22template%22%3A%22page_simple%22%7D%2C%22partner%22%3A%7B%22id%22%3A%22%22%7D%2C%22topic%22%3A%22%22%2C%22profession%22%3A%22%22%2C%22form%22%3A%7B%22type%22%3A%22%22%2C%22name%22%3A%22%22%2C%22step%22%3A%22%22%7D%2C%22site%22%3A%7B%22env%22%3A%22prod%22%7D%2C%22adpi%22%3A%7B%22form%22%3A%7B%22path%22%3A%22%22%7D%7",
+            "https://logs1412.xiti.com/hit.xiti?s=626200&idclient=5c9e2620-202a-4c3f-8896-1ecdc2b09589&col=2&mh=1-2-1846308464269&ts=1793814390955&vtag=5.29.4&ptag=js&r=1440x900x24x24&re=1440x900&hl=18x46x30&lng=fr-FR&context=%5B%7B%22data%22%3A%7B%22page%22%3A%7B%22url%22%3A%22https%253A%252F%252Fwww.generali.fr%252Fassurance-habitation%252F%22%7D%7D%7D%5D&events=%5B%7B%22name%22%3A%22page.display%22%2C%22data%22%3A%7B%22page%22%3A%7B%22%24%22%3A%22https%3A%2F%2Fwww.generali.fr%2Fassurance-habitation%2F%22%",
+            "https://logs1412.xiti.com/hit.xiti?s=626200&idclient=5c9e2620-202a-4c3f-8896-1ecdc2b09589&col=2&mh=2-2-1846308464269&events=%2C%22env%22%3A%7B%22site%22%3A%22public_generali_fr%22%2C%22template%22%3A%22produit%22%7D%2C%22partner%22%3A%7B%22id%22%3A%22%22%7D%2C%22topic%22%3A%22%22%2C%22profession%22%3A%22%22%2C%22form%22%3A%7B%22type%22%3A%22%22%2C%22name%22%3A%22%22%2C%22step%22%3A%22%22%7D%2C%22site%22%3A%7B%22env%22%3A%22prod%22%7D%2C%22adpi%22%3A%7B%22form%22%3A%7B%22path%22%3A%22%22%7D%7D%7D",
+            "https://logs1412.xiti.com/hit.xiti?s=626200&idclient=5c9e2620-202a-4c3f-8896-1ecdc2b09589&col=2&mh=1-2-1846317310369&ts=1793814391444&vtag=5.29.4&ptag=js&r=1440x900x24x24&re=1440x900&hl=18x46x31&lng=fr-FR&context=%5B%7B%22data%22%3A%7B%22page%22%3A%7B%22url%22%3A%22https%253A%252F%252Fwww.generali.fr%252Fassurance-habitation%252F%22%7D%7D%7D%5D&events=%5B%7B%22name%22%3A%22click.navigation%22%2C%22data%22%3A%7B%22action%22%3A%22affichage_bandeau_reduction%22%2C%22click%22%3A%22%22%2C%22value%22%",
+            "https://logs1412.xiti.com/hit.xiti?s=626200&idclient=5c9e2620-202a-4c3f-8896-1ecdc2b09589&col=2&mh=2-2-1846317310369&events=%2C%22names%22%3A%7B%22holding%22%3A%22%22%7D%2C%22categories%22%3A%7B%22holding%22%3A%22%22%7D%7D%2C%22marche%22%3A%22particulier%22%2C%22env%22%3A%7B%22site%22%3A%22public_generali_fr%22%2C%22template%22%3A%22produit%22%7D%2C%22topic%22%3A%22%22%2C%22profession%22%3A%22%22%2C%22form%22%3A%7B%22type%22%3A%22%22%2C%22name%22%3A%22%22%2C%22step%22%3A%22%22%7D%2C%22site%22%3A"
+          ],
+          "anonymized": false,
+          "loadedBy": "code de la page"
+        },
+        {
+          "tool": "Google Ads",
+          "category": "Ads",
+          "hosts": [
+            "googleads.g.doubleclick.net",
+            "static.doubleclick.net"
+          ],
+          "gcs": {},
+          "calls": 2,
+          "loads": 1,
+          "cookies": [],
+          "proof": {
+            "time": "2026-11-04T17:46:31.242Z",
+            "afterPageStartMs": 33065,
+            "request": "GET googleads.g.doubleclick.net/pagead/id",
+            "status": 302
+          },
+          "firstUrl": "https://googleads.g.doubleclick.net/pagead/id",
+          "urls": [
+            "https://googleads.g.doubleclick.net/pagead/id",
+            "https://static.doubleclick.net/instream/ad_status.js",
+            "https://googleads.g.doubleclick.net/pagead/id?slf_rd=1"
+          ],
+          "anonymized": false,
+          "loadedBy": null
+        }
+      ],
+      "cookiesPreConsent": [
+        {
+          "tool": "Piano",
+          "names": [
+            "atuserid"
+          ],
+          "domains": [
+            ".generali.fr"
+          ]
+        },
+        {
+          "tool": "YouTube (vidéo intégrée)",
+          "names": [
+            "__Secure-YNID",
+            "YSC",
+            "__Secure-ROLLOUT_TOKEN",
+            "VISITOR_INFO1_LIVE",
+            "VISITOR_PRIVACY_METADATA"
+          ],
+          "domains": [
+            ".youtube.com"
+          ]
+        }
+      ],
+      "cookiesAfterRefuse": [
+        {
+          "tool": "Piano",
+          "names": [
+            "atuserid"
+          ],
+          "domains": [
+            ".generali.fr"
+          ]
+        },
+        {
+          "tool": "YouTube (vidéo intégrée)",
+          "names": [
+            "__Secure-YNID",
+            "YSC",
+            "__Secure-ROLLOUT_TOKEN",
+            "VISITOR_INFO1_LIVE",
+            "VISITOR_PRIVACY_METADATA"
+          ],
+          "domains": [
+            ".youtube.com"
+          ]
+        }
+      ]
+    },
+    "loss": {
+      "basedOn": "Piano Analytics",
+      "calibrated": false,
+      "inputs": null,
+      "assumptions": "Hypothèses : moyennes France publiées (refus : Commanders Act 2025 · Safari : StatCounter) · bloqueurs non chiffrés",
+      "byTool": [
+        {
+          "tool": "Piano Analytics",
+          "id": "piano",
+          "scenario": "A",
+          "behavior": "collects",
+          "hint": "exempté CNIL ou non conforme, à vérifier",
+          "range": [
+            0,
+            0
+          ],
+          "exposure": "élevée (domaine tiers présent dans les listes de blocage)",
+          "note": "collecte sans consentement : pas de perte (exempté CNIL ou non conforme, à vérifier)",
+          "label": "Piano Analytics : ≈ 0 %"
+        }
+      ],
+      "visits": {
+        "value": 0,
+        "range": [
+          0,
+          0
+        ],
+        "blockersCounted": false,
+        "label": "≈ 0 % de visites perdues par refus sur Piano Analytics (collecte sans consentement) · bloqueurs non chiffrés",
+        "detail": [
+          "Refus de consentement : 22 % (Commanders Act, Privacy Barometer 2025) — effet propre à chaque outil (voir détail par outil)",
+          "Bloqueurs : non chiffré, aucune source fiable · exposition élevée (domaine tiers présent dans les listes de blocage) (mode A)",
+          "Safari / iOS : 20 % du trafic (StatCounter France), ID visiteur limité à 7 jours"
+        ]
+      },
+      "cookieless": null,
+      "visitorId": {
+        "share": 0.2,
+        "trafficShare": 0.2,
+        "source": "StatCounter France",
+        "label": "≈ 20 % du trafic (Safari / iOS, StatCounter France) : ID visiteur limité à 7 jours",
+        "impact": "Nouveaux visiteurs surestimés, revisites et LTV sous-estimées"
+      },
+      "attribution": {
+        "label": "Fragile : fenêtre d'attribution ramenée à 7 j sur Safari, click IDs supprimés en navigation privée / liens Mail-Messages",
+        "impact": "Hausse du trafic direct / non attribué, ROAS sous-évalué sur les canaux payants"
+      },
+      "caveat": "Moyennes France publiées : à recaler avec les chiffres du client (stats CMP, GA4 navigateurs).",
+      "model": {
+        "consentMode": "fires_before",
+        "scenario": "A",
+        "blockExposure": "élevée (domaine tiers présent dans les listes de blocage)",
+        "safariCapped": true,
+        "tools": [
+          {
+            "tool": "Piano Analytics",
+            "id": "piano",
+            "scenario": "A",
+            "hits": 14,
+            "behavior": "collects",
+            "hint": "exempté CNIL ou non conforme, à vérifier"
+          }
+        ],
+        "refuseCaptured": true
+      }
+    },
+    "combo": {
+      "checks": [
+        {
+          "id": "cmp",
+          "label": "CMP en place",
+          "status": "ok",
+          "evidence": "CMP détectée : TrustCommander (Commander Act)"
+        },
+        {
+          "id": "consent_mode",
+          "label": "Consent Mode v2 (Basic ou Advanced selon DPO)",
+          "status": "ko",
+          "evidence": "⚠️ 2 hit(s) Google partent AVANT consentement (2 sans gcs) alors que le Consent Mode est présent après acceptation → tags non conditionnés au consentement"
+        },
+        {
+          "id": "consent_default",
+          "label": "Consent Mode : refusé par défaut",
+          "status": "n/a",
+          "evidence": "Pas de paramètre gcd observé"
+        },
+        {
+          "id": "collect_reliable",
+          "label": "Endpoint de collecte fiable",
+          "status": "ok",
+          "evidence": "Aucune erreur HTTP sur 74 hits"
+        },
+        {
+          "id": "event_names",
+          "label": "Noms d'events et ID de mesure valides",
+          "status": "n/a",
+          "evidence": "Pas de hit GA4"
+        },
+        {
+          "id": "legacy_ua",
+          "label": "Aucune balise Universal Analytics résiduelle",
+          "status": "ok",
+          "evidence": "Aucun hit Universal Analytics"
+        },
+        {
+          "id": "pre_consent",
+          "label": "Aucun tracker avant consentement",
+          "status": "ko",
+          "evidence": "Cookies posés avant tout choix : Piano (atuserid) ; YouTube (vidéo intégrée) (__Secure-YNID, YSC, __Secure-ROLLOUT_TOKEN, VISITOR_INFO1_LIVE, VISITOR_PRIVACY_METADATA). Avant tout choix : Piano Analytics (mode exempt ?) (+0,5 s, cookie atuserid), Google Ads (+22,3 s)"
+        },
+        {
+          "id": "compliance",
+          "label": "Aucun tracker après refus",
+          "status": "ko",
+          "evidence": "Collecte après le clic \"refuser\" : Piano Analytics (mode exempt ?), Google Ads — cookies présents en fin de scénario refus : Piano (atuserid) ; YouTube (vidéo intégrée) (__Secure-YNID, YSC, __Secure-ROLLOUT_TOKEN, VISITOR_INFO1_LIVE, VISITOR_PRIVACY_METADATA)"
+        },
+        {
+          "id": "first_party",
+          "label": "Collecte sur même IP / même origine (D, E ou S3)",
+          "status": "ko",
+          "evidence": "Piano Analytics : A (principal)"
+        },
+        {
+          "id": "server_side",
+          "label": "Server-side tagging",
+          "status": "ko",
+          "evidence": "Hits envoyés directement aux éditeurs"
+        },
+        {
+          "id": "visitor_id",
+          "label": "ID visiteur serveur conservé 13 mois sur Safari",
+          "status": "ko",
+          "evidence": "atuserid : 397 j, posé en JS (aucun Set-Cookie observé) → plafonné à 7 j sur Safari"
+        },
+        {
+          "id": "enhanced_conversions",
+          "label": "Enhanced Conversions Google",
+          "status": "à vérifier",
+          "evidence": "Non observé (n'apparaît qu'au moment d'une conversion, aucune faite pendant le scan) — à vérifier dans Google Ads ou avec un parcours enregistré"
+        },
+        {
+          "id": "meta_capi",
+          "label": "Meta Conversions API + déduplication",
+          "status": "partiel",
+          "evidence": "event_id présent sur le pixel : déduplication possible si l'API Conversions est en place (envoi serveur invisible depuis le navigateur, à confirmer)"
+        },
+        {
+          "id": "utm_governance",
+          "label": "Gouvernance UTM / capture source côté serveur",
+          "status": "à vérifier",
+          "evidence": "Non observable en crawl — atelier"
+        }
+      ],
+      "score": "3,5/10",
+      "scoring": "✅ = 1 point, 🟠 = 0,5, ❌ = 0 ; ❔ et ➖ hors barème"
+    },
+    "offers": [
+      {
+        "id": "consent_compliance",
+        "title": "Mise en conformité consentement",
+        "promise": "Plus aucun tag avant consentement, Consent Mode v2 branché sur la CMP (Basic ou Advanced selon la politique du DPO)",
+        "deliverables": [
+          "Audit CMP ↔ TMS",
+          "Paramétrage Consent Mode v2 (4 signaux)",
+          "Recette accept / refus / sans choix"
+        ],
+        "duration": null,
+        "triggers": [
+          "cmp",
+          "consent_mode",
+          "consent_default",
+          "pre_consent",
+          "compliance"
+        ],
+        "because": [
+          "Consent Mode v2 (Basic ou Advanced selon DPO)",
+          "Aucun tracker avant consentement",
+          "Aucun tracker après refus"
+        ]
+      },
+      {
+        "id": "first_party_collection",
+        "title": "Collecte first-party & server-side",
+        "promise": "Récupérer les visites bloquées et un ID visiteur 13 mois sur Safari",
+        "deliverables": [
+          "sGTM sur même origine ou même IP (Stape, Addingwell, Google tag gateway)",
+          "ID visiteur serveur HttpOnly",
+          "Recette multi-navigateurs (Safari, Firefox strict, Brave)"
+        ],
+        "duration": null,
+        "triggers": [
+          "first_party",
+          "server_side",
+          "visitor_id",
+          "collect_reliable"
+        ],
+        "because": [
+          "Collecte sur même IP / même origine (D, E ou S3)",
+          "Server-side tagging",
+          "ID visiteur serveur conservé 13 mois sur Safari"
+        ]
+      },
+      {
+        "id": "ads_signals",
+        "title": "Signaux de conversion publicitaires",
+        "promise": "Mieux nourrir les algorithmes Google et Meta malgré la perte de cookies",
+        "deliverables": [
+          "Enhanced Conversions Google",
+          "Meta Conversions API + déduplication",
+          "Contrôle des taux de match"
+        ],
+        "duration": null,
+        "triggers": [
+          "enhanced_conversions",
+          "meta_capi"
+        ],
+        "because": [
+          "Enhanced Conversions Google",
+          "Meta Conversions API + déduplication"
+        ]
+      },
+      {
+        "id": "attribution_governance",
+        "title": "Gouvernance des campagnes & attribution",
+        "promise": "Réduire le trafic direct / non attribué",
+        "deliverables": [
+          "Charte UTM",
+          "Capture de la source côté serveur",
+          "KPIs taux d'arrivée par navigateur"
+        ],
+        "duration": null,
+        "triggers": [
+          "utm_governance"
+        ],
+        "because": [
+          "Gouvernance UTM / capture source côté serveur"
+        ]
+      },
+      {
+        "id": "tracking_plan",
+        "title": "Plan de marquage & recette",
+        "promise": "Des events business fiables et documentés, multi-outils",
+        "deliverables": [
+          "Plan de marquage (reverse-PDM)",
+          "dataLayer W3C/GA4",
+          "Recette automatisée"
+        ],
+        "duration": null,
+        "triggers": [
+          "*"
+        ],
+        "because": []
+      }
+    ],
+    "sources": [
+      {
+        "source": "StatCounter Global Stats — France, all platforms, Sept. 2026",
+        "url": "https://gs.statcounter.com/browser-market-share/all/france"
+      },
+      {
+        "source": "Commanders Act — Privacy Barometer 2025 (France, 78 % acceptation / 22 % refus)",
+        "url": "https://www.commandersact.com/the-quantum-lounge/trends/privacy-barometer-2025/"
+      }
+    ],
+    "benchmarksUpdatedAt": "2026-10-07"
+  }
+}

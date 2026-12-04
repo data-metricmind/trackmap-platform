@@ -1,0 +1,84 @@
+{
+  "_comment": "Catalogue d'accompagnement — éditable (marque blanche : chaque agence peut remplacer ce fichier). triggers = ids des contrôles du combo (measurement.js) qui déclenchent l'offre. '*' = toujours proposé. duration = ta propre durée (ex. \"3 jours\") ; null = non affichée, aucune valeur par défaut.",
+  "brand": "TrackMap",
+  "offers": [
+    {
+      "id": "consent_compliance",
+      "title": "Mise en conformité consentement",
+      "promise": "Plus aucun tag avant consentement, Consent Mode v2 branché sur la CMP (Basic ou Advanced selon la politique du DPO)",
+      "deliverables": [
+        "Audit CMP ↔ TMS",
+        "Paramétrage Consent Mode v2 (4 signaux)",
+        "Recette accept / refus / sans choix"
+      ],
+      "duration": null,
+      "triggers": [
+        "cmp",
+        "consent_mode",
+        "consent_default",
+        "pre_consent",
+        "compliance"
+      ]
+    },
+    {
+      "id": "first_party_collection",
+      "title": "Collecte first-party & server-side",
+      "promise": "Récupérer les visites bloquées et un ID visiteur 13 mois sur Safari",
+      "deliverables": [
+        "sGTM sur même origine ou même IP (Stape, Addingwell, Google tag gateway)",
+        "ID visiteur serveur HttpOnly",
+        "Recette multi-navigateurs (Safari, Firefox strict, Brave)"
+      ],
+      "duration": null,
+      "triggers": [
+        "first_party",
+        "server_side",
+        "visitor_id",
+        "collect_reliable"
+      ]
+    },
+    {
+      "id": "ads_signals",
+      "title": "Signaux de conversion publicitaires",
+      "promise": "Mieux nourrir les algorithmes Google et Meta malgré la perte de cookies",
+      "deliverables": [
+        "Enhanced Conversions Google",
+        "Meta Conversions API + déduplication",
+        "Contrôle des taux de match"
+      ],
+      "duration": null,
+      "triggers": [
+        "enhanced_conversions",
+        "meta_capi"
+      ]
+    },
+    {
+      "id": "attribution_governance",
+      "title": "Gouvernance des campagnes & attribution",
+      "promise": "Réduire le trafic direct / non attribué",
+      "deliverables": [
+        "Charte UTM",
+        "Capture de la source côté serveur",
+        "KPIs taux d'arrivée par navigateur"
+      ],
+      "duration": null,
+      "triggers": [
+        "utm_governance"
+      ]
+    },
+    {
+      "id": "tracking_plan",
+      "title": "Plan de marquage & recette",
+      "promise": "Des events business fiables et documentés, multi-outils",
+      "deliverables": [
+        "Plan de marquage (reverse-PDM)",
+        "dataLayer W3C/GA4",
+        "Recette automatisée"
+      ],
+      "duration": null,
+      "triggers": [
+        "*"
+      ]
+    }
+  ]
+}

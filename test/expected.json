@@ -1,0 +1,751 @@
+{
+  "_comment": "Attentes validées à la main pour chaque scan de test (test/fixtures). Une clé = un fichier <clé>.summary.json. verdict : regex sur le verdict Consent Mode ; scenarios : statut attendu par situation ; findings / notFindings : constats du rapport ; detailHas / detailHasNot : mots attendus ou interdits dans le détail d'un constat ; synthHas / synthHasNot : mots attendus ou interdits dans la synthèse d'un axe ; attention : niveau attendu d'un point d'attention (null = aucun). cmp : CMP attendue (regex, null = aucune) ; cro : outils d'optimisation attendus (core/cro.js) ; croOnly : scan partiel, seuls les outils CRO sont contrôlés. perf : poids des outils tiers recalculé sur un HAR réduit ; measure : points de mesurabilité des tests attendus (ids). maturity : pré-score attendu par axe ; questions : ids attendus dans covered / reformulated / ask. offers : offres attendues ; recoHas : recommandation attendue (regex) ; htmlHas / htmlHasNot : texte attendu ou interdit dans le rapport.",
+  "qonto-2026-11-16": {
+    "note": "Advanced sauf Floodlight ; Microsoft en pings sans cookie (asc=D), pas en non conforme",
+    "verdict": "Advanced Consent Mode, sauf balise Floodlight sans état de consentement \\(DC-10089018\\)",
+    "scenarios": {
+      "preconsent": "ok",
+      "refuse": "ok",
+      "accept": "ok"
+    },
+    "findings": [
+      "ads_no_consent",
+      "other_no_consent",
+      "no_first_party",
+      "safari_id",
+      "advanced_to_validate"
+    ],
+    "notFindings": [
+      "consent_mode_absent"
+    ],
+    "detailHas": {
+      "ads_no_consent": [
+        "Floodlight",
+        "Google Ads"
+      ],
+      "other_no_consent": "AB Tasty"
+    },
+    "detailHasNot": {
+      "ads_no_consent": "Microsoft"
+    },
+    "attention": {
+      "Floodlight": "Élevé",
+      "AB Tasty": "Moyen",
+      "Microsoft": "Moyen"
+    },
+    "synthHasNot": {
+      "Consent Mode": "Aucun état de consentement"
+    },
+    "cmp": "Didomi",
+    "cro": {
+      "experimentation": {
+        "AB Tasty": {
+          "waitsConsent": false
+        }
+      },
+      "stack": [
+        "ContentSquare"
+      ],
+      "stackNotBeforeChoice": [
+        "ContentSquare"
+      ]
+    },
+    "measure": {
+      "has": [
+        "tests_without_consent",
+        "safari_reassign"
+      ],
+      "hasNot": [
+        "tests_consent_only"
+      ]
+    }
+  },
+  "generali-2026-11-04": {
+    "note": "Basic ; appels doubleclick du lecteur YouTube ignorés ; Piano et YouTube sont les vrais constats",
+    "verdict": "Basic Consent Mode",
+    "scenarios": {
+      "preconsent": "ok",
+      "refuse": "ok",
+      "accept": "ok"
+    },
+    "findings": [
+      "youtube_cookies",
+      "analytics_exemption"
+    ],
+    "notFindings": [
+      "consent_mode_absent",
+      "ads_no_consent"
+    ],
+    "detailHas": {
+      "analytics_exemption": "Piano"
+    },
+    "cmp": "TrustCommander",
+    "measure": {
+      "has": [
+        "flicker_risk",
+        "replay_consent_only"
+      ]
+    }
+  },
+  "generali-avant-correctif": {
+    "note": "même site, scan d'avant le correctif YouTube : le verdict recalculé doit donner Basic, pas « tags non conditionnés » (le constat Google Ads de ce vieux scan vient de l'analyse des HAR, non recalculée ici)",
+    "verdict": "Basic Consent Mode",
+    "notFindings": [
+      "consent_mode_absent"
+    ]
+  },
+  "cogedim-2026-11-04": {
+    "note": "Basic : scripts, Floodlight /activity et appels avec gcd seul ne déclenchent plus « partiel »",
+    "verdict": "Basic Consent Mode",
+    "notFindings": [
+      "consent_mode_absent"
+    ],
+    "cmp": "Didomi",
+    "cro": {
+      "experimentation": {
+        "Kameleoon": {
+          "waitsConsent": false
+        }
+      },
+      "stack": [
+        "Microsoft Clarity",
+        "Kleio"
+      ],
+      "stackBeforeChoice": [
+        "Microsoft Clarity",
+        "Kleio"
+      ]
+    },
+    "measure": {
+      "has": [
+        "replay_without_consent",
+        "tests_without_consent"
+      ],
+      "hasNot": [
+        "replay_consent_only"
+      ]
+    },
+    "maturity": {
+      "tools": 3,
+      "measure": 2
+    }
+  },
+  "qonto-coupure-reseau": {
+    "note": "coupure réseau pendant le scan : pages non chargées signalées, scan à vérifier",
+    "scenarios": {
+      "preconsent": "ok",
+      "refuse": "warn",
+      "accept": "warn"
+    },
+    "scenarioReason": {
+      "refuse": "non chargée",
+      "accept": "non chargée"
+    }
+  },
+  "qonto-didomi-tcf": {
+    "note": "Didomi en mode TCF : choix enregistré dans euconsent-v2, pas de fausse alerte",
+    "scenarios": {
+      "refuse": "ok",
+      "accept": "ok"
+    }
+  },
+  "amex-2026-11-19": {
+    "note": "CMP propriétaire ; balises Google bloquées avant choix mais Consent Mode absent : la synthèse ne doit pas dire « signaux transmis correctement »",
+    "verdict": "Consent Mode absent",
+    "scenarios": {
+      "preconsent": "ok",
+      "refuse": "ok",
+      "accept": "ok"
+    },
+    "findings": [
+      "consent_mode_absent",
+      "meta_no_dedup",
+      "ads_partners_many"
+    ],
+    "notFindings": [
+      "ads_no_consent",
+      "other_no_consent",
+      "analytics_exemption"
+    ],
+    "synthHas": {
+      "Consent Mode": "Aucun état de consentement"
+    },
+    "synthHasNot": {
+      "Consent Mode": "transmis correctement"
+    },
+    "cmp": "propriétaire",
+    "cro": {
+      "experimentation": {
+        "Outil d'expérimentation probable, non identifié": {
+          "waitsConsent": true
+        }
+      },
+      "stack": [
+        "ContentSquare",
+        "Qualtrics",
+        "LivePerson",
+        "Dynatrace"
+      ],
+      "stackNotBeforeChoice": [
+        "ContentSquare"
+      ],
+      "notExperimentation": [
+        "VWO",
+        "Adobe Target"
+      ]
+    }
+  },
+  "amex-pdp-har": {
+    "note": "fiche Platinum (HAR à la main) : Statsig par module maison, affectation serveur, 2 expériences, enregistrement de session autorisé ; VWO seulement cité dans la config ContentSquare",
+    "croOnly": true,
+    "cro": {
+      "experimentation": {
+        "Statsig": {
+          "assignment": "serveur",
+          "waitsConsent": true,
+          "experiments": [
+            "MX_AA_VARIANT",
+            "JP_PDP_VARIANT"
+          ],
+          "recordingRate": 1
+        }
+      },
+      "notExperimentation": [
+        "VWO",
+        "Adobe Target"
+      ],
+      "configured": [
+        "VWO"
+      ],
+      "stack": [
+        "ContentSquare"
+      ]
+    },
+    "perf": {
+      "siteHost": "americanexpress.com",
+      "har": {
+        "accept": "amex-pdp.har.json"
+      },
+      "expect": {
+        "accept": {
+          "requests": 137,
+          "ttfbMs": 44,
+          "toolScriptsAtLeast": 4,
+          "notTool": [
+            "www.aexp-static.com"
+          ],
+          "category": [
+            "Analyse, écoute client et performance"
+          ],
+          "toolRequests": {
+            "ContentSquare": 14
+          }
+        }
+      }
+    },
+    "measure": {
+      "has": [
+        "tests_consent_only",
+        "server_assign",
+        "analysis_tools"
+      ],
+      "hasNot": [
+        "safari_reassign",
+        "tests_without_consent"
+      ]
+    },
+    "maturity": {
+      "tools": 3
+    }
+  },
+  "synthetique-integrations": {
+    "note": "règle anti-faux-positif : un outil cité dans la config d'un autre n'est « présent » que s'il est chargé",
+    "croOnly": true,
+    "cro": {
+      "configured": [
+        "VWO",
+        "Dynatrace"
+      ],
+      "notConfigured": [
+        "Qualtrics"
+      ],
+      "stack": [
+        "ContentSquare",
+        "Qualtrics"
+      ],
+      "notExperimentation": [
+        "VWO"
+      ]
+    }
+  },
+  "amex-v034": {
+    "note": "scan v0.34 : CMP maison ; Adobe Target seulement cité dans le s_code Adobe, VWO dans la config ContentSquare ; module d'expérimentation maison chargé après acceptation",
+    "cmp": "propriétaire",
+    "verdict": "Consent Mode absent",
+    "findings": [
+      "consent_mode_absent"
+    ],
+    "notFindings": [
+      "ads_no_consent"
+    ],
+    "synthHasNot": {
+      "Consent Mode": "transmis correctement"
+    },
+    "cro": {
+      "experimentation": {
+        "Outil d'expérimentation probable, non identifié": {
+          "waitsConsent": true
+        }
+      },
+      "notExperimentation": [
+        "Adobe Target",
+        "VWO"
+      ],
+      "configured": [
+        "VWO",
+        "Adobe Target"
+      ],
+      "stack": [
+        "ContentSquare",
+        "Qualtrics",
+        "LivePerson",
+        "Dynatrace"
+      ],
+      "stackNotBeforeChoice": [
+        "ContentSquare"
+      ]
+    },
+    "measure": {
+      "has": [
+        "tests_consent_only",
+        "assign_unknown"
+      ]
+    },
+    "scenarios": {
+      "preconsent": "ok",
+      "refuse": "ok",
+      "accept": "ok"
+    }
+  },
+  "monabanq-v034": {
+    "note": "bandeau maison (eu-consent) ; AB Tasty seulement cité dans le conteneur Commander Act, pas chargé ; Piano et Adobe actifs sans choix et après refus",
+    "cmp": "propriétaire",
+    "notFindings": [
+      "consent_mode_absent"
+    ],
+    "findings": [
+      "analytics_exemption"
+    ],
+    "cro": {
+      "notExperimentation": [
+        "AB Tasty"
+      ],
+      "configured": [
+        "AB Tasty"
+      ]
+    },
+    "measure": {
+      "has": [
+        "no_test_tool"
+      ]
+    }
+  },
+  "macif-v034": {
+    "note": "OneTrust ; GA4 Advanced, Google Ads Basic ; AB Tasty : script chargé avant le choix mais aucun envoi ni cookie avant acceptation",
+    "cmp": "OneTrust",
+    "verdict": "Advanced",
+    "findings": [
+      "advanced_to_validate"
+    ],
+    "notFindings": [
+      "consent_mode_absent"
+    ],
+    "cro": {
+      "experimentation": {
+        "AB Tasty": {
+          "waitsConsent": true
+        }
+      },
+      "stack": [
+        "ContentSquare",
+        "Dynatrace"
+      ],
+      "stackNotBeforeChoice": [
+        "ContentSquare"
+      ]
+    },
+    "measure": {
+      "has": [
+        "tests_consent_only",
+        "safari_reassign",
+        "analysis_tools",
+        "replay_consent_only"
+      ],
+      "hasNot": [
+        "tests_without_consent",
+        "flicker_risk"
+      ]
+    },
+    "maturity": {
+      "tools": 3,
+      "measure": 4
+    },
+    "questions": {
+      "covered": [
+        "tools",
+        "heatmaps"
+      ],
+      "reformulated": [
+        "test_tool",
+        "test_consent",
+        "test_reading"
+      ],
+      "ask": [
+        "test_volume",
+        "roadmap"
+      ]
+    }
+  },
+  "monabanq-v035": {
+    "note": "scan v0.35 : clic d'acceptation fait à la main mais non enregistré (eu-consent absent après acceptation, présent après refus) : scénario à vérifier, jamais réussi",
+    "cmp": "propriétaire",
+    "scenarios": {
+      "preconsent": "ok",
+      "refuse": "ok",
+      "accept": "warn"
+    },
+    "scenarioReason": {
+      "accept": "non enregistré après acceptation"
+    },
+    "findings": [
+      "analytics_exemption"
+    ],
+    "cro": {
+      "notExperimentation": [
+        "AB Tasty"
+      ],
+      "configured": [
+        "AB Tasty"
+      ]
+    },
+    "maturity": {
+      "tools": 0,
+      "measure": 2
+    },
+    "questions": {
+      "ask": [
+        "tools",
+        "test_tool",
+        "heatmaps",
+        "objective"
+      ],
+      "reformulated": [
+        "measure"
+      ]
+    }
+  },
+  "perf-cache": {
+    "note": "cas synthétique : un script compressé (475 octets transférés, 200 Ko décompressé) puis servi par le cache : le poids compté est 475 octets, pas 400 Ko",
+    "croOnly": true,
+    "perf": {
+      "siteHost": "exemple.fr",
+      "har": {
+        "accept": "perf-cache.har.json"
+      },
+      "expect": {
+        "accept": {
+          "requests": 3,
+          "ttfbMs": 25,
+          "toolBytes": 475
+        }
+      }
+    }
+  },
+  "macif-v036": {
+    "note": "premier scan v0.36 avec la case UX : AB Tasty chargé en direct, attend le consentement ; ContentSquare après acceptation seulement",
+    "cmp": "OneTrust",
+    "verdict": "Advanced",
+    "scenarios": {
+      "preconsent": "ok",
+      "refuse": "ok",
+      "accept": "ok"
+    },
+    "cro": {
+      "experimentation": {
+        "AB Tasty": {
+          "waitsConsent": true
+        }
+      },
+      "stack": [
+        "ContentSquare",
+        "Dynatrace"
+      ],
+      "stackNotBeforeChoice": [
+        "ContentSquare"
+      ]
+    },
+    "measure": {
+      "has": [
+        "tests_consent_only",
+        "replay_consent_only"
+      ],
+      "hasNot": [
+        "flicker_risk"
+      ]
+    },
+    "maturity": {
+      "tools": 3,
+      "measure": 4
+    },
+    "htmlHasNot": [
+      "17,7 Mo"
+    ]
+  },
+  "synthetique-axe-perf": {
+    "note": "axe Performances et capacité à tester : Core Web Vitals au-dessus du seuil Google, offre perf_cro, contexte saisi et conversion attendue non observée (jamais conclue absente)",
+    "findings": [
+      "perf_cwv_poor",
+      "tests_consent_only",
+      "test_safari_reassign",
+      "replay_sample_partial"
+    ],
+    "offers": [
+      "perf_cro"
+    ],
+    "synthHas": {
+      "Performances": "Affichage mobile 3,4 s"
+    },
+    "recoHas": [
+      "seuil « bon » de Google 2,5 s"
+    ],
+    "htmlHas": [
+      "Axe \\d+ — Performances et capacité à tester",
+      "Objectif principal indiqué",
+      "non observée sur les pages visitées"
+    ],
+    "htmlHasNot": [
+      "Outils d'optimisation de la conversion"
+    ],
+    "questions": {
+      "covered": [
+        "objective"
+      ]
+    }
+  },
+  "thoiry-2026-11-23": {
+    "note": "Thoiry (www + lesnuits + billetterie) : cookies _ga attribués à GA4, pas à Google Ads (Ads en Basic) ; ni « aucun outil de test » ni promesse de vitesse mobile ; balises marketing avant l'affichage hors GTM et Cookiebot ; Consent Mode : seule GA4 est citée (Google Ads et Floodlight en Basic) ; GA4 sans consentement = constat à part (pas « autres traceurs ») ; GTM chargé depuis googletagmanager.com ; offres en clair",
+    "notFindings": [
+      "ads_no_consent",
+      "no_test_tool",
+      "consent_mode_absent",
+      "other_no_consent"
+    ],
+    "findings": [
+      "perf_heavy_third_party",
+      "consent_mode_partial",
+      "ga4_no_consent",
+      "tms_third_party"
+    ],
+    "htmlHasNot": [
+      "vitesse mobile",
+      "Aucun outil de test observé",
+      "Pas de test pour valider"
+    ],
+    "htmlHas": [
+      "Point bloquant",
+      "Ce que nous avons vu"
+    ]
+  },
+  "cofidis-2026-11-24": {
+    "note": "Cofidis : bandeau maison, acceptation non enregistrée au scan (clic manuel sans cookie de choix) → scénario « à vérifier », jamais réussi ; Piano exemption à justifier, pas de non-conformité ; CMP affichée « maison »",
+    "scenarios": {
+      "preconsent": "ok",
+      "refuse": "ok",
+      "accept": "warn"
+    },
+    "findings": [
+      "analytics_exemption",
+      "no_first_party",
+      "safari_id",
+      "tms_third_party"
+    ],
+    "notFindings": [
+      "ads_no_consent",
+      "consent_mode_absent",
+      "consent_mode_partial"
+    ],
+    "htmlHas": [
+      "CMP maison en place"
+    ]
+  },
+  "mustela-2026-11-24": {
+    "note": "Mustela (Shopify, Didomi) : cookie _gcl_au après refus sans envoi = à vérifier (Google Ads pas « non conforme ») ; relais sGTM sur une autre IP = relais en place, pas « envois directs » ; 2 propriétés GA4 aux événements différents = pas de doublon ; balises Google lues dans les envois ; reco Meta adaptée à l'event_id présent ; mail sans constat faible, CRM avant les partenaires ; v0.37.15 : cookies MNTN (guid, tt sur .mountain.com) posés avant tout choix = MNTN non conforme, pas « script chargé sans envoi »",
+    "findings": [
+      "ads_no_consent",
+      "crm_no_consent",
+      "sgtm_other_ip",
+      "perf_heavy_third_party"
+    ],
+    "notFindings": [
+      "no_first_party",
+      "utm_lost",
+      "landing_unmeasured"
+    ],
+    "detailHas": {
+      "ads_no_consent": [
+        "The Trade Desk",
+        "MNTN"
+      ]
+    },
+    "detailHasNot": {
+      "ads_no_consent": "Google Ads"
+    },
+    "attention": {
+      "^Google Ads$": "Moyen",
+      "^MNTN$": "Élevé"
+    },
+    "synthHas": {
+      "Outils et consentement": "4 encore actif",
+      "Collecte server-side": "Relais server-side en place",
+      "Performances": "page d.arrivée ralentie"
+    },
+    "offers": [
+      "first_party_collection"
+    ],
+    "recoHas": [
+      "Servir le relais existant",
+      "reprend le même identifiant",
+      "Vérifier pourquoi le cookie _gcl_au",
+      "n.envoient rien"
+    ],
+    "htmlHas": [
+      "événements différents",
+      "DC-15398653",
+      "Awin \\(affiliation\\)",
+      "Premier envoi Google Analytics 0,3 s"
+    ],
+    "htmlHasNot": [
+      "Envois directs aux éditeurs",
+      "Mettre en place un relais de collecte",
+      "Ajouter un identifiant d.événement",
+      "Pas de frein mesuré",
+      "Dwin"
+    ]
+  },
+  "synthetique-taux-arrivee": {
+    "note": "Scan synthétique (Mustela modifié) : UTM perdus à la redirection, page d'arrivée mesurée seulement après le rechargement, GTM servi par Google Tag Gateway sur le domaine du site",
+    "findings": [
+      "utm_lost",
+      "landing_unmeasured"
+    ],
+    "offers": [
+      "media_governance",
+      "tracking_plan"
+    ],
+    "htmlHas": [
+      "Paramètres de campagne perdus à la redirection",
+      "la mesure ne démarre qu.à la page suivante",
+      "Google Tag Gateway en place"
+    ],
+    "recoHas": [
+      "Conserver les paramètres de campagne",
+      "dès l.acceptation"
+    ]
+  },
+  "cofidis-2026-11-25": {
+    "note": "Cofidis (CMP maison, Basic) : deux balises Google sans état de consentement après acceptation (AW-986239363, DC-10339717), pas « signaux non déclarés » global ; défaut absent mais signaux transmis à l'acceptation = sans effet en Basic ; analytics_storage sans objet sans GA4 ; UTM perdus à la redirection de l'adresse d'accueil ; Meta sans event_id = moyen ; 352 Ko sans « page ralentie »",
+    "findings": [
+      "consent_tags_unset",
+      "utm_lost",
+      "analytics_exemption",
+      "meta_no_dedup"
+    ],
+    "notFindings": [
+      "consent_signals_missing",
+      "consent_default_missing"
+    ],
+    "detailHas": {
+      "consent_tags_unset": [
+        "AW-986239363",
+        "DC-10339717"
+      ]
+    },
+    "synthHas": {
+      "Consent Mode v2": "signaux transmis à l.acceptation"
+    },
+    "recoHas": [
+      "Appliquer l.état de consentement à Google Ads AW-986239363"
+    ],
+    "htmlHas": [
+      "adresse d.accueil",
+      "Sans objet"
+    ],
+    "htmlHasNot": [
+      "page d.arrivée ralentie",
+      "0 signal"
+    ]
+  },
+  "synthetique-parcours-conversion": {
+    "note": "Parcours de conversion enregistré sur une boutique de test (v0.37.23) : début de commande poussé mais jamais envoyé, ajout au panier envoyé deux fois à GA4 et sans devise, Meta présent sur le site mais absent du tunnel, conversion Google Ads rattachée au seul ajout au panier",
+    "findings": [
+      "conv_not_sent",
+      "conv_dup",
+      "conv_no_value",
+      "conv_ads_missing"
+    ],
+    "detailHas": {
+      "conv_not_sent": "début de commande",
+      "conv_dup": "ajout au panier \\(GA4\\)",
+      "conv_no_value": "sans devise"
+    },
+    "htmlHas": [
+      "Parcours de conversion",
+      "non testé",
+      "Envoyer les étapes début de commande"
+    ],
+    "recoHas": [
+      "Supprimer le double envoi"
+    ]
+  },
+  "synthetique-parcours-devis": {
+    "note": "Parcours de devis enregistré sur un site d'assurance (v0.37.24) : étapes nommées <parcours>_entree / _parcours, InitiateCheckout Meta sur la page de souscription. Doit être lu comme un formulaire, pas comme un tunnel e-commerce ; aucune étape clé envoyée, donc aucun constat de conversion",
+    "notFindings": [
+      "conv_not_sent",
+      "conv_dup",
+      "conv_no_value",
+      "conv_ads_missing"
+    ],
+    "htmlHas": [
+      "Parcours de conversion",
+      "Début de formulaire ou de devis",
+      "Formulaire commencé mais pas envoyé"
+    ],
+    "htmlHasNot": [
+      "Début de commande",
+      "Ajout au panier"
+    ]
+  },
+  "aesio-2026-12-03": {
+    "note": "Aesio (v0.37.24) : Kameleoon chargé avant le choix mais en attente du consentement (aucun envoi, kameleoonLegalConsent) ; GA4 sur relais server-side avec identifiant fictif G-12345678 ; pings GA4 vers le relais (pas « transmis à Google ») ; pings /ccm/collect de la balise Google vers Google alors que la balise Google Ads attend le choix ; identifiant Google Ads lu dans le chemin",
+    "findings": [
+      "sgtm_other_ip",
+      "analytics_exemption"
+    ],
+    "notFindings": [
+      "tests_without_consent"
+    ],
+    "htmlHas": [
+      "Google Ads AW-1056226532",
+      "Identifiant générique G-12345678",
+      "relais server-side du site \\(metrics\\.aesio\\.fr\\)",
+      "Attend le consentement",
+      "/ccm/collect"
+    ],
+    "htmlHasNot": [
+      "identifiant masqué",
+      "GA4 \\(G-12345678\\)",
+      "Floodlight et Google Ads : aucun envoi",
+      "chaque page vue est transmise à Google"
+    ]
+  }
+}

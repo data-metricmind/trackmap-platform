@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:trackmap:tracking-spec:0.1.0",
+  "title": "TrackMap Tracking Spec",
+  "description": "Contrat de sortie du moteur reverse-PDM. Consommé par la CLI, l'app desktop, l'export XLSX et (futur) le serveur MCP / les agents. Toute évolution cassante = incrément de version majeure.",
+  "type": "object",
+  "required": ["schemaVersion", "url", "generatedAt", "vertical", "events", "existing"],
+  "properties": {
+    "schemaVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "url": { "type": "string", "format": "uri" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "stack": {
+      "type": "object",
+      "properties": {
+        "platform": { "type": "array", "items": { "type": "string" } },
+        "tms": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "vertical": {
+      "type": "object",
+      "required": ["primary"],
+      "properties": {
+        "primary": { "enum": ["ecommerce", "lead_gen", "subscription", "booking", "content", "institutional"] },
+        "secondary": { "type": "array", "items": { "type": "string" } },
+        "reasons": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "event", "priority", "status", "params", "existing", "tools"],
+        "properties": {
+          "id": { "type": "string", "description": "Identifiant stable, ex. evt.add_to_cart — clé de référence pour agents/MCP" },
+          "event": { "type": "string", "description": "Nom canonique (snake_case, nomenclature GA4 recommandée)" },
+          "priority": { "enum": ["🔴", "🟡", "🟢"] },
+          "status": { "enum": ["observed", "proposed"], "description": "observed = déclencheur vu en crawl ; proposed = attendu mais non observable" },
+          "seenOn": { "type": "array", "items": { "type": "string" } },
+          "trigger": { "type": "string" },
+          "params": { "type": "array", "items": { "type": "string" } },
+          "existing": {
+            "type": "object",
+            "properties": {
+              "match": { "enum": ["exact", "variant", "tool_alias", "none"] },
+              "name": { "type": "string" },
+              "foundAs": { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "tools": {
+            "type": "object",
+            "description": "Traduction par outil : ga4, adobe_appmeasurement, adobe_websdk, commander_act, piano, gtm_rule, launch_rule"
+          }
+        }
+      }
+    },
+    "existing": {
+      "type": "object",
+      "description": "Ce qui est déjà configuré : containers GTM, règles Launch, events Commander Act, ACDL, dataLayer, et events hors proposition à qualifier"
+    },
+    "pages": { "type": "array" },
+    "limits": { "type": "array", "items": { "type": "string" } }
+  }
+}

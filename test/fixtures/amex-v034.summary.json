@@ -1,0 +1,1516 @@
+{
+  "url": "https://www.americanexpress.com/fr-fr/",
+  "capturedAt": "2026-11-19T11:23:21.652Z",
+  "scanMode": {
+    "headed": true,
+    "chrome": false
+  },
+  "consentMode": "Aucun hit Google avant consentement, mais 12 hit(s) après acceptation SANS paramètre gcs → Consent Mode absent (tags simplement bloqués par la CMP)",
+  "thirdPartyAfterRefuse": [
+    "assets.adobedtm.com",
+    "ct.contentsquare.net",
+    "go.amex",
+    "icm.aexp-static.com",
+    "www.aexp-static.com"
+  ],
+  "newHostsAfterAccept": [
+    "aax-eu.amazon-adsystem.com",
+    "accdn.lpsnmedia.net",
+    "bf11886vua.bf.dynatrace.com",
+    "c.contentsquare.net",
+    "ct.pinterest.com",
+    "er.criteo.com",
+    "googleads.g.doubleclick.net",
+    "ib.adnxs.com",
+    "insight.adsrvr.org",
+    "js-cdn.dynatrace.com",
+    "k-aus1.contentsquare.net",
+    "lptag.liveperson.net",
+    "pixel-ssn.quantserve.com",
+    "pixel.quantserve.com",
+    "px.ads.linkedin.com",
+    "px4.ads.linkedin.com",
+    "secure.adnxs.com",
+    "siteintercept.qualtrics.com",
+    "sslwidget.criteo.com",
+    "track.adform.net",
+    "www.facebook.com"
+  ],
+  "scenarios": {
+    "preconsent": {
+      "scenario": "preconsent",
+      "cmp": null,
+      "consent": null,
+      "pages": [
+        "https://www.americanexpress.com/fr-fr/",
+        "https://www.americanexpress.com/fr-fr/travel/",
+        "https://www.americanexpress.com/fr/support/contactez-nous.html",
+        "https://www.americanexpress.com/fr/benefices/vos-offres/"
+      ],
+      "errors": [
+        "Unexpected token '<', \"<!doctype \"... is not valid JSON",
+        "Identifier 'COOKIE_LIFETIME_SECONDS' has already been declared",
+        "Unexpected token '<', \"<!doctype \"... is not valid JSON",
+        "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+      ],
+      "landingStatus": 200,
+      "cro": [
+        {
+          "url": "https://www.aexp-static.com/cdaas/api/axpi/omniture/scode/28.2.0/s_code_global_context.js",
+          "keys": [
+            "Adobe Target"
+          ]
+        }
+      ],
+      "cookies": [
+        {
+          "name": "agent-id",
+          "domain": ".americanexpress.com",
+          "expires": 1826623158.93798,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "akaalb_www_homeall_v0",
+          "domain": "www.americanexpress.com",
+          "expires": 1795173492.622578,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "ak_bmsc",
+          "domain": ".americanexpress.com",
+          "expires": 1795094292.686808,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "axplocale",
+          "domain": ".americanexpress.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "akaalb_online",
+          "domain": "online.americanexpress.com",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "akaalb_www",
+          "domain": "www.americanexpress.com",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "BIGipServerorigin-gem2-443",
+          "domain": "www.americanexpress.com",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "TS0139a03f",
+          "domain": "www.americanexpress.com",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "TS01b6db46",
+          "domain": ".americanexpress.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "bm_sz",
+          "domain": ".americanexpress.com",
+          "expires": 1795101491.979406,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_abck",
+          "domain": ".americanexpress.com",
+          "expires": 1826623156.112927,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "TS01a91ed4",
+          "domain": ".americanexpress.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "bm_sv",
+          "domain": ".americanexpress.com",
+          "expires": 1795094294.389616,
+          "httpOnly": false,
+          "secure": true
+        }
+      ],
+      "storageKeys": [
+        "ak_a",
+        "ak_ax",
+        "axp-travel-search-hotels/hotel/fr-FR/"
+      ],
+      "har": "preconsent.har",
+      "initiators": "preconsent.initiators.json",
+      "totalRequests": 321,
+      "thirdPartyHosts": [
+        "assets.adobedtm.com",
+        "ct.contentsquare.net",
+        "go.amex",
+        "icm.aexp-static.com",
+        "www.aexp-static.com"
+      ],
+      "googleHits": []
+    },
+    "refuse": {
+      "scenario": "refuse",
+      "cmp": null,
+      "consent": {
+        "cmp": "unknown",
+        "method": "text-fallback",
+        "label": "Tout Refuser",
+        "ok": true
+      },
+      "pages": [
+        "https://www.americanexpress.com/fr-fr/",
+        "https://www.americanexpress.com/fr-fr/travel/",
+        "https://www.americanexpress.com/fr/support/contactez-nous.html",
+        "https://www.americanexpress.com/fr/benefices/vos-offres/"
+      ],
+      "errors": [
+        "Unexpected token '<', \"<!doctype \"... is not valid JSON",
+        "Unexpected token '<', \"<!doctype \"... is not valid JSON",
+        "Unexpected token '<', \"<!doctype \"... is not valid JSON",
+        "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+      ],
+      "landingStatus": 200,
+      "consentAt": "2026-11-19T11:19:56.267Z",
+      "cookies": [
+        {
+          "name": "agent-id",
+          "domain": ".americanexpress.com",
+          "expires": 1826623270.381926,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "ak_bmsc",
+          "domain": ".americanexpress.com",
+          "expires": 1795094363.545004,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "axplocale",
+          "domain": ".americanexpress.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "akaalb_online",
+          "domain": "online.americanexpress.com",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "CookieConsent",
+          "domain": ".americanexpress.com",
+          "expires": 1810639196.952983,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "ucm-id",
+          "domain": ".americanexpress.com",
+          "expires": 1826623196.953106,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "ucm-userid",
+          "domain": ".americanexpress.com",
+          "expires": 1826623196.953154,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "ucmvc",
+          "domain": ".americanexpress.com",
+          "expires": 1810639196.953186,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "akaalb_www_homeall_v0",
+          "domain": "www.americanexpress.com",
+          "expires": 1795173616.344663,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "akaalb_www",
+          "domain": "www.americanexpress.com",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "BIGipServerorigin-gem2-443",
+          "domain": "www.americanexpress.com",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "TS0139a03f",
+          "domain": "www.americanexpress.com",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "TS01b6db46",
+          "domain": ".americanexpress.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "TS01a91ed4",
+          "domain": ".americanexpress.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "bm_sz",
+          "domain": ".americanexpress.com",
+          "expires": 1795101563.357739,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_abck",
+          "domain": ".americanexpress.com",
+          "expires": 1826623267.481717,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "bm_sv",
+          "domain": ".americanexpress.com",
+          "expires": 1795094365.866304,
+          "httpOnly": false,
+          "secure": true
+        }
+      ],
+      "storageKeys": [
+        "ak_a",
+        "ak_ax",
+        "axp-travel-search-hotels/hotel/fr-FR/"
+      ],
+      "har": "refuse.har",
+      "initiators": "refuse.initiators.json",
+      "totalRequests": 419,
+      "thirdPartyHosts": [
+        "assets.adobedtm.com",
+        "ct.contentsquare.net",
+        "go.amex",
+        "icm.aexp-static.com",
+        "www.aexp-static.com"
+      ],
+      "googleHits": []
+    },
+    "accept": {
+      "scenario": "accept",
+      "cmp": null,
+      "consent": {
+        "cmp": "unknown",
+        "method": "text-fallback",
+        "label": "Tout Accepter",
+        "ok": true
+      },
+      "pages": [
+        "https://www.americanexpress.com/fr-fr/",
+        "https://www.americanexpress.com/fr-fr/travel/",
+        "https://www.americanexpress.com/fr/support/contactez-nous.html",
+        "https://www.americanexpress.com/fr/benefices/vos-offres/"
+      ],
+      "errors": [
+        "Unexpected token '<', \"<!doctype \"... is not valid JSON",
+        "Unexpected token '<', \"<!doctype \"... is not valid JSON"
+      ],
+      "landingStatus": 200,
+      "consentAt": "2026-11-19T11:21:47.365Z",
+      "cro": [
+        {
+          "url": "https://ct.contentsquare.net/ss/3776/58f9bb16-be1c-40a4-a9f6-764647d60c8c/75/uxa.js",
+          "integrations": [
+            "Dynatrace",
+            "Qualtrics",
+            "VWO"
+          ]
+        },
+        {
+          "url": "https://ct.contentsquare.net/ss/3776/58f9bb16-be1c-40a4-a9f6-764647d60c8c/75/uxa.js",
+          "integrations": [
+            "Dynatrace",
+            "Qualtrics",
+            "VWO"
+          ]
+        },
+        {
+          "url": "https://ct.contentsquare.net/ss/3776/58f9bb16-be1c-40a4-a9f6-764647d60c8c/75/uxa.js",
+          "integrations": [
+            "Dynatrace",
+            "Qualtrics",
+            "VWO"
+          ]
+        },
+        {
+          "url": "https://www.aexp-static.com/cdaas/experimentation/visual-editor-sdk/v2.6.0/dist/visual-editor-sdk.js",
+          "experimentHint": true
+        }
+      ],
+      "cookies": [
+        {
+          "name": "agent-id",
+          "domain": ".americanexpress.com",
+          "expires": 1826623383.437219,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "ak_bmsc",
+          "domain": ".americanexpress.com",
+          "expires": 1795094474.871118,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "axplocale",
+          "domain": ".americanexpress.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "akaalb_online",
+          "domain": "online.americanexpress.com",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "CookieConsent",
+          "domain": ".americanexpress.com",
+          "expires": 1810639307.82716,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "ucm-id",
+          "domain": ".americanexpress.com",
+          "expires": 1826623307.827541,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "ucm-userid",
+          "domain": ".americanexpress.com",
+          "expires": 1826623307.827773,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "ucmvc",
+          "domain": ".americanexpress.com",
+          "expires": 1810639307.828045,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "mc",
+          "domain": ".quantserve.com",
+          "expires": 1829215308.185495,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "TDCPM",
+          "domain": ".adsrvr.org",
+          "expires": 1826623328.193561,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "TDID",
+          "domain": ".adsrvr.org",
+          "expires": 1826623328.193405,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "bcookie",
+          "domain": ".linkedin.com",
+          "expires": 1826623308.308593,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "li_gc",
+          "domain": ".linkedin.com",
+          "expires": 1810639308.308617,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "lidc",
+          "domain": ".linkedin.com",
+          "expires": 1795173708.308649,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_cs_c",
+          "domain": ".americanexpress.com",
+          "expires": 1829251308,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "s_ecid",
+          "domain": ".americanexpress.com",
+          "expires": 1829215382.005065,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "ad-id",
+          "domain": ".amazon-adsystem.com",
+          "expires": 1814440928.20419,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "ad-privacy",
+          "domain": ".amazon-adsystem.com",
+          "expires": 1829647328.204229,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "AMCVS_5C36123F5245AF470A490D45%40AdobeOrg",
+          "domain": ".americanexpress.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "AMCV_5C36123F5245AF470A490D45%40AdobeOrg",
+          "domain": ".americanexpress.com",
+          "expires": 1829215308,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "C",
+          "domain": ".adform.net",
+          "expires": 1797679308.410984,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "uid",
+          "domain": ".adform.net",
+          "expires": 1800271328.207564,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "akaalb_www_homeall_v0",
+          "domain": "www.americanexpress.com",
+          "expires": 1795173727.464651,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "IDE",
+          "domain": ".doubleclick.net",
+          "expires": 1828783328.197842,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "__cf_bm",
+          "domain": ".linkedin.com",
+          "expires": 1795089128.516967,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "akaalb_www",
+          "domain": "www.americanexpress.com",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "rxVisitore4jp20gt",
+          "domain": ".americanexpress.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "dtSae4jp20gt",
+          "domain": ".americanexpress.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "rxvte4jp20gt",
+          "domain": ".americanexpress.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_cs_cvars",
+          "domain": ".americanexpress.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_cs_id",
+          "domain": ".americanexpress.com",
+          "expires": 1829251311,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_cs_s",
+          "domain": ".americanexpress.com",
+          "expires": 1795089150,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "dtCookiee4jp20gt",
+          "domain": ".americanexpress.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "dtPCe4jp20gt",
+          "domain": ".americanexpress.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "BIGipServerorigin-gem2-443",
+          "domain": "www.americanexpress.com",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "TS01b6db46",
+          "domain": ".americanexpress.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "TS01a91ed4",
+          "domain": ".americanexpress.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "bm_sz",
+          "domain": ".americanexpress.com",
+          "expires": 1795101674.286366,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_abck",
+          "domain": ".americanexpress.com",
+          "expires": 1826623380.405097,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "BIGipServerorigin-gem1-443",
+          "domain": "www.americanexpress.com",
+          "expires": 1795089180.633018,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "TS0139a03f",
+          "domain": "www.americanexpress.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "bm_sv",
+          "domain": ".americanexpress.com",
+          "expires": 1795094476.633196,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "s_pers",
+          "domain": ".americanexpress.com",
+          "expires": 1829215381,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "s_sess",
+          "domain": ".americanexpress.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": false
+        }
+      ],
+      "storageKeys": [
+        "CSID",
+        "com.adobe.reactor.dataElementCookiesMigrated",
+        "dtCFG_e4jp20gt_0a638617548d12fa",
+        "QSI_ActionSetHistory",
+        "axp-travel-search-hotels/hotel/fr-FR/",
+        "dtCM_e4jp20gt",
+        "ruxitagent_0a638617548d12fa_Store",
+        "CT_UID",
+        "ak_a",
+        "ak_ax",
+        "Q_INTER"
+      ],
+      "har": "accept.har",
+      "initiators": "accept.initiators.json",
+      "totalRequests": 632,
+      "thirdPartyHosts": [
+        "aax-eu.amazon-adsystem.com",
+        "accdn.lpsnmedia.net",
+        "assets.adobedtm.com",
+        "bf11886vua.bf.dynatrace.com",
+        "c.contentsquare.net",
+        "ct.contentsquare.net",
+        "ct.pinterest.com",
+        "er.criteo.com",
+        "go.amex",
+        "googleads.g.doubleclick.net",
+        "ib.adnxs.com",
+        "icm.aexp-static.com",
+        "insight.adsrvr.org",
+        "js-cdn.dynatrace.com",
+        "k-aus1.contentsquare.net",
+        "lptag.liveperson.net",
+        "pixel-ssn.quantserve.com",
+        "pixel.quantserve.com",
+        "px.ads.linkedin.com",
+        "px4.ads.linkedin.com",
+        "secure.adnxs.com",
+        "siteintercept.qualtrics.com",
+        "sslwidget.criteo.com",
+        "track.adform.net",
+        "www.aexp-static.com",
+        "www.facebook.com"
+      ],
+      "googleHits": [
+        {
+          "time": "2026-11-19T11:21:48.093Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/979354333/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-19T11:21:48.093Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/986710334/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-19T11:21:48.106Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/986710334/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-19T11:21:48.106Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/979354333/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-19T11:22:08.154Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/979354333/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-19T11:22:08.154Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/986710334/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-19T11:22:08.156Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/986710334/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-19T11:22:08.156Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/979354333/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-19T11:22:39.750Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/986710334/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-19T11:22:39.750Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/979354333/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-19T11:23:01.749Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/986710334/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-19T11:23:01.749Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/979354333/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        }
+      ]
+    }
+  },
+  "scenarioChecks": {
+    "preconsent": {
+      "status": "ok",
+      "reasons": [],
+      "label": null
+    },
+    "refuse": {
+      "status": "ok",
+      "reasons": [],
+      "label": "Tout Refuser"
+    },
+    "accept": {
+      "status": "ok",
+      "reasons": [],
+      "label": "Tout Accepter"
+    }
+  },
+  "cmp": {
+    "name": "propriétaire (non identifiée)",
+    "identified": false,
+    "evidence": "Bandeau de consentement maison : choix « Tout Refuser » enregistré, cookie(s) CookieConsent, ucm-id, ucm-userid, ucmvc posé(s) après le clic"
+  },
+  "scanComplete": true,
+  "valid": true,
+  "measurement": {
+    "collection": [
+      {
+        "tool": "LinkedIn Insight",
+        "id": "linkedin",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "px.ads.linkedin.com",
+        "endpoints": [
+          "px.ads.linkedin.com"
+        ],
+        "path": "/collect/",
+        "hits": 2,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à px.ads.linkedin.com (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "Meta Pixel",
+        "id": "meta",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "www.facebook.com",
+        "endpoints": [
+          "www.facebook.com"
+        ],
+        "path": "/tr",
+        "hits": 2,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à www.facebook.com (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "Google Ads",
+        "id": "gads",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "googleads.g.doubleclick.net",
+        "endpoints": [
+          "googleads.g.doubleclick.net"
+        ],
+        "path": "/pagead/viewthroughconversion/979354333/",
+        "hits": 12,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à googleads.g.doubleclick.net (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      },
+      {
+        "tool": "Adobe Analytics (AppMeasurement)",
+        "id": "adobe_am",
+        "kind": "analytics",
+        "scenario": "B",
+        "clientScenario": "B",
+        "serverSide": false,
+        "endpoint": "omns.americanexpress.com",
+        "endpoints": [
+          "omns.americanexpress.com"
+        ],
+        "path": "/b/ss/amexpressenterpriseprod/1/JS-2.23.0-LEWM/s17190628096853",
+        "hits": 8,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "omns.americanexpress.com → CNAME americanexpress.com.ssl.d2.sc.omtrdc.net",
+        "label": "Sous-domaine CNAME",
+        "visits": "Partiel",
+        "safariId": "7 jours max",
+        "campaign": "Fenêtre 7 j"
+      }
+    ],
+    "pageIp": "104.85.47.60",
+    "ga4Properties": [],
+    "consentDefault": null,
+    "consentByDestination": {
+      "destinations": {
+        "Google Ads": {
+          "dest": "Google Ads",
+          "verdict": "none",
+          "label": "sans Consent Mode",
+          "ids": [
+            "979354333",
+            "986710334"
+          ],
+          "pre": 0,
+          "refuse": 0,
+          "accept": 12,
+          "refusePings": 0,
+          "refuseBad": 0,
+          "mechanismHidden": false,
+          "notes": []
+        }
+      },
+      "mixed": false,
+      "advanced": [],
+      "basic": [],
+      "faulty": [
+        "Google Ads"
+      ],
+      "text": "Google Ads : sans Consent Mode",
+      "source": "gcd décodé selon thyngster.com (nov. 2026), rétro-ingénierie non documentée par Google"
+    },
+    "tags": {
+      "source": "initiateurs réseau (capture)",
+      "containers": [
+        {
+          "id": "Launch satelliteLib-bea3c9697c6240996731438f72200c4b82ae0d40.js",
+          "type": "Adobe Launch",
+          "host": "assets.adobedtm.com",
+          "loadedBy": "code de la page"
+        },
+        {
+          "id": "Launch EXd99347b444c745fbbc0e2bc7a58d14f0-libraryCode_source.min.js",
+          "type": "Adobe Launch",
+          "host": "assets.adobedtm.com",
+          "loadedBy": "Launch satelliteLib-bea3c9697c6240996731438f72200c4b82ae0d40.js"
+        },
+        {
+          "id": "Launch RC2dfd42bd99df43a58b9c80394fc4b6b5-source.min.js",
+          "type": "Adobe Launch",
+          "host": "assets.adobedtm.com",
+          "loadedBy": "Launch satelliteLib-bea3c9697c6240996731438f72200c4b82ae0d40.js"
+        },
+        {
+          "id": "Launch RCdd91817d13904c24901ebba6df49a210-source.min.js",
+          "type": "Adobe Launch",
+          "host": "assets.adobedtm.com",
+          "loadedBy": "Launch satelliteLib-bea3c9697c6240996731438f72200c4b82ae0d40.js"
+        },
+        {
+          "id": "Launch RCba6f9cee3abe426fa326391960ab44ab-source.min.js",
+          "type": "Adobe Launch",
+          "host": "assets.adobedtm.com",
+          "loadedBy": "Launch satelliteLib-bea3c9697c6240996731438f72200c4b82ae0d40.js"
+        },
+        {
+          "id": "Launch launch-b363d6c28b7c.min.js",
+          "type": "Adobe Launch",
+          "host": "www.aexp-static.com",
+          "loadedBy": "code de la page"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "ContentSquare",
+          "category": "CRO",
+          "loadedBy": "code de la page"
+        },
+        {
+          "tool": "Quantcast Measure",
+          "category": "Analytics",
+          "loadedBy": null
+        },
+        {
+          "tool": "Xandr",
+          "category": "Ads",
+          "loadedBy": null
+        },
+        {
+          "tool": "Amazon Ads",
+          "category": "Ads",
+          "loadedBy": null
+        },
+        {
+          "tool": "The Trade Desk",
+          "category": "Ads",
+          "loadedBy": null
+        },
+        {
+          "tool": "LinkedIn Insight",
+          "category": "Ads",
+          "loadedBy": null
+        },
+        {
+          "tool": "Meta Pixel",
+          "category": "Ads",
+          "loadedBy": null
+        },
+        {
+          "tool": "Google Ads",
+          "category": "Ads",
+          "loadedBy": null
+        },
+        {
+          "tool": "Pinterest Ads",
+          "category": "Ads",
+          "loadedBy": null
+        },
+        {
+          "tool": "Adform",
+          "category": "Ads",
+          "loadedBy": null
+        },
+        {
+          "tool": "Criteo",
+          "category": "Ads",
+          "loadedBy": null
+        },
+        {
+          "tool": "Adobe Analytics (AppMeasurement) (endpoint first-party)",
+          "category": "Analytics",
+          "loadedBy": null
+        }
+      ]
+    },
+    "consentSequence": {
+      "seq": [],
+      "incoherent": []
+    },
+    "harSanitized": false,
+    "acceptApplied": true,
+    "legacyUa": [],
+    "gaEvents": {
+      "invalid": [],
+      "sequence": []
+    },
+    "trackers": {
+      "preConsent": [],
+      "preConsentLoadedOnly": [
+        "ContentSquare"
+      ],
+      "preConsentCookielessPings": [],
+      "afterRefuseCookielessPings": [],
+      "afterRefuse": [],
+      "cookiesPreConsent": [],
+      "cookiesAfterRefuse": []
+    },
+    "loss": {
+      "basedOn": "Adobe Analytics (AppMeasurement)",
+      "calibrated": false,
+      "inputs": null,
+      "assumptions": "Hypothèses : moyennes France publiées (refus : Commanders Act 2025 · Safari : StatCounter) · bloqueurs non chiffrés",
+      "byTool": [
+        {
+          "tool": "Adobe Analytics (AppMeasurement)",
+          "id": "adobe_am",
+          "scenario": "B",
+          "behavior": "blocked",
+          "hint": null,
+          "range": [
+            0.22,
+            0.22
+          ],
+          "exposure": "moyenne (CNAME démasqué par certains bloqueurs)",
+          "note": "ne collecte pas après refus → 22 % des visites perdues",
+          "label": "Adobe Analytics (AppMeasurement) : ≈ 22 %"
+        }
+      ],
+      "visits": {
+        "value": 0.22,
+        "range": [
+          0.22,
+          0.22
+        ],
+        "blockersCounted": false,
+        "label": "≈ 22 % de visites perdues par refus sur Adobe Analytics (AppMeasurement) · bloqueurs non chiffrés",
+        "detail": [
+          "Refus de consentement : 22 % (Commanders Act, Privacy Barometer 2025) — effet propre à chaque outil (voir détail par outil)",
+          "Bloqueurs : non chiffré, aucune source fiable · exposition moyenne (CNAME démasqué par certains bloqueurs) (mode B)",
+          "Safari / iOS : 20 % du trafic (StatCounter France), ID visiteur limité à 7 jours"
+        ]
+      },
+      "cookieless": null,
+      "visitorId": {
+        "share": 0.2,
+        "trafficShare": 0.2,
+        "source": "StatCounter France",
+        "label": "≈ 20 % du trafic (Safari / iOS, StatCounter France) : ID visiteur limité à 7 jours",
+        "impact": "Nouveaux visiteurs surestimés, revisites et LTV sous-estimées"
+      },
+      "attribution": {
+        "label": "Fragile : fenêtre d'attribution ramenée à 7 j sur Safari, click IDs supprimés en navigation privée / liens Mail-Messages",
+        "impact": "Hausse du trafic direct / non attribué, ROAS sous-évalué sur les canaux payants"
+      },
+      "caveat": "Moyennes France publiées : à recaler avec les chiffres du client (stats CMP, GA4 navigateurs).",
+      "model": {
+        "consentMode": "absent",
+        "scenario": "B",
+        "blockExposure": "moyenne (CNAME démasqué par certains bloqueurs)",
+        "safariCapped": true,
+        "tools": [
+          {
+            "tool": "Adobe Analytics (AppMeasurement)",
+            "id": "adobe_am",
+            "scenario": "B",
+            "hits": 8,
+            "behavior": "blocked",
+            "hint": null
+          }
+        ],
+        "refuseCaptured": true
+      }
+    },
+    "combo": {
+      "checks": [
+        {
+          "id": "cmp",
+          "label": "CMP en place",
+          "status": "ok",
+          "evidence": "CMP détectée : propriétaire (non identifiée)"
+        },
+        {
+          "id": "consent_mode",
+          "label": "Consent Mode v2 (Basic attendu, Advanced à valider avec le DPO)",
+          "status": "ko",
+          "evidence": "Aucun hit Google avant consentement, mais 12 hit(s) après acceptation SANS paramètre gcs → Consent Mode absent (tags simplement bloqués par la CMP) — par balise : Google Ads (979354333, 986710334) : aucun état de consentement transmis"
+        },
+        {
+          "id": "consent_default",
+          "label": "Consent Mode : refusé par défaut",
+          "status": "n/a",
+          "evidence": "Pas de paramètre gcd observé"
+        },
+        {
+          "id": "collect_reliable",
+          "label": "Endpoint de collecte fiable",
+          "status": "ok",
+          "evidence": "Aucune erreur HTTP sur 24 hits"
+        },
+        {
+          "id": "event_names",
+          "label": "Noms d'events et ID de mesure valides",
+          "status": "n/a",
+          "evidence": "Pas de hit GA4"
+        },
+        {
+          "id": "legacy_ua",
+          "label": "Aucune balise Universal Analytics résiduelle",
+          "status": "ok",
+          "evidence": "Aucun hit Universal Analytics"
+        },
+        {
+          "id": "pre_consent",
+          "label": "Aucun tracker avant consentement",
+          "status": "ok",
+          "evidence": "Aucune collecte avec cookie avant consentement — chargés sans collecte observée : ContentSquare"
+        },
+        {
+          "id": "compliance",
+          "label": "Aucun tracker après refus",
+          "status": "ok",
+          "evidence": "Aucun appel de collecte après le clic \"refuser\""
+        },
+        {
+          "id": "first_party",
+          "label": "Collecte sur même IP / même origine (D, E ou S3)",
+          "status": "partiel",
+          "evidence": "Adobe Analytics (AppMeasurement) : B (principal)"
+        },
+        {
+          "id": "server_side",
+          "label": "Server-side tagging",
+          "status": "ko",
+          "evidence": "Hits envoyés directement aux éditeurs"
+        },
+        {
+          "id": "visitor_id",
+          "label": "ID visiteur serveur conservé 13 mois sur Safari",
+          "status": "partiel",
+          "evidence": "s_ecid : 395 j, posé par le serveur (omns.americanexpress.com, Set-Cookie) → plafonné à 7 j sur Safari : CNAME vers un tiers (CNAME cloaking)"
+        },
+        {
+          "id": "enhanced_conversions",
+          "label": "Enhanced Conversions Google",
+          "status": "à vérifier",
+          "evidence": "Non observé (n'apparaît qu'au moment d'une conversion, aucune faite pendant le scan) — à vérifier dans Google Ads ou avec un parcours enregistré"
+        },
+        {
+          "id": "meta_capi",
+          "label": "Meta Conversions API + déduplication",
+          "status": "ko",
+          "evidence": "Pixel sans event_id → pas de déduplication CAPI (un envoi serveur éventuel n'est pas vérifiable en crawl)"
+        },
+        {
+          "id": "utm_governance",
+          "label": "Gouvernance UTM / capture source côté serveur",
+          "status": "à vérifier",
+          "evidence": "Non observable en crawl — atelier"
+        }
+      ],
+      "score": "6/10",
+      "scoring": "✅ = 1 point, 🟠 = 0,5, ❌ = 0 ; ❔ et ➖ hors barème"
+    },
+    "offers": [
+      {
+        "id": "consent_compliance",
+        "title": "Mise en conformité consentement",
+        "promise": "Plus aucun tag avant consentement, Consent Mode v2 branché sur la CMP (Basic ou Advanced selon la politique du DPO)",
+        "deliverables": [
+          "Audit CMP ↔ TMS",
+          "Paramétrage Consent Mode v2 (4 signaux)",
+          "Recette accept / refus / sans choix"
+        ],
+        "duration": null,
+        "triggers": [
+          "cmp",
+          "consent_mode",
+          "consent_default",
+          "pre_consent",
+          "compliance"
+        ],
+        "because": [
+          "Consent Mode v2 (Basic attendu, Advanced à valider avec le DPO)"
+        ]
+      },
+      {
+        "id": "first_party_collection",
+        "title": "Collecte first-party & server-side",
+        "promise": "Récupérer les visites bloquées et un ID visiteur 13 mois sur Safari",
+        "deliverables": [
+          "sGTM sur même origine ou même IP (Stape, Addingwell, Google tag gateway)",
+          "ID visiteur serveur HttpOnly",
+          "Recette multi-navigateurs (Safari, Firefox strict, Brave)"
+        ],
+        "duration": null,
+        "triggers": [
+          "first_party",
+          "server_side",
+          "visitor_id",
+          "collect_reliable"
+        ],
+        "because": [
+          "Collecte sur même IP / même origine (D, E ou S3)",
+          "Server-side tagging",
+          "ID visiteur serveur conservé 13 mois sur Safari"
+        ]
+      },
+      {
+        "id": "ads_signals",
+        "title": "Signaux de conversion publicitaires",
+        "promise": "Mieux nourrir les algorithmes Google et Meta malgré la perte de cookies",
+        "deliverables": [
+          "Enhanced Conversions Google",
+          "Meta Conversions API + déduplication",
+          "Contrôle des taux de match"
+        ],
+        "duration": null,
+        "triggers": [
+          "enhanced_conversions",
+          "meta_capi"
+        ],
+        "because": [
+          "Enhanced Conversions Google",
+          "Meta Conversions API + déduplication"
+        ]
+      },
+      {
+        "id": "attribution_governance",
+        "title": "Gouvernance des campagnes & attribution",
+        "promise": "Réduire le trafic direct / non attribué",
+        "deliverables": [
+          "Charte UTM",
+          "Capture de la source côté serveur",
+          "KPIs taux d'arrivée par navigateur"
+        ],
+        "duration": null,
+        "triggers": [
+          "utm_governance"
+        ],
+        "because": [
+          "Gouvernance UTM / capture source côté serveur"
+        ]
+      },
+      {
+        "id": "tracking_plan",
+        "title": "Plan de marquage & recette",
+        "promise": "Des events business fiables et documentés, multi-outils",
+        "deliverables": [
+          "Plan de marquage (reverse-PDM)",
+          "dataLayer W3C/GA4",
+          "Recette automatisée"
+        ],
+        "duration": null,
+        "triggers": [
+          "*"
+        ],
+        "because": []
+      }
+    ],
+    "sources": [
+      {
+        "source": "StatCounter Global Stats — France, all platforms, Sept. 2026",
+        "url": "https://gs.statcounter.com/browser-market-share/all/france"
+      },
+      {
+        "source": "Commanders Act — Privacy Barometer 2025 (France, 78 % acceptation / 22 % refus)",
+        "url": "https://www.commandersact.com/the-quantum-lounge/trends/privacy-barometer-2025/"
+      }
+    ],
+    "benchmarksUpdatedAt": "2026-10-07"
+  },
+  "cro": {
+    "experimentation": [
+      {
+        "tool": "Adobe Target",
+        "seen": {
+          "preconsent": true,
+          "refuse": false,
+          "accept": false
+        },
+        "loading": "module maison (script du site)",
+        "assignment": "à confirmer (module maison)",
+        "waitsConsent": false,
+        "consentEvidence": "chargé sans choix du visiteur",
+        "experiments": [],
+        "recording": null,
+        "sdk": null
+      }
+    ],
+    "stack": [
+      {
+        "category": "Analyse comportementale / replay",
+        "tool": "ContentSquare",
+        "seen": {
+          "preconsent": "script",
+          "refuse": "script",
+          "accept": "collecte"
+        },
+        "beforeChoice": false,
+        "loadedOnlyBeforeChoice": true
+      },
+      {
+        "category": "Voix du client",
+        "tool": "Qualtrics",
+        "seen": {
+          "preconsent": false,
+          "refuse": false,
+          "accept": "collecte"
+        },
+        "beforeChoice": false,
+        "loadedOnlyBeforeChoice": false
+      },
+      {
+        "category": "Chat / assistance",
+        "tool": "LivePerson",
+        "seen": {
+          "preconsent": false,
+          "refuse": false,
+          "accept": "script"
+        },
+        "beforeChoice": false,
+        "loadedOnlyBeforeChoice": false
+      },
+      {
+        "category": "Performance réelle (RUM)",
+        "tool": "Dynatrace",
+        "seen": {
+          "preconsent": false,
+          "refuse": false,
+          "accept": "collecte"
+        },
+        "beforeChoice": false,
+        "loadedOnlyBeforeChoice": false
+      }
+    ],
+    "integrationsConfigured": [
+      {
+        "tool": "VWO",
+        "via": "ContentSquare",
+        "status": "intégration configurée, non chargée"
+      }
+    ]
+  }
+}

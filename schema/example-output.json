@@ -1,0 +1,1105 @@
+{
+  "schemaVersion": "0.1.0",
+  "url": "http://localhost:8766/",
+  "generatedAt": "2026-10-07T09:02:36.054Z",
+  "consent": {
+    "cmp": "Didomi",
+    "method": "api",
+    "ok": true
+  },
+  "stack": {
+    "platform": [
+      "Shopify"
+    ],
+    "tms": [
+      "Adobe Launch",
+      "Commander Act"
+    ]
+  },
+  "vertical": {
+    "primary": "ecommerce",
+    "secondary": [],
+    "scores": {
+      "ecommerce": 14,
+      "lead_gen": 3,
+      "subscription": 0,
+      "booking": 0,
+      "content": 2
+    },
+    "reasons": [
+      "pages produit détectées",
+      "CTA ajout panier",
+      "lien panier",
+      "plateforme Shopify"
+    ]
+  },
+  "pageTypes": {
+    "home": 1,
+    "category": 1,
+    "cart": 1,
+    "lead_form": 1,
+    "article": 1,
+    "account": 1,
+    "product": 1
+  },
+  "events": [
+    {
+      "id": "evt.page_view",
+      "event": "page_view",
+      "priority": "🔴",
+      "status": "observed",
+      "seenOn": [
+        "/",
+        "/c/chaussures",
+        "/panier",
+        "/contact",
+        "/blog/conseils-running"
+      ],
+      "trigger": "Chaque chargement de page / route SPA",
+      "params": [
+        "page.type",
+        "page.name",
+        "page.language",
+        "user.logged_in"
+      ],
+      "existing": {
+        "match": "none",
+        "foundAs": []
+      },
+      "tools": {
+        "ga4": {
+          "event": "page_view",
+          "syntax": "gtag('event', 'page_view', {…})  /  dataLayer.push({ event: 'page_view', … })",
+          "standard": true
+        },
+        "adobe_appmeasurement": {
+          "events": null,
+          "call": "s.t()",
+          "note": "Mapping eVar/prop à définir avec la grille existante"
+        },
+        "adobe_websdk": {
+          "eventType": "web.webpagedetails.pageViews",
+          "syntax": "alloy(\"sendEvent\", { xdm: {…} })"
+        },
+        "commander_act": {
+          "syntax": "tC.event.page_view(this, {…})",
+          "note": "Event à déclarer dans le container Commander Act"
+        },
+        "piano": {
+          "event": "page.display",
+          "syntax": "pa.sendEvent('page.display', {…})"
+        },
+        "gtm_rule": {
+          "trigger": "Custom Event = \"page_view\"",
+          "name": "page_view — GA4"
+        },
+        "launch_rule": {
+          "trigger": "Custom event / ACDL push \"page_view\"",
+          "name": "page_view — AA"
+        }
+      }
+    },
+    {
+      "id": "evt.search",
+      "event": "search",
+      "priority": "🟡",
+      "status": "observed",
+      "seenOn": [
+        "/",
+        "/c/chaussures",
+        "/panier",
+        "/contact",
+        "/blog/conseils-running"
+      ],
+      "trigger": "Soumission du moteur de recherche interne",
+      "params": [
+        "search_term",
+        "search_results_count"
+      ],
+      "existing": {
+        "match": "none",
+        "foundAs": []
+      },
+      "tools": {
+        "ga4": {
+          "event": "search",
+          "syntax": "gtag('event', 'search', {…})  /  dataLayer.push({ event: 'search', … })",
+          "standard": true
+        },
+        "adobe_appmeasurement": {
+          "events": "eventN (grille client à confirmer)",
+          "call": "s.tl()",
+          "note": "Mapping eVar/prop à définir avec la grille existante"
+        },
+        "adobe_websdk": {
+          "eventType": "_<tenant>.search (field group custom)",
+          "syntax": "alloy(\"sendEvent\", { xdm: {…} })"
+        },
+        "commander_act": {
+          "syntax": "tC.event.search(this, {…})",
+          "note": "Event à déclarer dans le container Commander Act"
+        },
+        "piano": {
+          "event": "internal_search_result.display",
+          "syntax": "pa.sendEvent('internal_search_result.display', {…})"
+        },
+        "gtm_rule": {
+          "trigger": "Custom Event = \"search\"",
+          "name": "search — GA4"
+        },
+        "launch_rule": {
+          "trigger": "Custom event / ACDL push \"search\"",
+          "name": "search — AA"
+        }
+      }
+    },
+    {
+      "id": "evt.login",
+      "event": "login",
+      "priority": "🟢",
+      "status": "observed",
+      "seenOn": [
+        "/",
+        "/c/chaussures",
+        "/panier",
+        "/contact",
+        "/blog/conseils-running"
+      ],
+      "trigger": "Connexion réussie (confirmation serveur)",
+      "params": [
+        "method"
+      ],
+      "existing": {
+        "match": "none",
+        "foundAs": []
+      },
+      "tools": {
+        "ga4": {
+          "event": "login",
+          "syntax": "gtag('event', 'login', {…})  /  dataLayer.push({ event: 'login', … })",
+          "standard": true
+        },
+        "adobe_appmeasurement": {
+          "events": "eventN (grille client à confirmer)",
+          "call": "s.tl()",
+          "note": "Mapping eVar/prop à définir avec la grille existante"
+        },
+        "adobe_websdk": {
+          "eventType": "_<tenant>.login (field group custom)",
+          "syntax": "alloy(\"sendEvent\", { xdm: {…} })"
+        },
+        "commander_act": {
+          "syntax": "tC.event.login(this, {…})",
+          "note": "Event à déclarer dans le container Commander Act"
+        },
+        "piano": {
+          "event": "login (custom)",
+          "syntax": "pa.sendEvent('login', {…})"
+        },
+        "gtm_rule": {
+          "trigger": "Custom Event = \"login\"",
+          "name": "login — GA4"
+        },
+        "launch_rule": {
+          "trigger": "Custom event / ACDL push \"login\"",
+          "name": "login — AA"
+        }
+      }
+    },
+    {
+      "id": "evt.sign_up",
+      "event": "sign_up",
+      "priority": "🟡",
+      "status": "proposed",
+      "seenOn": [],
+      "trigger": "Création de compte confirmée",
+      "params": [
+        "method"
+      ],
+      "existing": {
+        "match": "none",
+        "foundAs": []
+      },
+      "tools": {
+        "ga4": {
+          "event": "sign_up",
+          "syntax": "gtag('event', 'sign_up', {…})  /  dataLayer.push({ event: 'sign_up', … })",
+          "standard": true
+        },
+        "adobe_appmeasurement": {
+          "events": "eventN (grille client à confirmer)",
+          "call": "s.tl()",
+          "note": "Mapping eVar/prop à définir avec la grille existante"
+        },
+        "adobe_websdk": {
+          "eventType": "_<tenant>.sign_up (field group custom)",
+          "syntax": "alloy(\"sendEvent\", { xdm: {…} })"
+        },
+        "commander_act": {
+          "syntax": "tC.event.sign_up(this, {…})",
+          "note": "Event à déclarer dans le container Commander Act"
+        },
+        "piano": {
+          "event": "sign.up (custom)",
+          "syntax": "pa.sendEvent('sign_up', {…})"
+        },
+        "gtm_rule": {
+          "trigger": "Custom Event = \"sign_up\"",
+          "name": "sign_up — GA4"
+        },
+        "launch_rule": {
+          "trigger": "Custom event / ACDL push \"sign_up\"",
+          "name": "sign_up — AA"
+        }
+      }
+    },
+    {
+      "id": "evt.newsletter_signup",
+      "event": "newsletter_signup",
+      "priority": "🟢",
+      "status": "observed",
+      "seenOn": [
+        "/",
+        "/c/chaussures",
+        "/panier",
+        "/contact",
+        "/blog/conseils-running"
+      ],
+      "trigger": "Inscription newsletter confirmée",
+      "params": [
+        "form_location"
+      ],
+      "existing": {
+        "match": "none",
+        "foundAs": []
+      },
+      "tools": {
+        "ga4": {
+          "event": "newsletter_signup",
+          "syntax": "gtag('event', 'newsletter_signup', {…})  /  dataLayer.push({ event: 'newsletter_signup', … })",
+          "standard": false
+        },
+        "adobe_appmeasurement": {
+          "events": "eventN (grille client à confirmer)",
+          "call": "s.tl()",
+          "note": "Mapping eVar/prop à définir avec la grille existante"
+        },
+        "adobe_websdk": {
+          "eventType": "_<tenant>.newsletter_signup (field group custom)",
+          "syntax": "alloy(\"sendEvent\", { xdm: {…} })"
+        },
+        "commander_act": {
+          "syntax": "tC.event.newsletter_signup(this, {…})",
+          "note": "Event à déclarer dans le container Commander Act"
+        },
+        "piano": {
+          "event": "newsletter.signup (custom)",
+          "syntax": "pa.sendEvent('newsletter_signup', {…})"
+        },
+        "gtm_rule": {
+          "trigger": "Custom Event = \"newsletter_signup\"",
+          "name": "newsletter_signup — GA4"
+        },
+        "launch_rule": {
+          "trigger": "Custom event / ACDL push \"newsletter_signup\"",
+          "name": "newsletter_signup — AA"
+        }
+      }
+    },
+    {
+      "id": "evt.file_download",
+      "event": "file_download",
+      "priority": "🟢",
+      "status": "proposed",
+      "seenOn": [],
+      "trigger": "Clic sur un lien de fichier (pdf, docx…)",
+      "params": [
+        "file_name",
+        "file_extension"
+      ],
+      "existing": {
+        "match": "none",
+        "foundAs": []
+      },
+      "tools": {
+        "ga4": {
+          "event": "file_download",
+          "syntax": "gtag('event', 'file_download', {…})  /  dataLayer.push({ event: 'file_download', … })",
+          "standard": true
+        },
+        "adobe_appmeasurement": {
+          "events": "eventN (grille client à confirmer)",
+          "call": "s.tl()",
+          "note": "Mapping eVar/prop à définir avec la grille existante"
+        },
+        "adobe_websdk": {
+          "eventType": "_<tenant>.file_download (field group custom)",
+          "syntax": "alloy(\"sendEvent\", { xdm: {…} })"
+        },
+        "commander_act": {
+          "syntax": "tC.event.file_download(this, {…})",
+          "note": "Event à déclarer dans le container Commander Act"
+        },
+        "piano": {
+          "event": "file.download (custom)",
+          "syntax": "pa.sendEvent('file_download', {…})"
+        },
+        "gtm_rule": {
+          "trigger": "Custom Event = \"file_download\"",
+          "name": "file_download — GA4"
+        },
+        "launch_rule": {
+          "trigger": "Custom event / ACDL push \"file_download\"",
+          "name": "file_download — AA"
+        }
+      }
+    },
+    {
+      "id": "evt.video_start",
+      "event": "video_start",
+      "priority": "🟢",
+      "status": "observed",
+      "seenOn": [
+        "/p/basket-0"
+      ],
+      "trigger": "Lecture vidéo",
+      "params": [
+        "video_title",
+        "video_provider"
+      ],
+      "existing": {
+        "match": "none",
+        "foundAs": []
+      },
+      "tools": {
+        "ga4": {
+          "event": "video_start",
+          "syntax": "gtag('event', 'video_start', {…})  /  dataLayer.push({ event: 'video_start', … })",
+          "standard": true
+        },
+        "adobe_appmeasurement": {
+          "events": "eventN (grille client à confirmer)",
+          "call": "s.tl()",
+          "note": "Mapping eVar/prop à définir avec la grille existante"
+        },
+        "adobe_websdk": {
+          "eventType": "_<tenant>.video_start (field group custom)",
+          "syntax": "alloy(\"sendEvent\", { xdm: {…} })"
+        },
+        "commander_act": {
+          "syntax": "tC.event.video_start(this, {…})",
+          "note": "Event à déclarer dans le container Commander Act"
+        },
+        "piano": {
+          "event": "video.start (custom)",
+          "syntax": "pa.sendEvent('video_start', {…})"
+        },
+        "gtm_rule": {
+          "trigger": "Custom Event = \"video_start\"",
+          "name": "video_start — GA4"
+        },
+        "launch_rule": {
+          "trigger": "Custom event / ACDL push \"video_start\"",
+          "name": "video_start — AA"
+        }
+      }
+    },
+    {
+      "id": "evt.view_item_list",
+      "event": "view_item_list",
+      "priority": "🔴",
+      "status": "observed",
+      "seenOn": [
+        "/c/chaussures"
+      ],
+      "trigger": "Affichage d'une liste produits",
+      "params": [
+        "item_list_id",
+        "item_list_name",
+        "items[].item_id",
+        "items[].item_name",
+        "items[].item_brand",
+        "items[].item_category",
+        "items[].item_variant",
+        "items[].price",
+        "items[].quantity"
+      ],
+      "existing": {
+        "match": "exact",
+        "name": "view_item_list",
+        "foundAs": [
+          "view_item_list"
+        ]
+      },
+      "tools": {
+        "ga4": {
+          "event": "view_item_list",
+          "syntax": "gtag('event', 'view_item_list', {…})  /  dataLayer.push({ event: 'view_item_list', … })",
+          "standard": true
+        },
+        "adobe_appmeasurement": {
+          "events": "eventN (grille client à confirmer)",
+          "call": "s.tl()",
+          "note": "Mapping eVar/prop à définir avec la grille existante"
+        },
+        "adobe_websdk": {
+          "eventType": "_<tenant>.view_item_list (field group custom)",
+          "syntax": "alloy(\"sendEvent\", { xdm: {…} })"
+        },
+        "commander_act": {
+          "syntax": "tC.event.view_item_list(this, {…})",
+          "note": "Event à déclarer dans le container Commander Act"
+        },
+        "piano": {
+          "event": "product.display",
+          "syntax": "pa.sendEvent('product.display', {…})"
+        },
+        "gtm_rule": {
+          "trigger": "Custom Event = \"view_item_list\"",
+          "name": "view_item_list — GA4"
+        },
+        "launch_rule": {
+          "trigger": "Custom event / ACDL push \"view_item_list\"",
+          "name": "view_item_list — AA"
+        }
+      }
+    },
+    {
+      "id": "evt.select_item",
+      "event": "select_item",
+      "priority": "🟡",
+      "status": "observed",
+      "seenOn": [
+        "/c/chaussures"
+      ],
+      "trigger": "Clic sur un produit dans une liste",
+      "params": [
+        "item_list_name",
+        "items[]"
+      ],
+      "existing": {
+        "match": "none",
+        "foundAs": []
+      },
+      "tools": {
+        "ga4": {
+          "event": "select_item",
+          "syntax": "gtag('event', 'select_item', {…})  /  dataLayer.push({ event: 'select_item', … })",
+          "standard": true
+        },
+        "adobe_appmeasurement": {
+          "events": "eventN (grille client à confirmer)",
+          "call": "s.tl()",
+          "note": "Mapping eVar/prop à définir avec la grille existante"
+        },
+        "adobe_websdk": {
+          "eventType": "_<tenant>.select_item (field group custom)",
+          "syntax": "alloy(\"sendEvent\", { xdm: {…} })"
+        },
+        "commander_act": {
+          "syntax": "tC.event.select_item(this, {…})",
+          "note": "Event à déclarer dans le container Commander Act"
+        },
+        "piano": {
+          "event": "select.item (custom)",
+          "syntax": "pa.sendEvent('select_item', {…})"
+        },
+        "gtm_rule": {
+          "trigger": "Custom Event = \"select_item\"",
+          "name": "select_item — GA4"
+        },
+        "launch_rule": {
+          "trigger": "Custom event / ACDL push \"select_item\"",
+          "name": "select_item — AA"
+        }
+      }
+    },
+    {
+      "id": "evt.view_item",
+      "event": "view_item",
+      "priority": "🔴",
+      "status": "observed",
+      "seenOn": [
+        "/p/basket-0"
+      ],
+      "trigger": "Affichage fiche produit / offre",
+      "params": [
+        "currency",
+        "value",
+        "items[].item_id",
+        "items[].item_name",
+        "items[].item_brand",
+        "items[].item_category",
+        "items[].item_variant",
+        "items[].price",
+        "items[].quantity"
+      ],
+      "existing": {
+        "match": "exact",
+        "name": "view_item",
+        "foundAs": [
+          "view_item"
+        ]
+      },
+      "tools": {
+        "ga4": {
+          "event": "view_item",
+          "syntax": "gtag('event', 'view_item', {…})  /  dataLayer.push({ event: 'view_item', … })",
+          "standard": true
+        },
+        "adobe_appmeasurement": {
+          "events": "prodView",
+          "call": "s.tl()",
+          "note": "s.products obligatoire"
+        },
+        "adobe_websdk": {
+          "eventType": "commerce.productViews",
+          "syntax": "alloy(\"sendEvent\", { xdm: {…} })"
+        },
+        "commander_act": {
+          "syntax": "tC.event.view_item(this, {…})",
+          "note": "Event à déclarer dans le container Commander Act"
+        },
+        "piano": {
+          "event": "product.page_display",
+          "syntax": "pa.sendEvent('product.page_display', {…})"
+        },
+        "gtm_rule": {
+          "trigger": "Custom Event = \"view_item\"",
+          "name": "view_item — GA4"
+        },
+        "launch_rule": {
+          "trigger": "Custom event / ACDL push \"view_item\"",
+          "name": "view_item — AA"
+        }
+      }
+    },
+    {
+      "id": "evt.add_to_cart",
+      "event": "add_to_cart",
+      "priority": "🔴",
+      "status": "observed",
+      "seenOn": [
+        "/p/basket-0"
+      ],
+      "trigger": "Ajout panier confirmé (réponse API OK)",
+      "params": [
+        "currency",
+        "value",
+        "items[]"
+      ],
+      "existing": {
+        "match": "variant",
+        "name": "addToCart",
+        "foundAs": [
+          "addToCart",
+          "scAdd"
+        ]
+      },
+      "tools": {
+        "ga4": {
+          "event": "add_to_cart",
+          "syntax": "gtag('event', 'add_to_cart', {…})  /  dataLayer.push({ event: 'add_to_cart', … })",
+          "standard": true
+        },
+        "adobe_appmeasurement": {
+          "events": "scAdd",
+          "call": "s.tl()",
+          "note": "s.products obligatoire"
+        },
+        "adobe_websdk": {
+          "eventType": "commerce.productListAdds",
+          "syntax": "alloy(\"sendEvent\", { xdm: {…} })"
+        },
+        "commander_act": {
+          "syntax": "tC.event.add_to_cart(this, {…})",
+          "note": "Event à déclarer dans le container Commander Act"
+        },
+        "piano": {
+          "event": "product.add_to_cart",
+          "syntax": "pa.sendEvent('product.add_to_cart', {…})"
+        },
+        "gtm_rule": {
+          "trigger": "Custom Event = \"add_to_cart\"",
+          "name": "add_to_cart — GA4"
+        },
+        "launch_rule": {
+          "trigger": "Custom event / ACDL push \"add_to_cart\"",
+          "name": "add_to_cart — AA"
+        }
+      }
+    },
+    {
+      "id": "evt.remove_from_cart",
+      "event": "remove_from_cart",
+      "priority": "🟡",
+      "status": "observed",
+      "seenOn": [
+        "/panier"
+      ],
+      "trigger": "Suppression d'un article du panier",
+      "params": [
+        "currency",
+        "value",
+        "items[]"
+      ],
+      "existing": {
+        "match": "none",
+        "foundAs": []
+      },
+      "tools": {
+        "ga4": {
+          "event": "remove_from_cart",
+          "syntax": "gtag('event', 'remove_from_cart', {…})  /  dataLayer.push({ event: 'remove_from_cart', … })",
+          "standard": true
+        },
+        "adobe_appmeasurement": {
+          "events": "scRemove",
+          "call": "s.tl()",
+          "note": "s.products obligatoire"
+        },
+        "adobe_websdk": {
+          "eventType": "commerce.productListRemovals",
+          "syntax": "alloy(\"sendEvent\", { xdm: {…} })"
+        },
+        "commander_act": {
+          "syntax": "tC.event.remove_from_cart(this, {…})",
+          "note": "Event à déclarer dans le container Commander Act"
+        },
+        "piano": {
+          "event": "product.remove_from_cart",
+          "syntax": "pa.sendEvent('product.remove_from_cart', {…})"
+        },
+        "gtm_rule": {
+          "trigger": "Custom Event = \"remove_from_cart\"",
+          "name": "remove_from_cart — GA4"
+        },
+        "launch_rule": {
+          "trigger": "Custom event / ACDL push \"remove_from_cart\"",
+          "name": "remove_from_cart — AA"
+        }
+      }
+    },
+    {
+      "id": "evt.view_cart",
+      "event": "view_cart",
+      "priority": "🟡",
+      "status": "observed",
+      "seenOn": [
+        "/panier"
+      ],
+      "trigger": "Affichage du panier",
+      "params": [
+        "currency",
+        "value",
+        "items[]"
+      ],
+      "existing": {
+        "match": "none",
+        "foundAs": []
+      },
+      "tools": {
+        "ga4": {
+          "event": "view_cart",
+          "syntax": "gtag('event', 'view_cart', {…})  /  dataLayer.push({ event: 'view_cart', … })",
+          "standard": true
+        },
+        "adobe_appmeasurement": {
+          "events": "scView",
+          "call": "s.tl()",
+          "note": "s.products obligatoire"
+        },
+        "adobe_websdk": {
+          "eventType": "commerce.productListViews",
+          "syntax": "alloy(\"sendEvent\", { xdm: {…} })"
+        },
+        "commander_act": {
+          "syntax": "tC.event.view_cart(this, {…})",
+          "note": "Event à déclarer dans le container Commander Act"
+        },
+        "piano": {
+          "event": "cart.display",
+          "syntax": "pa.sendEvent('cart.display', {…})"
+        },
+        "gtm_rule": {
+          "trigger": "Custom Event = \"view_cart\"",
+          "name": "view_cart — GA4"
+        },
+        "launch_rule": {
+          "trigger": "Custom event / ACDL push \"view_cart\"",
+          "name": "view_cart — AA"
+        }
+      }
+    },
+    {
+      "id": "evt.begin_checkout",
+      "event": "begin_checkout",
+      "priority": "🔴",
+      "status": "observed",
+      "seenOn": [
+        "/panier"
+      ],
+      "trigger": "Entrée dans le tunnel de commande",
+      "params": [
+        "currency",
+        "value",
+        "coupon",
+        "items[]"
+      ],
+      "existing": {
+        "match": "none",
+        "foundAs": []
+      },
+      "tools": {
+        "ga4": {
+          "event": "begin_checkout",
+          "syntax": "gtag('event', 'begin_checkout', {…})  /  dataLayer.push({ event: 'begin_checkout', … })",
+          "standard": true
+        },
+        "adobe_appmeasurement": {
+          "events": "scCheckout",
+          "call": "s.tl()",
+          "note": "s.products obligatoire"
+        },
+        "adobe_websdk": {
+          "eventType": "commerce.checkouts",
+          "syntax": "alloy(\"sendEvent\", { xdm: {…} })"
+        },
+        "commander_act": {
+          "syntax": "tC.event.begin_checkout(this, {…})",
+          "note": "Event à déclarer dans le container Commander Act"
+        },
+        "piano": {
+          "event": "cart.creation",
+          "syntax": "pa.sendEvent('cart.creation', {…})"
+        },
+        "gtm_rule": {
+          "trigger": "Custom Event = \"begin_checkout\"",
+          "name": "begin_checkout — GA4"
+        },
+        "launch_rule": {
+          "trigger": "Custom event / ACDL push \"begin_checkout\"",
+          "name": "begin_checkout — AA"
+        }
+      }
+    },
+    {
+      "id": "evt.add_shipping_info",
+      "event": "add_shipping_info",
+      "priority": "🟡",
+      "status": "proposed",
+      "seenOn": [],
+      "trigger": "Validation de l'étape livraison",
+      "params": [
+        "shipping_tier",
+        "items[]"
+      ],
+      "existing": {
+        "match": "none",
+        "foundAs": []
+      },
+      "tools": {
+        "ga4": {
+          "event": "add_shipping_info",
+          "syntax": "gtag('event', 'add_shipping_info', {…})  /  dataLayer.push({ event: 'add_shipping_info', … })",
+          "standard": true
+        },
+        "adobe_appmeasurement": {
+          "events": "eventN (grille client à confirmer)",
+          "call": "s.tl()",
+          "note": "Mapping eVar/prop à définir avec la grille existante"
+        },
+        "adobe_websdk": {
+          "eventType": "_<tenant>.add_shipping_info (field group custom)",
+          "syntax": "alloy(\"sendEvent\", { xdm: {…} })"
+        },
+        "commander_act": {
+          "syntax": "tC.event.add_shipping_info(this, {…})",
+          "note": "Event à déclarer dans le container Commander Act"
+        },
+        "piano": {
+          "event": "add.shipping.info (custom)",
+          "syntax": "pa.sendEvent('add_shipping_info', {…})"
+        },
+        "gtm_rule": {
+          "trigger": "Custom Event = \"add_shipping_info\"",
+          "name": "add_shipping_info — GA4"
+        },
+        "launch_rule": {
+          "trigger": "Custom event / ACDL push \"add_shipping_info\"",
+          "name": "add_shipping_info — AA"
+        }
+      }
+    },
+    {
+      "id": "evt.add_payment_info",
+      "event": "add_payment_info",
+      "priority": "🟡",
+      "status": "proposed",
+      "seenOn": [],
+      "trigger": "Validation de l'étape paiement",
+      "params": [
+        "payment_type",
+        "items[]"
+      ],
+      "existing": {
+        "match": "none",
+        "foundAs": []
+      },
+      "tools": {
+        "ga4": {
+          "event": "add_payment_info",
+          "syntax": "gtag('event', 'add_payment_info', {…})  /  dataLayer.push({ event: 'add_payment_info', … })",
+          "standard": true
+        },
+        "adobe_appmeasurement": {
+          "events": "eventN (grille client à confirmer)",
+          "call": "s.tl()",
+          "note": "Mapping eVar/prop à définir avec la grille existante"
+        },
+        "adobe_websdk": {
+          "eventType": "_<tenant>.add_payment_info (field group custom)",
+          "syntax": "alloy(\"sendEvent\", { xdm: {…} })"
+        },
+        "commander_act": {
+          "syntax": "tC.event.add_payment_info(this, {…})",
+          "note": "Event à déclarer dans le container Commander Act"
+        },
+        "piano": {
+          "event": "add.payment.info (custom)",
+          "syntax": "pa.sendEvent('add_payment_info', {…})"
+        },
+        "gtm_rule": {
+          "trigger": "Custom Event = \"add_payment_info\"",
+          "name": "add_payment_info — GA4"
+        },
+        "launch_rule": {
+          "trigger": "Custom event / ACDL push \"add_payment_info\"",
+          "name": "add_payment_info — AA"
+        }
+      }
+    },
+    {
+      "id": "evt.purchase",
+      "event": "purchase",
+      "priority": "🔴",
+      "status": "proposed",
+      "seenOn": [],
+      "trigger": "Page de confirmation — idéalement doublé côté serveur",
+      "params": [
+        "transaction_id",
+        "currency",
+        "value",
+        "tax",
+        "shipping",
+        "coupon",
+        "items[]"
+      ],
+      "existing": {
+        "match": "none",
+        "foundAs": []
+      },
+      "tools": {
+        "ga4": {
+          "event": "purchase",
+          "syntax": "gtag('event', 'purchase', {…})  /  dataLayer.push({ event: 'purchase', … })",
+          "standard": true
+        },
+        "adobe_appmeasurement": {
+          "events": "purchase",
+          "call": "s.tl()",
+          "note": "s.products obligatoire"
+        },
+        "adobe_websdk": {
+          "eventType": "commerce.purchases",
+          "syntax": "alloy(\"sendEvent\", { xdm: {…} })"
+        },
+        "commander_act": {
+          "syntax": "tC.event.purchase(this, {…})",
+          "note": "Event à déclarer dans le container Commander Act"
+        },
+        "piano": {
+          "event": "transaction.confirmation",
+          "syntax": "pa.sendEvent('transaction.confirmation', {…})"
+        },
+        "gtm_rule": {
+          "trigger": "Custom Event = \"purchase\"",
+          "name": "purchase — GA4"
+        },
+        "launch_rule": {
+          "trigger": "Custom event / ACDL push \"purchase\"",
+          "name": "purchase — AA"
+        }
+      }
+    }
+  ],
+  "existing": {
+    "gtm": {
+      "GTM-TEST123": {
+        "host": "localhost",
+        "tagTypes": {
+          "Google Tag (GA4 config)": 1,
+          "GA4 Event": 2,
+          "Google Ads Conversion": 1,
+          "Custom HTML": 1
+        },
+        "ga4Events": [
+          "view_item",
+          "addToCart"
+        ],
+        "triggerEventCandidates": [
+          "addToCart",
+          "view_item"
+        ],
+        "customTemplates": 1
+      }
+    },
+    "launch": {
+      "property": "Mock Shop Prod",
+      "rules": [
+        {
+          "name": "Page Load â€” AA",
+          "events": [
+            "libraryLoaded"
+          ]
+        },
+        {
+          "name": "Add to cart â€” AA",
+          "events": [
+            "directCall:scAdd"
+          ]
+        },
+        {
+          "name": "Promo click â€” AA",
+          "events": [
+            "customEvent:promo_click"
+          ]
+        }
+      ]
+    },
+    "commanderAct": {
+      "events": [
+        "click_header",
+        "newsletter_ok"
+      ]
+    },
+    "acdl": null,
+    "dataLayer": {
+      "events": [
+        "view_item_list",
+        "addToCart",
+        "promo_click",
+        "view_item"
+      ],
+      "keys": [
+        "ecommerce",
+        "ecommerce.items"
+      ]
+    },
+    "notInProposal": [
+      "promo_click",
+      "click_header",
+      "newsletter_ok"
+    ]
+  },
+  "pages": [
+    {
+      "url": "http://localhost:8766/",
+      "title": "Mock Shop",
+      "type": "home",
+      "reasons": [
+        "racine du site"
+      ],
+      "alternatives": [],
+      "jsonld": [],
+      "forms": 2
+    },
+    {
+      "url": "http://localhost:8766/c/chaussures",
+      "title": "Chaussures",
+      "type": "category",
+      "reasons": [
+        "JSON-LD liste",
+        "8 éléments prix",
+        "pattern URL catégorie"
+      ],
+      "alternatives": [],
+      "jsonld": [
+        "ItemList"
+      ],
+      "forms": 2
+    },
+    {
+      "url": "http://localhost:8766/panier",
+      "title": "Panier",
+      "type": "cart",
+      "reasons": [
+        "pattern URL panier",
+        "CTA commander"
+      ],
+      "alternatives": [],
+      "jsonld": [],
+      "forms": 2
+    },
+    {
+      "url": "http://localhost:8766/contact",
+      "title": "Contact",
+      "type": "lead_form",
+      "reasons": [
+        "formulaire avec email/tél",
+        "pattern URL contact"
+      ],
+      "alternatives": [],
+      "jsonld": [],
+      "forms": 3
+    },
+    {
+      "url": "http://localhost:8766/blog/conseils-running",
+      "title": "Conseils",
+      "type": "article",
+      "reasons": [
+        "JSON-LD Article",
+        "pattern URL éditorial"
+      ],
+      "alternatives": [],
+      "jsonld": [
+        "BlogPosting"
+      ],
+      "forms": 2
+    },
+    {
+      "url": "http://localhost:8766/compte/login",
+      "title": "Connexion",
+      "type": "account",
+      "reasons": [
+        "pattern URL compte"
+      ],
+      "alternatives": [],
+      "jsonld": [],
+      "forms": 3
+    },
+    {
+      "url": "http://localhost:8766/p/basket-0",
+      "title": "Basket 0",
+      "type": "product",
+      "reasons": [
+        "JSON-LD Product",
+        "CTA ajout panier",
+        "pattern URL produit"
+      ],
+      "alternatives": [
+        "cart:6"
+      ],
+      "jsonld": [
+        "Product",
+        "Offer"
+      ],
+      "forms": 2
+    }
+  ],
+  "limits": [
+    "Events \"proposed\" : attendus pour le vertical mais non observables en crawl (post-paiement, back-office, espace connecté).",
+    "Aucune interaction simulée (ajout panier, soumission formulaire) : les déclencheurs sont déduits des éléments visibles.",
+    "Règles TMS lues depuis le container publié côté client (best effort) : pas de brouillons ni de workspace."
+  ]
+}

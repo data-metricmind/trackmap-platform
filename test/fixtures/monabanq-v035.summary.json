@@ -1,0 +1,1110 @@
+{
+  "url": "https://www.monabanq.com/fr",
+  "capturedAt": "2026-11-19T15:16:08.831Z",
+  "scanMode": {
+    "headed": true,
+    "chrome": false
+  },
+  "consentMode": "Aucun hit Google avant ni après consentement → pas de tag Google détecté",
+  "thirdPartyAfterRefuse": [
+    "api-nc.e-i.com",
+    "cdnii.e-i.com",
+    "cdnwmii.e-i.com",
+    "staticsi.e-i.com",
+    "widget.trustpilot.com",
+    "zkkwkzt.pa-cd.com"
+  ],
+  "newHostsAfterAccept": [],
+  "scenarios": {
+    "preconsent": {
+      "scenario": "preconsent",
+      "cmp": null,
+      "consent": null,
+      "pages": [
+        "https://www.monabanq.com/fr",
+        "https://www.monabanq.com/fr/page-etape-zero.html",
+        "https://www.monabanq.com/fr/nous-contacter.html",
+        "https://www.monabanq.com/fr/nos-offres.html"
+      ],
+      "errors": [],
+      "cro": [
+        {
+          "url": "https://cdnwmii.e-i.com/SITW/wm/global/1.0.0/tagco/monabanq-com/tc_Monabanq.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://cdnwmii.e-i.com/SITW/wm/global/1.0.0/tagco/monabanq-com/tc_Monabanq.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://cdnwmii.e-i.com/SITW/wm/global/1.0.0/tagco/monabanq-com/tc_Monabanq.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://cdnwmii.e-i.com/SITW/wm/global/1.0.0/tagco/monabanq-com/tc_Monabanq.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://cdnwmii.e-i.com/SITW/wm/global/1.0.0/tagco/monabanq-com/tc_Monabanq.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        }
+      ],
+      "landingStatus": 200,
+      "cookies": [
+        {
+          "name": "I14wirt",
+          "domain": "www.monabanq.com",
+          "expires": 1826578801.431329,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "nid",
+          "domain": "www.monabanq.com",
+          "expires": 1826637234.311817,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "UA",
+          "domain": "www.monabanq.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "TCTEMP",
+          "domain": ".monabanq.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "tc_Session_ID",
+          "domain": ".monabanq.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "pa_privacy",
+          "domain": "www.monabanq.com",
+          "expires": 1829229234,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pcid",
+          "domain": "www.monabanq.com",
+          "expires": 1829229234,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pctx",
+          "domain": "www.monabanq.com",
+          "expires": 1829229234,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "msgs-authent-state",
+          "domain": "www.monabanq.com",
+          "expires": 1795104864,
+          "httpOnly": false,
+          "secure": true
+        }
+      ],
+      "storageKeys": [
+        "page-etape-zero",
+        "cha2-prospect-id",
+        "msgs-genesys-source-escalation",
+        "cha2-custom-config-virtual-assistant",
+        "cha2-ircc-display-state",
+        "cha2-previous-language",
+        "abtestNumber"
+      ],
+      "har": "preconsent.har",
+      "initiators": "preconsent.initiators.json",
+      "totalRequests": 323,
+      "thirdPartyHosts": [
+        "api-nc.e-i.com",
+        "cdnii.e-i.com",
+        "cdnwmii.e-i.com",
+        "privacy.trustcommander.net",
+        "staticsi.e-i.com",
+        "widget.trustpilot.com",
+        "zkkwkzt.pa-cd.com"
+      ],
+      "googleHits": []
+    },
+    "refuse": {
+      "scenario": "refuse",
+      "cmp": null,
+      "consent": {
+        "cmp": "unknown",
+        "method": "text-fallback",
+        "label": "Continuer sans accepter",
+        "ok": true
+      },
+      "pages": [
+        "https://www.monabanq.com/fr",
+        "https://www.monabanq.com/fr/page-etape-zero.html",
+        "https://www.monabanq.com/fr/nous-contacter.html",
+        "https://www.monabanq.com/fr/nos-offres.html"
+      ],
+      "errors": [],
+      "cro": [
+        {
+          "url": "https://cdnwmii.e-i.com/SITW/wm/global/1.0.0/tagco/monabanq-com/tc_Monabanq.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://cdnwmii.e-i.com/SITW/wm/global/1.0.0/tagco/monabanq-com/tc_Monabanq.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://cdnwmii.e-i.com/SITW/wm/global/1.0.0/tagco/monabanq-com/tc_Monabanq.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://cdnwmii.e-i.com/SITW/wm/global/1.0.0/tagco/monabanq-com/tc_Monabanq.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://cdnwmii.e-i.com/SITW/wm/global/1.0.0/tagco/monabanq-com/tc_Monabanq.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://cdnwmii.e-i.com/SITW/wm/global/1.0.0/tagco/monabanq-com/tc_Monabanq.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        }
+      ],
+      "landingStatus": 200,
+      "consentAt": "2026-11-19T15:14:47.982Z",
+      "cookies": [
+        {
+          "name": "I14wirt",
+          "domain": "www.monabanq.com",
+          "expires": 1826578801.867718,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "nid",
+          "domain": "www.monabanq.com",
+          "expires": 1826637270.817252,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "UA",
+          "domain": "www.monabanq.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "TCTEMP",
+          "domain": ".monabanq.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "tc_Session_ID",
+          "domain": ".monabanq.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "pa_privacy",
+          "domain": "www.monabanq.com",
+          "expires": 1829229271,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pcid",
+          "domain": "www.monabanq.com",
+          "expires": 1829229271,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pctx",
+          "domain": "www.monabanq.com",
+          "expires": 1829229271,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "msgs-authent-state",
+          "domain": "www.monabanq.com",
+          "expires": 1795104913,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "s_fid",
+          "domain": ".monabanq.com",
+          "expires": 1829661313.027851,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "s_vStart",
+          "domain": ".monabanq.com",
+          "expires": 1795103113,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "ttc_v30",
+          "domain": ".monabanq.com",
+          "expires": 1797693287,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "eu-consent",
+          "domain": "www.monabanq.com",
+          "expires": 1810653287.949095,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "s_sq",
+          "domain": ".monabanq.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "s_cc",
+          "domain": ".monabanq.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "s_vi",
+          "domain": ".monabanq.com",
+          "expires": 1829661313.050753,
+          "httpOnly": false,
+          "secure": false
+        }
+      ],
+      "storageKeys": [
+        "page-etape-zero",
+        "cha2-prospect-id",
+        "msgs-genesys-source-escalation",
+        "cha2-custom-config-virtual-assistant",
+        "cha2-ircc-display-state",
+        "cha2-previous-language",
+        "abtestNumber"
+      ],
+      "har": "refuse.har",
+      "initiators": "refuse.initiators.json",
+      "totalRequests": 423,
+      "thirdPartyHosts": [
+        "api-nc.e-i.com",
+        "cdnii.e-i.com",
+        "cdnwmii.e-i.com",
+        "staticsi.e-i.com",
+        "widget.trustpilot.com",
+        "zkkwkzt.pa-cd.com"
+      ],
+      "googleHits": []
+    },
+    "accept": {
+      "scenario": "accept",
+      "cmp": null,
+      "consent": {
+        "cmp": null,
+        "method": "manuel",
+        "ok": true
+      },
+      "pages": [
+        "https://www.monabanq.com/fr",
+        "https://www.monabanq.com/fr/page-etape-zero.html",
+        "https://www.monabanq.com/fr/nous-contacter.html",
+        "https://www.monabanq.com/fr/nos-offres.html"
+      ],
+      "errors": [],
+      "cro": [
+        {
+          "url": "https://cdnwmii.e-i.com/SITW/wm/global/1.0.0/tagco/monabanq-com/tc_Monabanq.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://cdnwmii.e-i.com/SITW/wm/global/1.0.0/tagco/monabanq-com/tc_Monabanq.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://cdnwmii.e-i.com/SITW/wm/global/1.0.0/tagco/monabanq-com/tc_Monabanq.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://cdnwmii.e-i.com/SITW/wm/global/1.0.0/tagco/monabanq-com/tc_Monabanq.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://cdnwmii.e-i.com/SITW/wm/global/1.0.0/tagco/monabanq-com/tc_Monabanq.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://cdnwmii.e-i.com/SITW/wm/global/1.0.0/tagco/monabanq-com/tc_Monabanq.js",
+          "keys": [
+            "AB Tasty"
+          ]
+        }
+      ],
+      "landingStatus": 200,
+      "consentAt": "2026-11-19T15:15:35.792Z",
+      "cookies": [
+        {
+          "name": "I14wirt",
+          "domain": "www.monabanq.com",
+          "expires": 1826578801.722647,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "nid",
+          "domain": "www.monabanq.com",
+          "expires": 1826637319.135956,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "UA",
+          "domain": "www.monabanq.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "TCTEMP",
+          "domain": ".monabanq.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "tc_Session_ID",
+          "domain": ".monabanq.com",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "pa_privacy",
+          "domain": "www.monabanq.com",
+          "expires": 1829229319,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pcid",
+          "domain": "www.monabanq.com",
+          "expires": 1829229319,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_pctx",
+          "domain": "www.monabanq.com",
+          "expires": 1829229319,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "msgs-authent-state",
+          "domain": "www.monabanq.com",
+          "expires": 1795104962,
+          "httpOnly": false,
+          "secure": true
+        }
+      ],
+      "storageKeys": [
+        "page-etape-zero",
+        "cha2-prospect-id",
+        "msgs-genesys-source-escalation",
+        "cha2-custom-config-virtual-assistant",
+        "cha2-ircc-display-state",
+        "cha2-previous-language",
+        "abtestNumber"
+      ],
+      "har": "accept.har",
+      "initiators": "accept.initiators.json",
+      "totalRequests": 419,
+      "thirdPartyHosts": [
+        "api-nc.e-i.com",
+        "cdnii.e-i.com",
+        "cdnwmii.e-i.com",
+        "staticsi.e-i.com",
+        "widget.trustpilot.com",
+        "zkkwkzt.pa-cd.com"
+      ],
+      "googleHits": []
+    }
+  },
+  "scenarioChecks": {
+    "preconsent": {
+      "status": "ok",
+      "reasons": [],
+      "label": null
+    },
+    "refuse": {
+      "status": "ok",
+      "reasons": [],
+      "label": "Continuer sans accepter"
+    },
+    "accept": {
+      "status": "warn",
+      "reasons": [
+        "aucune balise publicitaire vue après acceptation : site sans publicité, ou acceptation sans effet"
+      ],
+      "label": null
+    }
+  },
+  "cmp": {
+    "name": "propriétaire (non identifiée)",
+    "identified": false,
+    "evidence": "Bandeau de consentement maison : choix « Continuer sans accepter » enregistré, cookie(s) eu-consent posé(s) après le clic"
+  },
+  "scanComplete": false,
+  "valid": true,
+  "measurement": {
+    "collection": [
+      {
+        "tool": "Piano Analytics",
+        "id": "piano",
+        "kind": "analytics",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "zkkwkzt.pa-cd.com",
+        "endpoints": [
+          "zkkwkzt.pa-cd.com"
+        ],
+        "path": "/event",
+        "hits": 12,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à zkkwkzt.pa-cd.com (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      }
+    ],
+    "pageIp": "145.226.174.228",
+    "ga4Properties": [],
+    "consentDefault": null,
+    "consentByDestination": {
+      "destinations": {},
+      "mixed": false,
+      "advanced": [],
+      "basic": [],
+      "faulty": [],
+      "text": "",
+      "source": "gcd décodé selon thyngster.com (nov. 2026), rétro-ingénierie non documentée par Google"
+    },
+    "tags": {
+      "source": "initiateurs réseau (capture)",
+      "containers": [
+        {
+          "id": "Commander Act tc_Monabanq.js",
+          "type": "Commander Act",
+          "host": "cdnwmii.e-i.com",
+          "loadedBy": "code de la page"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "Piano Analytics",
+          "category": "Analytics",
+          "loadedBy": null
+        },
+        {
+          "tool": "Adobe Analytics (AppMeasurement) (endpoint first-party)",
+          "category": "Analytics",
+          "loadedBy": "code de la page"
+        }
+      ]
+    },
+    "consentSequence": {
+      "seq": [],
+      "incoherent": []
+    },
+    "harSanitized": false,
+    "acceptApplied": true,
+    "legacyUa": [],
+    "gaEvents": {
+      "invalid": [],
+      "sequence": []
+    },
+    "trackers": {
+      "preConsent": [
+        {
+          "tool": "Piano Analytics",
+          "category": "Analytics",
+          "hosts": [
+            "zkkwkzt.pa-cd.com"
+          ],
+          "gcs": {},
+          "calls": 10,
+          "loads": 0,
+          "cookies": [
+            "_pcid",
+            "_pctx"
+          ],
+          "proof": {
+            "time": "2026-11-19T15:13:54.629Z",
+            "afterPageStartMs": 497,
+            "request": "POST zkkwkzt.pa-cd.com/event?s=636259&idclient=mwnoxdb4n3nzarf4",
+            "status": 204
+          },
+          "firstUrl": "https://zkkwkzt.pa-cd.com/event?s=636259&idclient=mwnoxdb4n3nzarf4",
+          "urls": [
+            "https://zkkwkzt.pa-cd.com/event?s=636259&idclient=mwnoxdb4n3nzarf4",
+            "https://zkkwkzt.pa-cd.com/event?s=636259&idclient=mwnoxdb4n3nzarf4",
+            "https://zkkwkzt.pa-cd.com/event?s=636259&idclient=mwnoxdb4n3nzarf4",
+            "https://zkkwkzt.pa-cd.com/event?s=636259&idclient=mwnoxdb4n3nzarf4",
+            "https://zkkwkzt.pa-cd.com/event?s=636259&idclient=mwnoxdb4n3nzarf4",
+            "https://zkkwkzt.pa-cd.com/event?s=636259&idclient=mwnoxdb4n3nzarf4",
+            "https://zkkwkzt.pa-cd.com/event?s=636259&idclient=mwnoxdb4n3nzarf4",
+            "https://zkkwkzt.pa-cd.com/event?s=636259&idclient=mwnoxdb4n3nzarf4",
+            "https://zkkwkzt.pa-cd.com/event?s=636259&idclient=mwnoxdb4n3nzarf4",
+            "https://zkkwkzt.pa-cd.com/event?s=636259&idclient=mwnoxdb4n3nzarf4"
+          ],
+          "anonymized": false,
+          "loadedBy": null
+        }
+      ],
+      "preConsentLoadedOnly": [],
+      "preConsentCookielessPings": [],
+      "afterRefuseCookielessPings": [],
+      "afterRefuse": [
+        {
+          "tool": "Adobe Analytics (AppMeasurement) (endpoint first-party)",
+          "category": "Analytics",
+          "hosts": [
+            "swa.monabanq.com"
+          ],
+          "gcs": {},
+          "calls": 6,
+          "loads": 0,
+          "cookies": [
+            "s_vi"
+          ],
+          "proof": {
+            "time": "2026-11-19T15:14:53.395Z",
+            "afterPageStartMs": 22783,
+            "request": "GET swa.monabanq.com/b/ss/advmbqmainprod/1/JS-2.22.0/s32660010242148?AQB=1&ndh=1&pf=1&t=19%2F10%2F2026%2016%3A14%3A53%204%20-60&fid=33144CE14600A52E…",
+            "status": 302
+          },
+          "firstUrl": "https://swa.monabanq.com/b/ss/advmbqmainprod/1/JS-2.22.0/s32660010242148?AQB=1&ndh=1&pf=1&t=19%2F10%2F2026%2016%3A14%3A53%204%20-60&fid=33144CE14600A52E-190068285568BA27&ce=ISO-8859-1&ns=monabanq&pageName=index&g=https%3A%2F%2Fwww.monabanq.com%2Ffr%2Findex.html&cc=EUR&ch=Page&events=event1&h2=D%3DpageName&c8=New&c9=Thursday&c10=3%3A00PM&c11=D%3Dg&c12=D%3DpageName&c14=D%3DpageName&v15=D%3DpageName&c18=1795101293392&v18=New&v19=D%3Dc9&c20=s_code_light%202026-01-15&v20=D%3Dc10&v24=D%3Dchannel&c25=S",
+          "urls": [
+            "https://swa.monabanq.com/b/ss/advmbqmainprod/1/JS-2.22.0/s32660010242148?AQB=1&ndh=1&pf=1&t=19%2F10%2F2026%2016%3A14%3A53%204%20-60&fid=33144CE14600A52E-190068285568BA27&ce=ISO-8859-1&ns=monabanq&pageName=index&g=https%3A%2F%2Fwww.monabanq.com%2Ffr%2Findex.html&cc=EUR&ch=Page&events=event1&h2=D%3DpageName&c8=New&c9=Thursday&c10=3%3A00PM&c11=D%3Dg&c12=D%3DpageName&c14=D%3DpageName&v15=D%3DpageName&c18=1795101293392&v18=New&v19=D%3Dc9&c20=s_code_light%202026-01-15&v20=D%3Dc10&v24=D%3Dchannel&c25=S",
+            "https://swa.monabanq.com/b/ss/advmbqmainprod/1/JS-2.22.0/s32660010242148?AQB=1&pccr=true&vidn=357F89369E5BF911-6000057582757E40&ndh=1&pf=1&t=19%2F10%2F2026%2016%3A14%3A53%204%20-60&fid=33144CE14600A52E-190068285568BA27&ce=ISO-8859-1&ns=monabanq&pageName=index&g=https%3A%2F%2Fwww.monabanq.com%2Ffr%2Findex.html&cc=EUR&ch=Page&events=event1&h2=D%3DpageName&c8=New&c9=Thursday&c10=3%3A00PM&c11=D%3Dg&c12=D%3DpageName&c14=D%3DpageName&v15=D%3DpageName&c18=1795101293392&v18=New&v19=D%3Dc9&c20=s_code_lig",
+            "https://swa.monabanq.com/b/ss/advmbqmainprod/1/JS-2.22.0/s39430493845937?AQB=1&ndh=1&pf=1&t=19%2F10%2F2026%2016%3A14%3A59%204%20-60&fid=33144CE14600A52E-190068285568BA27&ce=ISO-8859-1&ns=monabanq&pageName=page-etape-zero&g=https%3A%2F%2Fwww.monabanq.com%2Ffr%2Fpage-etape-zero.html&cc=EUR&ch=Page&events=event1&h2=D%3DpageName&c8=New&c9=Thursday&c10=3%3A00PM&c11=D%3Dg&c12=D%3DpageName&c14=D%3DpageName&v15=D%3DpageName&c18=1795101299751&v18=New&v19=D%3Dc9&c20=s_code_light%202026-01-15&v20=D%3Dc10&v",
+            "https://swa.monabanq.com/b/ss/advmbqmainprod/1/JS-2.22.0/s31828140573760?AQB=1&ndh=1&pf=1&t=19%2F10%2F2026%2016%3A15%3A6%204%20-60&fid=33144CE14600A52E-190068285568BA27&ce=ISO-8859-1&ns=monabanq&pageName=nous-contacter&g=https%3A%2F%2Fwww.monabanq.com%2Ffr%2Fnous-contacter.html&cc=EUR&ch=Page&events=event1&h2=D%3DpageName&c8=New&c9=Thursday&c10=3%3A00PM&c11=D%3Dg&c12=D%3DpageName&c14=D%3DpageName&v15=D%3DpageName&c18=1795101306335&v18=New&v19=D%3Dc9&c20=s_code_light%202026-01-15&v20=D%3Dc10&v24=",
+            "https://swa.monabanq.com/b/ss/advmbqmainprod/1/JS-2.22.0/s39180234407137?AQB=1&ndh=1&pf=1&t=19%2F10%2F2026%2016%3A15%3A6%204%20-60&fid=33144CE14600A52E-190068285568BA27&ce=ISO-8859-1&ns=monabanq&pageName=monabanq.%20-%20Contact-us%202016%3AFORMULAIRE&g=https%3A%2F%2Fwww.monabanq.com%2Ffr%2Fcontact%2Fformulaire.html&cc=EUR&ch=Page&events=event1&h2=D%3DpageName&c8=New&c9=Thursday&c10=3%3A00PM&c11=D%3Dg&c12=D%3DpageName&c14=D%3DpageName&v15=D%3DpageName&c18=1795101306498&v18=New&v19=D%3Dc9&c20=s_co",
+            "https://swa.monabanq.com/b/ss/advmbqmainprod/1/JS-2.22.0/s3704030533996?AQB=1&ndh=1&pf=1&t=19%2F10%2F2026%2016%3A15%3A13%204%20-60&fid=33144CE14600A52E-190068285568BA27&ce=ISO-8859-1&ns=monabanq&pageName=nos-offres&g=https%3A%2F%2Fwww.monabanq.com%2Ffr%2Fnos-offres.html&cc=EUR&ch=Page&events=event1&h2=D%3DpageName&c8=New&c9=Thursday&c10=3%3A00PM&c11=D%3Dg&c12=D%3DpageName&c14=D%3DpageName&v15=D%3DpageName&c18=1795101313028&v18=New&v19=D%3Dc9&c20=s_code_light%202026-01-15&v20=D%3Dc10&v24=D%3Dchan"
+          ],
+          "anonymized": false,
+          "loadedBy": "code de la page"
+        },
+        {
+          "tool": "Piano Analytics",
+          "category": "Analytics",
+          "hosts": [
+            "zkkwkzt.pa-cd.com"
+          ],
+          "gcs": {},
+          "calls": 6,
+          "loads": 0,
+          "cookies": [
+            "_pcid",
+            "_pctx"
+          ],
+          "proof": {
+            "time": "2026-11-19T15:14:53.408Z",
+            "afterPageStartMs": 22796,
+            "request": "POST zkkwkzt.pa-cd.com/event?s=636259&idclient=mwnoy5gi7wouotma",
+            "status": 204
+          },
+          "firstUrl": "https://zkkwkzt.pa-cd.com/event?s=636259&idclient=mwnoy5gi7wouotma",
+          "urls": [
+            "https://zkkwkzt.pa-cd.com/event?s=636259&idclient=mwnoy5gi7wouotma",
+            "https://zkkwkzt.pa-cd.com/event?s=636259&idclient=mwnoy5gi7wouotma",
+            "https://zkkwkzt.pa-cd.com/event?s=636259&idclient=mwnoy5gi7wouotma",
+            "https://zkkwkzt.pa-cd.com/event?s=636259&idclient=mwnoy5gi7wouotma",
+            "https://zkkwkzt.pa-cd.com/event?s=636259&idclient=mwnoy5gi7wouotma",
+            "https://zkkwkzt.pa-cd.com/event?s=636259&idclient=mwnoy5gi7wouotma"
+          ],
+          "anonymized": false,
+          "loadedBy": null
+        }
+      ],
+      "cookiesPreConsent": [
+        {
+          "tool": "Piano",
+          "names": [
+            "_pcid",
+            "_pctx"
+          ],
+          "domains": [
+            "www.monabanq.com"
+          ]
+        }
+      ],
+      "cookiesAfterRefuse": [
+        {
+          "tool": "Piano",
+          "names": [
+            "_pcid",
+            "_pctx"
+          ],
+          "domains": [
+            "www.monabanq.com"
+          ]
+        },
+        {
+          "tool": "Adobe ECID",
+          "names": [
+            "s_vi"
+          ],
+          "domains": [
+            ".monabanq.com"
+          ]
+        }
+      ]
+    },
+    "loss": {
+      "basedOn": "Piano Analytics",
+      "calibrated": false,
+      "inputs": null,
+      "assumptions": "Hypothèses : moyennes France publiées (refus : Commanders Act 2025 · Safari : StatCounter) · bloqueurs non chiffrés",
+      "byTool": [
+        {
+          "tool": "Piano Analytics",
+          "id": "piano",
+          "scenario": "A",
+          "behavior": "collects",
+          "hint": "exempté CNIL ou non conforme, à vérifier",
+          "range": [
+            0,
+            0
+          ],
+          "exposure": "élevée (domaine tiers présent dans les listes de blocage)",
+          "note": "collecte sans consentement : pas de perte (exempté CNIL ou non conforme, à vérifier)",
+          "label": "Piano Analytics : ≈ 0 %"
+        }
+      ],
+      "visits": {
+        "value": 0,
+        "range": [
+          0,
+          0
+        ],
+        "blockersCounted": false,
+        "label": "≈ 0 % de visites perdues par refus sur Piano Analytics (collecte sans consentement) · bloqueurs non chiffrés",
+        "detail": [
+          "Refus de consentement : 22 % (Commanders Act, Privacy Barometer 2025) — effet propre à chaque outil (voir détail par outil)",
+          "Bloqueurs : non chiffré, aucune source fiable · exposition élevée (domaine tiers présent dans les listes de blocage) (mode A)",
+          "Safari / iOS : 20 % du trafic (StatCounter France), ID visiteur limité à 7 jours"
+        ]
+      },
+      "cookieless": null,
+      "visitorId": {
+        "share": 0.2,
+        "trafficShare": 0.2,
+        "source": "StatCounter France",
+        "label": "≈ 20 % du trafic (Safari / iOS, StatCounter France) : ID visiteur limité à 7 jours",
+        "impact": "Nouveaux visiteurs surestimés, revisites et LTV sous-estimées"
+      },
+      "attribution": {
+        "label": "Fragile : fenêtre d'attribution ramenée à 7 j sur Safari, click IDs supprimés en navigation privée / liens Mail-Messages",
+        "impact": "Hausse du trafic direct / non attribué, ROAS sous-évalué sur les canaux payants"
+      },
+      "caveat": "Moyennes France publiées : à recaler avec les chiffres du client (stats CMP, GA4 navigateurs).",
+      "model": {
+        "consentMode": "none",
+        "scenario": "A",
+        "blockExposure": "élevée (domaine tiers présent dans les listes de blocage)",
+        "safariCapped": true,
+        "tools": [
+          {
+            "tool": "Piano Analytics",
+            "id": "piano",
+            "scenario": "A",
+            "hits": 12,
+            "behavior": "collects",
+            "hint": "exempté CNIL ou non conforme, à vérifier"
+          }
+        ],
+        "refuseCaptured": true
+      }
+    },
+    "combo": {
+      "checks": [
+        {
+          "id": "cmp",
+          "label": "CMP en place",
+          "status": "ok",
+          "evidence": "CMP détectée : propriétaire (non identifiée)"
+        },
+        {
+          "id": "consent_mode",
+          "label": "Consent Mode v2 (Basic attendu, Advanced à valider avec le DPO)",
+          "status": "n/a",
+          "evidence": "Aucun hit Google avant ni après consentement → pas de tag Google détecté"
+        },
+        {
+          "id": "consent_default",
+          "label": "Consent Mode : refusé par défaut",
+          "status": "n/a",
+          "evidence": "Pas de paramètre gcd observé"
+        },
+        {
+          "id": "collect_reliable",
+          "label": "Endpoint de collecte fiable",
+          "status": "ok",
+          "evidence": "Aucune erreur HTTP sur 12 hits"
+        },
+        {
+          "id": "event_names",
+          "label": "Noms d'events et ID de mesure valides",
+          "status": "n/a",
+          "evidence": "Pas de hit GA4"
+        },
+        {
+          "id": "legacy_ua",
+          "label": "Aucune balise Universal Analytics résiduelle",
+          "status": "ok",
+          "evidence": "Aucun hit Universal Analytics"
+        },
+        {
+          "id": "pre_consent",
+          "label": "Aucun tracker avant consentement",
+          "status": "ko",
+          "evidence": "Cookies posés avant tout choix : Piano (_pcid, _pctx). Avant tout choix : Piano Analytics (mode exempt ?) (+0,5 s, cookie _pcid/_pctx)"
+        },
+        {
+          "id": "compliance",
+          "label": "Aucun tracker après refus",
+          "status": "ko",
+          "evidence": "Collecte après le clic \"refuser\" : Adobe Analytics (AppMeasurement) (endpoint first-party) (mode exempt ?), Piano Analytics (mode exempt ?) — cookies présents en fin de scénario refus : Piano (_pcid, _pctx) ; Adobe ECID (s_vi)"
+        },
+        {
+          "id": "first_party",
+          "label": "Collecte sur même IP / même origine (D, E ou S3)",
+          "status": "ko",
+          "evidence": "Piano Analytics : A (principal)"
+        },
+        {
+          "id": "server_side",
+          "label": "Server-side tagging",
+          "status": "ko",
+          "evidence": "Hits envoyés directement aux éditeurs"
+        },
+        {
+          "id": "visitor_id",
+          "label": "ID visiteur serveur conservé 13 mois sur Safari",
+          "status": "ko",
+          "evidence": "_pcid : 395 j, posé en JS (aucun Set-Cookie observé) → plafonné à 7 j sur Safari"
+        },
+        {
+          "id": "enhanced_conversions",
+          "label": "Enhanced Conversions Google",
+          "status": "n/a",
+          "evidence": "Non observé (n'apparaît qu'au moment d'une conversion, aucune faite pendant le scan) — à vérifier dans Google Ads ou avec un parcours enregistré"
+        },
+        {
+          "id": "meta_capi",
+          "label": "Meta Conversions API + déduplication",
+          "status": "n/a",
+          "evidence": "Pas de pixel Meta"
+        },
+        {
+          "id": "utm_governance",
+          "label": "Gouvernance UTM / capture source côté serveur",
+          "status": "à vérifier",
+          "evidence": "Non observable en crawl — atelier"
+        }
+      ],
+      "score": "3/8",
+      "scoring": "✅ = 1 point, 🟠 = 0,5, ❌ = 0 ; ❔ et ➖ hors barème"
+    },
+    "offers": [
+      {
+        "id": "consent_compliance",
+        "title": "Mise en conformité consentement",
+        "promise": "Plus aucun tag avant consentement, Consent Mode v2 branché sur la CMP (Basic ou Advanced selon la politique du DPO)",
+        "deliverables": [
+          "Audit CMP ↔ TMS",
+          "Paramétrage Consent Mode v2 (4 signaux)",
+          "Recette accept / refus / sans choix"
+        ],
+        "duration": null,
+        "triggers": [
+          "cmp",
+          "consent_mode",
+          "consent_default",
+          "pre_consent",
+          "compliance"
+        ],
+        "because": [
+          "Aucun tracker avant consentement",
+          "Aucun tracker après refus"
+        ]
+      },
+      {
+        "id": "first_party_collection",
+        "title": "Collecte first-party & server-side",
+        "promise": "Récupérer les visites bloquées et un ID visiteur 13 mois sur Safari",
+        "deliverables": [
+          "sGTM sur même origine ou même IP (Stape, Addingwell, Google tag gateway)",
+          "ID visiteur serveur HttpOnly",
+          "Recette multi-navigateurs (Safari, Firefox strict, Brave)"
+        ],
+        "duration": null,
+        "triggers": [
+          "first_party",
+          "server_side",
+          "visitor_id",
+          "collect_reliable"
+        ],
+        "because": [
+          "Collecte sur même IP / même origine (D, E ou S3)",
+          "Server-side tagging",
+          "ID visiteur serveur conservé 13 mois sur Safari"
+        ]
+      },
+      {
+        "id": "attribution_governance",
+        "title": "Gouvernance des campagnes & attribution",
+        "promise": "Réduire le trafic direct / non attribué",
+        "deliverables": [
+          "Charte UTM",
+          "Capture de la source côté serveur",
+          "KPIs taux d'arrivée par navigateur"
+        ],
+        "duration": null,
+        "triggers": [
+          "utm_governance"
+        ],
+        "because": [
+          "Gouvernance UTM / capture source côté serveur"
+        ]
+      },
+      {
+        "id": "tracking_plan",
+        "title": "Plan de marquage & recette",
+        "promise": "Des events business fiables et documentés, multi-outils",
+        "deliverables": [
+          "Plan de marquage (reverse-PDM)",
+          "dataLayer W3C/GA4",
+          "Recette automatisée"
+        ],
+        "duration": null,
+        "triggers": [
+          "*"
+        ],
+        "because": []
+      }
+    ],
+    "sources": [
+      {
+        "source": "StatCounter Global Stats — France, all platforms, Sept. 2026",
+        "url": "https://gs.statcounter.com/browser-market-share/all/france"
+      },
+      {
+        "source": "Commanders Act — Privacy Barometer 2025 (France, 78 % acceptation / 22 % refus)",
+        "url": "https://www.commandersact.com/the-quantum-lounge/trends/privacy-barometer-2025/"
+      }
+    ],
+    "benchmarksUpdatedAt": "2026-10-07"
+  },
+  "perf": {
+    "scenarios": {
+      "preconsent": {
+        "requests": 323,
+        "requests3p": 181,
+        "bytes": 8564157,
+        "bytes3p": 6752590,
+        "scripts3p": 66,
+        "scriptBytes3p": 4616715,
+        "toolScripts": 0,
+        "toolBytes": 0,
+        "share3p": 0.56,
+        "ttfbMs": 73,
+        "pages": 1,
+        "categories": [
+          {
+            "category": "Domaines non identifiés",
+            "scripts": 66,
+            "bytes": 4616715,
+            "tools": [
+              "cdnii.e-i.com",
+              "cdnwmii.e-i.com",
+              "widget.trustpilot.com"
+            ]
+          }
+        ],
+        "beforeDisplay": [],
+        "beforeLoad": [],
+        "tools": [
+          {
+            "tool": "Piano Analytics",
+            "category": "Mesure d'audience",
+            "requests": 10,
+            "bytes": 3286,
+            "scripts": 0
+          },
+          {
+            "tool": "Commanders Act",
+            "category": "Gestion du consentement",
+            "requests": 4,
+            "bytes": 2132,
+            "scripts": 0
+          }
+        ]
+      },
+      "refuse": {
+        "requests": 423,
+        "requests3p": 225,
+        "bytes": 11738918,
+        "bytes3p": 8850685,
+        "scripts3p": 82,
+        "scriptBytes3p": 6011805,
+        "toolScripts": 0,
+        "toolBytes": 0,
+        "share3p": 0.53,
+        "ttfbMs": 64,
+        "pages": 1,
+        "categories": [
+          {
+            "category": "Domaines non identifiés",
+            "scripts": 82,
+            "bytes": 6011805,
+            "tools": [
+              "cdnii.e-i.com",
+              "cdnwmii.e-i.com",
+              "widget.trustpilot.com"
+            ]
+          }
+        ],
+        "beforeDisplay": [],
+        "beforeLoad": [],
+        "tools": [
+          {
+            "tool": "Piano Analytics",
+            "category": "Mesure d'audience",
+            "requests": 9,
+            "bytes": 2960,
+            "scripts": 0
+          }
+        ]
+      },
+      "accept": {
+        "requests": 419,
+        "requests3p": 230,
+        "bytes": 11679644,
+        "bytes3p": 8892450,
+        "scripts3p": 82,
+        "scriptBytes3p": 6011821,
+        "toolScripts": 0,
+        "toolBytes": 0,
+        "share3p": 0.55,
+        "ttfbMs": 55,
+        "pages": 1,
+        "categories": [
+          {
+            "category": "Domaines non identifiés",
+            "scripts": 82,
+            "bytes": 6011821,
+            "tools": [
+              "cdnii.e-i.com",
+              "cdnwmii.e-i.com",
+              "widget.trustpilot.com"
+            ]
+          }
+        ],
+        "beforeDisplay": [],
+        "beforeLoad": [],
+        "tools": [
+          {
+            "tool": "Piano Analytics",
+            "category": "Mesure d'audience",
+            "requests": 12,
+            "bytes": 3944,
+            "scripts": 0
+          }
+        ]
+      }
+    },
+    "acceptDelta": {
+      "requests3p": 5,
+      "toolScripts": 0,
+      "toolBytes": 0,
+      "from": "refuse"
+    },
+    "experimentationBeforeDisplay": [],
+    "limits": "Une visite par situation, un seul navigateur et un seul réseau : ordres de grandeur, pas des Core Web Vitals terrain."
+  },
+  "cro": {
+    "experimentation": [],
+    "stack": [],
+    "integrationsConfigured": [
+      {
+        "tool": "AB Tasty",
+        "via": "code de tc_Monabanq.js",
+        "status": "intégration configurée, non chargée"
+      }
+    ]
+  }
+}

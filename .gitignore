@@ -1,0 +1,14 @@
+node_modules/
+config/profile.json
+config/users.json
+config/sessions.json
+config/secrets.json
+captures/
+output/
+test/out/
+.DS_Store
+__MACOSX/
+*.zip
+backup-*/
+apply-v*.js
+patches/
