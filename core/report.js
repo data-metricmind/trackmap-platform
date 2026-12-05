@@ -643,7 +643,7 @@ function renderReportModes(r, opts) {
   }
   // 2) Constats clés (version courte) : les mêmes que le mail d'approche (prospect.js, chargé ici pour éviter un require circulaire)
   let top;
-  try { top = require('./prospect').topFindings(r); } catch (_) { top = list(r.findings).slice(0, 3); }
+  top = require('./findings').topFindings(r);
   const lv = (x) => `<span class="lvl lvl-${x === 'Élevé' ? 'h' : x === 'Moyen' ? 'm' : 'l'}">${esc(x)}</span>`;
   const key = list(top).length ? `<div class="court"><h3>Constats clés</h3><ul>${top.map((f) => `<li>${lv(f.level)} <b>${esc(f.label)}</b>${f.detail ? ` (${esc(f.detail)})` : ''}</li>`).join('')}</ul></div>\n\n` : '';
   const k = html.search(/<h2>(Axe 1 — |Recommandations<\/h2>)/);
