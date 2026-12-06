@@ -8,7 +8,7 @@ const fs = require('fs'); const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const { REGISTRY, topFindings } = require('../core/findings');
 const errs = []; const fail = (m) => errs.push(m);
-const AXES = ['consent', 'cm', 'collect', 'ads', 'other', 'perf'];
+const AXES = ['consent', 'cm', 'ads', 'collect', 'perf'];
 
 for (const [id, f] of Object.entries(REGISTRY)) {
   if (!/^[a-z0-9_]+$/.test(id)) fail(`${id} : id hors snake_case`);

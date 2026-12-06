@@ -1,0 +1,46 @@
+# TrackMap — Vocabulaire et échelle
+
+Référence unique des mots et des couleurs affichés par TrackMap (page d'audit, suivi, validation, profil, rapport client, mail). Un changement ici se répercute dans le code : `core/findings.js`, `core/target.js`, `core/report.js` (constantes `AXN`, `STATUS`) et `ui/index.html` (`STEP_ST`).
+
+## Le parcours cible : 4 étapes, toujours dans cet ordre
+
+| # | Étape | Axe dans le registre | Ce qui est « en place » |
+|---|---|---|---|
+| 1 | Conformité | `consent` | Rien ne collecte avant le choix du visiteur ni après un refus ; les outils exemptés sont documentés. |
+| 2 | Consent Mode | `cm` | Les balises Google reçoivent l'état de consentement par défaut et sa mise à jour, sur toutes les pages ; le mode retenu est validé par le DPO. |
+| 3 | Signaux de conversion | `ads` | Les conversions arrivent complètes aux plateformes : conversions améliorées, API Conversions Meta dédupliquée, étapes du tunnel envoyées. |
+| 4 | Collecte first-party | `collect` | Les données passent par un relais sur un sous-domaine servi par l'infrastructure du site (reverse proxy ou Google Tag Gateway) : identifiant 13 mois sur Safari, campagnes rattachées à leur source. |
+| — | Performances et tests | `perf` | En complément, affiché seulement s'il y a des constats. |
+
+L'ordre est le même quel que soit l'angle du profil agence (média ou conformité) : l'angle joue sur le choix des constats du mail et le classement des offres.
+
+## Une seule échelle
+
+| Niveau d'un constat | Statut d'une étape | Couleur |
+|---|---|---|
+| Élevé | Prioritaire | rouge |
+| Moyen | À traiter | orange |
+| Faible, ou constat à confirmer | À vérifier | gris |
+| aucun constat | En place | vert |
+| l'étape ne s'applique pas | Sans objet | gris clair |
+
+Une étape prend le statut de son pire constat observé. Le menthe Metricmind sert aux actions et à la marque, jamais à un statut.
+
+## Un constat
+
+- **Observé** : la preuve, en clair (outil, page, requête ou cookie).
+- **Impact** : ce que ça change pour l'entreprise.
+- **Action** : ce qu'il faut faire.
+- **À confirmer** : déduit ou invisible depuis le navigateur. Reste dans le rapport, jamais dans le mail.
+
+## Mots à employer
+
+| Dire | Plutôt que |
+|---|---|
+| mesure d'audience | analytics, tracking |
+| balises publicitaires | pixels, tags ads |
+| relais sur votre domaine | sGTM, server-side container |
+| visiteurs qui refusent les cookies | refusants, opt-out |
+| identifiant visiteur | client ID, cookie _ga |
+| paramètres de campagne | UTM |
+| parcours cible, prochaine étape | combo cible, score |

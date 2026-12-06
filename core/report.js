@@ -56,6 +56,12 @@ function tmsFirstParty(s) {
   return all.length ? { ids, hosts, gtg: gtgSite || all.some((x) => x.gtg) } : null;
 }
 
+// v0.37.28 : étapes du parcours cible, mêmes noms et même ordre partout (page d'audit, rapport, offres, validation, suivi)
+const AXN = { consent: 'Conformité', cm: 'Consent Mode', ads: 'Signaux de conversion', collect: 'Collecte first-party', perf: 'Performances et tests' };
+const STEP_ORDER = [AXN.consent, AXN.cm, AXN.ads, AXN.collect, AXN.perf];
+// Statut d'une étape, même échelle que les niveaux des constats : Élevé = prioritaire, Moyen = à traiter, Faible ou à confirmer = à vérifier
+const STATUS = { prioritaire: ['h', 'Prioritaire'], 'à traiter': ['m', 'À traiter'], 'à vérifier': ['l', 'À vérifier'], 'en place': ['ok', 'En place'], 'sans objet': ['na', 'Sans objet'] };
+
 function buildReport(s, profile) {
   const P = profile || require('./profile').load();
   const angle = P.angle === 'conformite' ? 'conformite' : 'media';
@@ -317,10 +323,10 @@ function buildReport(s, profile) {
   // v0.37.14 : relais server-side sur un sous-domaine du site, mais servi depuis une autre infrastructure (S2) : relais en place, pas « envois directs »
   const ssOther = ssOk ? null : list(m.collection).find((c) => c.serverSide && c.scenario === 'S2') || null;
   const synth = [
-    { axis: 'Outils et consentement', seen: preNames.length ? `${preNames.length} outil(s) actif(s) sans choix du visiteur (${join(preNames.slice(0, 5))}${preNames.length > 5 ? '…' : ''})${refuseTested ? (refNames.length ? `, ${refNames.length} encore actif(s) après « Tout refuser »` : ', aucun après « Tout refuser »') : ''}` : `Aucun traceur avec cookie avant choix${refuseTested ? (refNames.length ? `, mais ${refNames.length} actif(s) après refus` : ' ni après refus') : ''}${pingTools.length ? ` ; pings sans cookie (${join(pingTools)})` : ''}`, impact: nonConf.length ? 'Collecte sans base légale : exposition à une mise en demeure CNIL' : preNames.length ? 'Exemptions de consentement à justifier' : pingTools.length ? 'Envois avant consentement à faire valider par le DPO' : 'Pas de risque identifié sur ce périmètre', level: level1 },
-    { axis: 'Consent Mode v2', seen: [mixed ? `Par balise : ${cbd.text}` : mode ? `Mode ${mode}${mode === 'Advanced' ? ' : pings envoyés à Google avant tout choix' : ''}` : 'Non évalué', missing.length ? `${sigRows.filter((r) => r.status !== 'Sans objet').length - missing.length} signal(aux) sur ${sigRows.filter((r) => r.status !== 'Sans objet').length} déclaré(s) par défaut` : updOnly ? 'état par défaut non déclaré, signaux transmis à l\'acceptation' : sigRows.length ? 'signaux déclarés par défaut' : null, unsetDest && unsetDest.length ? `${join(unsetDest)} sans état de consentement après acceptation` : null, floodlightOut ? 'une balise Floodlight sans état de consentement' : null, incoh.length ? 'mise à jour incohérente après acceptation' : null].filter(Boolean).join(', '), impact: [missing.length || incoh.length || (unsetDest && unsetDest.length) ? 'Audiences et conversions Google Ads dégradées' : floodlightOut ? 'Consent Mode en place, balise Floodlight à conditionner' : mode === 'absent' ? 'Aucun état de consentement transmis à Google : audiences et conversions Google Ads limitées en Europe, refus non modélisés' : mode === 'non appliqué' ? 'Balises Google parties avant tout choix, sans état de consentement' : mode === 'sans objet' ? 'Aucune balise Google concernée' : !mode ? 'À confirmer' : 'Signaux transmis correctement', anyAdv ? `mode Advanced (${advName.toLowerCase() === 'les balises google' ? 'balises Google' : advName}) à valider avec le DPO` : null, mode === 'Basic' && !anyAdv && lossTxt ? `sans modélisation des refus : ${lossTxt}` : null].filter(Boolean).join(' ; '), level: level2 },
-    { axis: 'Collecte server-side', seen: ssOk ? `Relais first-party en place (${ssOk.item})${rows3.some((r) => r.status === 'Anomalie à qualifier') ? ', anomalies relevées' : ''}` : ssOther ? `Relais server-side en place (${ssOther.endpoint}), servi depuis une autre infrastructure que le site` : 'Envois directs aux éditeurs, sans relais first-party', impact: [ssOk ? (rows3.some((r) => r.status !== 'En place') ? 'Fiabilité à confirmer' : 'Base solide pour la durée de vie des cookies') : ssOther ? 'Relais à rattacher à l\'infrastructure du site' : 'Pertes de mesure avec les bloqueurs', safariTxt, arrival && arrival.utm && arrival.utm.bad ? 'source de campagne perdue à l\'arrivée' : null, arrival && arrival.landing && arrival.landing.bad ? 'page d\'arrivée non mesurée après acceptation' : null].filter(Boolean).join(' ; '), level: level3 },
-    ...(rows4.length ? [{ axis: 'Signaux publicitaires', seen: [adsAccepted.length ? `${adsAccepted.length} partenaire(s) publicitaire(s) après acceptation` : null, ...rows4.filter((r) => r.status === 'Manquant' || r.status === 'À confirmer').map((r) => `${r.item} (${r.status === 'Manquant' ? (/Meta/.test(r.item) ? 'pas de déduplication' : 'manquant') : 'à confirmer'})`)].filter(Boolean).join(' · '), impact: [rows4.some((r) => /signaux de consentement/.test(r.item) && r.status === 'Manquant') ? 'Audiences et conversions Google Ads limitées en Europe' : null, rows4.some((r) => /Meta/.test(r.item) && r.status === 'Manquant') ? 'Conversions Meta comptées en double si un envoi serveur existe' : null].filter(Boolean).join(' ; ') || (rows4.some((r) => r.status === 'À confirmer') ? 'À confirmer dans les comptes publicitaires' : 'Signaux transmis correctement'), level: level4 }] : []),
+    { axis: AXN.consent, seen: preNames.length ? `${preNames.length} outil(s) actif(s) sans choix du visiteur (${join(preNames.slice(0, 5))}${preNames.length > 5 ? '…' : ''})${refuseTested ? (refNames.length ? `, ${refNames.length} encore actif(s) après « Tout refuser »` : ', aucun après « Tout refuser »') : ''}` : `Aucun traceur avec cookie avant choix${refuseTested ? (refNames.length ? `, mais ${refNames.length} actif(s) après refus` : ' ni après refus') : ''}${pingTools.length ? ` ; pings sans cookie (${join(pingTools)})` : ''}`, impact: nonConf.length ? 'Collecte sans base légale : exposition à une mise en demeure CNIL' : preNames.length ? 'Exemptions de consentement à justifier' : pingTools.length ? 'Envois avant consentement à faire valider par le DPO' : 'Pas de risque identifié sur ce périmètre', level: level1 },
+    { axis: AXN.cm, seen: [mixed ? `Par balise : ${cbd.text}` : mode ? `Mode ${mode}${mode === 'Advanced' ? ' : pings envoyés à Google avant tout choix' : ''}` : 'Non évalué', missing.length ? `${sigRows.filter((r) => r.status !== 'Sans objet').length - missing.length} signal(aux) sur ${sigRows.filter((r) => r.status !== 'Sans objet').length} déclaré(s) par défaut` : updOnly ? 'état par défaut non déclaré, signaux transmis à l\'acceptation' : sigRows.length ? 'signaux déclarés par défaut' : null, unsetDest && unsetDest.length ? `${join(unsetDest)} sans état de consentement après acceptation` : null, floodlightOut ? 'une balise Floodlight sans état de consentement' : null, incoh.length ? 'mise à jour incohérente après acceptation' : null].filter(Boolean).join(', '), impact: [missing.length || incoh.length || (unsetDest && unsetDest.length) ? 'Audiences et conversions Google Ads dégradées' : floodlightOut ? 'Consent Mode en place, balise Floodlight à conditionner' : mode === 'absent' ? 'Aucun état de consentement transmis à Google : audiences et conversions Google Ads limitées en Europe, refus non modélisés' : mode === 'non appliqué' ? 'Balises Google parties avant tout choix, sans état de consentement' : mode === 'sans objet' ? 'Aucune balise Google concernée' : !mode ? 'À confirmer' : 'Signaux transmis correctement', anyAdv ? `mode Advanced (${advName.toLowerCase() === 'les balises google' ? 'balises Google' : advName}) à valider avec le DPO` : null, mode === 'Basic' && !anyAdv && lossTxt ? `sans modélisation des refus : ${lossTxt}` : null].filter(Boolean).join(' ; '), level: level2 },
+    { axis: AXN.collect, seen: ssOk ? `Relais first-party en place (${ssOk.item})${rows3.some((r) => r.status === 'Anomalie à qualifier') ? ', anomalies relevées' : ''}` : ssOther ? `Relais server-side en place (${ssOther.endpoint}), servi depuis une autre infrastructure que le site` : 'Envois directs aux éditeurs, sans relais first-party', impact: [ssOk ? (rows3.some((r) => r.status !== 'En place') ? 'Fiabilité à confirmer' : 'Base solide pour la durée de vie des cookies') : ssOther ? 'Relais à rattacher à l\'infrastructure du site' : 'Pertes de mesure avec les bloqueurs', safariTxt, arrival && arrival.utm && arrival.utm.bad ? 'source de campagne perdue à l\'arrivée' : null, arrival && arrival.landing && arrival.landing.bad ? 'page d\'arrivée non mesurée après acceptation' : null].filter(Boolean).join(' ; '), level: level3 },
+    ...(rows4.length ? [{ axis: AXN.ads, seen: [adsAccepted.length ? `${adsAccepted.length} partenaire(s) publicitaire(s) après acceptation` : null, ...rows4.filter((r) => r.status === 'Manquant' || r.status === 'À confirmer').map((r) => `${r.item} (${r.status === 'Manquant' ? (/Meta/.test(r.item) ? 'pas de déduplication' : 'manquant') : 'à confirmer'})`)].filter(Boolean).join(' · '), impact: [rows4.some((r) => /signaux de consentement/.test(r.item) && r.status === 'Manquant') ? 'Audiences et conversions Google Ads limitées en Europe' : null, rows4.some((r) => /Meta/.test(r.item) && r.status === 'Manquant') ? 'Conversions Meta comptées en double si un envoi serveur existe' : null].filter(Boolean).join(' ; ') || (rows4.some((r) => r.status === 'À confirmer') ? 'À confirmer dans les comptes publicitaires' : 'Signaux transmis correctement'), level: level4 }] : []),
   ];
   const positives = [
     checks.cmp && checks.cmp.status === 'ok' ? `CMP ${cmp || ''} en place`.trim() : null,
@@ -333,41 +339,41 @@ function buildReport(s, profile) {
 
   // ---------- Recommandations ----------
   const recos = [];
-  if (nonConf.length) recos.push({ axis: 'Outils et consentement', p: 'P1', action: `Conditionner au consentement ${join(nonConf.slice(0, 4).map((r) => r.tool + (r.origin ? ` (${r.origin})` : '')))}${nonConf.length > 4 ? ' et les autres balises non conformes' : ''} : déclencheurs liés à ${cmp || 'la CMP'}, aucun chargement avant choix.`, owner: 'Équipe tag management' });
-  if (msPing.length) recos.push({ axis: 'Outils et consentement', p: 'P2', action: `Faire valider par votre DPO les envois sans cookie vers ${join(msPing)} avant consentement et après refus ; à défaut, bloquer la balise jusqu'au choix du visiteur.`, owner: 'DPO + équipe tag management' });
-  if (loadedOnly.length) recos.push({ axis: 'Outils et consentement', p: 'P2', action: `Vérifier que ${join(loadedOnly.map((r) => r.tool))} ${loadedOnly.length > 1 ? 'n\'envoient rien et ne déposent rien' : 'n\'envoie rien et ne dépose rien'} avant le choix du visiteur (script chargé, aucun envoi observé).`, owner: 'Équipe tag management' });
+  if (nonConf.length) recos.push({ axis: AXN.consent, p: 'P1', action: `Conditionner au consentement ${join(nonConf.slice(0, 4).map((r) => r.tool + (r.origin ? ` (${r.origin})` : '')))}${nonConf.length > 4 ? ' et les autres balises non conformes' : ''} : déclencheurs liés à ${cmp || 'la CMP'}, aucun chargement avant choix.`, owner: 'Équipe tag management' });
+  if (msPing.length) recos.push({ axis: AXN.consent, p: 'P2', action: `Faire valider par votre DPO les envois sans cookie vers ${join(msPing)} avant consentement et après refus ; à défaut, bloquer la balise jusqu'au choix du visiteur.`, owner: 'DPO + équipe tag management' });
+  if (loadedOnly.length) recos.push({ axis: AXN.consent, p: 'P2', action: `Vérifier que ${join(loadedOnly.map((r) => r.tool))} ${loadedOnly.length > 1 ? 'n\'envoient rien et ne déposent rien' : 'n\'envoie rien et ne dépose rien'} avant le choix du visiteur (script chargé, aucun envoi observé).`, owner: 'Équipe tag management' });
   const ckCheck = rows1.filter((r) => r.cookieCheck);
-  if (ckCheck.length) recos.push({ axis: 'Outils et consentement', p: 'P2', action: `Vérifier pourquoi ${join(ckCheck.map((r) => `le cookie ${r.cookiesRefuse[0]} (${r.tool})`))} ${ckCheck.length > 1 ? 'sont présents' : 'est présent'} après « Tout refuser » : rejouer un refus et regarder à quel moment il apparaît.`, owner: 'Équipe tag management' });
+  if (ckCheck.length) recos.push({ axis: AXN.consent, p: 'P2', action: `Vérifier pourquoi ${join(ckCheck.map((r) => `le cookie ${r.cookiesRefuse[0]} (${r.tool})`))} ${ckCheck.length > 1 ? 'sont présents' : 'est présent'} après « Tout refuser » : rejouer un refus et regarder à quel moment il apparaît.`, owner: 'Équipe tag management' });
   const exemptTools = rows1.filter((r) => r.bad && r.analytics).map((r) => r.tool);
-  if (exemptTools.length) recos.push({ axis: 'Outils et consentement', p: nonConf.length ? 'P2' : 'P1', action: `Documenter l'exemption de consentement de ${join(exemptTools)} (configuration, durée des cookies, absence de croisement) ou la conditionner au choix.`, owner: 'DPO + équipe data' });
-  if (!refuseTested) recos.push({ axis: 'Outils et consentement', p: 'P2', action: 'Contrôler le comportement des balises après « Tout refuser ».', owner: 'Équipe tag management' });
+  if (exemptTools.length) recos.push({ axis: AXN.consent, p: nonConf.length ? 'P2' : 'P1', action: `Documenter l'exemption de consentement de ${join(exemptTools)} (configuration, durée des cookies, absence de croisement) ou la conditionner au choix.`, owner: 'DPO + équipe data' });
+  if (!refuseTested) recos.push({ axis: AXN.consent, p: 'P2', action: 'Contrôler le comportement des balises après « Tout refuser ».', owner: 'Équipe tag management' });
   // Consent Mode : non systématiquement recommandé (choix de l'annonceur et de son DPO) → « À étudier », jamais P1
-  if (unsetDest && unsetDest.length) recos.push({ axis: 'Consent Mode v2', p: 'P2', action: `Appliquer l'état de consentement à ${join(unsetDest)} : ${unsetDest.length > 1 ? 'ces balises partent' : 'cette balise part'} après acceptation sans ad_user_data ni ad_personalization (vérifier le réglage de consentement de la balise dans le gestionnaire de balises).`, owner: 'Équipe tag management' });
-  if (missing.length) recos.push({ axis: 'Consent Mode v2', p: 'À étudier', action: `Étudier avec votre DPO la déclaration des 4 signaux par défaut (manquants : ${missing.map((r) => r.signal).join(', ')}). Si le Consent Mode est retenu, l'état par défaut doit être posé avant tout chargement de balise :`, owner: 'DPO + équipe tag management', code: "gtag('consent', 'default', {\n  ad_storage: 'denied',\n  analytics_storage: 'denied',\n  ad_user_data: 'denied',\n  ad_personalization: 'denied',\n  wait_for_update: 500\n});" });
-  if (floodlightOut) recos.push({ axis: 'Consent Mode v2', p: 'P2', action: `Le Consent Mode étant déjà en place : appliquer le contrôle du consentement à la balise Floodlight${floodlightIds ? ` ${floodlightIds}` : ''} dans le conteneur.`, owner: 'Équipe tag management' });
-  if (incoh.length) recos.push({ axis: 'Consent Mode v2', p: 'P2', action: 'Le Consent Mode étant déjà en place : appliquer la mise à jour du consentement à toutes les balises Google (aucune balise ne doit repartir avec un état refusé après acceptation).', owner: 'Équipe tag management' });
+  if (unsetDest && unsetDest.length) recos.push({ axis: AXN.cm, p: 'P2', action: `Appliquer l'état de consentement à ${join(unsetDest)} : ${unsetDest.length > 1 ? 'ces balises partent' : 'cette balise part'} après acceptation sans ad_user_data ni ad_personalization (vérifier le réglage de consentement de la balise dans le gestionnaire de balises).`, owner: 'Équipe tag management' });
+  if (missing.length) recos.push({ axis: AXN.cm, p: 'À étudier', action: `Étudier avec votre DPO la déclaration des 4 signaux par défaut (manquants : ${missing.map((r) => r.signal).join(', ')}). Si le Consent Mode est retenu, l'état par défaut doit être posé avant tout chargement de balise :`, owner: 'DPO + équipe tag management', code: "gtag('consent', 'default', {\n  ad_storage: 'denied',\n  analytics_storage: 'denied',\n  ad_user_data: 'denied',\n  ad_personalization: 'denied',\n  wait_for_update: 500\n});" });
+  if (floodlightOut) recos.push({ axis: AXN.cm, p: 'P2', action: `Le Consent Mode étant déjà en place : appliquer le contrôle du consentement à la balise Floodlight${floodlightIds ? ` ${floodlightIds}` : ''} dans le conteneur.`, owner: 'Équipe tag management' });
+  if (incoh.length) recos.push({ axis: AXN.cm, p: 'P2', action: 'Le Consent Mode étant déjà en place : appliquer la mise à jour du consentement à toutes les balises Google (aucune balise ne doit repartir avec un état refusé après acceptation).', owner: 'Équipe tag management' });
   // Advanced : question à poser (configuration attendue ?), validation DPO. Basic : conforme, aucune reco.
-  if (anyAdv) recos.push({ axis: 'Consent Mode v2', p: 'P2', action: `Vérifier que le mode Advanced ${advDest.length ? `de ${join(advDest)} ` : ''}est la configuration attendue (pings envoyés à Google avant consentement et après refus), le faire valider par votre DPO et documenter la décision ; à défaut, passer en mode Basic, qui n'envoie rien avant consentement.`, owner: 'DPO + équipe data' });
+  if (anyAdv) recos.push({ axis: AXN.cm, p: 'P2', action: `Vérifier que le mode Advanced ${advDest.length ? `de ${join(advDest)} ` : ''}est la configuration attendue (pings envoyés à Google avant consentement et après refus), le faire valider par votre DPO et documenter la décision ; à défaut, passer en mode Basic, qui n'envoie rien avant consentement.`, owner: 'DPO + équipe data' });
   const r3bad = rows3.filter((r) => r.status === 'Anomalie à qualifier');
-  if (r3bad.length) recos.push({ axis: 'Collecte server-side', p: 'P1', action: `Qualifier les anomalies du relais de collecte : ${join(r3bad.map((r) => r.item.toLowerCase()))}.`, owner: 'Équipe data' });
-  else if (ssOther) recos.push({ axis: 'Collecte server-side', p: 'P1', action: `Servir le relais existant (${ssOther.endpoint}) depuis la même infrastructure que le site (même adresse IP, par exemple via son CDN ou un chemin du domaine principal), pour que les cookies qu'il pose soient conservés 13 mois sur Safari.`, owner: 'Équipe data + infrastructure' });
-  else if (!ssOk) recos.push({ axis: 'Collecte server-side', p: 'P1', action: 'Mettre en place un relais de collecte sur un sous-domaine du site, servi depuis la même infrastructure, pour préserver les cookies sur Safari.', owner: 'Équipe data + infrastructure' });
-  if (arrival && arrival.utm && arrival.utm.bad) recos.push({ axis: 'Collecte server-side', p: 'P1', action: arrival.utm.status === 'lost_redirect' ? 'Conserver les paramètres de campagne (utm_*, gclid, fbclid…) dans les redirections de la page d\'arrivée.' : 'Faire partir le premier envoi de mesure avant tout retrait des paramètres de campagne de l\'adresse, ou supprimer ce retrait.', owner: 'Équipe web + équipe data' });
-  if (arrival && arrival.landing && arrival.landing.bad) recos.push({ axis: 'Collecte server-side', p: 'P2', action: 'Déclencher la mesure de la page vue dès l\'acceptation (événement de mise à jour du consentement envoyé par la CMP), sans attendre la page suivante.', owner: 'Équipe tag management' });
-  rows3.filter((r) => r.status === 'À confirmer' && r.confirm).forEach((r) => recos.push({ axis: 'Collecte server-side', p: 'P2', action: r.confirm, owner: 'Équipe data' }));
+  if (r3bad.length) recos.push({ axis: AXN.collect, p: 'P1', action: `Qualifier les anomalies du relais de collecte : ${join(r3bad.map((r) => r.item.toLowerCase()))}.`, owner: 'Équipe data' });
+  else if (ssOther) recos.push({ axis: AXN.collect, p: 'P1', action: `Servir le relais existant (${ssOther.endpoint}) depuis la même infrastructure que le site (même adresse IP, par exemple via son CDN ou un chemin du domaine principal), pour que les cookies qu'il pose soient conservés 13 mois sur Safari.`, owner: 'Équipe data + infrastructure' });
+  else if (!ssOk) recos.push({ axis: AXN.collect, p: 'P1', action: 'Mettre en place un relais de collecte sur un sous-domaine du site, servi depuis la même infrastructure, pour préserver les cookies sur Safari.', owner: 'Équipe data + infrastructure' });
+  if (arrival && arrival.utm && arrival.utm.bad) recos.push({ axis: AXN.collect, p: 'P1', action: arrival.utm.status === 'lost_redirect' ? 'Conserver les paramètres de campagne (utm_*, gclid, fbclid…) dans les redirections de la page d\'arrivée.' : 'Faire partir le premier envoi de mesure avant tout retrait des paramètres de campagne de l\'adresse, ou supprimer ce retrait.', owner: 'Équipe web + équipe data' });
+  if (arrival && arrival.landing && arrival.landing.bad) recos.push({ axis: AXN.collect, p: 'P2', action: 'Déclencher la mesure de la page vue dès l\'acceptation (événement de mise à jour du consentement envoyé par la CMP), sans attendre la page suivante.', owner: 'Équipe tag management' });
+  rows3.filter((r) => r.status === 'À confirmer' && r.confirm).forEach((r) => recos.push({ axis: AXN.collect, p: 'P2', action: r.confirm, owner: 'Équipe data' }));
   const optim = rows3.filter((r) => r.status === 'Optimisable' && !/Conteneurs/.test(r.item));
-  if (ssOk && optim.length) recos.push({ axis: 'Collecte server-side', p: 'P2', action: `Faire passer ${join(optim.map((r) => r.item))} par le même relais que la mesure principale (sous-domaine servi depuis l'infrastructure du site).`, owner: 'Équipe data + infrastructure' });
-  if (containers.length > 2) recos.push({ axis: 'Collecte server-side', p: 'P3', action: `Rationaliser les ${containers.length} conteneurs de balises (gouvernance, temps de chargement).`, owner: 'Équipe tag management' });
+  if (ssOk && optim.length) recos.push({ axis: AXN.collect, p: 'P2', action: `Faire passer ${join(optim.map((r) => r.item))} par le même relais que la mesure principale (sous-domaine servi depuis l'infrastructure du site).`, owner: 'Équipe data + infrastructure' });
+  if (containers.length > 2) recos.push({ axis: AXN.collect, p: 'P3', action: `Rationaliser les ${containers.length} conteneurs de balises (gouvernance, temps de chargement).`, owner: 'Équipe tag management' });
 
-  if (vid && vid.status === 'ko') recos.push({ axis: 'Collecte server-side', p: ssOk ? 'P1' : 'P2', action: `Faire poser l'identifiant visiteur par le serveur du site (cookie HttpOnly, sous-domaine sur la même infrastructure) pour le conserver 13 mois sur Safari${safariShareTxt ? ` (${safariShareTxt})` : ''}.`, owner: 'Équipe data + infrastructure' });
+  if (vid && vid.status === 'ko') recos.push({ axis: AXN.collect, p: ssOk ? 'P1' : 'P2', action: `Faire poser l'identifiant visiteur par le serveur du site (cookie HttpOnly, sous-domaine sur la même infrastructure) pour le conserver 13 mois sur Safari${safariShareTxt ? ` (${safariShareTxt})` : ''}.`, owner: 'Équipe data + infrastructure' });
   rows4.forEach((r) => {
-    if (/Meta/.test(r.item) && r.status !== 'En place') recos.push({ axis: 'Signaux publicitaires', p: r.status === 'Manquant' ? 'P1' : 'P2', action: /identifiant d'événement présent|event_id\) présent/i.test(r.finding) ? 'Vérifier que l\'API Conversions Meta est en place et qu\'elle reprend le même identifiant d\'événement (event_id) que le pixel, pour dédupliquer les conversions.' : 'Ajouter un identifiant d\'événement (event_id) commun au pixel Meta et à l\'API Conversions pour dédupliquer les conversions.', owner: 'Équipe tag management + équipe média' });
-    if (/conversions améliorées/.test(r.item) && r.status !== 'En place') recos.push({ axis: 'Signaux publicitaires', p: 'P2', action: 'Vérifier dans Google Ads que les conversions améliorées sont actives sur les conversions principales.', owner: 'Équipe média' });
-    if (/Partenaires/.test(r.item) && r.status === 'Optimisable') recos.push({ axis: 'Signaux publicitaires', p: 'P3', action: `Revoir l'utilité des ${adsAccepted.length} partenaires publicitaires actifs (contrats en cours, poids des pages, déclaration dans la CMP).`, owner: 'Équipe média + DPO' });
+    if (/Meta/.test(r.item) && r.status !== 'En place') recos.push({ axis: AXN.ads, p: r.status === 'Manquant' ? 'P1' : 'P2', action: /identifiant d'événement présent|event_id\) présent/i.test(r.finding) ? 'Vérifier que l\'API Conversions Meta est en place et qu\'elle reprend le même identifiant d\'événement (event_id) que le pixel, pour dédupliquer les conversions.' : 'Ajouter un identifiant d\'événement (event_id) commun au pixel Meta et à l\'API Conversions pour dédupliquer les conversions.', owner: 'Équipe tag management + équipe média' });
+    if (/conversions améliorées/.test(r.item) && r.status !== 'En place') recos.push({ axis: AXN.ads, p: 'P2', action: 'Vérifier dans Google Ads que les conversions améliorées sont actives sur les conversions principales.', owner: 'Équipe média' });
+    if (/Partenaires/.test(r.item) && r.status === 'Optimisable') recos.push({ axis: AXN.ads, p: 'P3', action: `Revoir l'utilité des ${adsAccepted.length} partenaires publicitaires actifs (contrats en cours, poids des pages, déclaration dans la CMP).`, owner: 'Équipe média + DPO' });
   });
-  if (rows1.some((r) => r.category === 'Media' && r.bad)) recos.push({ axis: 'Outils et consentement', p: 'P2', action: 'Passer les vidéos YouTube en mode sans cookie (youtube-nocookie.com) ou les bloquer jusqu\'au consentement.', owner: 'Équipe web' });
-  if (list(m.legacyUa).length) recos.push({ axis: 'Collecte server-side', p: 'P2', action: `Supprimer la balise Universal Analytics ${m.legacyUa.join(', ')} : elle ne collecte plus rien depuis juillet 2024 mais dépose encore des cookies.`, owner: 'Équipe tag management' });
-  const AX = ['Outils et consentement', 'Consent Mode v2', 'Collecte server-side', 'Signaux publicitaires'];
+  if (rows1.some((r) => r.category === 'Media' && r.bad)) recos.push({ axis: AXN.consent, p: 'P2', action: 'Passer les vidéos YouTube en mode sans cookie (youtube-nocookie.com) ou les bloquer jusqu\'au consentement.', owner: 'Équipe web' });
+  if (list(m.legacyUa).length) recos.push({ axis: AXN.collect, p: 'P2', action: `Supprimer la balise Universal Analytics ${m.legacyUa.join(', ')} : elle ne collecte plus rien depuis juillet 2024 mais dépose encore des cookies.`, owner: 'Équipe tag management' });
+  const AX = [AXN.consent, AXN.cm, AXN.ads, AXN.collect];
   const PR = ['P1', 'P2', 'P3', 'À étudier'];
   recos.sort((a, b) => AX.indexOf(a.axis) - AX.indexOf(b.axis) || PR.indexOf(a.p) - PR.indexOf(b.p));
 
@@ -479,9 +485,10 @@ function buildReport(s, profile) {
   const adsTools = [...new Set(adsAccepted.map((r) => r.tool))];
 
   // Ordre des axes selon l'angle du profil (les numéros d'axe suivent cet ordre)
-  const ORDER = angle === 'media' ? ['Signaux publicitaires', 'Consent Mode v2', 'Collecte server-side', 'Outils et consentement'] : ['Outils et consentement', 'Consent Mode v2', 'Collecte server-side', 'Signaux publicitaires'];
+  // v0.37.28 : ordre fixe du parcours cible, quel que soit l'angle (l'angle joue sur le mail et le classement des offres)
+  const ORDER = [AXN.consent, AXN.cm, AXN.ads, AXN.collect];
   synth.sort((a, b) => ORDER.indexOf(a.axis) - ORDER.indexOf(b.axis));
-  if (angle === 'media') synth.forEach((x) => { if (x.axis === 'Outils et consentement' && /CNIL/.test(x.impact)) x.impact += ' ; risque de devoir couper des balises en urgence'; });
+  if (angle === 'media') synth.forEach((x) => { if (x.axis === AXN.consent && /CNIL/.test(x.impact)) x.impact += ' ; risque de devoir couper des balises en urgence'; });
   recos.sort((a, b) => ORDER.indexOf(a.axis) - ORDER.indexOf(b.axis) || PR.indexOf(a.p) - PR.indexOf(b.p));
 
   return { domain, date: s.capturedAt, cmp, synth, positives, blocking, famRows, attention, sigRows, seqTxt, conseq2, rows3, rows4, recos, outside, limits, annex, angle, order: ORDER, findings, offers, adsTools, profile: { name: P.name, signature: P.signature } };
@@ -531,16 +538,16 @@ function renderReport(r, { author } = {}) {
   const table = (head, rows) => `<table><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
   const axesN = r.synth.length;
   const AXES = {
-    'Outils et consentement': () => `<h2>Outils et consentement</h2>
+    [AXN.consent]: () => `<h2>${AXN.consent}</h2>
 ${r.famRows.length ? table7(table, ['Famille d\'outils', 'À quoi ça sert', 'Outils', 'Sans choix du visiteur', 'Après « Tout refuser »', 'Après acceptation', 'Verdict'], r.famRows.map((f) => `<tr><td><b>${esc(f.family)}</b></td><td>${esc(f.role)}</td><td>${esc(f.tools)}</td><td>${esc(f.pre)}</td><td>${esc(f.ref)}</td><td>${esc(f.acc)}</td><td>${esc(f.verdict)}</td></tr>`)) : '<p>Aucun outil de mesure ou publicitaire observé.</p>'}
 ${r.attention.length ? `<h3>Points d'attention</h3>${table(['Outil', 'Ce qui se passe', 'Pourquoi c\'est un problème', 'Criticité'], r.attention.map((a) => `<tr><td><b>${esc(a.tool)}</b></td><td>${esc(a.what)}</td><td>${esc(a.why)}</td><td>${lvl(a.level)}</td></tr>`))}` : ''}`,
-    'Consent Mode v2': () => `<h2>Consent Mode v2</h2>
+    [AXN.cm]: () => `<h2>${AXN.cm}</h2>
 ${r.sigRows.length ? table(['Signal', 'Rôle', 'État par défaut', 'Statut'], r.sigRows.map((x) => `<tr><td class="mono">${esc(x.signal)}</td><td>${esc(x.label)}</td><td>${esc(x.def)}</td><td>${esc(x.status)}</td></tr>`)) : '<p>Aucun état de consentement lisible dans les envois Google.</p>'}
 ${r.seqTxt.length ? `<h3>Séquence observée</h3><ul>${r.seqTxt.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
 ${r.conseq2.length ? `<h3>Conséquences</h3><ul>${r.conseq2.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`,
-    'Collecte server-side': () => `<h2>Collecte server-side</h2>
+    [AXN.collect]: () => `<h2>${AXN.collect}</h2>
 ${r.rows3.length ? table(['Élément', 'Constat', 'Statut'], r.rows3.map((x) => `<tr><td><b>${esc(x.item)}</b></td><td>${esc(x.finding)}</td><td>${esc(x.status)}</td></tr>`)) : '<p>Aucun envoi de mesure d\'audience observé.</p>'}`,
-    'Signaux publicitaires': () => (r.rows4.length ? `<h2>Signaux publicitaires</h2>
+    [AXN.ads]: () => (r.rows4.length ? `<h2>${AXN.ads}</h2>
 ${table(['Élément', 'Constat', 'Statut'], r.rows4.map((x) => `<tr><td><b>${esc(x.item)}</b></td><td>${esc(x.finding)}${x.src ? ` <a href="${esc(x.src)}" target="_blank" rel="noopener">source</a>` : ''}</td><td>${esc(x.status)}</td></tr>`))}` : ''),
   };
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -555,13 +562,13 @@ h1{font-size:26px;margin:0 0 4px}.by{color:var(--muted);margin-bottom:28px}
 h2{font-size:19px;margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--mint)}h3{font-size:15px;margin:20px 0 8px}
 table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:13px}th{text-align:left;background:var(--bg);color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.02em}
 th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
-.lvl{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap}.lvl-h{background:#fde8e8;color:#b42318}.lvl-m{background:#fff3df;color:#9a5b00}.lvl-l{background:#e3f6ef;color:var(--deep)}
+.lvl{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap}.lvl-h{background:#fde8e8;color:#b42318}.lvl-m{background:#fff3df;color:#9a5b00}.lvl-l{background:#eef0f4;color:#5d6273}.lvl-ok{background:#e3f6ef;color:var(--deep)}.lvl-na{background:#f6f7f9;color:#9aa0ad}.lvl-x{color:var(--deep)}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}.annex-b .mono{overflow-wrap:anywhere}pre{background:var(--bg);padding:12px 14px;border-radius:8px;font-size:12px;overflow:auto}
 select{font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:2px 4px;background:#fff}
 [contenteditable]:focus{outline:2px dashed var(--mint);outline-offset:4px}
 .foot{color:var(--muted);font-size:12px;margin-top:30px}
 /* v0.37.13 : vue d'ensemble des axes et offres en clair */
-.axes{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}.ax{flex:1;min-width:150px;border-radius:8px;padding:10px 12px;border-left:5px solid}.ax b{display:block;font-size:13px}.ax span{font-size:12.5px}.ax-h{background:#fde8e8;border-color:#d23c3c;color:#8e2a2a}.ax-m{background:#fff3df;border-color:#e29b00;color:#7a4b00}.ax-l{background:#e3f6ef;border-color:#00A882;color:#00594a}
+.axes{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}.ax{flex:1;min-width:150px;border-radius:8px;padding:10px 12px;border-left:5px solid}.ax b{display:block;font-size:13px}.ax span{font-size:12.5px}.ax-h{background:#fde8e8;border-color:#d23c3c;color:#8e2a2a}.ax-m{background:#fff3df;border-color:#e29b00;color:#7a4b00}.ax-l{background:#eef0f4;border-color:#9aa0ad;color:#3d4250}.ax-ok{background:#e3f6ef;border-color:#00A882;color:#00594a}.ax-na{background:#f6f7f9;border-color:#d5d8e0;color:#9aa0ad}
 .offer2{border:1px solid var(--line);border-left:4px solid var(--mint);border-radius:8px;padding:12px 16px;margin:10px 0;break-inside:avoid}.offer2 h3{margin:0 0 6px}.offer2 p{margin:6px 0 2px;font-size:13.5px}.offer2 ul{margin:0 0 4px;padding-left:20px;font-size:13.5px}
 .small{color:var(--muted);font-size:12.5px;margin:4px 0}
 @page{size:A4;margin:14mm 0}
@@ -573,9 +580,19 @@ select{font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:
 <div class="by">${esc(dateTxt)} · ${esc(author)}</div>
 
 <h2>Synthèse</h2>
-<p>${r.angle === 'media' ? 'Les constats sont classés selon leur effet sur la mesure et la performance des campagnes. ' : ''}Ce diagnostic externe, réalisé sans accès aux outils, porte sur ${axesN} axes : ${r.synth.map((x) => (/^Consent/.test(x.axis) ? 'le ' + x.axis : 'les ' + x.axis.charAt(0).toLowerCase() + x.axis.slice(1)).replace('les outils et consentement', 'les outils et le consentement').replace('les collecte', 'la collecte')).join(', ').replace(/, ([^,]*)$/, ' et $1')}. ${r.blocking ? `${r.blocking === axesN ? 'Chaque axe présente' : `${r.blocking} axe${r.blocking > 1 ? 's présentent' : ' présente'}`} un point bloquant.` : 'Aucun point bloquant n\'a été relevé, mais des points restent à confirmer.'}</p>
-<div class="axes">${r.synth.map((x) => `<div class="ax ax-${x.level === 'Élevé' ? 'h' : x.level === 'Moyen' ? 'm' : 'l'}"><b>${esc(x.axis)}</b><span>${x.level === 'Élevé' ? 'Point bloquant' : x.level === 'Moyen' ? 'À améliorer' : 'Peu d\'écarts'}</span></div>`).join('')}</div>
-${table(['Axe', 'Ce qu\'on a constaté', 'Ce que ça implique', 'Niveau'], r.synth.map((x) => `<tr><td><b>${esc(x.axis)}</b></td><td>${esc(x.seen)}</td><td>${esc(x.impact)}</td><td>${lvl(x.level)}</td></tr>`))}
+${(() => {
+  // v0.37.28 : synthèse = étapes du parcours cible, même statut et même couleur que la page d'audit
+  const st = (x) => STATUS[x.status] || STATUS['à vérifier'];
+  const names = (k) => r.synth.filter((x) => x.status === k).map((x) => (/^Consent/.test(x.axis) ? `le ${x.axis}` : x.axis.charAt(0).toLowerCase() + x.axis.slice(1)));
+  const jn = (a) => a.join(', ').replace(/, ([^,]*)$/, ' et $1');
+  const P = names('prioritaire'); const T = names('à traiter'); const V = names('à vérifier');
+  const lead = P.length ? `Point${P.length > 1 ? 's' : ''} prioritaire${P.length > 1 ? 's' : ''} : ${jn(P)}${T.length ? ` ; à traiter ensuite : ${jn(T)}` : ''}.`
+    : T.length ? `Aucun point prioritaire. À traiter : ${jn(T)}${V.length ? ` ; à vérifier : ${jn(V)}` : ''}.`
+    : V.length ? `Aucun point à traiter ; des points restent à vérifier (${jn(V)}).` : 'Les étapes vérifiables de l\'extérieur sont en place.';
+  return `<p>${r.angle === 'media' ? 'Ce diagnostic montre ce qui pèse sur la mesure et la performance de vos campagnes. ' : 'Ce diagnostic montre où en sont le consentement et la fiabilité de votre mesure. '}Réalisé de l'extérieur, sans accès à vos outils, il suit ${r.synth.filter((x) => x.axis !== AXN.perf).length} étapes, dans l'ordre où nous les traiterions avec vous${r.synth.some((x) => x.axis === AXN.perf) ? ', complétées par les performances et les tests' : ''}. ${lead}</p>
+<div class="axes">${r.synth.map((x, k) => `<div class="ax ax-${st(x)[0]}"><b>${x.axis === AXN.perf ? '' : `${k + 1}. `}${esc(x.axis)}</b><span>${st(x)[1]}</span></div>`).join('')}</div>
+${table(['Étape', 'Ce qu\'on a constaté', 'Ce que ça implique', 'Statut'], r.synth.map((x) => `<tr><td><b>${esc(x.axis)}</b></td><td>${esc(x.seen)}</td><td>${esc(x.impact)}</td><td><span class="lvl lvl-${st(x)[0]}">${st(x)[1]}</span></td></tr>`))}`;
+})()}
 ${r.positives.length ? `<p><b>Points positifs :</b> ${esc(r.positives.join(' · '))}.</p>` : ''}
 
 ${r.order.map((ax) => AXES[ax] ? AXES[ax]() : '').filter(Boolean).map((h, k) => h.replace('<h2>', `<h2>Axe ${k + 1} — `)).join('\n')}
@@ -665,7 +682,7 @@ function renderReportModes(r, opts) {
 const buildReportBase = buildReport;
 // v0.37 : axe « Performances et capacité à tester » du rapport. Uniquement des constats déterministes (mesures du scan,
 // Core Web Vitals de visiteurs réels, seuils publiés par Google), jamais de jugement sur le design ou les textes.
-const PERF_AXIS = 'Performances et capacité à tester';
+const PERF_AXIS = AXN.perf;
 const CWV_GOOD = { lcpMs: 2500, inpMs: 200, cls: 0.1 }; // seuils « bon » publiés par Google (web.dev/vitals)
 function perfFindings(s, cro, measure, perf, psi) {
   const F = []; const recos = []; const add = (id, level, detail) => F.push({ id, level, detail: detail || null });
@@ -859,7 +876,7 @@ function withConversion(r, s, profile) {
   cv.findings.forEach((f) => { if (!known.has(f.id)) r.findings.push({ ...(FINDINGS[f.id] || { label: f.id, axis: 'ads', media: true }), id: f.id, level: f.level, detail: f.detail }); });
   r.findings.sort((a, b) => (W[b.level] - W[a.level]));
   try { r.offers = matchOffers(r.findings, profile || require('./profile').load()); } catch (_) { /* offres inchangées */ }
-  cv.findings.forEach((f) => { if (CONV_RECO[f.id]) r.recos.push({ axis: 'Parcours de conversion', p: f.level === 'Élevé' ? 'P1' : 'P2', action: CONV_RECO[f.id](f), owner: 'Équipe tag management' }); });
+  cv.findings.forEach((f) => { if (CONV_RECO[f.id]) r.recos.push({ axis: AXN.ads, p: f.level === 'Élevé' ? 'P1' : 'P2', action: CONV_RECO[f.id](f), owner: 'Équipe tag management' }); });
   return r;
 }
 function renderConversion(html, r) {
@@ -884,7 +901,20 @@ function applyReview(r, rv, profile) {
   if (exF.size) { r.findings = list(r.findings).filter((f) => !exF.has(f.id)); try { r.offers = require('./profile').matchOffers(r.findings, profile || require('./profile').load()); } catch (_) { /* offres inchangées */ } }
   if (exA.size) r.attention = list(r.attention).filter((a) => !exA.has(reviewKey(`${a.tool}|${a.what}`)));
   if (exR.size) r.recos = list(r.recos).filter((x) => !exR.has(reviewKey(x.action)));
+  if (exF.size) withTarget(r, null); // v0.37.28 : statuts des étapes recalculés sans les constats écartés
   return r;
 }
 
-module.exports = { buildReport: (s, p) => withConversion(buildReportCro(s, p), s, p), renderReport: (r, o) => renderConversion(renderReportCro(r, o), r), renderReportFull, croHtml, psiHtml, conversionCheck, PERF_AXIS, applyReview, reviewKey };
+// v0.37.28 : la synthèse du rapport prend le statut des étapes du parcours cible (core/target.js), comme la page d'audit
+const STEP_ID = { [AXN.consent]: 'conformite', [AXN.cm]: 'consent_mode', [AXN.ads]: 'signaux', [AXN.collect]: 'first_party' };
+function withTarget(r, s) {
+  const { computeTarget } = require('./target');
+  const t = computeTarget(r, s); r.target = t; r.targetCtx = t.ctx;
+  const byLevel = (l) => (l === 'Élevé' ? 'prioritaire' : l === 'Moyen' ? 'à traiter' : 'à vérifier');
+  (r.synth || []).forEach((x) => { const st = t.steps.find((y) => y.id === STEP_ID[x.axis]); x.status = st ? st.status : byLevel(x.level); });
+  (r.synth || []).sort((a, b) => STEP_ORDER.indexOf(a.axis) - STEP_ORDER.indexOf(b.axis));
+  (r.recos || []).sort((a, b) => STEP_ORDER.indexOf(a.axis) - STEP_ORDER.indexOf(b.axis));
+  return r;
+}
+
+module.exports = { buildReport: (s, p) => withTarget(withConversion(buildReportCro(s, p), s, p), s), renderReport: (r, o) => renderConversion(renderReportCro(r, o), r), renderReportFull, croHtml, psiHtml, conversionCheck, PERF_AXIS, applyReview, reviewKey };
