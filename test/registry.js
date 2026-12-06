@@ -29,9 +29,13 @@ const R = require('../core/report'); const PR = require('../core/profile');
 const P = { ...PR.load(), name: prof.name, signature: prof.signature, angle: prof.angle || 'media', email: prof.email || {}, offers: prof.offers || [], custom: false };
 const FIX = path.join(__dirname, 'fixtures'); let n = 0;
 for (const f of fs.readdirSync(FIX).filter((x) => x.endsWith('.summary.json'))) {
-  const r = R.buildReport(JSON.parse(fs.readFileSync(path.join(FIX, f), 'utf8')), P); n++;
+  const s = JSON.parse(fs.readFileSync(path.join(FIX, f), 'utf8')); const r = R.buildReport(s, P); n++;
   r.findings.filter((x) => !REGISTRY[x.id]).forEach((x) => fail(`${f} : constat ${x.id} absent du registre`));
   topFindings(r).filter((x) => REGISTRY[x.id] && REGISTRY[x.id].proof !== 'observe').forEach((x) => fail(`${f} : constat à confirmer ${x.id} dans le mail`));
+  // Typographie des livrables : pas de tiret long (— ou –) dans le rapport client ni dans le mail
+  const html = R.renderReport(r).replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/g, '');
+  const mail = require('../core/prospect').prospectOf(s, P).email; const txt = `${html} ${mail.subject} ${mail.body}`;
+  const dash = txt.match(/.{0,30}[—–].{0,30}/); if (dash) fail(`${f} : tiret long dans le rapport ou le mail (« ${dash[0].replace(/<[^>]+>/g, ' ').trim()} »)`);
 }
 // Garde-fou du mail sur un cas construit : un constat élevé à confirmer ne passe pas devant un constat observé
 const conf = Object.keys(REGISTRY).find((id) => REGISTRY[id].proof === 'a_confirmer');

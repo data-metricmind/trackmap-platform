@@ -19,7 +19,7 @@ ${table(['État transmis (gcs)', 'Événement', 'Envois'], a.incoh.map((x) => `<
   if (a.collect.length) parts.push(`<h3>Points de collecte observés</h3>
 ${table(['Outil', 'Destination', 'Envois', 'Événements', 'Rejets'], a.collect.map((x) => `<tr><td><b>${esc(x.tool)}</b></td><td><span class="mono">${esc(x.endpoint)}</span>${x.evidence ? `<div class="small">${esc(x.evidence)}</div>` : ''}</td><td>${esc(x.hits)}</td><td>${esc(x.events)}</td><td>${esc(x.errors)}</td></tr>`))}`);
   if (!parts.length) return '';
-  return `<h2 class="annex">Annexe — Preuves observées</h2>
+  return `<h2 class="annex">Annexe : preuves observées</h2>
 <p>Éléments relevés dans le navigateur pendant le diagnostic, pour vérification par vos équipes techniques.</p>
 <div class="annex-b">${parts.join('\n')}</div>`;
 }
@@ -45,7 +45,7 @@ ${r.rows3.length ? table(['Élément', 'Constat', 'Statut'], r.rows3.map((x) => 
 ${table(['Élément', 'Constat', 'Statut'], r.rows4.map((x) => `<tr><td><b>${esc(x.item)}</b></td><td>${esc(x.finding)}${x.src ? ` <a href="${esc(x.src)}" target="_blank" rel="noopener">source</a>` : ''}</td><td>${esc(x.status)}</td></tr>`))}` : ''),
   };
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(r.angle === 'media' ? 'Audit signaux publicitaires & tracking' : 'Audit consentement & tracking')} — ${esc(r.domain)}</title>
+<title>${esc(r.angle === 'media' ? 'Audit signaux publicitaires & tracking' : 'Audit consentement & tracking')} : ${esc(r.domain)}</title>
 <style>
 :root{--ink:#1C1C2E;--muted:#5d6273;--line:#e3e5ec;--mint:#00A882;--deep:#00775C;--bg:#f6f7f9}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -70,7 +70,7 @@ select{font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:
 </style></head><body>
 <div class="bar"><button onclick="window.print()">Enregistrer en PDF</button><span>Texte modifiable directement dans la page avant export · les statuts se choisissent dans les menus</span></div>
 <article class="doc" contenteditable="true" spellcheck="true">
-<h1>${r.angle === 'media' ? 'Audit signaux publicitaires &amp; tracking' : 'Audit consentement &amp; tracking'} — ${esc(r.domain)}</h1>
+<h1>${r.angle === 'media' ? 'Audit signaux publicitaires &amp; tracking' : 'Audit consentement &amp; tracking'} : ${esc(r.domain)}</h1>
 <div class="by">${esc(dateTxt)} · ${esc(author)}</div>
 
 <h2>Synthèse</h2>
@@ -89,7 +89,7 @@ ${table(['Étape', 'Ce qu\'on a constaté', 'Ce que ça implique', 'Statut'], r.
 })()}
 ${r.positives.length ? `<p><b>Points positifs :</b> ${esc(r.positives.join(' · '))}.</p>` : ''}
 
-${r.order.map((ax) => AXES[ax] ? AXES[ax]() : '').filter(Boolean).map((h, k) => h.replace('<h2>', `<h2>Axe ${k + 1} — `)).join('\n')}
+${r.order.map((ax) => AXES[ax] ? AXES[ax]() : '').filter(Boolean).map((h, k) => h.replace('<h2>', `<h2>Axe ${k + 1} : `)).join('\n')}
 
 <h2>Recommandations</h2>
 <p>${r.recos.filter((x) => x.p === 'P1').length ? 'Les actions P1 sont à traiter en premier' : 'Pas d\'action bloquante'}${r.recos.some((x) => x.p === 'À étudier') ? ' ; les actions « À étudier » relèvent d\'un choix à faire avec votre DPO' : ''} ; les statuts se mettent à jour au fil du projet.</p>
@@ -157,7 +157,7 @@ function renderReportModes(r, opts) {
   top = require('../findings').topFindings(r);
   const lv = (x) => `<span class="lvl lvl-${x === 'Élevé' ? 'h' : x === 'Moyen' ? 'm' : 'l'}">${esc(x)}</span>`;
   const key = list(top).length ? `<div class="court"><h3>Constats clés</h3><ul>${top.map((f) => `<li>${lv(f.level)} <b>${esc(f.label)}</b>${f.detail ? ` (${esc(f.detail)})` : ''}</li>`).join('')}</ul></div>\n\n` : '';
-  const k = html.search(/<h2>(Axe 1 — |Recommandations<\/h2>)/);
+  const k = html.search(/<h2>(Axe 1 : |Recommandations<\/h2>)/);
   if (key && k > -1) html = html.slice(0, k) + key + html.slice(k);
   // 3) Bascule dans la barre, styles et script
   const css = 'body.court .long{display:none!important}body:not(.court) .court{display:none}.court ul{list-style:none;padding:0}.court li{margin:6px 0}'

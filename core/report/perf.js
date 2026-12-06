@@ -173,12 +173,12 @@ function psiHtml(psi) {
 function addPerfHtml(html, r) {
   if (!r.perfAxis) return html;
   const table = (head, rs) => `<table><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rs.join('')}</tbody></table>`;
-  const n = (html.match(/<h2>Axe \d+ — /g) || []).length + 1;
+  const n = (html.match(/<h2>Axe \d+ : /g) || []).length + 1;
   const ctx = r.context && (r.context.objective || r.context.siteType) ? `<p>Objectif principal indiqué : <b>${esc(r.context.objective || 'non précisé')}</b>${r.context.siteType ? ` (${esc(r.context.siteType)})` : ''}.${r.conversion ? ` ${esc(r.conversion.text)}` : ''}</p>` : r.conversion ? `<p>${esc(r.conversion.text)}</p>` : '';
   // Vitesse d'abord (Core Web Vitals, poids), puis capacité à tester (outils, mesurabilité), puis outils d'analyse
   const p1 = psiHtml(r.psi);
   const c1 = croHtml(r.cro, r.croMeasure, r.perf).replace(/<h2>[^<]*<\/h2>\n?/, '');
-  const sec = `<h2>Axe ${n} — ${PERF_AXIS}</h2>\n${ctx}\n${p1}\n${c1}`;
+  const sec = `<h2>Axe ${n} : ${PERF_AXIS}</h2>\n${ctx}\n${p1}\n${c1}`;
   const at = html.indexOf('<h2>Recommandations</h2>');
   if (at > -1) html = `${html.slice(0, at)}${sec}\n\n${html.slice(at)}`;
   return html.replace('les performances et capacité à tester', 'les performances et la capacité à tester');

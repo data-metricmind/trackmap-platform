@@ -4,6 +4,7 @@
 
 - Menu : « Prospection » ne garde que « Suivi des sites » et « Nouvel audit ». « Nouvel audit » réunit le scan et l'import de HAR (deux onglets sur la même page). « Réglages » passe en bas du menu : profil agence et offres, et utilisateurs pour l'administrateur (ex-groupe « Administration »).
 - La fiche CRO devient « Préparer le rendez-vous » (Autres actions de l'audit), page interne jamais envoyée : où en est le site sur le parcours cible (mêmes statuts que la page et le rapport), ce que nous proposons par étape, questions de cadrage pour chaque étape à traiter, puis questions CRO, mesurabilité des tests, poids des balises et dossier UX seulement si un outil de test est en place. La note de maturité sur 5 disparaît.
+- Typographie : plus aucun tiret long (— ou –) dans le rapport client, le mail, la page « Préparer le rendez-vous » et l'interface (titres « Audit … : domaine », « Axe 1 : Conformité », « 20 à 35 % », sources citées). Un contrôle automatique le vérifie sur les 24 scans de test. Version des rapports 0.37.30.
 
 ## v0.37.29 (2026-12-06) · Rapport découpé par étape (aucun changement visible)
 

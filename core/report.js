@@ -21,7 +21,7 @@ function buildCore(s, profile) {
   // ---------- Chiffrage (estimations sourcées, recalables) ----------
   const L = m.loss || {};
   const lossV = L.visits && L.visits.range ? L.visits.range : null;
-  const pctR = (r) => (Math.round(r[0] * 100) === Math.round(r[1] * 100) ? `${Math.round(r[1] * 100)} %` : `${Math.round(r[0] * 100)} – ${Math.round(r[1] * 100)} %`);
+  const pctR = (r) => (Math.round(r[0] * 100) === Math.round(r[1] * 100) ? `${Math.round(r[1] * 100)} %` : `${Math.round(r[0] * 100)} à ${Math.round(r[1] * 100)} %`);
   const lossTxt = lossV && lossV[1] > 0 ? `≈ ${pctR(lossV)} des visites absentes de la mesure, ${L.calibrated ? 'selon le taux de refus du site' : 'selon le taux de refus moyen publié en France, à recaler'}` : null;
   const safariShareTxt = L.visitorId && L.visitorId.share > 0 ? `≈ ${Math.round(L.visitorId.share * 100)} % du trafic, ${L.calibrated && L.inputs && L.inputs.safariPct != null ? 'part Safari / iOS du site' : 'part moyenne de Safari / iOS en France'}` : null;
   const safariTxt = safariShareTxt ? `identifiant visiteur limité à 7 jours sur ${safariShareTxt}` : null;

@@ -3,86 +3,86 @@
   "note": "Sources officielles d'abord (éditeur, régulateur), explications de prestataires ensuite. Revérifier tous les 3 mois.",
   "sources": {
     "webkit_7days": {
-      "title": "WebKit — Full Third-Party Cookie Blocking and More (cookies écrits en JS plafonnés à 7 jours)",
+      "title": "WebKit : Full Third-Party Cookie Blocking and More (cookies écrits en JS plafonnés à 7 jours)",
       "publisher": "Apple / WebKit",
       "date": "2020-03",
       "url": "https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/"
     },
     "webkit_cname": {
-      "title": "WebKit — CNAME Cloaking and Bounce Tracking Defense",
+      "title": "WebKit : CNAME Cloaking and Bounce Tracking Defense",
       "publisher": "Apple / WebKit",
       "date": "2020-11",
       "url": "https://webkit.org/blog/11338/cname-cloaking-and-bounce-tracking-defense/"
     },
     "webkit_ip": {
-      "title": "WebKit Bugzilla 247865 — Cookies set from third-party IP addresses not restricted when Private Relay hides IP address (bug ouvert sur la règle Safari 16.4)",
+      "title": "WebKit Bugzilla 247865 : Cookies set from third-party IP addresses not restricted when Private Relay hides IP address (bug ouvert sur la règle Safari 16.4)",
       "publisher": "Apple / WebKit",
       "date": "2023-03",
       "url": "https://bugs.webkit.org/show_bug.cgi?id=247865"
     },
     "addingwell_ip": {
-      "title": "Addingwell — Safari 16.4 : impact sur le tracking server-side",
+      "title": "Addingwell : Safari 16.4 : impact sur le tracking server-side",
       "publisher": "Addingwell",
       "date": "2023",
       "url": "https://blog.addingwell.com/safari-16-4-limpact-sur-le-tracking-server-side"
     },
     "webkit_private": {
-      "title": "WebKit — Private Browsing 2.0 (suppression des paramètres de tracking dans les liens)",
+      "title": "WebKit : Private Browsing 2.0 (suppression des paramètres de tracking dans les liens)",
       "publisher": "Apple / WebKit",
       "date": "2024",
       "url": "https://webkit.org/blog/15697/private-browsing-2-0/"
     },
     "cnil_cookies": {
-      "title": "CNIL — Lignes directrices modificatives et recommandation cookies et traceurs",
+      "title": "CNIL : Lignes directrices modificatives et recommandation cookies et traceurs",
       "publisher": "CNIL",
       "date": "2020-10",
       "url": "https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies/lignes-directrices-modificatives-et-recommandation"
     },
     "cnil_audience": {
-      "title": "CNIL — Cookies : solutions pour les outils de mesure d'audience (exemption)",
+      "title": "CNIL : Cookies : solutions pour les outils de mesure d'audience (exemption)",
       "publisher": "CNIL",
       "date": "",
       "url": "https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience"
     },
     "google_consent": {
-      "title": "Google — Consent mode overview (Basic / Advanced)",
+      "title": "Google : Consent mode overview (Basic / Advanced)",
       "publisher": "Google",
       "date": "",
       "url": "https://developers.google.com/tag-platform/security/concepts/consent-mode"
     },
     "google_consent_setup": {
-      "title": "Google — Set up consent mode on websites (état par défaut avant le choix)",
+      "title": "Google : Set up consent mode on websites (état par défaut avant le choix)",
       "publisher": "Google",
       "date": "",
       "url": "https://developers.google.com/tag-platform/security/guides/consent"
     },
     "google_sst": {
-      "title": "Google — An introduction to server-side tagging",
+      "title": "Google : An introduction to server-side tagging",
       "publisher": "Google",
       "date": "",
       "url": "https://developers.google.com/tag-platform/tag-manager/server-side/intro"
     },
     "google_ec": {
-      "title": "Google Ads — Enhanced conversions",
+      "title": "Google Ads : Enhanced conversions",
       "publisher": "Google",
       "date": "",
       "url": "https://support.google.com/google-ads/topic/11337914"
     },
     "google_crossdomain": {
-      "title": "GA4 — Set up cross-domain measurement",
+      "title": "GA4 : Set up cross-domain measurement",
       "publisher": "Google",
       "date": "",
       "url": "https://support.google.com/analytics/answer/10071811"
     },
     "meta_dedup": {
-      "title": "Meta — Handling Duplicate Pixel and Conversions API Events",
+      "title": "Meta : Handling Duplicate Pixel and Conversions API Events",
       "publisher": "Meta",
       "date": "",
       "url": "https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events"
     },
     "google_ua_sunset": {
       "title": "Universal Analytics a cessé de traiter les données le 1er juillet 2024",
-      "publisher": "Google — Aide Analytics",
+      "publisher": "Google : Aide Analytics",
       "date": "2024-07",
       "url": "https://support.google.com/analytics/answer/11583528"
     },
@@ -93,19 +93,19 @@
       "url": "https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies/que-dit-la-loi"
     },
     "cnil_replay": {
-      "title": "CNIL — Recommandation sur les outils de rejeu de session (délibération n° 2026-114) : consentement préalable, aucune exemption",
+      "title": "CNIL : Recommandation sur les outils de rejeu de session (délibération n° 2026-114) : consentement préalable, aucune exemption",
       "publisher": "CNIL",
       "date": "2026-11",
       "url": "https://www.cnil.fr/fr/rejeu-de-session-recommandation"
     },
     "cnil_fnac_2026": {
-      "title": "CNIL — Sanction Fnac Darty / Fnac Direct : traceurs et transmission à un tiers malgré le refus (délibération SAN-2026-015)",
+      "title": "CNIL : Sanction Fnac Darty / Fnac Direct : traceurs et transmission à un tiers malgré le refus (délibération SAN-2026-015)",
       "publisher": "CNIL",
       "date": "2026-10",
       "url": "https://www.cnil.fr/fr/sanction-cookies-app-fnac"
     },
     "google_gtm_release": {
-      "title": "Google Tag Manager — Notes de version",
+      "title": "Google Tag Manager : Notes de version",
       "publisher": "Google",
       "date": "2026-11",
       "url": "https://support.google.com/tagmanager/answer/4620708?hl=en"
