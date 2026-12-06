@@ -1,5 +1,11 @@
 # TrackMap — CHANGELOG
 
+## v0.37.29 (2026-12-06) · Rapport découpé par étape (aucun changement visible)
+
+- core/report.js passe de 890 à environ 250 lignes et devient un enchaînement lisible : les 4 étapes du parcours cible, puis performances et tests, puis parcours de conversion, puis statut des étapes. Fini les fonctions empilées les unes sur les autres.
+- Nouveau dossier core/report/ : util.js (outils partagés), un fichier par étape (conformite.js, consent-mode.js, signaux.js, collecte.js), perf.js, parcours.js, statuts.js, render.js (rendu HTML), review.js (relecture avant envoi).
+- Constats, offres, mails et rapports identiques sur les 24 scans de test (vérifié sortie par sortie).
+
 ## v0.37.28 (2026-12-06) · Une langue, une couleur
 
 - Le parcours cible en 4 étapes (conformité, Consent Mode, signaux de conversion, collecte first-party, plus « Performances et tests » en complément) est maintenant le seul découpage, partout : page d'audit, synthèse et sections du rapport client, recommandations, déclencheurs d'offres du profil, suivi. Fini les 5 axes du rapport et les 6 axes du profil (« Autres constats » rangés dans une étape).

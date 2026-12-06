@@ -1,6 +1,6 @@
 # TrackMap — Architecture
 
-État au 6 décembre 2026 (v0.37.28). Vocabulaire, étapes et échelle : `docs/VOCABULAIRE.md`. Ce document décrit le code tel qu'il est. La structure cible et les chantiers de rangement sont en fin de document.
+État au 6 décembre 2026 (v0.37.29). Vocabulaire, étapes et échelle : `docs/VOCABULAIRE.md`. Ce document décrit le code tel qu'il est. La structure cible et les chantiers de rangement sont en fin de document.
 
 ## 1. Vue d'ensemble
 
@@ -40,7 +40,8 @@ Principe : **la capture enregistre, l'analyse établit les faits, le rapport les
 | | `core/perf.js`, `core/psi.js` | Poids des balises tierces ; Core Web Vitals (PageSpeed Insights) |
 | | `core/cro.js`, `core/uxpack.js` | Outils de test et de personnalisation ; matière UX / CRO |
 | | `core/loss.js`, `core/benchmarks.js` | Perte de mesure estimée, hypothèses de marché sourcées et datées |
-| Rapport | `core/report.js` | Constats, axes, points d'attention, recommandations, rendu HTML, version courte / détaillée, validation (`applyReview`) |
+| Rapport | `core/report.js` | Enchaînement du rapport : `buildCore` (4 étapes, synthèse, recommandations, limites, annexe, constats normalisés) → performances et tests → parcours de conversion → statut des étapes ; `renderReport` |
+| | `core/report/` | `util.js` (outils partagés, étapes `AXN`, échelle `STATUS`), `conformite.js`, `consent-mode.js`, `signaux.js`, `collecte.js` (une étape chacun), `perf.js`, `parcours.js`, `statuts.js`, `render.js` (HTML, Court / Détaillé), `review.js` (relecture avant envoi) |
 | | `core/conversion.js` | Bloc « Parcours de conversion » à partir de `journey.json` |
 | | `core/compare.js` | Évolution entre deux audits d'un même site |
 | | `core/croprep.js` | Fiche interne « Préparer un rendez-vous CRO » (jamais envoyée) |
@@ -134,7 +135,6 @@ Jusqu'à la v0.37.24, les versions étaient livrées par scripts `apply-vX.Y.Z.j
 
 | Dette | Effet | Chantier |
 |---|---|---|
-| `core/report.js` : 890 lignes, `buildReport` de 430 lignes, fonctions empilées (`withConversion(buildReportCro(...))`) | L'ordre réel du calcul ne se lit plus | Un fichier par axe, pipeline explicite |
 | `ui/index.html` : 2 300 lignes, 229 Ko | Difficile à reprendre | Un fichier CSS, un fichier par écran |
 | `cli/ui.js` : 1 000 lignes, 59 routes | Idem | Routes par sujet (suivi, audits, validation, plans) |
 | Deux catalogues d'offres (`config/offers.json`, profil) | Confusion | Un seul catalogue |
