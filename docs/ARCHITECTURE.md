@@ -1,6 +1,6 @@
 # TrackMap — Architecture
 
-État au 5 décembre 2026 (v0.37.26). Ce document décrit le code tel qu'il est. La structure cible et les chantiers de rangement sont en fin de document.
+État au 6 décembre 2026 (v0.37.27). Ce document décrit le code tel qu'il est. La structure cible et les chantiers de rangement sont en fin de document.
 
 ## 1. Vue d'ensemble
 
@@ -45,6 +45,7 @@ Principe : **la capture enregistre, l'analyse établit les faits, le rapport les
 | | `core/compare.js` | Évolution entre deux audits d'un même site |
 | | `core/croprep.js` | Fiche interne « Préparer un rendez-vous CRO » (jamais envoyée) |
 | Commercial | `core/findings.js` | **Registre unique des constats** : libellé client, axe, poids média, niveau de preuve (`observe` / `a_confirmer`), phrase du mail ; choix des constats du mail (`topFindings`) |
+| | `core/target.js` | Parcours cible en 4 étapes (conformité, Consent Mode, signaux de conversion, collecte first-party) à partir des constats ; prochaine étape |
 | | `core/profile.js` | Profil agence, offres et déclencheurs (lit le registre) |
 | | `core/prospect.js` | Score d'opportunité, ligne de suivi, mail d'approche (lit le registre) |
 | | `core/objectives.js` | « Ce que le site mesure » par objectif business |
@@ -72,7 +73,7 @@ Principe : **la capture enregistre, l'analyse établit les faits, le rapport les
 | `cli/server.js` | Point d'entrée `npm run ui` : passe chaque requête par `core/auth.js`, puis par `cli/ui.js` |
 | `core/auth.js`, `ui/login.html`, `ui/auth-ui.js` | Comptes (admin / consultant), mots de passe scrypt, session en cookie HttpOnly |
 | `cli/ui.js` | Serveur HTTP sans framework : 59 routes `/api/*`, file des scans (un à la fois), suivi des sites, validation avant envoi, import CSV, ré-analyse |
-| `ui/index.html` | Toute l'interface : styles, routeur par `#hash`, écrans `view*` (suivi, audit, valider, parcours, plan, brief, profil, lot) |
+| `ui/index.html` | Toute l'interface : styles, routeur par `#hash`, écrans `view*` (suivi, audit, valider, parcours, plan, brief, profil, lot). La page d'audit est une seule vue : parcours cible, constats (observé · impact · action), accompagnement, visiteurs qui refusent et Safari, puis preuves détaillées repliées |
 
 ### 2.4 Configuration
 
@@ -101,7 +102,7 @@ Ces règles viennent du socle Metricmind (skill `metricmind-foundation`) : en ca
 
 ## 4. Ajouter ou modifier un constat
 
-1. **Une entrée dans `core/findings.js`** : id en snake_case, libellé client, axe, `media`, `proof` et `mail`.
+1. **Une entrée dans `core/findings.js`** : id en snake_case, libellé client, axe, `media`, `proof`, `mail`, `impact` et `action` (une phrase chacun, lisible par un non-expert).
    - `proof: 'observe'` seulement si le constat repose sur une requête, un cookie ou un paramètre relevé pendant le scan.
    - `proof: 'a_confirmer'` pour une déduction ou ce que le navigateur ne voit pas (API Conversions, conversions améliorées, absence d'événement sur les pages vues) : `mail: null`, le constat reste dans le rapport mais ne sort jamais dans le mail.
 2. **Le calcul** dans `core/report.js` (ou le module de son axe) : quand le constat est relevé, son niveau (Élevé / Moyen / Faible) et son `detail` (la preuve, en clair).

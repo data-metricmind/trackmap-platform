@@ -38,7 +38,7 @@
     // Perte par outil analytics : chacun a son propre comportement face au refus
     // (Consent Mode = tags Google uniquement ; Piano, Adobe, Wizaly… : exemption CNIL ou blocage par la CMP)
     const BEHAVIOR = {
-      cookieless: { loss: [0, 0], txt: () => `refus ${pct(refusal)} : mesurés sans cookie (Consent Mode Advanced), modélisés par GA4` },
+      cookieless: { loss: [0, 0], txt: () => `refus ${pct(refusal)} : envoyés sans cookie (Consent Mode Advanced), comptés dans les rapports seulement si la modélisation de la propriété GA4 est active (à vérifier dans GA4)` },
       blocked: { loss: [refusal, refusal], txt: () => `ne collecte pas après refus → ${pct(refusal)} des visites perdues` },
       collects: { loss: [0, 0], txt: (t) => `collecte sans consentement : pas de perte${t.hint ? ` (${t.hint})` : ''}` },
       unknown: { loss: [0, refusal], txt: () => `comportement après refus non capturé : 0 % si exempté, ${pct(refusal)} sinon` },
@@ -60,7 +60,10 @@
     const fmtR = (r) => (Math.round(r[0] * 100) === Math.round(r[1] * 100) ? pct(r[0]) : `${pct(r[0])} – ${pct(r[1])}`);
     const v = main.range[1];
     const blTxt = bl != null ? `bloqueurs ${pct(bl)} (${src})` : 'bloqueurs non chiffrés';
-    const visitsLabel = `≈ ${fmtR(main.range)} de visites ${bl != null ? 'non mesurées (refus + bloqueurs)' : 'perdues par refus'} sur ${main.tool}${main.behavior === 'cookieless' ? ' (Consent Mode Advanced)' : main.behavior === 'collects' ? ' (collecte sans consentement)' : ''}${bl != null ? '' : ' · bloqueurs non chiffrés'}`;
+    const visitsLabel = main.behavior === 'cookieless' && bl == null
+      // v0.37.27 : un ping sans cookie n'est pas une visite comptée : on ne dit plus « ≈ 0 % perdu »
+      ? `Refusants envoyés sans cookie à ${main.tool} (Consent Mode Advanced) : perte non chiffrable sans accès à la propriété (dépend de la modélisation GA4) · bloqueurs non chiffrés`
+      : `≈ ${fmtR(main.range)} de visites ${bl != null ? 'non mesurées (refus + bloqueurs)' : 'perdues par refus'} sur ${main.tool}${main.behavior === 'cookieless' ? ' (Consent Mode Advanced)' : main.behavior === 'collects' ? ' (collecte sans consentement)' : ''}${bl != null ? '' : ' · bloqueurs non chiffrés'}`;
 
     return {
       basedOn: main.tool,
@@ -79,7 +82,7 @@
         ],
       },
       cookieless: advanced && tools.some((t) => t.behavior === 'cookieless')
-        ? { range: [refusal, refusal], label: `≈ ${pct(refusal)} des visites mesurées sans cookie (refusants, ${refusalSrc}), complétées par la modélisation GA4` }
+        ? { range: [refusal, refusal], label: `≈ ${pct(refusal)} des visites envoyées sans cookie (refusants, ${refusalSrc}) : comptées seulement si la modélisation de la propriété GA4 est active, à vérifier dans GA4` }
         : null,
       visitorId: m.safariCapped
         ? { share: safari, trafficShare: safari, source: safariSrc, label: `≈ ${pct(safari)} du trafic (Safari / iOS, ${safariSrc}) : ID visiteur limité à 7 jours`, impact: 'Nouveaux visiteurs surestimés, revisites et LTV sous-estimées' }

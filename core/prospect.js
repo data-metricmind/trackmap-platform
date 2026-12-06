@@ -4,7 +4,8 @@ const { buildReport } = require('./report');
 const { load } = require('./profile');
 
 // Poids, phrases du mail et choix des constats du mail : registre unique core/findings.js
-const { WEIGHT, EMAIL_TXT, topFindings } = require('./findings');
+const { WEIGHT, EMAIL_TXT, topFindings, REGISTRY } = require('./findings');
+const { computeTarget } = require('./target');
 
 function score(findings) {
   const pts = (findings || []).reduce((s, f) => s + (WEIGHT[f.level] || 1), 0);
@@ -53,7 +54,8 @@ function prospectOf(summary, profile, review) {
     valid: summary.valid !== false,
     score: sc.points, potential: sc.level, scoreRule: sc.rule,
     adsTools: r.adsTools,
-    findings: r.findings.map((f) => ({ id: f.id, label: f.label, level: f.level, media: f.media, detail: f.detail })),
+    findings: r.findings.map((f) => { const g = REGISTRY[f.id] || {}; return { id: f.id, label: f.label, level: f.level, media: f.media, detail: f.detail, axis: g.axis || f.axis || null, proof: g.proof || 'observe', impact: g.impact || null, action: g.action || null }; }),
+    target: computeTarget(r, summary), // v0.37.27 : parcours cible en 4 étapes
     top: topFindings(r).map((f) => f.label),
     offers: r.offers.filter((o) => o.because.length).map((o) => o.title),
     email: emailFor(r, P),
