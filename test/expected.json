@@ -519,7 +519,7 @@
       "seuil « bon » de Google 2,5 s"
     ],
     "htmlHas": [
-      "Axe \\d+ — Performances et capacité à tester",
+      "Axe \\d+ — Performances et tests",
       "Objectif principal indiqué",
       "non observée sur les pages visitées"
     ],
@@ -552,7 +552,7 @@
       "Pas de test pour valider"
     ],
     "htmlHas": [
-      "Point bloquant",
+      "Prioritaire",
       "Ce que nous avons vu"
     ]
   },
@@ -605,8 +605,8 @@
       "^MNTN$": "Élevé"
     },
     "synthHas": {
-      "Outils et consentement": "4 encore actif",
-      "Collecte server-side": "Relais server-side en place",
+      "Conformité": "4 encore actif",
+      "Collecte first-party": "Relais server-side en place",
       "Performances": "page d.arrivée ralentie"
     },
     "offers": [
@@ -671,7 +671,7 @@
       ]
     },
     "synthHas": {
-      "Consent Mode v2": "signaux transmis à l.acceptation"
+      "Consent Mode": "signaux transmis à l.acceptation"
     },
     "recoHas": [
       "Appliquer l.état de consentement à Google Ads AW-986239363"
@@ -726,7 +726,7 @@
     ]
   },
   "aesio-2026-12-03": {
-    "note": "Aesio (v0.37.24) : Kameleoon chargé avant le choix mais en attente du consentement (aucun envoi, kameleoonLegalConsent) ; GA4 sur relais server-side avec identifiant fictif G-12345678 ; pings GA4 vers le relais (pas « transmis à Google ») ; pings /ccm/collect de la balise Google vers Google alors que la balise Google Ads attend le choix ; identifiant Google Ads lu dans le chemin",
+    "note": "Aesio (v0.37.24) : Kameleoon chargé avant le choix mais en attente du consentement (aucun envoi, kameleoonLegalConsent) ; GA4 sur relais server-side avec identifiant fictif G-12345678 ; pings GA4 vers le relais (pas « transmis à Google ») ; pings /ccm/collect de la balise Google vers Google alors que la balise Google Ads attend le choix ; identifiant Google Ads lu dans le chemin ; v0.37.28 : synthèse en 4 étapes du parcours cible, mêmes statuts que la page d'audit (aucun constat élevé = aucun point prioritaire)",
     "findings": [
       "sgtm_other_ip",
       "analytics_exemption"
@@ -739,13 +739,17 @@
       "Identifiant générique G-12345678",
       "relais server-side du site \\(metrics\\.aesio\\.fr\\)",
       "Attend le consentement",
-      "/ccm/collect"
+      "/ccm/collect",
+      "Aucun point prioritaire\\. À traiter : conformité et collecte first-party",
+      "1\\. Conformité"
     ],
     "htmlHasNot": [
       "identifiant masqué",
       "GA4 \\(G-12345678\\)",
       "Floodlight et Google Ads : aucun envoi",
-      "chaque page vue est transmise à Google"
+      "chaque page vue est transmise à Google",
+      "Aucun point bloquant",
+      "Peu d'écarts"
     ]
   }
 }

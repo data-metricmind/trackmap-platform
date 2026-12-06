@@ -1,6 +1,6 @@
-// target.js — Parcours cible (v0.37.27) : les constats du rapport rangés en 4 étapes, dans l'ordre où on les traite avec le client.
-// Une étape est « à traiter » si un constat observé, élevé ou moyen, la concerne ; « à vérifier » s'il ne reste que des constats
-// faibles ou à confirmer ; « en place » sinon ; « sans objet » quand l'étape ne s'applique pas (pas de balise Google, pas de publicité).
+// target.js — Parcours cible (v0.37.27, échelle v0.37.28) : les constats du rapport rangés en 4 étapes, dans l'ordre où on les traite avec le client.
+// Statut d'une étape = son pire constat observé : Élevé → « prioritaire », Moyen → « à traiter » ; s'il ne reste que des constats faibles
+// ou à confirmer → « à vérifier » ; aucun constat → « en place » ; « sans objet » quand l'étape ne s'applique pas (pas de balise Google, pas de publicité).
 // Aucun nouveau verdict ici : tout vient des constats du rapport (registre core/findings.js).
 const { REGISTRY } = require('./findings');
 
@@ -17,18 +17,18 @@ const STEPS = [
 
 function computeTarget(r, summary) {
   const m = (summary || {}).measurement || {};
-  const ctx = {
+  const ctx = r.targetCtx && !summary ? r.targetCtx : {
     google: Object.keys(m.consentByDestination || {}).length > 0 || (Array.isArray(m.consentByDestination) && m.consentByDestination.length > 0) || (r.findings || []).some((f) => (REGISTRY[f.id] || {}).axis === 'cm'),
     ads: (r.adsTools || []).length > 0 || (r.findings || []).some((f) => (REGISTRY[f.id] || {}).axis === 'ads'),
   };
   const steps = STEPS.map((st) => {
     const fs = (r.findings || []).filter((f) => st.axes.includes((REGISTRY[f.id] || {}).axis) || (st.also || []).includes(f.id));
     const strong = fs.filter((f) => f.level !== 'Faible' && (REGISTRY[f.id] || {}).proof !== 'a_confirmer');
-    const status = st.applies && !st.applies(ctx) && !fs.length ? 'sans objet' : strong.length ? 'à traiter' : fs.length ? 'à vérifier' : 'en place';
+    const status = st.applies && !st.applies(ctx) && !fs.length ? 'sans objet' : strong.some((f) => f.level === 'Élevé') ? 'prioritaire' : strong.length ? 'à traiter' : fs.length ? 'à vérifier' : 'en place';
     return { id: st.id, title: st.title, goal: st.goal, status, findings: fs.map((f) => f.id), action: strong[0] ? (REGISTRY[strong[0].id] || {}).action : fs[0] ? (REGISTRY[fs[0].id] || {}).action : null };
   });
-  const next = steps.find((x) => x.status === 'à traiter') || steps.find((x) => x.status === 'à vérifier') || null;
-  return { steps, next: next ? next.id : null, done: steps.filter((x) => x.status === 'en place').length, applicable: steps.filter((x) => x.status !== 'sans objet').length };
+  const next = steps.find((x) => x.status === 'prioritaire') || steps.find((x) => x.status === 'à traiter') || steps.find((x) => x.status === 'à vérifier') || null;
+  return { ctx, steps, next: next ? next.id : null, done: steps.filter((x) => x.status === 'en place').length, applicable: steps.filter((x) => x.status !== 'sans objet').length };
 }
 
 module.exports = { computeTarget, STEPS };

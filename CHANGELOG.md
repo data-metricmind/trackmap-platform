@@ -1,5 +1,26 @@
 # TrackMap — CHANGELOG
 
+## v0.37.30 (2026-12-06) · Menu et pages
+
+- Menu : « Prospection » ne garde que « Suivi des sites » et « Nouvel audit ». « Nouvel audit » réunit le scan et l'import de HAR (deux onglets sur la même page). « Réglages » passe en bas du menu : profil agence et offres, et utilisateurs pour l'administrateur (ex-groupe « Administration »).
+- La fiche CRO devient « Préparer le rendez-vous » (Autres actions de l'audit), page interne jamais envoyée : où en est le site sur le parcours cible (mêmes statuts que la page et le rapport), ce que nous proposons par étape, questions de cadrage pour chaque étape à traiter, puis questions CRO, mesurabilité des tests, poids des balises et dossier UX seulement si un outil de test est en place. La note de maturité sur 5 disparaît.
+
+## v0.37.29 (2026-12-06) · Rapport découpé par étape (aucun changement visible)
+
+- core/report.js passe de 890 à environ 250 lignes et devient un enchaînement lisible : les 4 étapes du parcours cible, puis performances et tests, puis parcours de conversion, puis statut des étapes. Fini les fonctions empilées les unes sur les autres.
+- Nouveau dossier core/report/ : util.js (outils partagés), un fichier par étape (conformite.js, consent-mode.js, signaux.js, collecte.js), perf.js, parcours.js, statuts.js, render.js (rendu HTML), review.js (relecture avant envoi).
+- Constats, offres, mails et rapports identiques sur les 24 scans de test (vérifié sortie par sortie).
+
+## v0.37.28 (2026-12-06) · Une langue, une couleur
+
+- Le parcours cible en 4 étapes (conformité, Consent Mode, signaux de conversion, collecte first-party, plus « Performances et tests » en complément) est maintenant le seul découpage, partout : page d'audit, synthèse et sections du rapport client, recommandations, déclencheurs d'offres du profil, suivi. Fini les 5 axes du rapport et les 6 axes du profil (« Autres constats » rangés dans une étape).
+- Une seule échelle : Élevé = Prioritaire (rouge), Moyen = À traiter (orange), Faible ou à confirmer = À vérifier (gris), aucun constat = En place (vert). Une étape prend la couleur de son pire constat. « Faible » n'est plus en vert dans le rapport ; les contrôles techniques perdent leurs émojis.
+- Rapport client : la synthèse reprend exactement les statuts de la page d'audit, dans l'ordre du parcours, et sa phrase d'ouverture en découle (« Aucun point prioritaire. À traiter : conformité et collecte first-party »). Plus de « aucun point bloquant » quand une étape est à traiter. Ordre fixe quel que soit l'angle du profil.
+- Suivi : la colonne « Constat principal » devient « Prochaine étape », avec son statut et son action.
+- Page d'audit : espace sous les offres, bloc « Approfondir » (parcours, events par objectif, conteneurs) avant les preuves détaillées.
+- docs/VOCABULAIRE.md : référence des étapes, de l'échelle et des mots à employer.
+- Version des rapports 0.37.28 : les rapports déjà envoyés seront signalés « corrigé depuis ». Les scans n'ont pas besoin d'être refaits.
+
 ## v0.37.27 (2026-12-06) · Page d'audit unique : parcours cible, constats lisibles
 
 - Page d'audit en une seule vue, sans onglets « Prospect » / « Détails techniques », qui affichaient deux moteurs aux verdicts parfois contradictoires. Tout part maintenant des constats du rapport.
