@@ -1,5 +1,10 @@
 # TrackMap — CHANGELOG
 
+## v0.37.30 (2026-12-06) · Menu et pages
+
+- Menu : « Prospection » ne garde que « Suivi des sites » et « Nouvel audit ». « Nouvel audit » réunit le scan et l'import de HAR (deux onglets sur la même page). « Réglages » passe en bas du menu : profil agence et offres, et utilisateurs pour l'administrateur (ex-groupe « Administration »).
+- La fiche CRO devient « Préparer le rendez-vous » (Autres actions de l'audit), page interne jamais envoyée : où en est le site sur le parcours cible (mêmes statuts que la page et le rapport), ce que nous proposons par étape, questions de cadrage pour chaque étape à traiter, puis questions CRO, mesurabilité des tests, poids des balises et dossier UX seulement si un outil de test est en place. La note de maturité sur 5 disparaît.
+
 ## v0.37.29 (2026-12-06) · Rapport découpé par étape (aucun changement visible)
 
 - core/report.js passe de 890 à environ 250 lignes et devient un enchaînement lisible : les 4 étapes du parcours cible, puis performances et tests, puis parcours de conversion, puis statut des étapes. Fini les fonctions empilées les unes sur les autres.

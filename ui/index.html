@@ -176,6 +176,7 @@ details.fnd>summary{cursor:pointer;display:flex;align-items:center;gap:8px;list-
 .tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:4px 0 6px}
 .tabs button{background:none;border:0;padding:10px 16px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer}
 .tabs button.on{color:var(--ink);border-bottom-color:var(--mint)}
+.tabs a{padding:10px 16px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}.tabs a.on{color:var(--ink);border-bottom-color:var(--mint)}
 .more{position:relative;display:inline-block}.more summary{list-style:none;cursor:pointer}.more summary::-webkit-details-marker{display:none}
 .more-menu{position:absolute;z-index:20;top:calc(100% + 4px);left:0;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px;min-width:240px;display:flex;flex-direction:column}
 .more-menu > *{background:none;border:0;text-align:left;padding:8px 10px;border-radius:6px;font:inherit;font-size:13.5px;color:var(--ink);text-decoration:none;cursor:pointer}
@@ -272,14 +273,15 @@ pre.code{background:var(--navy);color:#e3e5f0;border-radius:8px;padding:12px 14p
   <div class="nav">
     <div class="nav-g" data-group="audit"><span class="ic">◎</span>Prospection <span class="pill" style="margin-left:auto">avant-vente</span></div>
     <button class="sub" data-nav="suivi" title="Tous les sites scannés : état du scan, potentiel, statut commercial"><span class="ic">›</span>Suivi des sites</button>
-    <button class="sub" data-nav="audit"><span class="ic">›</span>Scanner des sites</button>
-    <button class="sub" data-nav="import" title="Site protégé (anti-bot), espace connecté ou HAR fournis par le client"><span class="ic">›</span>Importer des HAR</button>
-    <button class="sub" data-nav="profile" title="Nom, signature, angle du rapport et offres de l'agence"><span class="ic">›</span>Profil agence et offres</button>
+    <button class="sub" data-nav="audit" title="Scanner un ou plusieurs sites, ou importer des HAR pour un site qui bloque le scan"><span class="ic">›</span>Nouvel audit</button>
     <!-- v0.37.19 : outils de mission repliés par défaut (la prospection est l'usage courant) -->
     <div class="nav-g" data-group="pdm" title="Plan de marquage et parcours : outils de mission"><span class="ic">▤</span>Missions <span class="pill" style="margin-left:auto">plan de marquage</span></div>
     <button class="sub msn" data-nav="pdm"><span class="ic">›</span>Depuis le site</button>
     <button class="sub msn" data-nav="brief"><span class="ic">›</span>Depuis un brief</button>
     <button class="sub msn" data-nav="record"><span class="ic">›</span>Parcours enregistré</button>
+    <!-- v0.37.30 : réglages en bas du menu (profil agence, utilisateurs pour l'administrateur) -->
+    <div class="nav-g" data-group="settings"><span class="ic">⚙</span>Réglages</div>
+    <button class="sub" data-nav="profile" title="Nom, signature, angle du rapport et offres de l'agence"><span class="ic">›</span>Profil agence et offres</button>
   </div>
   <div class="hist">
     <div id="h-batches" hidden></div>
@@ -473,9 +475,9 @@ async function render() {
   if (current && name !== 'job') { current.close(); current = null; }
   if (window.batchTimer) { clearInterval(window.batchTimer); window.batchTimer = null; }
   ['mailModal', 'calModal', 'lkModal'].forEach((x) => { const el = document.getElementById(x); if (el) el.remove(); });
-  document.querySelectorAll('[data-nav]').forEach((b) => b.classList.toggle('active', b.dataset.nav === (name || 'suivi')));
+  document.querySelectorAll('[data-nav]').forEach((b) => b.classList.toggle('active', b.dataset.nav === (name === 'import' ? 'audit' : (name || 'suivi')))); // v0.37.30 : l'import fait partie de « Nouvel audit »
   // Groupe actif : l'audit (scan, import, rapport d'audit) ou le plan de marquage (site, brief, parcours, plan)
-  const group = ['audit', 'import', 'capture', 'suivi', 'batch', 'lot', 'profile', 'valider', ''].includes(name || '') ? 'audit' : ['pdm', 'brief', 'record', 'journey', 'plan'].includes(name) ? 'pdm' : null;
+  const group = ['audit', 'import', 'capture', 'suivi', 'batch', 'lot', 'valider', ''].includes(name || '') ? 'audit' : ['pdm', 'brief', 'record', 'journey', 'plan'].includes(name) ? 'pdm' : ['profile', 'comptes'].includes(name) ? 'settings' : null;
   document.querySelectorAll('.nav-g').forEach((g) => g.classList.toggle('active', g.dataset.group === group));
   if (group && !navState(group)) navSet(group, true); // la page affichée ouvre son groupe du menu
   document.querySelectorAll('.hist .item').forEach((b) => b.classList.toggle('active', b.dataset.href === location.hash));
@@ -940,8 +942,9 @@ function pagesCount() {
 // ============ Vues : formulaires ============
 function viewAudit() {
   $('#view').innerHTML = `
-    <h1>Audit prospect</h1>
+    <h1>Nouvel audit</h1>
     <p class="sub">Trois passages sur le site (sans choix, après refus, après acceptation), puis le parcours cible : conformité, Consent Mode, signaux de conversion, collecte first-party.</p>
+    <div class="tabs" style="margin:6px 0 16px"><a href="#audit" class="${'scan' === 'scan' ? 'on' : ''}" style="text-decoration:none">Scanner le site</a><a href="#import" class="${'scan' === 'import' ? 'on' : ''}" style="text-decoration:none">Importer des HAR</a></div>
     <div class="grid2">
       <div class="card">
         <h2>Nouveau scan</h2>
@@ -1048,8 +1051,9 @@ function viewPdmForm() {
 function viewImport() {
   const files = { pre: null, post: null };
   $('#view').innerHTML = `
-    <h1>Importer des HAR</h1>
-    <p class="sub">Pour les sites qui bloquent l'automatisation : capture faite à la main dans ton navigateur (extension ou DevTools), analysée ici avec le même moteur.</p>
+    <h1>Nouvel audit</h1>
+    <p class="sub">Pour les sites qui bloquent le scan : capture faite à la main dans ton navigateur (extension ou DevTools), analysée ici avec le même moteur.</p>
+    <div class="tabs" style="margin:6px 0 16px"><a href="#audit" class="${'import' === 'scan' ? 'on' : ''}" style="text-decoration:none">Scanner le site</a><a href="#import" class="${'import' === 'import' ? 'on' : ''}" style="text-decoration:none">Importer des HAR</a></div>
     <div class="card">
       <div class="drop" id="drop"><b>Dépose deux fichiers .har</b><br>ou <a href="#" id="pick">choisis-les</a> · avant consentement, puis après refus ou acceptation
         <input type="file" id="fi" accept=".har,application/json" multiple hidden></div>
@@ -1519,7 +1523,7 @@ async function viewCapture(id) {
         <button type="button" id="re" title="Recalcule l'analyse à partir des captures de ce scan, sans relancer de navigateur">↻ Ré-analyser</button>
         <div class="mm-t">Approfondir</div>
         <button type="button" id="convj" title="Une fenêtre s'ouvre : accepte le bandeau, puis fais le chemin (produit, panier, début de commande, sans payer ; ou formulaire avec des données de test) et ferme la fenêtre. Le parcours est rattaché à cet audit.">🛒 ${s.conversionJourney ? 'Refaire' : 'Enregistrer'} le parcours de conversion</button>
-        <a href="/api/captures/${encodeURIComponent(id)}/cro" target="_blank" rel="noopener" title="Page interne, jamais envoyée : maturité CRO, questions de cadrage pour le rendez-vous, captures UX si le scan les a faites">◎ Préparer un rendez-vous CRO</a>
+        <a href="/api/captures/${encodeURIComponent(id)}/cro" target="_blank" rel="noopener" title="Page interne, jamais envoyée : où en est le site sur le parcours cible, questions par étape, et questions CRO si un outil de test est en place">◎ Préparer le rendez-vous</a>
         <button type="button" id="topdm" title="Plan de marquage complet déduit du site (mission)">▤ Plan de marquage détaillé</button>
         <div class="mm-t">Fichiers</div>
         <a href="/api/captures/${encodeURIComponent(id)}/download">⤓ Télécharger summary.json</a>

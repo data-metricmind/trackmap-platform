@@ -1,6 +1,6 @@
 # TrackMap — Architecture
 
-État au 6 décembre 2026 (v0.37.29). Vocabulaire, étapes et échelle : `docs/VOCABULAIRE.md`. Ce document décrit le code tel qu'il est. La structure cible et les chantiers de rangement sont en fin de document.
+État au 6 décembre 2026 (v0.37.30). Vocabulaire, étapes et échelle : `docs/VOCABULAIRE.md`. Ce document décrit le code tel qu'il est. La structure cible et les chantiers de rangement sont en fin de document.
 
 ## 1. Vue d'ensemble
 
@@ -44,7 +44,7 @@ Principe : **la capture enregistre, l'analyse établit les faits, le rapport les
 | | `core/report/` | `util.js` (outils partagés, étapes `AXN`, échelle `STATUS`), `conformite.js`, `consent-mode.js`, `signaux.js`, `collecte.js` (une étape chacun), `perf.js`, `parcours.js`, `statuts.js`, `render.js` (HTML, Court / Détaillé), `review.js` (relecture avant envoi) |
 | | `core/conversion.js` | Bloc « Parcours de conversion » à partir de `journey.json` |
 | | `core/compare.js` | Évolution entre deux audits d'un même site |
-| | `core/croprep.js` | Fiche interne « Préparer un rendez-vous CRO » (jamais envoyée) |
+| | `core/croprep.js` | Page interne « Préparer le rendez-vous » (jamais envoyée) : parcours cible, questions par étape, questions CRO si un outil de test est en place |
 | Commercial | `core/findings.js` | **Registre unique des constats** : libellé client, axe, poids média, niveau de preuve (`observe` / `a_confirmer`), phrase du mail ; choix des constats du mail (`topFindings`) |
 | | `core/target.js` | Parcours cible en 4 étapes (conformité, Consent Mode, signaux de conversion, collecte first-party) à partir des constats ; prochaine étape |
 | | `core/profile.js` | Profil agence, offres et déclencheurs (lit le registre) |
@@ -74,7 +74,7 @@ Principe : **la capture enregistre, l'analyse établit les faits, le rapport les
 | `cli/server.js` | Point d'entrée `npm run ui` : passe chaque requête par `core/auth.js`, puis par `cli/ui.js` |
 | `core/auth.js`, `ui/login.html`, `ui/auth-ui.js` | Comptes (admin / consultant), mots de passe scrypt, session en cookie HttpOnly |
 | `cli/ui.js` | Serveur HTTP sans framework : 59 routes `/api/*`, file des scans (un à la fois), suivi des sites, validation avant envoi, import CSV, ré-analyse |
-| `ui/index.html` | Toute l'interface : styles, routeur par `#hash`, écrans `view*` (suivi, audit, valider, parcours, plan, brief, profil, lot). La page d'audit est une seule vue : parcours cible, constats (observé · impact · action), accompagnement, visiteurs qui refusent et Safari, puis preuves détaillées repliées |
+| `ui/index.html` | Toute l'interface : styles, routeur par `#hash`, écrans `view*` (suivi, nouvel audit = scan ou import, audit, valider, parcours, plan, brief, profil, lot). Menu : Prospection (suivi, nouvel audit), Missions (repliée), Réglages (profil, utilisateurs). La page d'audit est une seule vue : parcours cible, constats (observé · impact · action), accompagnement, visiteurs qui refusent et Safari, puis preuves détaillées repliées |
 
 ### 2.4 Configuration
 

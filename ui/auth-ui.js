@@ -101,7 +101,8 @@
     $('#meOut').onclick = async () => { await api('/api/auth/logout', { method: 'POST' }).catch(() => {}); location.replace('/login'); };
     if (user.role === 'admin') {
       routes.comptes = viewComptes;
-      $('.nav').insertAdjacentHTML('beforeend', '<div class="nav-g" data-group="admin"><span class="ic">◇</span>Administration</div><button class="sub" data-nav="comptes"><span class="ic">›</span>Comptes</button>');
+      // v0.37.30 : la gestion des comptes rejoint « Réglages », en bas du menu
+      $('.nav').insertAdjacentHTML('beforeend', '<button class="sub" data-nav="comptes"><span class="ic">›</span>Utilisateurs</button>');
       $('[data-nav="comptes"]').onclick = () => go('comptes');
       if (location.hash.replace(/^#\/?/, '').split('/')[0] === 'comptes') render();
     }
