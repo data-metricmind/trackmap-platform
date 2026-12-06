@@ -33,6 +33,11 @@ Une étape prend le statut de son pire constat observé. Le menthe Metricmind se
 - **Action** : ce qu'il faut faire.
 - **À confirmer** : déduit ou invisible depuis le navigateur. Reste dans le rapport, jamais dans le mail.
 
+## Typographie
+
+- Aucun tiret long (— ou –) dans un livrable (rapport, mail, page d'audit, préparation du rendez-vous) : « : » pour un titre, « · » pour séparer, « à » pour une fourchette. Contrôlé par `test/registry.js`.
+- Pas d'emoji dans un livrable.
+
 ## Mots à employer
 
 | Dire | Plutôt que |
