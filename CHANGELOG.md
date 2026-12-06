@@ -1,5 +1,15 @@
 # TrackMap — CHANGELOG
 
+## v0.37.28 (2026-12-06) · Une langue, une couleur
+
+- Le parcours cible en 4 étapes (conformité, Consent Mode, signaux de conversion, collecte first-party, plus « Performances et tests » en complément) est maintenant le seul découpage, partout : page d'audit, synthèse et sections du rapport client, recommandations, déclencheurs d'offres du profil, suivi. Fini les 5 axes du rapport et les 6 axes du profil (« Autres constats » rangés dans une étape).
+- Une seule échelle : Élevé = Prioritaire (rouge), Moyen = À traiter (orange), Faible ou à confirmer = À vérifier (gris), aucun constat = En place (vert). Une étape prend la couleur de son pire constat. « Faible » n'est plus en vert dans le rapport ; les contrôles techniques perdent leurs émojis.
+- Rapport client : la synthèse reprend exactement les statuts de la page d'audit, dans l'ordre du parcours, et sa phrase d'ouverture en découle (« Aucun point prioritaire. À traiter : conformité et collecte first-party »). Plus de « aucun point bloquant » quand une étape est à traiter. Ordre fixe quel que soit l'angle du profil.
+- Suivi : la colonne « Constat principal » devient « Prochaine étape », avec son statut et son action.
+- Page d'audit : espace sous les offres, bloc « Approfondir » (parcours, events par objectif, conteneurs) avant les preuves détaillées.
+- docs/VOCABULAIRE.md : référence des étapes, de l'échelle et des mots à employer.
+- Version des rapports 0.37.28 : les rapports déjà envoyés seront signalés « corrigé depuis ». Les scans n'ont pas besoin d'être refaits.
+
 ## v0.37.27 (2026-12-06) · Page d'audit unique : parcours cible, constats lisibles
 
 - Page d'audit en une seule vue, sans onglets « Prospect » / « Détails techniques », qui affichaient deux moteurs aux verdicts parfois contradictoires. Tout part maintenant des constats du rapport.

@@ -1,6 +1,6 @@
 # TrackMap — Architecture
 
-État au 6 décembre 2026 (v0.37.27). Ce document décrit le code tel qu'il est. La structure cible et les chantiers de rangement sont en fin de document.
+État au 6 décembre 2026 (v0.37.28). Vocabulaire, étapes et échelle : `docs/VOCABULAIRE.md`. Ce document décrit le code tel qu'il est. La structure cible et les chantiers de rangement sont en fin de document.
 
 ## 1. Vue d'ensemble
 

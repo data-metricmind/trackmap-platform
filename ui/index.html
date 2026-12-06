@@ -147,7 +147,7 @@ tr:last-child td{border-bottom:0}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 @media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
 .step{border:1px solid var(--line,#e5e7eb);border-radius:10px;padding:10px 12px;background:#fff}
-.step.s-todo{border-color:#f3b9b9;background:#fffafa}.step.s-check{border-color:#f2d49b;background:#fffcf5}.step.s-ok{border-color:#bfe6d6;background:#f6fcf9}.step.s-na{opacity:.6}
+.step.s-todo{border-color:#f3b9b9;background:#fffafa}.step.s-mid{border-color:#f2d49b;background:#fffcf5}.step.s-check{border-color:#d5d8e0;background:#fafbfc}.step.s-ok{border-color:#bfe6d6;background:#f6fcf9}.step.s-na{opacity:.6}
 .step.is-next{box-shadow:0 0 0 2px var(--mint,#00A882)}
 .step-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.step-n{width:22px;height:22px;border-radius:50%;background:#1C1C2E;color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
 .step ul{margin:6px 0 0;padding-left:16px}
@@ -663,13 +663,13 @@ async function viewSuivi() {
         <div class="actions" style="margin-top:8px"><button class="btn sm" id="saddgo">Ajouter</button></div>
         <div class="hint" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"><b>Ou importer une liste (CSV)</b> : url obligatoire ; typologie, secteur, contexte, contact_nom, contact_email, client facultatifs. Séparateur point-virgule (Excel) ou virgule. <a href="/api/suivi/modele.csv">Télécharger le modèle</a></div>
         <div class="actions" style="margin-top:6px"><input type="file" id="scsv" accept=".csv,text/csv,text/plain"><span class="small muted" id="scsvres"></span></div></details>
-      <div class="card" style="padding:6px 0">${rows.length ? `<table class="suivi2"><thead><tr><th>Site</th><th style="width:130px">État</th><th style="width:96px">Potentiel</th><th>Constat principal</th><th style="width:160px">Statut commercial</th><th style="width:150px"></th></tr></thead><tbody>
+      <div class="card" style="padding:6px 0">${rows.length ? `<table class="suivi2"><thead><tr><th>Site</th><th style="width:130px">État</th><th style="width:96px">Potentiel</th><th>Prochaine étape</th><th style="width:160px">Statut commercial</th><th style="width:150px"></th></tr></thead><tbody>
         ${rows.map((r) => { const i = d.rows.indexOf(r); const [cls, lbl, why] = stateOf(r); const f = (r.findings || [])[0]; const more = (r.findings || []).length - 1; const isOpen = open.has(r.host); const pg = pagesTxt(r); return `
         <tr class="s2-row${isOpen ? ' on' : ''}" data-h="${esc(r.host)}">
           <td>${r.capture && !r.running ? `<input type="checkbox" class="s-pick" data-cap="${esc(r.capture)}"${picked.has(r.capture) ? ' checked' : ''} title="Cocher pour ré-analyser ce site" onclick="event.stopPropagation()"> ` : ''}<span class="s2-car">${isOpen ? '▾' : '▸'}</span> <b>${esc(r.host)}</b>${r.client ? ` <span class="tag">${esc(r.client)}</span>` : ''}<div class="small muted">${r.capture ? fmtDate(r.lastAt) : `ajouté le ${fmtDate(r.lastAt)}`}${r.cmp ? ` · CMP ${esc(r.cmp)}` : ''}${r.stale ? ` · <span class="tag warn" title="Analysé ${r.analyzedWith ? `en v${esc(r.analyzedWith)}` : 'avec une version antérieure'} : une ré-analyse donne le rapport à jour">à ré-analyser</span>` : ''}</div></td>
           <td><span class="st ${cls}" title="${esc(why)}">${esc(lbl)}</span>${r.running ? ` <a class="small" href="#job/${encodeURIComponent(r.running.job)}" onclick="event.stopPropagation()">suivre</a> · <a class="small" href="#" data-stopjob="${esc(r.running.job)}">${r.running.state === 'En cours' ? 'arrêter' : 'retirer'}</a>` : ''}</td>
           <td>${r.potential ? `<span class="pot2 ${potClass(r.potential)}">${esc(r.potential)}</span>` : '<span class="muted">—</span>'}</td>
-          <td>${f ? `${lvTag(f.level)} <span>${esc(f.label)}</span>${more > 0 ? ` <span class="small muted">+${more}</span>` : ''}` : `<span class="small muted">${r.capture ? 'Aucun constat notable' : '—'}</span>`}</td>
+          <td>${(() => { const T = r.target; const nx = T && T.steps.find((x) => x.id === T.next); if (nx) { const c = STEP_ST[nx.status] || STEP_ST['à vérifier']; return `<span class="st ${c[1]}">${c[2]}</span> <b>${esc(nx.title)}</b><div class="small muted">${esc(nx.action || '')}${(r.findings || []).length ? ` · ${(r.findings || []).length} constat(s)` : ''}</div>`; } return f ? `${lvTag(f.level)} <span>${esc(f.label)}</span>${more > 0 ? ` <span class="small muted">+${more}</span>` : ''}` : `<span class="small muted">${r.capture ? 'Aucun constat notable' : '—'}</span>`; })()}</td>
           <td><select class="s-st" data-i="${i}" onclick="event.stopPropagation()">${d.statuses.map((st) => `<option${st === r.follow.status ? ' selected' : ''}>${esc(st)}</option>`).join('')}</select>${r.sent ? `<div class="small ${r.sent.outdated ? '' : 'muted'}" style="margin-top:3px" title="Rapport noté comme envoyé le ${esc(fmtDate(r.sent.at))} (v${esc(r.sent.version || '?')})">${r.sent.outdated ? '⚠ rapport envoyé corrigé depuis' : `rapport envoyé le ${esc(fmtDate(r.sent.at))}`}</div>` : ''}</td>
           <td class="s2-act">${r.capture && r.email && !r.running ? `<a class="btn sm" data-val="${encodeURIComponent(r.capture)}" href="#valider/${encodeURIComponent(r.capture)}" onclick="event.stopPropagation()" style="text-decoration:none" title="Relire et valider avant envoi (constats, rapport, mail)">✓ Valider</a>` : ''}${!r.running ? `<button class="btn ghost sm" data-scan="${i}" title="${esc(r.url)}${pg.length ? ` + ${esc(pg.join(', '))}` : ''} · navigateur visible">${r.capture ? '↻' : '▶ Scanner'}</button>` : ''}</td>
         </tr>
@@ -788,8 +788,8 @@ async function viewProfile() {
   const P = await api('/api/profile');
   const F = P.findings;
   const admin = P.canEditOffers !== false;
-  const AXES = { consent: 'Outils et consentement', cm: 'Consent Mode', collect: 'Collecte first-party et server-side', ads: 'Signaux publicitaires', perf: 'Performances et capacité à tester', other: 'Autres constats' };
-  const groups = Object.entries(AXES).map(([ax, label]) => ({ ax, label, items: Object.entries(F).filter(([, f]) => (AXES[f.axis] ? f.axis : 'other') === ax) })).filter((g) => g.items.length);
+  const AXES = { consent: '1. Conformité', cm: '2. Consent Mode', ads: '3. Signaux de conversion', collect: '4. Collecte first-party', perf: 'Performances et tests' }; // v0.37.28 : étapes du parcours cible
+  const groups = Object.entries(AXES).map(([ax, label]) => ({ ax, label, items: Object.entries(F).filter(([, f]) => (AXES[f.axis] ? f.axis : 'perf') === ax) })).filter((g) => g.items.length);
   const trigEd = (o) => {
     const on = new Set(listOf(o.triggers));
     return groups.map((g) => {
@@ -941,7 +941,7 @@ function pagesCount() {
 function viewAudit() {
   $('#view').innerHTML = `
     <h1>Audit prospect</h1>
-    <p class="sub">Consentement, mode de collecte, perte estimée et combo cible, à partir de trois passages : sans choix, après refus, après acceptation.</p>
+    <p class="sub">Trois passages sur le site (sans choix, après refus, après acceptation), puis le parcours cible : conformité, Consent Mode, signaux de conversion, collecte first-party.</p>
     <div class="grid2">
       <div class="card">
         <h2>Nouveau scan</h2>
@@ -965,7 +965,7 @@ function viewAudit() {
           <label class="check"><input id="pdmchk" type="checkbox" checked> Analyser aussi la mesure des parcours <span class="muted">(events en place / manquants)</span></label>
           <label class="check"><input id="uxchk" type="checkbox" onchange="document.getElementById('uxctx').style.display = this.checked ? 'block' : 'none'"> <span>Captures UX et Core Web Vitals <span class="muted">(captures desktop et mobile, HTML des pages, vitesse vécue par les visiteurs : 2 à 4 minutes de plus)</span></span></label>
           <div id="uxctx" style="display:none;border:1px solid var(--line,#e3e5ec);border-radius:8px;padding:10px 12px;margin:6px 0">
-            <div class="small muted" style="margin-bottom:6px">Contexte du site (facultatif) : oriente l'axe Performances et capacité à tester, et la fiche de préparation.</div>
+            <div class="small muted" style="margin-bottom:6px">Contexte du site (facultatif) : oriente l'axe Performances et tests, et la préparation du rendez-vous.</div>
             <div class="grid2">
               <div><label for="cx-type">Type de site</label><select id="cx-type"><option value="">Non précisé</option><option>E-commerce</option><option>Génération de leads / devis</option><option>Assurance, banque, mutuelle</option><option>Réservation, tourisme</option><option>Abonnement, SaaS</option><option>Contenu, média</option><option>Autre</option></select></div>
               <div><label for="cx-obj">Objectif principal</label><select id="cx-obj"><option value="">Non précisé</option><option>Achat</option><option>Demande de devis</option><option>Souscription en ligne</option><option>Prise de rendez-vous</option><option>Création de compte, inscription</option><option>Contact, demande de rappel</option><option>Autre</option></select></div>
@@ -1360,8 +1360,9 @@ function viewJob(id) {
 
 // ============ Vue : rapport d'audit ============
 const ST = {
-  ok: ['ok', '✅ OK'], ko: ['ko', '❌ À corriger'], partiel: ['warn', '🟠 Partiel'],
-  'à vérifier': ['na', '❔ À vérifier'], 'n/a': ['na', '➖ Sans objet'],
+  // v0.37.28 : mêmes pastilles que les étapes, sans émojis
+  ok: ['ok', 'En place'], ko: ['ko', 'À corriger'], partiel: ['warn', 'Partiel'],
+  'à vérifier': ['na', 'À vérifier'], 'n/a': ['na', 'Sans objet'],
 };
 const stBadge = (s) => { const [c, l] = ST[s] || ['na', s]; return `<span class="st ${c}">${esc(l)}</span>`; };
 const listOf = (v) => (Array.isArray(v) ? v : []);
@@ -1417,6 +1418,8 @@ function openCalibration(id, L, B, cmp) {
 // ============ Prospection (profil agence, constats, offres, mail) ============
 const BATCH_ST = { queued: 'en attente', running: 'en cours', done: 'terminé', stopped: 'arrêté', interrupted: 'interrompu' };
 const LV = { 'Élevé': 'e', Moyen: 'm', Faible: 'f' };
+// v0.37.28 : statut d'une étape, même échelle et mêmes couleurs que les niveaux des constats (Élevé rouge, Moyen orange, Faible gris)
+const STEP_ST = { prioritaire: ['s-todo', 'ko', 'Prioritaire'], 'à traiter': ['s-mid', 'warn', 'À traiter'], 'à vérifier': ['s-check', 'na', 'À vérifier'], 'en place': ['s-ok', 'ok', 'En place'], 'sans objet': ['s-na', 'na', 'Sans objet'] };
 const lvTag = (l) => `<span class="lv lv-${LV[l] || 'f'}">${esc(l)}</span>`;
 const potClass = (p) => `p-${String(p || 'faible').toLowerCase()}`;
 function findingsList(fs, n) {
@@ -1446,7 +1449,7 @@ async function loadProspect(id) {
   if (opp) {
     // v0.37.27 : une seule page d'audit. Parcours cible (4 étapes) puis constats : observé · impact · action (registre core/findings.js)
     const T = p.target || { steps: [] };
-    const SC = { 'à traiter': ['s-todo', 'ko', 'À traiter'], 'à vérifier': ['s-check', 'warn', 'À vérifier'], 'en place': ['s-ok', 'ok', 'En place'], 'sans objet': ['s-na', 'na', 'Sans objet'] };
+    const SC = STEP_ST;
     const lab = Object.fromEntries(p.findings.map((f) => [f.id, f.label]));
     const nx = T.steps.find((x) => x.id === T.next);
     opp.innerHTML = `<div class="card" style="margin-top:18px"><div class="section-t"><h2>Parcours cible</h2><span class="small muted">${T.done} / ${T.applicable} étape(s) en place · potentiel ${esc(p.potential)} · ${p.adsTools.length ? `${p.adsTools.length} partenaire(s) publicitaire(s)` : 'aucune balise publicitaire'}</span></div>
@@ -1555,7 +1558,7 @@ async function viewCapture(id) {
       <div style="margin-top:6px">Relance en navigateur visible et accepte toi-même la bannière, ou importe des HAR.</div>${s.scanMode && !s.scanMode.headed ? '<div style="margin-top:8px"><button class="btn sm retry-scan" data-chrome="0">↻ Relancer en navigateur visible</button></div>' : ''}</div>` : ''}
     ${s.valid === false ? '' : `
     <div id="opp"><p class="muted" style="margin-top:18px">Chargement…</p></div>
-    <div id="agency-offers"></div>
+    <div id="agency-offers" style="margin-bottom:18px"></div>
     ${L ? (() => {
       // v0.37.27 : ce que deviennent les visiteurs qui refusent, outil par outil (plus de « ≈ 0 % perdu » : un ping sans cookie n'est pas une visite comptée)
       const REF = {
@@ -1570,11 +1573,12 @@ async function viewCapture(id) {
         <div class="actions" style="margin-top:8px"><button type="button" class="btn ghost sm cal-cta" data-cal="1">${L.calibrated ? '✎ Modifier les chiffres du client' : '✎ Recaler avec les chiffres du client'}</button></div></div>`;
     })() : ''}
     <div id="compare"></div>
+    <h2 class="tech-h" style="margin-top:10px">Approfondir <span class="small muted" style="font-weight:400">· parcours, events par objectif, conteneurs</span></h2>
     <div id="journey"></div>
     <div id="containers"></div>
     <h2 class="tech-h" style="margin-top:10px">Preuves détaillées <span class="small muted" style="font-weight:400">· repliées par défaut</span></h2>
     <div class="card tech" data-fold-default="closed">
-      <div class="section-t"><h2>Contrôles techniques</h2><span class="small muted">${esc(combo.scoring || '')}</span></div>
+      <div class="section-t"><h2>Contrôles techniques</h2><span class="small muted">contrôle par contrôle, avec la preuve observée</span></div>
       <table><thead><tr><th style="width:28%">Contrôle</th><th style="width:14%">Statut</th><th>Preuve</th></tr></thead><tbody>
         ${combo.checks.map((c) => `<tr><td><b>${esc(c.label)}</b></td><td>${stBadge(c.status)}</td><td class="ev">${esc(c.evidence)}${srcLinks(SOURCES && SOURCES.byCheck[c.id])}</td></tr>`).join('')}
       </tbody></table>
