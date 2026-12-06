@@ -17,6 +17,7 @@ for (const [id, f] of Object.entries(REGISTRY)) {
   if (typeof f.media !== 'boolean') fail(`${id} : media doit être true ou false`);
   if (!['observe', 'a_confirmer'].includes(f.proof)) fail(`${id} : preuve inconnue (${f.proof})`);
   if (!(f.mail === null || (typeof f.mail === 'string' && f.mail.trim()))) fail(`${id} : mail doit être une phrase ou null`);
+  if (!f.impact || !f.action) fail(`${id} : impact et action attendus (page d'audit)`);
   if (f.mail && /trackmap|\bscan|\bhar\b|playwright|\bscore|crawl/i.test(f.mail)) fail(`${id} : la phrase du mail expose la méthode`);
   if (f.proof === 'a_confirmer' && f.mail) fail(`${id} : un constat à confirmer ne sort pas dans le mail (mail: null)`);
 }

@@ -1,5 +1,16 @@
 # TrackMap — CHANGELOG
 
+## v0.37.27 (2026-12-06) · Page d'audit unique : parcours cible, constats lisibles
+
+- Page d'audit en une seule vue, sans onglets « Prospect » / « Détails techniques », qui affichaient deux moteurs aux verdicts parfois contradictoires. Tout part maintenant des constats du rapport.
+- **Parcours cible** en 4 étapes, dans l'ordre où on les traite avec le client : conformité, Consent Mode, signaux de conversion, collecte first-party (relais sur l'infrastructure du site, reverse proxy ou Google Tag Gateway). Chaque étape est « à traiter », « à vérifier », « en place » ou « sans objet », avec la prochaine étape et son action. Remplace la note « combo cible ».
+- **Constats** dépliables : observé (la preuve), impact (ce que ça change pour le client) et action, en une phrase chacun. Impact et action sont dans le registre (core/findings.js) pour les 40 constats.
+- **Visiteurs qui refusent et Safari** remplace les cartes « Visites non mesurées ≈ 0 % » et « outils qui collectent quand ils ne devraient pas ». Un ping sans cookie (Consent Mode Advanced) n'est plus présenté comme une visite « non perdue » : il n'est compté que si la modélisation de la propriété GA4 est active. Un outil qui collecte sans consentement est « conforme seulement s'il est exempté », plus « ne devrait pas ».
+- Contrôles techniques, perte estimée, cookies, mode de collecte, origine des tags et preuves réseau : repliés en bas de page.
+- Piano Analytics reconnu quand il collecte sur le domaine du site par un autre chemin (ex. metrics.aesio.fr/pa).
+- Identifiant GA4 fictif (G-12345678) envoyé à un relais server-side : contrôle « à vérifier » (le relais renseigne la vraie propriété), plus « à corriger ».
+- Version d'analyse 0.37.27 : les audits existants sont marqués « à ré-analyser » (Piano et contrôles mis à jour). Le rapport client ne change pas.
+
 ## v0.37.26 (2026-12-05) · Registre unique des constats, garde-fou du mail
 
 - Chaque constat est défini une seule fois, dans core/findings.js : libellé client, axe, poids sur les campagnes, niveau de preuve et phrase du mail. Avant, il fallait le déclarer à trois endroits (rapport, profil, mail). core/findings-perf.js est fusionné dans ce registre.

@@ -142,6 +142,18 @@ tr:last-child td{border-bottom:0}
 .vsel select{border:0;background:transparent;font:inherit;color:inherit;font-weight:600;cursor:pointer;padding:0 2px}
 /* Synthèse « À retenir » */
 .synth{border-left:4px solid var(--mint)}
+/* v0.37.27 : parcours cible et constats (observation · impact · action) */
+.next-step{background:#eaf7f2;border:1px solid #bfe6d6;border-radius:10px;padding:10px 14px;margin:6px 0 14px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+.step{border:1px solid var(--line,#e5e7eb);border-radius:10px;padding:10px 12px;background:#fff}
+.step.s-todo{border-color:#f3b9b9;background:#fffafa}.step.s-check{border-color:#f2d49b;background:#fffcf5}.step.s-ok{border-color:#bfe6d6;background:#f6fcf9}.step.s-na{opacity:.6}
+.step.is-next{box-shadow:0 0 0 2px var(--mint,#00A882)}
+.step-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.step-n{width:22px;height:22px;border-radius:50%;background:#1C1C2E;color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.step ul{margin:6px 0 0;padding-left:16px}
+details.fnd{border-top:1px solid var(--line,#eef0f4);padding:8px 0}details.fnd:first-of-type{border-top:0}
+details.fnd>summary{cursor:pointer;display:flex;align-items:center;gap:8px;list-style:none}details.fnd>summary::-webkit-details-marker{display:none}
+.fnd-b{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:8px 0 2px 4px;font-size:13.5px}.fnd-b .k{color:var(--muted);font-weight:600}
 .synth-list{margin:0;padding-left:20px}.synth-list li{margin:8px 0}
 /* Liste « Lier à… » */
 .lk-row{display:flex;gap:8px;align-items:baseline;padding:7px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}
@@ -576,7 +588,7 @@ async function viewBatch(id) {
           <td class="small">${r.adsTools.length ? `<b>${r.adsTools.length}</b> partenaire(s)<div class="muted">${esc(r.adsTools.slice(0, 4).join(', '))}${r.adsTools.length > 4 ? '…' : ''}</div>` : '<span class="muted">aucune balise vue</span>'}</td>
           <td>${findingsList(r.findings, 3)}</td>
           <td class="small">${esc(r.offers.slice(0, 2).join(' · ') || '—')}${r.offers.length > 2 ? `<div class="muted">+ ${r.offers.length - 2}</div>` : ''}</td>
-          <td><div style="display:flex;flex-direction:column;gap:6px"><button class="btn sm" data-mail="${i}">✉ Mail</button><a class="btn ghost sm" style="text-decoration:none;text-align:center" href="#capture/${encodeURIComponent(r.capture)}" onclick="try{localStorage.setItem('capTab','p')}catch(_){}">Audit</a><a class="btn ghost sm" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="/api/captures/${encodeURIComponent(r.capture)}/report">Rapport</a></div></td></tr>`).join('')}
+          <td><div style="display:flex;flex-direction:column;gap:6px"><button class="btn sm" data-mail="${i}">✉ Mail</button><a class="btn ghost sm" style="text-decoration:none;text-align:center" href="#capture/${encodeURIComponent(r.capture)}">Audit</a><a class="btn ghost sm" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="/api/captures/${encodeURIComponent(r.capture)}/report">Rapport</a></div></td></tr>`).join('')}
       </tbody></table>` : '<p class="muted">Les résultats apparaissent au fil des audits.</p>'}</div>
       ${other.length ? `<div class="card"><h2>Autres sites</h2><table><tbody>${other.map((r) => `<tr><td><b>${esc(host(r.url))}</b></td><td>${esc(ST[r.status] || r.status)}</td><td class="small muted">${esc(r.error || '')}</td><td>${r.status === 'blocked' ? `<a class="btn ghost sm" style="text-decoration:none" href="#audit">Scanner en navigateur visible</a>` : ''}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
     document.querySelectorAll('[data-mail]').forEach((bt) => { bt.onclick = () => openMail(ok[Number(bt.dataset.mail)]); });
@@ -668,7 +680,7 @@ async function viewSuivi() {
             <div class="small muted" style="margin-top:8px">Départ : <span class="mono">${esc(r.url)}</span>${pg.length ? ` · + ${pg.length} page(s) : ${esc(pg.join(', '))}` : ''}</div></div>
           <div><label class="small" style="margin-top:0">Note</label><textarea class="s-note mail-ta" data-i="${i}" rows="3" placeholder="Contact, prochaine action…">${esc(r.follow.note)}</textarea>
             ${r.follow.updatedAt ? `<div class="small muted">Statut mis à jour le ${fmtDate(r.follow.updatedAt)}</div>` : ''}
-            <div class="actions" style="margin-top:8px">${r.capture ? `<a class="btn ghost sm" style="text-decoration:none" href="#capture/${encodeURIComponent(r.capture)}" onclick="try{localStorage.setItem('capTab','p')}catch(_){}">Audit</a>` : ''}${r.email ? `<a class="btn ghost sm" style="text-decoration:none" target="_blank" rel="noopener" href="/api/captures/${encodeURIComponent(r.capture)}/report">Rapport</a>` : ''}${!r.running ? `<button class="btn ghost sm" data-scan="${i}">${r.capture ? '↻ Relancer' : '▶ Scanner'}</button>` : ''}${!r.running ? `<button class="btn ghost sm" data-edit="${i}" title="Ouvre le formulaire de scan pré-rempli : ajoute ou retire des pages, puis lance">Modifier les pages</button>` : ''}${r.capture ? '' : `<button class="btn ghost sm" data-rm="${i}">Retirer</button>`}</div></div>
+            <div class="actions" style="margin-top:8px">${r.capture ? `<a class="btn ghost sm" style="text-decoration:none" href="#capture/${encodeURIComponent(r.capture)}">Audit</a>` : ''}${r.email ? `<a class="btn ghost sm" style="text-decoration:none" target="_blank" rel="noopener" href="/api/captures/${encodeURIComponent(r.capture)}/report">Rapport</a>` : ''}${!r.running ? `<button class="btn ghost sm" data-scan="${i}">${r.capture ? '↻ Relancer' : '▶ Scanner'}</button>` : ''}${!r.running ? `<button class="btn ghost sm" data-edit="${i}" title="Ouvre le formulaire de scan pré-rempli : ajoute ou retire des pages, puis lance">Modifier les pages</button>` : ''}${r.capture ? '' : `<button class="btn ghost sm" data-rm="${i}">Retirer</button>`}</div></div>
         </div></td></tr>` : ''}`; }).join('')}
       </tbody></table>` : `<p class="muted" style="padding:14px 18px">${d.rows.length ? 'Aucun site avec ce statut.' : 'Aucun site pour l\'instant.'}</p>`}</div>`;
     $('#sfilt').onchange = (e) => { filt = e.target.value; try { localStorage.setItem('suiviFilt', filt); } catch (_) {} draw(); };
@@ -1431,11 +1443,21 @@ async function loadProspect(id) {
   try { p = await api(`/api/captures/${encodeURIComponent(id)}/prospect`); } catch (_) { return; }
   const mb = $('#mailbtn'); if (mb) mb.onclick = () => openMail(p);
   const opp = $('#opp');
-  if (opp) opp.innerHTML = `<div class="card" style="margin-top:18px"><div class="section-t"><h2>Opportunité commerciale</h2><span class="small muted">constats traduits pour le prospect · <a href="#profile">offres de l'agence</a></span></div>
-    <div class="opp"><div class="pot ${potClass(p.potential)}"><b>${esc(p.potential)}</b><div class="small">potentiel · ${p.score} pts</div>
-      <div class="small" style="margin-top:8px;color:var(--ink)">${p.adsTools.length ? `<b>${p.adsTools.length}</b> partenaire(s) publicitaire(s) actif(s)` : 'Aucune balise publicitaire observée'}</div></div>
-      <div>${p.findings.length ? findingsList(p.findings) : '<p class="muted">Aucun constat notable sur les pages analysées.</p>'}
-      <div class="small muted" style="margin-top:8px">${esc(p.scoreRule)}</div></div></div></div>`;
+  if (opp) {
+    // v0.37.27 : une seule page d'audit. Parcours cible (4 étapes) puis constats : observé · impact · action (registre core/findings.js)
+    const T = p.target || { steps: [] };
+    const SC = { 'à traiter': ['s-todo', 'ko', 'À traiter'], 'à vérifier': ['s-check', 'warn', 'À vérifier'], 'en place': ['s-ok', 'ok', 'En place'], 'sans objet': ['s-na', 'na', 'Sans objet'] };
+    const lab = Object.fromEntries(p.findings.map((f) => [f.id, f.label]));
+    const nx = T.steps.find((x) => x.id === T.next);
+    opp.innerHTML = `<div class="card" style="margin-top:18px"><div class="section-t"><h2>Parcours cible</h2><span class="small muted">${T.done} / ${T.applicable} étape(s) en place · potentiel ${esc(p.potential)} · ${p.adsTools.length ? `${p.adsTools.length} partenaire(s) publicitaire(s)` : 'aucune balise publicitaire'}</span></div>
+      ${nx ? `<div class="next-step"><b>Prochaine étape : ${esc(nx.title)}</b>${nx.action ? ` · ${esc(nx.action)}` : ''}</div>` : '<div class="next-step"><b>Toutes les étapes vérifiables de l\'extérieur sont en place.</b></div>'}
+      <ol class="steps">${T.steps.map((st, i) => { const c = SC[st.status] || SC['à vérifier']; return `<li class="step ${c[0]}${st.id === T.next ? ' is-next' : ''}"><div class="step-h"><span class="step-n">${i + 1}</span><b>${esc(st.title)}</b><span class="st ${c[1]}">${c[2]}</span></div>
+        <div class="small muted" style="margin-top:6px">${esc(st.goal)}</div>${st.findings.length ? `<ul class="small">${st.findings.map((id) => `<li>${esc(lab[id] || id)}</li>`).join('')}</ul>` : ''}</li>`; }).join('')}</ol></div>
+    <div class="card"><div class="section-t"><h2>Constats</h2><span class="small muted">clic pour le détail : observé · impact · action · <a href="#profile">offres de l'agence</a></span></div>
+      ${p.findings.length ? p.findings.map((f) => `<details class="fnd"><summary>${lvTag(f.level)}<span>${esc(f.label)}</span>${f.proof === 'a_confirmer' ? '<span class="tag">à confirmer</span>' : ''}${f.media ? '<span class="mtag">campagnes</span>' : ''}</summary>
+        <div class="fnd-b"><span class="k">Observé</span><span>${esc(f.detail || 'voir les preuves détaillées')}</span>${f.impact ? `<span class="k">Impact</span><span>${esc(f.impact)}</span>` : ''}${f.action ? `<span class="k">Action</span><span>${esc(f.action)}</span>` : ''}</div></details>`).join('') : '<p class="muted">Aucun constat notable sur les pages analysées.</p>'}
+      <div class="small muted" style="margin-top:8px">Les constats « à confirmer » restent dans le rapport mais ne sortent jamais dans le mail. ${esc(p.scoreRule)}</div></div>`;
+  }
   const ao = $('#agency-offers');
   if (ao) {
     const prof = await api('/api/profile').catch(() => null);
@@ -1482,7 +1504,6 @@ async function viewCapture(id) {
           ${m.ga4Properties && m.ga4Properties.length ? `<span class="tag mono">${esc(m.ga4Properties.join(', '))}</span>` : ''}
         </div>
       </div>
-      ${s.valid !== false && combo.score ? `<div class="score"><b>${esc(combo.score)}</b><small>combo cible <span class="tip" tabindex="0" data-tip="${esc(comboTip(combo))}">?</span></small></div>` : ''}
     </div>
     ${s.conversionJourney ? `<div class="small muted" style="margin-top:10px">🛒 Parcours de conversion enregistré le ${fmtDate(s.conversionJourney.recordedAt)} (${(s.conversionJourney.steps || []).length} page(s)) : bloc « Parcours de conversion » dans le rapport client.</div>` : ''}
     ${s.trackmapStale ? `<div class="small" style="margin-top:10px;color:#93370d">⚠ Analysé ${s.trackmapVersion ? `en v${esc(s.trackmapVersion)}` : 'avec une version antérieure de l\'outil'} : ré-analyse pour un rapport à jour (Autres actions ▸ Ré-analyser).</div>` : ''}
@@ -1505,7 +1526,6 @@ async function viewCapture(id) {
         <button type="button" id="del" style="color:#b42318">🗑 Cet audit</button>
       </div></details>
     </div>
-    ${s.valid === false ? '' : `<div class="tabs" id="ctabs"><button type="button" data-tab="p">Prospect</button><button type="button" data-tab="t">Détails techniques</button></div>`}
     ${s.valid === false ? (() => {
       const sm = s.scanMode || {}; const prot = Object.values(scen).map((x) => x.protection).find(Boolean);
       const tried = s.scanMode ? `Scan fait en navigateur ${sm.headed ? 'visible' : 'invisible'}${sm.chrome ? ' avec Chrome installé' : ''}.` : '';
@@ -1534,53 +1554,41 @@ async function viewCapture(id) {
     ${listOf(s.importWarnings).length ? `<div class="banner-ko"><b>HAR importés incomplets : verdicts partiels.</b><ul class="list">${s.importWarnings.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></div>` : s.valid !== false && m.acceptApplied === false ? `<div class="banner-ko"><b>Acceptation non appliquée : capture partielle.</b> Le bouton « Tout accepter » de la CMP n'a pas été trouvé ou n'a pas eu d'effet. Les contrôles après acceptation (Consent Mode, collecte, server-side, signaux publicitaires) sont marqués « à vérifier ».
       <div style="margin-top:6px">Relance en navigateur visible et accepte toi-même la bannière, ou importe des HAR.</div>${s.scanMode && !s.scanMode.headed ? '<div style="margin-top:8px"><button class="btn sm retry-scan" data-chrome="0">↻ Relancer en navigateur visible</button></div>' : ''}</div>` : ''}
     ${s.valid === false ? '' : `
-    <div data-pane="p"><div id="opp"><p class="muted" style="margin-top:18px">Chargement…</p></div><div id="agency-offers"></div><div id="compare"></div>
-      <p class="small muted" style="margin-top:14px">Preuves, perte estimée, combo cible et mode de collecte : onglet <a href="#" data-gotab="t">Détails techniques</a>.</p></div>
-    <div data-pane="t">
-    <div class="grid3">
-      <div class="kpi ${L && L.visits.range[1] > 0 ? 'kpi-ko' : ''}"><div class="l">Visites non mesurées (estimation)</div><div class="loss"${L && L.visits.range[1] > 0 ? '' : ' style="color:var(--ink)"'}>${L ? `≈ ${rangeTxt(L.visits.range)}` : '—'}</div>${L && !(L.visits.range[1] > 0) ? '<div class="small" style="margin-top:2px"><b>Aucune visite perdue par refus</b>, explications ci-dessous</div>' : ''}${!L && loss.caveat ? `<div class="small muted">${esc(loss.caveat)}</div>` : ''}<div class="small muted">${esc(loss.basedOn ? `sur ${loss.basedOn}` : '')}${L ? ` · ${L.visits.blockersCounted ? 'refus + bloqueurs' : 'par refus · bloqueurs non chiffrés'}` : ''}${L && (L.byTool || []).length > 1 ? ` · ${L.byTool.length} outils analytics, détail dans la carte` : ''}</div>
-        ${L ? (() => {
-          // Pourquoi ce chiffre : rend visible l'effet des chiffres saisis même quand la perte reste à 0 %
-          const why = [];
-          if (L.cookieless) why.push(`${rangeTxt(L.cookieless.range)} de refusants mesurés sans cookie (Consent Mode Advanced), non perdus`);
-          (L.byTool || []).filter((t) => t.behavior === 'collects').forEach((t) => why.push(`${t.tool} collecte sans consentement : 0 % perdu`));
-          (L.byTool || []).filter((t) => t.behavior !== 'collects' && t.behavior !== 'cookieless' && t.tool !== L.basedOn).slice(0, 2).forEach((t) => why.push(`${t.tool} : ≈ ${rangeTxt(t.range)}`));
-          return why.length ? `<div class="small" style="margin-top:6px">${why.map((x) => esc(x)).join('<br>')}</div>` : '';
-        })() : ''}${calBadge ? `<div style="margin-top:6px">${calBadge}</div>` : ''}
-        ${L ? `<button type="button" class="btn sm cal-cta" data-cal="1">${L.calibrated ? '✎ Modifier les chiffres du client' : '✎ Recaler avec les chiffres du client'}</button>
-        <div class="small muted cal-help" style="margin-top:4px">${L.calibrated ? 'Refus, Safari, bloqueurs : chiffres saisis' : 'Taux de refus CMP, part Safari, bloqueurs mesurés'}</div>` : ''}</div>
-      <div class="kpi"><div class="l">ID visiteur limité à 7 jours</div><div class="v">${L ? `≈ ${pct(L.visitorId.share)}` : '—'}</div><div class="small muted">${esc(L && L.visitorId.impact ? `${L.visitorId.impact} · Safari / iOS = ${pct(L.visitorId.trafficShare ?? L.visitorId.share)} du trafic` : L && L.visitorId.trafficShare != null ? `Safari / iOS = ${pct(L.visitorId.trafficShare)} du trafic, mais ID visiteur posé par le serveur du site : 13 mois préservés` : 'ID visiteur préservé sur Safari')}</div>${calBadge && L.inputs.safariPct != null ? `<div style="margin-top:6px">${calBadge}</div>` : ''}</div>
-      <div class="kpi ${pre.length || refuse.length ? 'kpi-ko' : ''}"><div class="l">Avant consentement / après refus</div><div class="v">${pre.length} / ${refuse.length}</div><div class="small muted">outils qui collectent quand ils ne devraient pas</div></div>
-    </div>
-
-    ${(() => {
-      // Synthèse lisible : les écarts du combo, du plus grave au moins grave (ce que le client doit retenir)
-      const rank = { ko: 0, partiel: 1 };
-      const gaps = combo.checks.filter((c) => c.status in rank).sort((a, b) => rank[a.status] - rank[b.status]).slice(0, 5);
-      if (!gaps.length) return '';
-      const short = (t) => { const x = String(t || '').replace(/^\[[^\]]*\]\s*/, '').split(/ — | · /)[0]; return x.length > 170 ? x.slice(0, 167) + '…' : x; };
-      return `<div class="card synth" style="margin-top:18px"><div class="section-t"><h2>À retenir</h2><span class="small muted">${gaps.length} écart(s) prioritaire(s) sur ${combo.checks.filter((c) => !['n/a', 'à vérifier'].includes(c.status)).length} contrôles</span></div>
-        <ol class="synth-list">${gaps.map((c) => `<li>${stBadge(c.status)} <b>${esc(c.label)}</b><div class="small muted">${esc(short(c.evidence))}</div></li>`).join('')}</ol></div>`;
-    })()}
-    <div class="card">
-      <div class="section-t"><h2>Combo cible</h2><span class="small muted">${esc(combo.scoring || '')}</span></div>
+    <div id="opp"><p class="muted" style="margin-top:18px">Chargement…</p></div>
+    <div id="agency-offers"></div>
+    ${L ? (() => {
+      // v0.37.27 : ce que deviennent les visiteurs qui refusent, outil par outil (plus de « ≈ 0 % perdu » : un ping sans cookie n'est pas une visite comptée)
+      const REF = {
+        cookieless: () => 'envoyés sans cookie (Consent Mode Advanced) : comptés dans les rapports seulement si la modélisation de la propriété GA4 est active, à vérifier dans GA4',
+        blocked: (t) => `non mesurés : environ ${rangeTxt(t.range)} des visites absentes de l'outil`,
+        collects: (t) => `mesurés sans consentement${t.hint ? ` (${t.hint})` : ''} : conforme seulement si l'outil est exempté et que c'est documenté`,
+        unknown: (t) => t.note || 'comportement après refus non capturé',
+      };
+      return `<div class="card"><div class="section-t"><h2>Visiteurs qui refusent et Safari</h2><span class="small muted">${L.calibrated ? 'chiffres du site' : 'moyennes du marché, à recaler avec les chiffres du site'} ${calBadge}</span></div>
+        ${listOf(L.byTool).length ? `<table class="small"><thead><tr><th style="width:26%">Outil de mesure</th><th>Visiteurs qui refusent les cookies</th></tr></thead><tbody>${L.byTool.map((t) => `<tr><td><b>${esc(t.tool)}</b></td><td>${esc((REF[t.behavior] || REF.unknown)(t))}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Aucun outil de mesure d\'audience observé.</p>'}
+        ${L.visitorId && L.visitorId.share > 0 ? `<p style="margin-top:10px"><b>Safari / iOS :</b> identifiant visiteur limité à 7 jours, sur environ ${pct(L.visitorId.trafficShare || L.visitorId.share)} du trafic. ${esc(L.visitorId.impact || '')}.</p>` : ''}
+        <div class="actions" style="margin-top:8px"><button type="button" class="btn ghost sm cal-cta" data-cal="1">${L.calibrated ? '✎ Modifier les chiffres du client' : '✎ Recaler avec les chiffres du client'}</button></div></div>`;
+    })() : ''}
+    <div id="compare"></div>
+    <div id="journey"></div>
+    <div id="containers"></div>
+    <h2 class="tech-h" style="margin-top:10px">Preuves détaillées <span class="small muted" style="font-weight:400">· repliées par défaut</span></h2>
+    <div class="card tech" data-fold-default="closed">
+      <div class="section-t"><h2>Contrôles techniques</h2><span class="small muted">${esc(combo.scoring || '')}</span></div>
       <table><thead><tr><th style="width:28%">Contrôle</th><th style="width:14%">Statut</th><th>Preuve</th></tr></thead><tbody>
         ${combo.checks.map((c) => `<tr><td><b>${esc(c.label)}</b></td><td>${stBadge(c.status)}</td><td class="ev">${esc(c.evidence)}${srcLinks(SOURCES && SOURCES.byCheck[c.id])}</td></tr>`).join('')}
       </tbody></table>
     </div>
-
-    <div id="journey"></div>
-    <div id="containers"></div>
     <div class="grid2">
-      <div class="card">
-        <h2>Perte estimée</h2>
+      <div class="card tech" data-fold-default="closed">
+        <h2>Perte estimée (moyennes du marché)</h2>
         ${L ? `<p><b>${esc(L.visits.label)}</b> ${calBadge}</p><ul class="list">${L.visits.detail.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="muted">Non calculée.</p>'}
         ${L && (L.byTool || []).length ? `<table class="small" style="margin:8px 0 10px"><thead><tr><th>Outil analytics</th><th>Perte par refus</th><th>Pourquoi</th></tr></thead><tbody>${L.byTool.map((t) => `<tr><td><b>${esc(t.tool)}</b><div class="muted">mode ${esc(t.scenario)}</div></td><td>≈ ${rangeTxt(t.range)}</td><td>${esc(t.note)}</td></tr>`).join('')}</tbody></table>` : ''}
         ${L && L.cookieless ? `<p>${esc(L.cookieless.label)}</p>` : ''}
         ${loss.attribution ? `<p><b>Attribution :</b> ${esc(loss.attribution.label)}<br><span class="muted">${esc(loss.attribution.impact)}</span></p>` : ''}
         ${L ? `<div class="assume small">${esc(L.assumptions)} — <a href="#" data-cal="1">${L.calibrated ? 'Modifier' : 'Recaler avec les chiffres du client'}</a>${L.calibrated && L.inputs.recaleLe ? `<span class="muted"> · recalé le ${fmtDate(L.inputs.recaleLe)}</span>` : ''}</div>` : ''}
       </div>
-      <div class="card">
+      <div class="card tech" data-fold-default="closed">
         <h2>Preuves cookies</h2>
         <p><b>Avant tout choix :</b><br>${ck(tr.cookiesPreConsent) || '<span class="muted">aucun cookie de tracking</span>'}</p>
         <p><b>Après « Tout refuser » :</b><br>${ck(tr.cookiesAfterRefuse) || '<span class="muted">aucun cookie de tracking</span>'}</p>
@@ -1588,8 +1596,6 @@ async function viewCapture(id) {
         ${listOf(tr.preConsentLoadedOnly).length ? `<p class="hint">Chargés sans collecte (non comptés) : ${esc(tr.preConsentLoadedOnly.join(', '))}</p>` : ''}
       </div>
     </div>
-
-    <h2 class="tech-h" style="margin-top:10px">Preuves détaillées <span class="small muted" style="font-weight:400">· repliées par défaut</span></h2>
     <div class="card tech" data-fold-default="closed">
       <h2>Mode de collecte par outil</h2>
       <table><thead><tr><th>Outil</th><th>Mode</th><th>Reçu par</th><th>Réponses</th><th>Visites</th><th>ID Safari</th><th>Campagnes</th></tr></thead><tbody>
@@ -1615,7 +1621,6 @@ async function viewCapture(id) {
     </div>` : ''}
 
     ${listOf(m.sources).length ? `<p class="hint" style="margin-top:20px">Sources des moyennes : ${m.sources.map((x) => x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a>` : esc(x.source)).join(' · ')}${m.benchmarksUpdatedAt ? ` (mise à jour ${esc(m.benchmarksUpdatedAt)})` : ''}${SOURCES ? ` · Sources réglementaires et navigateurs vérifiées le ${esc(SOURCES.verifiedAt)}${sourcesAge() > 90 ? ' <span class="st warn">à revérifier</span>' : ''}` : ''}</p>` : ''}
-    </div>
     `}`;
   document.querySelectorAll('.retry-scan').forEach((rb) => rb.onclick = async (e) => {
     const b = e.currentTarget; b.disabled = true;
@@ -1623,15 +1628,6 @@ async function viewCapture(id) {
     try { const { job } = await api('/api/scan', { method: 'POST', body: JSON.stringify({ url: s.url, pages, headed: true, chrome: b.dataset.chrome === '1', pdm: true }) }); go(`job/${job}`); }
     catch (err) { b.disabled = false; toast(err.message); }
   });
-  // Onglets Prospect / Détails techniques (choix mémorisé dans ce navigateur)
-  const setTab = (t) => {
-    document.querySelectorAll('[data-pane]').forEach((x) => { x.hidden = x.dataset.pane !== t; });
-    document.querySelectorAll('#ctabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === t));
-    try { localStorage.setItem('capTab', t); } catch (_) {}
-  };
-  let tab0 = 'p'; try { tab0 = localStorage.getItem('capTab') === 't' ? 't' : 'p'; } catch (_) {}
-  if ($('#ctabs')) { setTab(tab0); document.querySelectorAll('#ctabs button').forEach((b) => { b.onclick = () => setTab(b.dataset.tab); }); }
-  document.querySelectorAll('[data-gotab]').forEach((a) => { a.onclick = (e) => { e.preventDefault(); setTab(a.dataset.gotab); }; });
   document.querySelectorAll('.more-menu > *:not(.mm-t)').forEach((x) => x.addEventListener('click', () => { const d = x.closest('details'); if (d) d.open = false; }));
   document.querySelectorAll('[data-cal]').forEach((b) => { b.onclick = (e) => { e.preventDefault(); openCalibration(id, L, BENCH, cmp); }; });
   // v0.37.18 : version du rapport envoyé notée dans le suivi (pour savoir s'il a été corrigé depuis)
