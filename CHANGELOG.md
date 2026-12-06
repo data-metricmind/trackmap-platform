@@ -1,5 +1,12 @@
 # TrackMap — CHANGELOG
 
+## v0.37.26 (2026-12-05) · Registre unique des constats, garde-fou du mail
+
+- Chaque constat est défini une seule fois, dans core/findings.js : libellé client, axe, poids sur les campagnes, niveau de preuve et phrase du mail. Avant, il fallait le déclarer à trois endroits (rapport, profil, mail). core/findings-perf.js est fusionné dans ce registre.
+- Garde-fou du mail : un constat « à confirmer » (API Conversions Meta, conversions améliorées Google Ads, aucune conversion vue sur les pages visitées, risque de clignotement, absence d'outil de test) reste dans le rapport mais ne sort plus jamais dans le mail d'approche. Seuls les constats prouvés par une requête, un cookie ou un paramètre relevé y entrent.
+- Nouveau contrôle automatique (test/registry.js, lancé par npm test) : registre complet, déclencheurs d'offres connus, aucun constat produit hors registre, aucun constat à confirmer dans le mail.
+- Mêmes constats, mêmes mails et mêmes rapports sur les 24 scans de test (vérifié sortie par sortie).
+
 ## v0.37.25 (2026-12-04) · Passage à Git, documentation
 
 - Le code passe sous Git (dépôt privé) : les mises à jour se font désormais par `git pull`, plus par scripts apply. Les anciens scripts apply-v*.js, les dossiers backup-* et patches/ sont rangés hors du dossier, dans ../trackmap-archives/.

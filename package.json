@@ -1,6 +1,6 @@
 {
   "name": "trackmap",
-  "version": "0.37.25",
+  "version": "0.37.26",
   "description": "TrackMap — pré-audit consentement, tracking et signaux publicitaires ; plans de marquage (Metricmind)",
   "main": "cli/server.js",
   "scripts": {
@@ -11,7 +11,7 @@
     "reverse-pdm": "node cli/reverse-pdm.js",
     "adobe-grid": "node cli/adobe-grid.js",
     "test:regression": "node test/regression.js",
-    "test": "node test/regression.js"
+    "test": "node test/registry.js && node test/regression.js"
   },
   "dependencies": {
     "exceljs": "^4.4.0",

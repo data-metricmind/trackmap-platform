@@ -1,6 +1,6 @@
 # TrackMap — Architecture
 
-État au 4 décembre 2026 (v0.37.25). Ce document décrit le code tel qu'il est. La structure cible et les chantiers de rangement sont en fin de document.
+État au 5 décembre 2026 (v0.37.26). Ce document décrit le code tel qu'il est. La structure cible et les chantiers de rangement sont en fin de document.
 
 ## 1. Vue d'ensemble
 
@@ -44,8 +44,9 @@ Principe : **la capture enregistre, l'analyse établit les faits, le rapport les
 | | `core/conversion.js` | Bloc « Parcours de conversion » à partir de `journey.json` |
 | | `core/compare.js` | Évolution entre deux audits d'un même site |
 | | `core/croprep.js` | Fiche interne « Préparer un rendez-vous CRO » (jamais envoyée) |
-| Commercial | `core/profile.js` (+ `findings-perf.js`) | Registre des constats `FINDINGS` (libellé client, axe, niveau), profil agence, offres et déclencheurs |
-| | `core/prospect.js` | Sélection des constats du mail (`topFindings`), phrases `EMAIL_TXT`, mail d'approche |
+| Commercial | `core/findings.js` | **Registre unique des constats** : libellé client, axe, poids média, niveau de preuve (`observe` / `a_confirmer`), phrase du mail ; choix des constats du mail (`topFindings`) |
+| | `core/profile.js` | Profil agence, offres et déclencheurs (lit le registre) |
+| | `core/prospect.js` | Score d'opportunité, ligne de suivi, mail d'approche (lit le registre) |
 | | `core/objectives.js` | « Ce que le site mesure » par objectif business |
 | Parcours | `cli/journey.js`, `core/journey.js` | Fenêtre visible, le consultant navigue ; chronologie des poussées dataLayer et des envois |
 
@@ -100,16 +101,18 @@ Ces règles viennent du socle Metricmind (skill `metricmind-foundation`) : en ca
 
 ## 4. Ajouter ou modifier un constat
 
-Aujourd'hui un constat est réparti sur trois fichiers (dette, voir §7) :
-1. le calcul et sa preuve (`detail`) dans `core/report.js` (ou le module de son axe) ;
-2. l'entrée dans `FINDINGS` de `core/profile.js` : id, libellé client, axe, niveau ;
-3. la phrase de mail dans `EMAIL_TXT` de `core/prospect.js`, si le constat peut sortir dans le mail ;
-4. les offres qu'il déclenche (`triggers` dans `config/profile.default.json`) ;
-5. un scan de test qui le déclenche et un qui ne doit pas le déclencher.
+1. **Une entrée dans `core/findings.js`** : id en snake_case, libellé client, axe, `media`, `proof` et `mail`.
+   - `proof: 'observe'` seulement si le constat repose sur une requête, un cookie ou un paramètre relevé pendant le scan.
+   - `proof: 'a_confirmer'` pour une déduction ou ce que le navigateur ne voit pas (API Conversions, conversions améliorées, absence d'événement sur les pages vues) : `mail: null`, le constat reste dans le rapport mais ne sort jamais dans le mail.
+2. **Le calcul** dans `core/report.js` (ou le module de son axe) : quand le constat est relevé, son niveau (Élevé / Moyen / Faible) et son `detail` (la preuve, en clair).
+3. **Les offres** qu'il déclenche : `triggers` dans `config/profile.default.json`.
+4. **Deux scans de test** : un qui le déclenche, un qui ne doit pas le déclencher (`test/expected.json`).
+
+`npm test` vérifie le registre (`test/registry.js`) : entrées complètes, déclencheurs d'offres connus, chaque constat produit présent dans le registre, aucun constat à confirmer dans le mail.
 
 ## 5. Tests
 
-`npm test` lance `test/regression.js` sur les scans de `test/fixtures/*.summary.json`, avec les attentes de `test/expected.json` : `findings`, `notFindings`, `detailHas`, `htmlHas`, `htmlHasNot`, `recoHas`, et une `note` qui explique le cas.
+`npm test` lance `test/registry.js` (cohérence du registre des constats), puis `test/regression.js` sur les scans de `test/fixtures/*.summary.json`, avec les attentes de `test/expected.json` : `findings`, `notFindings`, `detailHas`, `htmlHas`, `htmlHasNot`, `recoHas`, et une `note` qui explique le cas.
 
 **Chaque erreur relevée sur un vrai site devient un scan de test**, avec l'attente qui l'aurait attrapée. Rien ne part tant que tout n'est pas vert. Au 4 décembre : 360 contrôles sur 24 scans.
 
@@ -130,9 +133,7 @@ Jusqu'à la v0.37.24, les versions étaient livrées par scripts `apply-vX.Y.Z.j
 
 | Dette | Effet | Chantier |
 |---|---|---|
-| Un constat sur trois fichiers (`report.js`, `profile.js`, `prospect.js`) | Oubli d'un des trois = constat incohérent | Registre unique : calcul, libellé, niveau, phrase de mail, offres |
 | `core/report.js` : 890 lignes, `buildReport` de 430 lignes, fonctions empilées (`withConversion(buildReportCro(...))`) | L'ordre réel du calcul ne se lit plus | Un fichier par axe, pipeline explicite |
-| `report.js` ↔ `prospect.js` s'appellent mutuellement | Chargement retardé obligatoire | Supprimé par le registre unique |
 | `ui/index.html` : 2 300 lignes, 229 Ko | Difficile à reprendre | Un fichier CSS, un fichier par écran |
 | `cli/ui.js` : 1 000 lignes, 59 routes | Idem | Routes par sujet (suivi, audits, validation, plans) |
 | Deux catalogues d'offres (`config/offers.json`, profil) | Confusion | Un seul catalogue |
