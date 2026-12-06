@@ -2211,7 +2211,7 @@ async function viewPlan(id) {
 
     ${(d.multiDomain || []).length ? `<div class="card"><div class="section-t"><h2>Continuité entre domaines</h2><span class="small muted">d'après le parcours enregistré</span></div>${checksTable(d.multiDomain)}</div>` : ''}
 
-    <details class="card" style="padding:16px 20px"><summary style="cursor:pointer;font-weight:600">Écartés et events techniques (<span id="outn"></span>) <span class="small muted" style="font-weight:400">— archivés, réversibles à tout moment</span></summary>
+    <details class="card" style="padding:16px 20px"><summary style="cursor:pointer;font-weight:600">Écartés et events techniques (<span id="outn"></span>) <span class="small muted" style="font-weight:400">· archivés, réversibles à tout moment</span></summary>
       <table class="plan-t" style="margin-top:10px"><thead><tr><th style="width:96px">Priorité</th><th style="width:30%">Event · à quoi il sert</th><th>Constaté pendant le scan</th><th style="width:19%">Décision</th></tr></thead><tbody id="out"></tbody></table>
     </details>
 
