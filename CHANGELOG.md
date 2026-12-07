@@ -1,5 +1,11 @@
 # TrackMap — CHANGELOG
 
+## v0.37.33 (2026-12-07) · Preuves détaillées : une carte par ligne, perte cohérente
+
+- « Perte estimée » et « Preuves cookies » ne sont plus côte à côte : une carte par ligne, comme le reste des preuves.
+- « Perte estimée » devient « Perte estimée : calcul et hypothèses », présentée comme le détail de « Ce que la mesure ne voit pas » et alignée sur elle : plus de « ≈ 0 % perdu » pour un outil qui mesure aussi les refusants (« aucune, mesure aussi les refusants »), ni pour GA4 en Consent Mode Advanced (« non chiffrable sans accès, modélisation GA4 »). La phrase GA4 en double sous le tableau disparaît, la conformité n'y est plus commentée, « mode C » renvoie au tableau « Mode de collecte par outil ».
+- Preuves cookies : « Pings sans cookie » devient « Envois sans cookie avant tout choix ». Plus de tiret long dans les fourchettes (« 20 % à 35 % »).
+
 ## v0.37.32 (2026-12-07) · Page d'audit : constaté d'abord
 
 - Cartes du parcours cible : chaque carte dit d'abord ce qui a été constaté sur le site (« Constaté : … », comme la synthèse du rapport), puis les constats, puis la cible en gris (« Cible : … »). Avant, la cible était affichée seule et se lisait comme un constat. Le statut est toujours sur sa propre ligne, sous le titre, sur les quatre cartes.

@@ -38,9 +38,9 @@
     // Perte par outil analytics : chacun a son propre comportement face au refus
     // (Consent Mode = tags Google uniquement ; Piano, Adobe, Wizaly… : exemption CNIL ou blocage par la CMP)
     const BEHAVIOR = {
-      cookieless: { loss: [0, 0], txt: () => `refus ${pct(refusal)} : envoyés sans cookie (Consent Mode Advanced), comptés dans les rapports seulement si la modélisation de la propriété GA4 est active (à vérifier dans GA4)` },
-      blocked: { loss: [refusal, refusal], txt: () => `ne collecte pas après refus → ${pct(refusal)} des visites perdues` },
-      collects: { loss: [0, 0], txt: (t) => `collecte sans consentement : pas de perte${t.hint ? ` (${t.hint})` : ''}` },
+      cookieless: { loss: [0, 0], txt: () => `${pct(refusal)} de refusants envoyés sans cookie (Consent Mode Advanced), comptés dans les rapports seulement si la modélisation de la propriété GA4 est active (à vérifier dans GA4)` },
+      blocked: { loss: [refusal, refusal], txt: () => `ne collecte pas après refus : ${pct(refusal)} des visites perdues` },
+      collects: { loss: [0, 0], txt: () => 'continue de collecter après refus : les refusants restent comptés (la conformité est traitée à l\'étape Conformité)' },
       unknown: { loss: [0, refusal], txt: () => `comportement après refus non capturé : 0 % si exempté, ${pct(refusal)} sinon` },
     };
     // Aucun outil de mesure d'audience observé : rien à chiffrer (pas de « 22 % sur outil principal »)
@@ -57,13 +57,16 @@
       return { tool: t.tool, id: t.id || null, scenario: t.scenario || sc, behavior: t.behavior, hint: t.hint || null, range, exposure: EXPOSURE[t.scenario] || EXPOSURE.A, note: bh.txt(t) };
     });
     const main = tools.find((t) => t.tool === basedOn) || tools[0];
-    const fmtR = (r) => (Math.round(r[0] * 100) === Math.round(r[1] * 100) ? pct(r[0]) : `${pct(r[0])} – ${pct(r[1])}`);
+    const fmtR = (r) => (Math.round(r[0] * 100) === Math.round(r[1] * 100) ? pct(r[0]) : `${pct(r[0])} à ${pct(r[1])}`);
     const v = main.range[1];
     const blTxt = bl != null ? `bloqueurs ${pct(bl)} (${src})` : 'bloqueurs non chiffrés';
     const visitsLabel = main.behavior === 'cookieless' && bl == null
       // v0.37.27 : un ping sans cookie n'est pas une visite comptée : on ne dit plus « ≈ 0 % perdu »
       ? `Refusants envoyés sans cookie à ${main.tool} (Consent Mode Advanced) : perte non chiffrable sans accès à la propriété (dépend de la modélisation GA4) · bloqueurs non chiffrés`
-      : `≈ ${fmtR(main.range)} de visites ${bl != null ? 'non mesurées (refus + bloqueurs)' : 'perdues par refus'} sur ${main.tool}${main.behavior === 'cookieless' ? ' (Consent Mode Advanced)' : main.behavior === 'collects' ? ' (collecte sans consentement)' : ''}${bl != null ? '' : ' · bloqueurs non chiffrés'}`;
+      : main.behavior === 'collects' && bl == null
+      // v0.37.32 : un outil qui mesure aussi les refusants ne perd pas de visite ; on le dit en clair plutôt que « ≈ 0 % »
+      ? `${main.tool} mesure aussi les visiteurs qui refusent : pas de visite perdue par refus · bloqueurs non chiffrés`
+      : `≈ ${fmtR(main.range)} de visites ${bl != null ? 'non mesurées (refus + bloqueurs)' : 'perdues par refus'} sur ${main.tool}${main.behavior === 'cookieless' ? ' (Consent Mode Advanced)' : ''}${bl != null ? '' : ' · bloqueurs non chiffrés'}`;
 
     return {
       basedOn: main.tool,
@@ -76,8 +79,8 @@
       visits: {
         value: v, range: main.range, blockersCounted: bl != null, label: visitsLabel,
         detail: [
-          `Refus de consentement : ${pct(refusal)} (${refusalSrc}) — effet propre à chaque outil (voir détail par outil)`,
-          bl != null ? `Bloqueurs : ${pct(bl)} (${src})` : `Bloqueurs : non chiffré, aucune source fiable · exposition ${main.exposure} (mode ${main.scenario})`,
+          `Refus de consentement : ${pct(refusal)} (${refusalSrc}) : effet propre à chaque outil, voir le détail ci-dessous`,
+          bl != null ? `Bloqueurs : ${pct(bl)} (${src})` : `Bloqueurs : non chiffrés, aucune source fiable (exposition ${main.exposure})`,
           `Safari / iOS : ${pct(safari)} du trafic (${safariSrc})${m.safariCapped ? ', ID visiteur limité à 7 jours' : ', ID visiteur préservé (cookie serveur même IP)'}`,
         ],
       },
