@@ -1,6 +1,6 @@
 {
   "name": "trackmap",
-  "version": "0.37.35",
+  "version": "0.37.36",
   "description": "TrackMap — pré-audit consentement, tracking et signaux publicitaires ; plans de marquage (Metricmind)",
   "main": "cli/server.js",
   "scripts": {
