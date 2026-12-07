@@ -150,7 +150,7 @@ tr:last-child td{border-bottom:0}
 .step.s-todo{border-color:#f3b9b9;background:#fffafa}.step.s-mid{border-color:#f2d49b;background:#fffcf5}.step.s-check{border-color:#d5d8e0;background:#fafbfc}.step.s-ok{border-color:#bfe6d6;background:#f6fcf9}.step.s-na{opacity:.6}
 .step.is-next{box-shadow:0 0 0 2px var(--mint,#00A882)}
 .step-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.step-n{width:22px;height:22px;border-radius:50%;background:#1C1C2E;color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
-.step ul{margin:6px 0 0;padding-left:16px}.step-st{margin-top:6px}
+.step ul{margin:6px 0 0;padding-left:16px}.back{display:inline-block;font-size:13px;color:var(--muted,#6B7280);text-decoration:none;margin-bottom:6px}.back:hover{color:#00A882}.step-st{margin-top:6px}
 details.fnd{border-top:1px solid var(--line,#eef0f4);padding:8px 0}details.fnd:first-of-type{border-top:0}
 details.fnd>summary{cursor:pointer;display:flex;align-items:center;gap:8px;list-style:none}details.fnd>summary::-webkit-details-marker{display:none}
 .fnd-b{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:8px 0 2px 4px;font-size:13.5px}.fnd-b .k{color:var(--muted);font-weight:600}
@@ -285,7 +285,7 @@ pre.code{background:var(--navy);color:#e3e5f0;border-radius:8px;padding:12px 14p
   </div>
   <div class="hist">
     <div id="h-batches" hidden></div>
-    <div hidden><h4>Audits</h4><div id="h-captures"></div></div>
+    <div class="aud"><h4>Audits récents</h4><div id="h-captures"></div></div>
     <div class="msn"><h4>Plans de marquage</h4><div id="h-pdm"></div>
     <h4>Parcours</h4><div id="h-journeys"></div></div>
   </div>
@@ -479,6 +479,9 @@ async function render() {
   // Groupe actif : l'audit (scan, import, rapport d'audit) ou le plan de marquage (site, brief, parcours, plan)
   const group = ['audit', 'import', 'capture', 'suivi', 'batch', 'lot', 'valider', ''].includes(name || '') ? 'audit' : ['pdm', 'brief', 'record', 'journey', 'plan'].includes(name) ? 'pdm' : ['profile', 'comptes'].includes(name) ? 'settings' : null;
   document.querySelectorAll('.nav-g').forEach((g) => g.classList.toggle('active', g.dataset.group === group));
+  // v0.37.35 : le bas du menu suit la page : audits récents en prospection, plans et parcours dans les missions
+  document.querySelectorAll('.hist .msn').forEach((x) => { x.hidden = group !== 'pdm'; });
+  document.querySelectorAll('.hist .aud').forEach((x) => { x.hidden = group === 'pdm'; });
   if (group && !navState(group)) navSet(group, true); // la page affichée ouvre son groupe du menu
   document.querySelectorAll('.hist .item').forEach((b) => b.classList.toggle('active', b.dataset.href === location.hash));
   $('main').scrollTop = 0;
@@ -495,7 +498,6 @@ function navApply() {
     if (!h.querySelector('.nav-car')) h.insertAdjacentHTML('afterbegin', '<span class="nav-car"></span>');
     h.querySelector('.nav-car').textContent = open ? '▾' : '▸';
     let n = h.nextElementSibling; while (n && !n.classList.contains('nav-g')) { if (n.classList.contains('sub')) n.hidden = !open; n = n.nextElementSibling; }
-    if (g === 'pdm') document.querySelectorAll('.hist .msn').forEach((x) => { x.hidden = !open; });
   });
 }
 function navSet(g, open) { try { localStorage.setItem(`nav_${g}`, open ? '1' : '0'); } catch (_) {} navApply(); }
@@ -517,11 +519,13 @@ async function refreshHistory() {
       <div class="t"><span>${esc(host(j.url))}</span><span class="pill">${j.steps} étapes</span></div>
       <div class="s">${fmtDate(j.recordedAt)} · ${j.hosts} domaine(s)</div>
     </button>`).join('') : '<div class="empty">Aucun parcours</div>';
-  $('#h-captures').innerHTML = caps.length ? caps.filter((c) => !c.broken).map((c) => `
+  // v0.37.35 : 6 derniers audits, un par site (le plus récent), dans le menu de la prospection
+  const seenH = new Set(); const capOk = caps.filter((c) => !c.broken).sort((a, b) => String(b.capturedAt).localeCompare(String(a.capturedAt))).filter((c) => (seenH.has(c.host) ? false : seenH.add(c.host)));
+  $('#h-captures').innerHTML = capOk.length ? capOk.slice(0, 6).map((c) => `
     <button class="item" data-href="#capture/${encodeURIComponent(c.id)}" onclick="go('capture/${encodeURIComponent(c.id)}')">
-      <div class="t"><span>${esc(c.host)}</span>${c.valid ? (c.score ? `<span class="pill mint">${esc(c.score)}</span>` : '') : '<span class="pill red">invalide</span>'}</div>
+      <div class="t"><span>${esc(c.host)}</span>${c.valid ? '' : '<span class="pill red">invalide</span>'}</div>
       <div class="s">${fmtDate(c.capturedAt)}${c.cmp ? ` · ${esc(c.cmp)}` : ''}${c.source === 'import' ? ' · import' : ''}</div>
-    </button>`).join('') : '<div class="empty">Aucun audit pour l\'instant</div>';
+    </button>`).join('') + (capOk.length > 6 ? `<a class="more-pl" href="#suivi">+ ${capOk.length - 6} site(s) dans le suivi</a>` : '') : '<div class="empty">Aucun audit pour l\'instant</div>';
   const plOk = plans.filter((p) => !p.broken); // v0.37.20 : 6 plans les plus récents dans le menu
   $('#h-pdm').innerHTML = plOk.length ? plOk.slice(0, 6).map((p) => `
     <button class="item" data-href="#plan/${encodeURIComponent(p.id)}" onclick="go('plan/${encodeURIComponent(p.id)}')">
@@ -673,7 +677,7 @@ async function viewSuivi() {
           <td>${r.potential ? `<span class="pot2 ${potClass(r.potential)}">${esc(r.potential)}</span>` : '<span class="muted">-</span>'}</td>
           <td>${(() => { const T = r.target; const nx = T && T.steps.find((x) => x.id === T.next); if (nx) { const c = STEP_ST[nx.status] || STEP_ST['à vérifier']; return `<span class="st ${c[1]}">${c[2]}</span> <b>${esc(nx.title)}</b><div class="small muted">${esc(nx.action || '')}${(r.findings || []).length ? ` · ${(r.findings || []).length} constat(s)` : ''}</div>`; } return f ? `${lvTag(f.level)} <span>${esc(f.label)}</span>${more > 0 ? ` <span class="small muted">+${more}</span>` : ''}` : `<span class="small muted">${r.capture ? 'Aucun constat notable' : '-'}</span>`; })()}</td>
           <td><select class="s-st" data-i="${i}" onclick="event.stopPropagation()">${d.statuses.map((st) => `<option${st === r.follow.status ? ' selected' : ''}>${esc(st)}</option>`).join('')}</select>${r.sent ? `<div class="small ${r.sent.outdated ? '' : 'muted'}" style="margin-top:3px" title="Rapport noté comme envoyé le ${esc(fmtDate(r.sent.at))} (v${esc(r.sent.version || '?')})">${r.sent.outdated ? '⚠ rapport envoyé corrigé depuis' : `rapport envoyé le ${esc(fmtDate(r.sent.at))}`}</div>` : ''}</td>
-          <td class="s2-act">${r.capture && r.email && !r.running ? `<a class="btn sm" data-val="${encodeURIComponent(r.capture)}" href="#valider/${encodeURIComponent(r.capture)}" onclick="event.stopPropagation()" style="text-decoration:none" title="Relire et valider avant envoi (constats, rapport, mail)">✓ Valider</a>` : ''}${!r.running ? `<button class="btn ghost sm" data-scan="${i}" title="${esc(r.url)}${pg.length ? ` + ${esc(pg.join(', '))}` : ''} · navigateur visible">${r.capture ? '↻' : '▶ Scanner'}</button>` : ''}</td>
+          <td class="s2-act">${r.capture && !r.running ? `<a class="btn ghost sm" href="#capture/${encodeURIComponent(r.capture)}" onclick="event.stopPropagation()" style="text-decoration:none" title="Ouvrir l'audit">Audit</a>` : ''}${r.capture && r.email && !r.running ? `<a class="btn sm" data-val="${encodeURIComponent(r.capture)}" href="#valider/${encodeURIComponent(r.capture)}" onclick="event.stopPropagation()" style="text-decoration:none" title="Relire et valider avant envoi (constats, rapport, mail)">✓ Valider</a>` : ''}${!r.running ? `<button class="btn ghost sm" data-scan="${i}" title="${esc(r.url)}${pg.length ? ` + ${esc(pg.join(', '))}` : ''} · navigateur visible">${r.capture ? '↻' : '▶ Scanner'}</button>` : ''}</td>
         </tr>
         ${isOpen ? `<tr class="s2-det"><td colspan="6"><div class="s2-grid">
           <div>${why ? `<div class="small" style="margin-bottom:8px"><b>État du scan :</b> ${esc(why)}</div>` : ''}
@@ -750,7 +754,7 @@ async function viewValidate(id) {
   const qs = d.quality;
   $('#view').innerHTML = `
     <div class="head"><div><h1>Valider avant envoi · ${esc(d.domain)}</h1>
-      <p class="sub">Scan du ${fmtDate(d.capturedAt)} · <a href="#capture/${encodeURIComponent(id)}">retour à l'audit</a>. Décoche ce qui ne doit pas partir : c'est retiré du mail <b>et</b> du rapport client.</p></div></div>
+      <p class="sub">Scan du ${fmtDate(d.capturedAt)} · <a href="#capture/${encodeURIComponent(id)}">← retour à l'audit</a> · <a href="#suivi">suivi des sites</a>. Décoche ce qui ne doit pas partir : c'est retiré du mail <b>et</b> du rapport client.</p></div></div>
     <div class="val-q ${Q[qs.status][0]}"><b>${Q[qs.status][1]}</b>${qs.reasons.length ? `<ul>${qs.reasons.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ' : tous les scénarios sont passés.'}
       ${qs.status === 'warn' ? '<label class="val-ack"><input type="checkbox" id="vAck"> J\'ai vérifié ce scan, je peux valider quand même</label>' : ''}
       ${qs.status === 'ko' ? `<div style="margin-top:8px"><a class="btn sm" href="#capture/${encodeURIComponent(id)}">Retour à l'audit pour relancer</a></div>` : ''}</div>
@@ -1502,6 +1506,7 @@ async function viewCapture(id) {
       <td class="small">${t.calls || 0} appel(s)${t.cookies && t.cookies.length ? `<div class="muted">${esc(t.cookies.join(', '))}</div>` : ''}</td></tr>`;
 
   $('#view').innerHTML = `
+    <a class="back" href="#suivi">← Suivi des sites</a>
     <div class="head">
       <div>
         <h1>${esc(host(s.url))}</h1>
@@ -1518,7 +1523,7 @@ async function viewCapture(id) {
     ${s.trackmapStale ? `<div class="small" style="margin-top:10px;color:#93370d">⚠ Analysé ${s.trackmapVersion ? `en v${esc(s.trackmapVersion)}` : 'avec une version antérieure de l\'outil'} : ré-analyse pour un rapport à jour (Autres actions ▸ Ré-analyser).</div>` : ''}
     ${(() => { const pg = scannedPages(s); return pg.length ? `<div class="small muted" style="margin-top:10px">Pages scannées (${pg.length}) : ${pg.map((x) => `${esc(x.label)}`).join(' · ')} · <a href="#" onclick="event.preventDefault();rescanWithPages(${esc(JSON.stringify(JSON.stringify({ url: s.url, pages: scannedPages(s).filter((x) => !x.start).map((x) => x.url), types: (s.context || {}).pageTypes || {}, context: s.context || null })))})">relancer avec ces pages</a></div>` : ''; })()}
     <div class="actions" style="margin:16px 0 14px">
-      ${s.valid === false ? '' : `<a class="btn sm" href="/api/captures/${encodeURIComponent(id)}/report" target="_blank" rel="noopener" style="text-decoration:none">📄 Rapport client</a><a class="btn sm navy" href="#valider/${encodeURIComponent(id)}" style="text-decoration:none" title="Relire constats, points d'attention, recommandations et mail, puis noter l'envoi">✓ Valider avant envoi</a>`}
+      ${s.valid === false ? '' : `<a class="btn sm" href="/api/captures/${encodeURIComponent(id)}/report" target="_blank" rel="noopener" style="text-decoration:none">📄 Rapport client</a><a class="btn sm navy" href="#valider/${encodeURIComponent(id)}" style="text-decoration:none" title="Relire constats, points d'attention, recommandations et mail, puis noter l'envoi">✓ Valider avant envoi</a><button type="button" class="btn ghost sm" id="mailbtn" title="Mail d'approche prêt à copier dans Outlook (constats validés)">✉ Mail</button>`}
       <details class="more"><summary class="btn ghost sm">Autres actions ▾</summary><div class="more-menu">
         <div class="mm-t">Suivi</div>
         <button type="button" id="sentrep" title="Note la version de l'outil : le suivi signale si le rapport a été corrigé depuis">✓ Noter : rapport envoyé au prospect</button>

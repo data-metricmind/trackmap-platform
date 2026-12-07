@@ -1,5 +1,11 @@
 # TrackMap — CHANGELOG
 
+## v0.37.35 (2026-12-07) · Navigation : audits au premier plan
+
+- Menu : le bas du menu suit la page. En prospection, « Audits récents » (les 6 derniers, un par site, lien vers le suivi pour les autres) ; les plans de marquage et parcours n'apparaissent plus que dans les pages Missions. Plus de note sur 12 dans le menu.
+- Suivi des sites : bouton « Audit » sur chaque ligne, sans avoir à déplier la ligne.
+- Page d'audit : lien « ← Suivi des sites » en haut, et bouton « ✉ Mail » à côté de « Rapport client » et « Valider avant envoi » (mail d'approche prêt à copier dans Outlook). La page « Valider avant envoi » renvoie aussi au suivi.
+
 ## v0.37.34 (2026-12-07) · Arrêter n'importe quelle analyse
 
 - Toute analyse lancée peut être arrêtée depuis sa page de suivi : scan et ré-analyse (comme avant), et désormais plan de marquage par objectif (events), plan depuis un brief et import de HAR (bouton « Arrêter l'analyse », deux clics pour confirmer). Rien n'est enregistré ; si l'outil ne s'arrête pas de lui-même, il est coupé après 8 secondes.
