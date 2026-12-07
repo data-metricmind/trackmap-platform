@@ -276,9 +276,10 @@ pre.code{background:var(--navy);color:#e3e5f0;border-radius:8px;padding:12px 14p
     <button class="sub" data-nav="audit" title="Scanner un ou plusieurs sites, ou importer des HAR pour un site qui bloque le scan"><span class="ic">›</span>Nouvel audit</button>
     <!-- v0.37.19 : outils de mission repliés par défaut (la prospection est l'usage courant) -->
     <div class="nav-g" data-group="pdm" title="Plan de marquage et parcours : outils de mission"><span class="ic">▤</span>Missions <span class="pill" style="margin-left:auto">plan de marquage</span></div>
-    <button class="sub msn" data-nav="pdm"><span class="ic">›</span>Depuis le site</button>
-    <button class="sub msn" data-nav="brief"><span class="ic">›</span>Depuis un brief</button>
-    <button class="sub msn" data-nav="record"><span class="ic">›</span>Parcours enregistré</button>
+    <button class="sub msn" data-nav="plans" title="Tous les plans de marquage et parcours enregistrés"><span class="ic">›</span>Plans et parcours</button>
+    <button class="sub msn" data-nav="pdm" title="Nouveau plan de marquage déduit du site"><span class="ic">›</span>Nouveau plan depuis le site</button>
+    <button class="sub msn" data-nav="brief"><span class="ic">›</span>Nouveau plan depuis un brief</button>
+    <button class="sub msn" data-nav="record"><span class="ic">›</span>Enregistrer un parcours</button>
     <!-- v0.37.30 : réglages en bas du menu (profil agence, utilisateurs pour l'administrateur) -->
     <div class="nav-g" data-group="settings"><span class="ic">⚙</span>Réglages</div>
     <button class="sub" data-nav="profile" title="Nom, signature, angle du rapport et offres de l'agence"><span class="ic">›</span>Profil agence et offres</button>
@@ -464,7 +465,7 @@ const sourcesAge = () => SOURCES ? Math.round((Date.now() - new Date(SOURCES.ver
 // ============ Routeur (hash) ============
 let current = null;   // EventSource du job en cours
 const routes = {
-  audit: viewAudit, pdm: viewPdmForm, import: viewImport, brief: viewBrief, record: viewRecordForm, journey: viewJourney,
+  audit: viewAudit, plans: viewPlans, pdm: viewPdmForm, import: viewImport, brief: viewBrief, record: viewRecordForm, journey: viewJourney,
   capture: viewCapture, suivi: viewSuivi, plan: viewPlan, job: viewJob, batch: viewBatchForm, lot: viewBatch, profile: viewProfile,
   valider: viewValidate, // v0.37.21
 };
@@ -477,7 +478,7 @@ async function render() {
   ['mailModal', 'calModal', 'lkModal'].forEach((x) => { const el = document.getElementById(x); if (el) el.remove(); });
   document.querySelectorAll('[data-nav]').forEach((b) => b.classList.toggle('active', b.dataset.nav === (name === 'import' ? 'audit' : (name || 'suivi')))); // v0.37.30 : l'import fait partie de « Nouvel audit »
   // Groupe actif : l'audit (scan, import, rapport d'audit) ou le plan de marquage (site, brief, parcours, plan)
-  const group = ['audit', 'import', 'capture', 'suivi', 'batch', 'lot', 'valider', ''].includes(name || '') ? 'audit' : ['pdm', 'brief', 'record', 'journey', 'plan'].includes(name) ? 'pdm' : ['profile', 'comptes'].includes(name) ? 'settings' : null;
+  const group = ['audit', 'import', 'capture', 'suivi', 'batch', 'lot', 'valider', ''].includes(name || '') ? 'audit' : ['plans', 'pdm', 'brief', 'record', 'journey', 'plan'].includes(name) ? 'pdm' : ['profile', 'comptes'].includes(name) ? 'settings' : null;
   document.querySelectorAll('.nav-g').forEach((g) => g.classList.toggle('active', g.dataset.group === group));
   // v0.37.35 : le bas du menu suit la page : audits récents en prospection, plans et parcours dans les missions
   // v0.37.36 : audits récents et plans de marquage toujours visibles ; dans les pages Missions, les plans passent en premier
@@ -518,7 +519,7 @@ async function refreshHistory() {
     <button class="item" data-href="#journey/${encodeURIComponent(j.id)}" onclick="go('journey/${encodeURIComponent(j.id)}')">
       <div class="t"><span>${esc(host(j.url))}</span><span class="pill">${j.steps} étapes</span></div>
       <div class="s">${fmtDate(j.recordedAt)} · ${j.hosts} domaine(s)</div>
-    </button>`).join('') + (journeys.length > 3 ? `<a class="more-pl" href="#record">+ ${journeys.length - 3} parcours plus ancien(s)</a>` : '') : '<div class="empty">Aucun parcours</div>';
+    </button>`).join('') + (journeys.length > 3 ? `<a class="more-pl" href="#plans">+ ${journeys.length - 3} parcours : voir tous</a>` : '') : '<div class="empty">Aucun parcours</div>';
   // v0.37.35 : 6 derniers audits, un par site (le plus récent), dans le menu de la prospection
   const seenH = new Set(); const capOk = caps.filter((c) => !c.broken).sort((a, b) => String(b.capturedAt).localeCompare(String(a.capturedAt))).filter((c) => (seenH.has(c.host) ? false : seenH.add(c.host)));
   $('#h-captures').innerHTML = capOk.length ? capOk.slice(0, 5).map((c) => `
@@ -531,7 +532,7 @@ async function refreshHistory() {
     <button class="item" data-href="#plan/${encodeURIComponent(p.id)}" onclick="go('plan/${encodeURIComponent(p.id)}')">
       <div class="t"><span>${esc(p.project || host(p.url) || p.id)}</span><span class="pill">${p.events} events</span></div>
       <div class="s">${fmtDate(p.generatedAt)}${p.source === 'brief' ? ' · brief' : ''}${p.vertical ? ` · ${esc(VERTICALS[p.vertical] || p.vertical)}` : ''}</div>
-    </button>`).join('') + (plOk.length > 4 ? `<a class="more-pl" href="#pdm">+ ${plOk.length - 4} plan(s) plus ancien(s)</a>` : '') : '<div class="empty">Aucun plan pour l\'instant</div>';
+    </button>`).join('') + (plOk.length > 4 ? `<a class="more-pl" href="#plans">+ ${plOk.length - 4} plan(s) : voir tous</a>` : '') : '<div class="empty">Aucun plan pour l\'instant</div>';
   document.querySelectorAll('.hist .item').forEach((b) => b.classList.toggle('active', b.dataset.href === location.hash));
 }
 
@@ -669,7 +670,7 @@ async function viewSuivi() {
         <div class="actions" style="margin-top:8px"><button class="btn sm" id="saddgo">Ajouter</button></div>
         <div class="hint" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"><b>Ou importer une liste (CSV)</b> : url obligatoire ; typologie, secteur, contexte, contact_nom, contact_email, client facultatifs. Séparateur point-virgule (Excel) ou virgule. <a href="/api/suivi/modele.csv">Télécharger le modèle</a></div>
         <div class="actions" style="margin-top:6px"><input type="file" id="scsv" accept=".csv,text/csv,text/plain"><span class="small muted" id="scsvres"></span></div></details>
-      <div class="card" style="padding:6px 0">${rows.length ? `<table class="suivi2"><thead><tr><th>Site</th><th style="width:130px">État</th><th style="width:96px">Potentiel</th><th>Prochaine étape</th><th style="width:160px">Statut commercial</th><th style="width:150px"></th></tr></thead><tbody>
+      <div class="card" style="padding:6px 0">${rows.length ? `<table class="suivi2"><thead><tr><th>Site</th><th style="width:130px">État</th><th style="width:96px">Potentiel</th><th>Prochaine étape</th><th style="width:150px">Statut commercial</th><th style="width:230px"></th></tr></thead><tbody>
         ${rows.map((r) => { const i = d.rows.indexOf(r); const [cls, lbl, why] = stateOf(r); const f = (r.findings || [])[0]; const more = (r.findings || []).length - 1; const isOpen = open.has(r.host); const pg = pagesTxt(r); return `
         <tr class="s2-row${isOpen ? ' on' : ''}" data-h="${esc(r.host)}">
           <td>${r.capture && !r.running ? `<input type="checkbox" class="s-pick" data-cap="${esc(r.capture)}"${picked.has(r.capture) ? ' checked' : ''} title="Cocher pour ré-analyser ce site" onclick="event.stopPropagation()"> ` : ''}<span class="s2-car">${isOpen ? '▾' : '▸'}</span> <b>${esc(r.host)}</b>${r.client ? ` <span class="tag">${esc(r.client)}</span>` : ''}<div class="small muted">${r.capture ? fmtDate(r.lastAt) : `ajouté le ${fmtDate(r.lastAt)}`}${r.cmp ? ` · CMP ${esc(r.cmp)}` : ''}${r.stale ? ` · <span class="tag warn" title="Analysé ${r.analyzedWith ? `en v${esc(r.analyzedWith)}` : 'avec une version antérieure'} : une ré-analyse donne le rapport à jour">à ré-analyser</span>` : ''}</div></td>
@@ -1006,6 +1007,27 @@ function viewAudit() {
       go(`job/${job}`);
     } catch (err) { $('#err').textContent = err.message; }
   };
+}
+
+// v0.37.37 : tous les plans de marquage et parcours, au même endroit (le menu n'en montre que les plus récents)
+async function viewPlans() {
+  const [plans, journeys] = await Promise.all([api('/api/pdm').catch(() => []), api('/api/journeys').catch(() => [])]);
+  const pl = plans.filter((p) => !p.broken);
+  let q = '';
+  const draw = () => {
+    const m = (t) => !q || String(t || '').toLowerCase().includes(q);
+    const P = pl.filter((p) => m(p.project) || m(p.url) || m(p.id));
+    const J = journeys.filter((j) => m(j.url));
+    $('#plist').innerHTML = `<div class="card" style="padding:6px 0"><div class="section-t" style="padding:10px 18px 0"><h2>Plans de marquage (${P.length})</h2><a class="btn sm" href="#pdm" style="text-decoration:none">+ Nouveau plan</a></div>
+      ${P.length ? `<table class="suivi2"><thead><tr><th>Site ou projet</th><th style="width:170px">Créé le</th><th>Secteur</th><th style="width:110px">Events</th><th style="width:110px">Source</th></tr></thead><tbody>${P.map((p) => `<tr class="s2-row" data-go="plan/${encodeURIComponent(p.id)}"><td><b>${esc(p.project || host(p.url) || p.id)}</b></td><td>${fmtDate(p.generatedAt)}</td><td class="small">${esc(VERTICALS[p.vertical] || p.vertical || '-')}</td><td>${p.events}</td><td class="small">${p.source === 'brief' ? 'brief' : 'site'}</td></tr>`).join('')}</tbody></table>` : '<p class="muted" style="padding:14px 18px">Aucun plan.</p>'}</div>
+      <div class="card" style="padding:6px 0"><div class="section-t" style="padding:10px 18px 0"><h2>Parcours enregistrés (${J.length})</h2><a class="btn ghost sm" href="#record" style="text-decoration:none">+ Enregistrer un parcours</a></div>
+      ${J.length ? `<table class="suivi2"><thead><tr><th>Site</th><th style="width:170px">Enregistré le</th><th style="width:110px">Étapes</th><th style="width:130px">Domaines</th></tr></thead><tbody>${J.map((j) => `<tr class="s2-row" data-go="journey/${encodeURIComponent(j.id)}"><td><b>${esc(host(j.url))}</b></td><td>${fmtDate(j.recordedAt)}</td><td>${j.steps}</td><td>${j.hosts}</td></tr>`).join('')}</tbody></table>` : '<p class="muted" style="padding:14px 18px">Aucun parcours.</p>'}</div>`;
+    document.querySelectorAll('#plist [data-go]').forEach((tr) => { tr.onclick = () => go(tr.dataset.go); });
+  };
+  $('#view').innerHTML = `<div class="head"><div><h1>Plans et parcours</h1><p class="sub">Tous les plans de marquage (depuis le site ou un brief) et les parcours enregistrés. Clique sur une ligne pour l'ouvrir.</p></div></div>
+    <input id="pq" type="text" placeholder="Rechercher un site ou un projet" style="max-width:360px;margin-bottom:12px"><div id="plist"></div>`;
+  $('#pq').oninput = (e) => { q = e.target.value.trim().toLowerCase(); draw(); };
+  draw();
 }
 
 function viewPdmForm() {

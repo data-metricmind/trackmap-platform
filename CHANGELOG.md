@@ -1,5 +1,11 @@
 # TrackMap — CHANGELOG
 
+## v0.37.37 (2026-12-07) · Plans et parcours, suivi lisible
+
+- Nouvelle page « Plans et parcours » (Missions) : tous les plans de marquage (site ou brief) et parcours enregistrés, avec recherche ; le menu n'en montre que les plus récents et renvoie vers cette page (« voir tous »).
+- Menu Missions plus clair : « Plans et parcours », « Nouveau plan depuis le site », « Nouveau plan depuis un brief », « Enregistrer un parcours ».
+- Suivi des sites : la colonne des boutons (Audit, Valider, ↻) ne déborde plus de la carte.
+
 ## v0.37.36 (2026-12-07) · Plans de marquage de retour dans le menu
 
 - Le bas du menu affiche toujours les audits récents (5) et les plans de marquage (4) et parcours (3) les plus récents, avec un lien vers les plus anciens. Dans les pages Missions, les plans et parcours passent en premier.
