@@ -1592,22 +1592,19 @@ async function viewCapture(id) {
         ${combo.checks.map((c) => `<tr><td><b>${esc(c.label)}</b></td><td>${stBadge(c.status)}</td><td class="ev">${esc(c.evidence)}${srcLinks(SOURCES && SOURCES.byCheck[c.id])}</td></tr>`).join('')}
       </tbody></table>
     </div>
-    <div class="grid2">
-      <div class="card tech" data-fold-default="closed">
-        <h2>Perte estimée (moyennes du marché)</h2>
+    <div class="card tech" data-fold-default="closed">
+        <div class="section-t"><h2>Perte estimée : calcul et hypothèses</h2><span class="small muted">détail de « Ce que la mesure ne voit pas »</span></div>
         ${L ? `<p><b>${esc(L.visits.label)}</b> ${calBadge}</p><ul class="list">${L.visits.detail.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="muted">Non calculée.</p>'}
-        ${L && (L.byTool || []).length ? `<table class="small" style="margin:8px 0 10px"><thead><tr><th>Outil analytics</th><th>Perte par refus</th><th>Pourquoi</th></tr></thead><tbody>${L.byTool.map((t) => `<tr><td><b>${esc(t.tool)}</b><div class="muted">mode ${esc(t.scenario)}</div></td><td>≈ ${rangeTxt(t.range)}</td><td>${esc(t.note)}</td></tr>`).join('')}</tbody></table>` : ''}
-        ${L && L.cookieless ? `<p>${esc(L.cookieless.label)}</p>` : ''}
+        ${L && (L.byTool || []).length ? `<table class="small" style="margin:8px 0 10px"><thead><tr><th style="width:22%">Outil de mesure</th><th style="width:22%">Visites perdues par refus</th><th>Pourquoi</th></tr></thead><tbody>${L.byTool.map((t) => `<tr><td><b>${esc(t.tool)}</b><div class="small muted">collecte ${esc(t.scenario)} (voir « Mode de collecte par outil »)</div></td><td>${t.behavior === 'cookieless' ? 'non chiffrable sans accès (modélisation GA4)' : t.behavior === 'collects' ? 'aucune (mesure aussi les refusants)' : `≈ ${rangeTxt(t.range)}`}</td><td>${esc(t.behavior === 'collects' ? 'continue de collecter après refus : les refusants restent comptés (la conformité est traitée à l\'étape Conformité)' : String(t.note || '').replace(/^refus ([^:]+) : envoyés/, '$1 de refusants envoyés').replace(' → ', ' : '))}</td></tr>`).join('')}</tbody></table>` : ''}
         ${loss.attribution ? `<p><b>Attribution :</b> ${esc(loss.attribution.label)}<br><span class="muted">${esc(loss.attribution.impact)}</span></p>` : ''}
         ${L ? `<div class="assume small">${esc(L.assumptions)} · <a href="#" data-cal="1">${L.calibrated ? 'Modifier' : 'Recaler avec les chiffres du client'}</a>${L.calibrated && L.inputs.recaleLe ? `<span class="muted"> · recalé le ${fmtDate(L.inputs.recaleLe)}</span>` : ''}</div>` : ''}
-      </div>
-      <div class="card tech" data-fold-default="closed">
+    </div>
+    <div class="card tech" data-fold-default="closed">
         <h2>Preuves cookies</h2>
         <p><b>Avant tout choix :</b><br>${ck(tr.cookiesPreConsent) || '<span class="muted">aucun cookie de tracking</span>'}</p>
         <p><b>Après « Tout refuser » :</b><br>${ck(tr.cookiesAfterRefuse) || '<span class="muted">aucun cookie de tracking</span>'}</p>
-        ${listOf(tr.preConsentCookielessPings).length ? `<p><b>Pings sans cookie avant choix</b> (Consent Mode Advanced, gcs=G100) :<br>${tr.preConsentCookielessPings.map((x) => `${esc(x.tool)} <span class="muted">×${x.pings}</span>`).join(' · ')}<br><span class="small muted">Aucun cookie lu ni déposé, mais un envoi à Google a bien lieu avant le choix : position à valider avec le DPO.</span></p>` : ''}
+        ${listOf(tr.preConsentCookielessPings).length ? `<p><b>Envois sans cookie avant tout choix</b> (Consent Mode Advanced, gcs=G100) :<br>${tr.preConsentCookielessPings.map((x) => `${esc(x.tool)} <span class="muted">×${x.pings}</span>`).join(' · ')}<br><span class="small muted">Aucun cookie lu ni déposé, mais un envoi à Google a bien lieu avant le choix : position à valider avec le DPO.</span></p>` : ''}
         ${listOf(tr.preConsentLoadedOnly).length ? `<p class="hint">Chargés sans collecte (non comptés) : ${esc(tr.preConsentLoadedOnly.join(', '))}</p>` : ''}
-      </div>
     </div>
     <div class="card tech" data-fold-default="closed">
       <h2>Mode de collecte par outil</h2>
