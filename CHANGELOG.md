@@ -1,5 +1,11 @@
 # TrackMap — CHANGELOG
 
+## v0.37.31 (2026-12-07) · Textes du rapport en langage client
+
+- Synthèse du rapport réécrite pour un lecteur non expert, orientée conséquence : « Un outil collecte dès l'arrivée, avant tout choix du visiteur (Piano Analytics) ; il continue après « Tout refuser » », « Les balises Google attendent le choix du visiteur (mode Basic) », « Les données partent directement chez les éditeurs, sans relais sur votre domaine », « API Conversions Meta sans identifiant de déduplication ». Fini « pings », « par défaut », « relais first-party », « signal(aux) ».
+- Chaque impact dit ce que le client perd : campagnes Google Ads moins bien optimisées, performance Meta surévaluée, visiteurs Safari comptés comme nouveaux après 7 jours, visites payantes sans leur source, décisions de test moins sûres. Singulier et pluriel accordés (« cet outil est configuré »).
+- Offres proposées dans l'ordre du parcours cible (conformité, Consent Mode, signaux, collecte, performances), celles portées par un constat élevé ou moyen d'abord. Version des rapports 0.37.31.
+
 ## v0.37.30 (2026-12-06) · Menu et pages
 
 - Menu : « Prospection » ne garde que « Suivi des sites » et « Nouvel audit ». « Nouvel audit » réunit le scan et l'import de HAR (deux onglets sur la même page). « Réglages » passe en bas du menu : profil agence et offres, et utilisateurs pour l'administrateur (ex-groupe « Administration »).
