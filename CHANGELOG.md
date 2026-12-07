@@ -1,5 +1,10 @@
 # TrackMap — CHANGELOG
 
+## v0.37.34 (2026-12-07) · Arrêter n'importe quelle analyse
+
+- Toute analyse lancée peut être arrêtée depuis sa page de suivi : scan et ré-analyse (comme avant), et désormais plan de marquage par objectif (events), plan depuis un brief et import de HAR (bouton « Arrêter l'analyse », deux clics pour confirmer). Rien n'est enregistré ; si l'outil ne s'arrête pas de lui-même, il est coupé après 8 secondes.
+- Le parcours enregistré garde son bouton « Terminer l'enregistrement », qui enregistre ce qui a été parcouru.
+
 ## v0.37.33 (2026-12-07) · Preuves détaillées : une carte par ligne, perte cohérente
 
 - « Perte estimée » et « Preuves cookies » ne sont plus côte à côte : une carte par ligne, comme le reste des preuves.
