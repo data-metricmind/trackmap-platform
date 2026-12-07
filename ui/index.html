@@ -1320,8 +1320,9 @@ function viewJob(id) {
     $('#jt').textContent = j.label;
     if (j.queue && (j.queue.rest.length || j.queue.prev)) $('#st').insertAdjacentHTML('beforebegin', `<div class="card" style="padding:10px 14px;margin-bottom:12px">Audit ${j.queue.index}/${j.queue.total}${j.queue.prev ? ` · précédent : <a href="#capture/${encodeURIComponent(j.queue.prev)}">${esc(host(j.queue.prevUrl || ''))}</a>` : ''}${j.queue.rest.length ? ` · ensuite : <b>${esc(j.queue.rest.map(host).join(', '))}</b>, lancé automatiquement à la fin` : ''}</div>`);
     // v0.37.16 : arrêter un scan en cours, ou le retirer de la file (deux clics : le second confirme)
-    if ((j.kind === 'scan' || j.kind === 'reanalyze') && !j.done) {
-      const b = Object.assign(document.createElement('button'), { className: 'btn ghost sm', id: 'stopScan', textContent: j.queued ? '■ Retirer de la file' : '■ Arrêter le scan' });
+    // v0.37.34 : toute analyse en cours s'arrête (scan, ré-analyse, plan de marquage par objectif, plan depuis brief, import HAR)
+    if (j.kind !== 'journey' && !j.done) {
+      const b = Object.assign(document.createElement('button'), { className: 'btn ghost sm', id: 'stopScan', textContent: j.queued ? '■ Retirer de la file' : (j.kind === 'scan' || j.kind === 'reanalyze') ? '■ Arrêter le scan' : '■ Arrêter l\'analyse' });
       b.onclick = async () => {
         if (!b.dataset.ok) { b.dataset.ok = '1'; b.textContent = j.queue && j.queue.rest && j.queue.rest.length ? `Confirmer : arrêter ce scan et les ${j.queue.rest.length} suivant(s)` : 'Confirmer l\'arrêt'; return; }
         b.disabled = true; b.textContent = 'Arrêt en cours…';
@@ -1353,7 +1354,7 @@ function viewJob(id) {
     await refreshHistory();
     if (d.capture && d.journey) { toast('Parcours de conversion rattaché à l\'audit'); return go(`capture/${encodeURIComponent(d.capture)}`); }
     if (d.journey) { toast('Parcours enregistré'); return go(`journey/${encodeURIComponent(d.journey)}`); }
-    if (d.code === 'stopped') { const sb = $('#stopScan'); if (sb) sb.remove(); toast('Scan arrêté'); if (steps) { ST_L.stop = ['Arrêté', 'warn']; Object.values(steps).forEach((x) => { if (x.st === 'run' || x.st === 'wait') { x.st = 'stop'; x.d = ''; } }); drawSteps(); } $('#st').innerHTML = '<span class="st warn">Arrêté</span><span>Aucun rapport produit. <a href="#suivi">Retour au suivi</a></span>'; return; }
+    if (d.code === 'stopped') { const sb = $('#stopScan'); if (sb) sb.remove(); toast('Analyse arrêtée'); if (steps) { ST_L.stop = ['Arrêté', 'warn']; Object.values(steps).forEach((x) => { if (x.st === 'run' || x.st === 'wait') { x.st = 'stop'; x.d = ''; } }); drawSteps(); } $('#st').innerHTML = '<span class="st warn">Arrêté</span><span>Aucun rapport produit. <a href="#suivi">Retour au suivi</a></span>'; return; }
     if (d.next) { toast('Audit suivant lancé'); return go(`job/${d.next}`); }
     if (d.dir && (d.code === 0 || d.code === 2)) { toast(d.code === 0 ? 'Rapport prêt' : 'Capture inexploitable'); return go(`capture/${encodeURIComponent(d.dir)}`); }
     if (d.pdm && d.code === 0) { toast('Plan de marquage prêt'); return go(`plan/${encodeURIComponent(d.pdm)}`); }

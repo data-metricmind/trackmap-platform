@@ -110,7 +110,7 @@ function startJob(kind, label, args, script = 'capture.js', next = [], existing 
     // v0.37.16 : scan arrêté à la main : étapes suivantes annulées, dossier de capture sans summary.json supprimé
     if (k > 0 && job.stopped) {
       if (job.dir) { const d = path.join(CAPTURES, job.dir); try { if (path.dirname(d) === CAPTURES && !fs.existsSync(path.join(d, 'summary.json'))) fs.rmSync(d, { recursive: true, force: true }); } catch (_) { /* dossier laissé tel quel */ } }
-      emit('■ Scan arrêté.');
+      emit(job.kind === 'scan' || job.kind === 'reanalyze' ? '■ Scan arrêté.' : '■ Analyse arrêtée, rien n\'est enregistré.');
       return finish('stopped');
     }
     if (!st) return finish(firstCode);
@@ -970,7 +970,11 @@ const groupSites = (list) => {
         return json(res, 200, { ok: true });
       }
       if (!job.child) return json(res, 404, { error: 'Tâche terminée' });
-      job.child.kill('SIGINT'); // le parcours se termine proprement et enregistre le résultat
+      // v0.37.34 : toute analyse lancée (plan de marquage par objectif, plan depuis brief, import HAR) s'arrête aussi ;
+      // seul le parcours enregistré garde son arrêt « Terminer » qui enregistre le résultat
+      if (job.kind !== 'journey') { job.stopped = true; job.onDone = null; }
+      const ch = job.child; ch.kill('SIGINT');
+      if (job.kind !== 'journey') setTimeout(() => { if (ch.exitCode === null && ch.signalCode === null) ch.kill('SIGKILL'); }, 8000);
       return json(res, 200, { ok: true });
     }
 
