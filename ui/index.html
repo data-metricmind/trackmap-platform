@@ -39,7 +39,7 @@ aside{width:280px;flex:none;background:var(--navy);color:#cfd0dc;display:flex;fl
 .nav .nav-g:hover{color:#fff}
 .nav-g .nav-car{font-size:11px;color:#8d8fa6;width:12px;text-align:center;flex:none}
 .nav [hidden],.hist [hidden]{display:none !important}
-.hist .more-pl{font-size:12px;color:#8d8fa6;padding:4px 10px}
+.hist .more-pl{font-size:12px;color:#8d8fa6;padding:4px 10px;display:block;text-decoration:none}.hist{display:flex;flex-direction:column}.hist.msn-first .msn{order:-1}
 .nav button.sub{padding:7px 12px 7px 22px;font-size:13px;margin:0;color:#cfd0dc}
 .nav button.sub.active{color:#fff}
 .hist{flex:1;overflow:auto;padding:6px 12px 20px;border-top:1px solid var(--navy-3)}
@@ -480,8 +480,8 @@ async function render() {
   const group = ['audit', 'import', 'capture', 'suivi', 'batch', 'lot', 'valider', ''].includes(name || '') ? 'audit' : ['pdm', 'brief', 'record', 'journey', 'plan'].includes(name) ? 'pdm' : ['profile', 'comptes'].includes(name) ? 'settings' : null;
   document.querySelectorAll('.nav-g').forEach((g) => g.classList.toggle('active', g.dataset.group === group));
   // v0.37.35 : le bas du menu suit la page : audits récents en prospection, plans et parcours dans les missions
-  document.querySelectorAll('.hist .msn').forEach((x) => { x.hidden = group !== 'pdm'; });
-  document.querySelectorAll('.hist .aud').forEach((x) => { x.hidden = group === 'pdm'; });
+  // v0.37.36 : audits récents et plans de marquage toujours visibles ; dans les pages Missions, les plans passent en premier
+  document.querySelector('.hist').classList.toggle('msn-first', group === 'pdm');
   if (group && !navState(group)) navSet(group, true); // la page affichée ouvre son groupe du menu
   document.querySelectorAll('.hist .item').forEach((b) => b.classList.toggle('active', b.dataset.href === location.hash));
   $('main').scrollTop = 0;
@@ -514,24 +514,24 @@ async function refreshHistory() {
       <div class="t"><span>${esc(b.name)}</span><span class="pill${b.status === 'done' ? ' mint' : ''}">${b.done}/${b.total}</span></div>
       <div class="s">${fmtDate(b.createdAt)} · ${esc(BATCH_ST[b.status] || b.status)}</div>
     </button>`).join('') : '<div class="empty">Aucun lot</div>';
-  $('#h-journeys').innerHTML = journeys.length ? journeys.map((j) => `
+  $('#h-journeys').innerHTML = journeys.length ? journeys.slice(0, 3).map((j) => `
     <button class="item" data-href="#journey/${encodeURIComponent(j.id)}" onclick="go('journey/${encodeURIComponent(j.id)}')">
       <div class="t"><span>${esc(host(j.url))}</span><span class="pill">${j.steps} étapes</span></div>
       <div class="s">${fmtDate(j.recordedAt)} · ${j.hosts} domaine(s)</div>
-    </button>`).join('') : '<div class="empty">Aucun parcours</div>';
+    </button>`).join('') + (journeys.length > 3 ? `<a class="more-pl" href="#record">+ ${journeys.length - 3} parcours plus ancien(s)</a>` : '') : '<div class="empty">Aucun parcours</div>';
   // v0.37.35 : 6 derniers audits, un par site (le plus récent), dans le menu de la prospection
   const seenH = new Set(); const capOk = caps.filter((c) => !c.broken).sort((a, b) => String(b.capturedAt).localeCompare(String(a.capturedAt))).filter((c) => (seenH.has(c.host) ? false : seenH.add(c.host)));
-  $('#h-captures').innerHTML = capOk.length ? capOk.slice(0, 6).map((c) => `
+  $('#h-captures').innerHTML = capOk.length ? capOk.slice(0, 5).map((c) => `
     <button class="item" data-href="#capture/${encodeURIComponent(c.id)}" onclick="go('capture/${encodeURIComponent(c.id)}')">
       <div class="t"><span>${esc(c.host)}</span>${c.valid ? '' : '<span class="pill red">invalide</span>'}</div>
       <div class="s">${fmtDate(c.capturedAt)}${c.cmp ? ` · ${esc(c.cmp)}` : ''}${c.source === 'import' ? ' · import' : ''}</div>
-    </button>`).join('') + (capOk.length > 6 ? `<a class="more-pl" href="#suivi">+ ${capOk.length - 6} site(s) dans le suivi</a>` : '') : '<div class="empty">Aucun audit pour l\'instant</div>';
+    </button>`).join('') + (capOk.length > 5 ? `<a class="more-pl" href="#suivi">+ ${capOk.length - 5} site(s) dans le suivi</a>` : '') : '<div class="empty">Aucun audit pour l\'instant</div>';
   const plOk = plans.filter((p) => !p.broken); // v0.37.20 : 6 plans les plus récents dans le menu
-  $('#h-pdm').innerHTML = plOk.length ? plOk.slice(0, 6).map((p) => `
+  $('#h-pdm').innerHTML = plOk.length ? plOk.slice(0, 4).map((p) => `
     <button class="item" data-href="#plan/${encodeURIComponent(p.id)}" onclick="go('plan/${encodeURIComponent(p.id)}')">
       <div class="t"><span>${esc(p.project || host(p.url) || p.id)}</span><span class="pill">${p.events} events</span></div>
       <div class="s">${fmtDate(p.generatedAt)}${p.source === 'brief' ? ' · brief' : ''}${p.vertical ? ` · ${esc(VERTICALS[p.vertical] || p.vertical)}` : ''}</div>
-    </button>`).join('') + (plOk.length > 6 ? `<div class="more-pl">+ ${plOk.length - 6} plan(s) plus ancien(s)</div>` : '') : '<div class="empty">Aucun plan pour l\'instant</div>';
+    </button>`).join('') + (plOk.length > 4 ? `<a class="more-pl" href="#pdm">+ ${plOk.length - 4} plan(s) plus ancien(s)</a>` : '') : '<div class="empty">Aucun plan pour l\'instant</div>';
   document.querySelectorAll('.hist .item').forEach((b) => b.classList.toggle('active', b.dataset.href === location.hash));
 }
 

@@ -1,5 +1,9 @@
 # TrackMap — CHANGELOG
 
+## v0.37.36 (2026-12-07) · Plans de marquage de retour dans le menu
+
+- Le bas du menu affiche toujours les audits récents (5) et les plans de marquage (4) et parcours (3) les plus récents, avec un lien vers les plus anciens. Dans les pages Missions, les plans et parcours passent en premier.
+
 ## v0.37.35 (2026-12-07) · Navigation : audits au premier plan
 
 - Menu : le bas du menu suit la page. En prospection, « Audits récents » (les 6 derniers, un par site, lien vers le suivi pour les autres) ; les plans de marquage et parcours n'apparaissent plus que dans les pages Missions. Plus de note sur 12 dans le menu.
