@@ -34,7 +34,7 @@
       "Microsoft": "Moyen"
     },
     "synthHasNot": {
-      "Consent Mode": "Aucun état de consentement"
+      "Consent Mode": "aucun état de consentement"
     },
     "cmp": "Didomi",
     "cro": {
@@ -168,7 +168,7 @@
       "analytics_exemption"
     ],
     "synthHas": {
-      "Consent Mode": "Aucun état de consentement"
+      "Consent Mode": "aucun état de consentement"
     },
     "synthHasNot": {
       "Consent Mode": "transmis correctement"
@@ -605,8 +605,8 @@
       "^MNTN$": "Élevé"
     },
     "synthHas": {
-      "Conformité": "4 encore actif",
-      "Collecte first-party": "Relais server-side en place",
+      "Conformité": "4 continuent après",
+      "Collecte first-party": "Un relais existe sur votre domaine",
       "Performances": "page d.arrivée ralentie"
     },
     "offers": [
@@ -671,7 +671,7 @@
       ]
     },
     "synthHas": {
-      "Consent Mode": "signaux transmis à l.acceptation"
+      "Consent Mode": "transmis qu.à l.acceptation"
     },
     "recoHas": [
       "Appliquer l.état de consentement à Google Ads AW-986239363"

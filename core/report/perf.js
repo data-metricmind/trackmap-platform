@@ -93,10 +93,10 @@ function addPerf(r, s, profile) {
     F.find((f) => f.id === 'perf_heavy_third_party') ? F.find((f) => f.id === 'perf_heavy_third_party').detail : null,
   ].filter(Boolean).join(' · ') || 'Mesures de vitesse et outils de test relevés';
   const impact = [
-    F.some((f) => f.id === 'perf_cwv_poor') ? 'Pages lentes pour une partie des visiteurs mobiles' : null,
-    F.some((f) => /^tests_|^test_/.test(f.id)) ? 'Résultats de tests à interpréter avec prudence' : null,
-    F.some((f) => f.id === 'perf_heavy_third_party' && f.level !== 'Faible') ? 'Balises marketing chargées avant l\'affichage : page d\'arrivée ralentie' : null,
-  ].filter(Boolean).join(' ; ') || 'Pas de frein mesuré sur ce périmètre';
+    F.some((f) => f.id === 'perf_cwv_poor') ? 'Pages lentes pour une partie des visiteurs mobiles : conversion et coût des campagnes pénalisés' : null,
+    F.some((f) => /^tests_|^test_/.test(f.id)) ? 'Résultats de tests en partie biaisés : décisions d\'optimisation moins sûres' : null,
+    F.some((f) => f.id === 'perf_heavy_third_party' && f.level !== 'Faible') ? 'Balises marketing chargées avant l\'affichage : page d\'arrivée ralentie, conversion pénalisée' : null,
+  ].filter(Boolean).join(' ; ') || 'Aucun frein relevé sur les pages analysées';
   r.synth.push({ axis: PERF_AXIS, seen, impact, level: lvl });
   r.order = [...r.order.filter((x) => x !== PERF_AXIS), PERF_AXIS];
   const PR = ['P1', 'P2', 'P3', 'À étudier'];
