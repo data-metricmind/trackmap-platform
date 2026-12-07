@@ -10,7 +10,7 @@ module.exports = {
   // Part de trafic par navigateur — StatCounter, France, tous devices, septembre 2026
   browserShare: {
     value: { chrome: 0.595, safari: 0.20, edge: 0.07, firefox: 0.066, samsung: 0.031, other: 0.038 },
-    source: 'StatCounter Global Stats — France, all platforms, Sept. 2026',
+    source: 'StatCounter Global Stats, France, all platforms, Sept. 2026',
     url: 'https://gs.statcounter.com/browser-market-share/all/france',
   },
 
@@ -18,7 +18,7 @@ module.exports = {
   // Valeur publiée uniquement (22 %) : pas de fourchette inventée.
   consentRefusal: {
     value: 0.22,
-    source: 'Commanders Act — Privacy Barometer 2025 (France, 78 % acceptation / 22 % refus)',
+    source: 'Commanders Act, Privacy Barometer 2025 (France, 78 % acceptation / 22 % refus)',
     url: 'https://www.commandersact.com/the-quantum-lounge/trends/privacy-barometer-2025/',
   },
 

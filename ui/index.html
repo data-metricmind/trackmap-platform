@@ -147,7 +147,7 @@ tr:last-child td{border-bottom:0}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 @media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
 .step{border:1px solid var(--line,#e5e7eb);border-radius:10px;padding:10px 12px;background:#fff}
-.step.s-todo{border-color:#f3b9b9;background:#fffafa}.step.s-check{border-color:#f2d49b;background:#fffcf5}.step.s-ok{border-color:#bfe6d6;background:#f6fcf9}.step.s-na{opacity:.6}
+.step.s-todo{border-color:#f3b9b9;background:#fffafa}.step.s-mid{border-color:#f2d49b;background:#fffcf5}.step.s-check{border-color:#d5d8e0;background:#fafbfc}.step.s-ok{border-color:#bfe6d6;background:#f6fcf9}.step.s-na{opacity:.6}
 .step.is-next{box-shadow:0 0 0 2px var(--mint,#00A882)}
 .step-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.step-n{width:22px;height:22px;border-radius:50%;background:#1C1C2E;color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
 .step ul{margin:6px 0 0;padding-left:16px}
@@ -176,6 +176,7 @@ details.fnd>summary{cursor:pointer;display:flex;align-items:center;gap:8px;list-
 .tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:4px 0 6px}
 .tabs button{background:none;border:0;padding:10px 16px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer}
 .tabs button.on{color:var(--ink);border-bottom-color:var(--mint)}
+.tabs a{padding:10px 16px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}.tabs a.on{color:var(--ink);border-bottom-color:var(--mint)}
 .more{position:relative;display:inline-block}.more summary{list-style:none;cursor:pointer}.more summary::-webkit-details-marker{display:none}
 .more-menu{position:absolute;z-index:20;top:calc(100% + 4px);left:0;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px;min-width:240px;display:flex;flex-direction:column}
 .more-menu > *{background:none;border:0;text-align:left;padding:8px 10px;border-radius:6px;font:inherit;font-size:13.5px;color:var(--ink);text-decoration:none;cursor:pointer}
@@ -272,14 +273,15 @@ pre.code{background:var(--navy);color:#e3e5f0;border-radius:8px;padding:12px 14p
   <div class="nav">
     <div class="nav-g" data-group="audit"><span class="ic">◎</span>Prospection <span class="pill" style="margin-left:auto">avant-vente</span></div>
     <button class="sub" data-nav="suivi" title="Tous les sites scannés : état du scan, potentiel, statut commercial"><span class="ic">›</span>Suivi des sites</button>
-    <button class="sub" data-nav="audit"><span class="ic">›</span>Scanner des sites</button>
-    <button class="sub" data-nav="import" title="Site protégé (anti-bot), espace connecté ou HAR fournis par le client"><span class="ic">›</span>Importer des HAR</button>
-    <button class="sub" data-nav="profile" title="Nom, signature, angle du rapport et offres de l'agence"><span class="ic">›</span>Profil agence et offres</button>
+    <button class="sub" data-nav="audit" title="Scanner un ou plusieurs sites, ou importer des HAR pour un site qui bloque le scan"><span class="ic">›</span>Nouvel audit</button>
     <!-- v0.37.19 : outils de mission repliés par défaut (la prospection est l'usage courant) -->
     <div class="nav-g" data-group="pdm" title="Plan de marquage et parcours : outils de mission"><span class="ic">▤</span>Missions <span class="pill" style="margin-left:auto">plan de marquage</span></div>
     <button class="sub msn" data-nav="pdm"><span class="ic">›</span>Depuis le site</button>
     <button class="sub msn" data-nav="brief"><span class="ic">›</span>Depuis un brief</button>
     <button class="sub msn" data-nav="record"><span class="ic">›</span>Parcours enregistré</button>
+    <!-- v0.37.30 : réglages en bas du menu (profil agence, utilisateurs pour l'administrateur) -->
+    <div class="nav-g" data-group="settings"><span class="ic">⚙</span>Réglages</div>
+    <button class="sub" data-nav="profile" title="Nom, signature, angle du rapport et offres de l'agence"><span class="ic">›</span>Profil agence et offres</button>
   </div>
   <div class="hist">
     <div id="h-batches" hidden></div>
@@ -342,7 +344,7 @@ const HELP = {
   'Enhanced Conversions Google': '<b>Données de conversion hachées</b> envoyées à Google Ads pour mieux attribuer les ventes.<br><br>Visible seulement sur la page de conversion : à vérifier dans Google Ads.',
   'Meta Conversions API + déduplication': '<b>Envoi serveur des conversions à Meta</b>, avec un event_id commun au pixel pour ne pas compter deux fois.<br><br><b>Attendu</b> : CAPI + event_id si le pixel Meta est présent.',
   'Gouvernance UTM / capture source côté serveur': '<b>Règles de nommage des campagnes</b> et sauvegarde de la source côté serveur pour fiabiliser l\'attribution. Se vérifie en atelier.',
-  'Mode de collecte par outil': '<b>Où part chaque hit</b> et ce que ça implique pour les visites mesurées, l\'ID visiteur Safari et l\'attribution des campagnes.<br>A : domaine tiers · B : sous-domaine CNAME · C : sous-domaine, autre IP · D : même IP · E : même origine · S1–S3 : idem via un serveur de tagging.',
+  'Mode de collecte par outil': '<b>Où part chaque hit</b> et ce que ça implique pour les visites mesurées, l\'ID visiteur Safari et l\'attribution des campagnes.<br>A : domaine tiers · B : sous-domaine CNAME · C : sous-domaine, autre IP · D : même IP · E : même origine · S1-S3 : idem via un serveur de tagging.',
   'Perte estimée': '<b>Estimation de ce que l\'outil ne voit pas</b>, à partir de moyennes de marché France (navigateurs, taux de refus, bloqueurs). Fourchette, pas une mesure du site.',
   'Preuves cookies': 'Cookies de mesure ou de publicité présents à la fin de chaque scénario, sans clic ou après refus. Ils prouvent qu\'un outil a été activé.',
   'Preuves réseau': 'Premier appel de collecte de chaque outil, avec son délai depuis le chargement de la page. Sert de preuve dans le rapport.',
@@ -473,9 +475,9 @@ async function render() {
   if (current && name !== 'job') { current.close(); current = null; }
   if (window.batchTimer) { clearInterval(window.batchTimer); window.batchTimer = null; }
   ['mailModal', 'calModal', 'lkModal'].forEach((x) => { const el = document.getElementById(x); if (el) el.remove(); });
-  document.querySelectorAll('[data-nav]').forEach((b) => b.classList.toggle('active', b.dataset.nav === (name || 'suivi')));
+  document.querySelectorAll('[data-nav]').forEach((b) => b.classList.toggle('active', b.dataset.nav === (name === 'import' ? 'audit' : (name || 'suivi')))); // v0.37.30 : l'import fait partie de « Nouvel audit »
   // Groupe actif : l'audit (scan, import, rapport d'audit) ou le plan de marquage (site, brief, parcours, plan)
-  const group = ['audit', 'import', 'capture', 'suivi', 'batch', 'lot', 'profile', 'valider', ''].includes(name || '') ? 'audit' : ['pdm', 'brief', 'record', 'journey', 'plan'].includes(name) ? 'pdm' : null;
+  const group = ['audit', 'import', 'capture', 'suivi', 'batch', 'lot', 'valider', ''].includes(name || '') ? 'audit' : ['pdm', 'brief', 'record', 'journey', 'plan'].includes(name) ? 'pdm' : ['profile', 'comptes'].includes(name) ? 'settings' : null;
   document.querySelectorAll('.nav-g').forEach((g) => g.classList.toggle('active', g.dataset.group === group));
   if (group && !navState(group)) navSet(group, true); // la page affichée ouvre son groupe du menu
   document.querySelectorAll('.hist .item').forEach((b) => b.classList.toggle('active', b.dataset.href === location.hash));
@@ -587,7 +589,7 @@ async function viewBatch(id) {
           <td><div class="pot ${potClass(r.potential)}" style="padding:6px"><b style="font-size:16px">${esc(r.potential)}</b><div class="small">${r.score} pts</div></div></td>
           <td class="small">${r.adsTools.length ? `<b>${r.adsTools.length}</b> partenaire(s)<div class="muted">${esc(r.adsTools.slice(0, 4).join(', '))}${r.adsTools.length > 4 ? '…' : ''}</div>` : '<span class="muted">aucune balise vue</span>'}</td>
           <td>${findingsList(r.findings, 3)}</td>
-          <td class="small">${esc(r.offers.slice(0, 2).join(' · ') || '—')}${r.offers.length > 2 ? `<div class="muted">+ ${r.offers.length - 2}</div>` : ''}</td>
+          <td class="small">${esc(r.offers.slice(0, 2).join(' · ') || '-')}${r.offers.length > 2 ? `<div class="muted">+ ${r.offers.length - 2}</div>` : ''}</td>
           <td><div style="display:flex;flex-direction:column;gap:6px"><button class="btn sm" data-mail="${i}">✉ Mail</button><a class="btn ghost sm" style="text-decoration:none;text-align:center" href="#capture/${encodeURIComponent(r.capture)}">Audit</a><a class="btn ghost sm" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="/api/captures/${encodeURIComponent(r.capture)}/report">Rapport</a></div></td></tr>`).join('')}
       </tbody></table>` : '<p class="muted">Les résultats apparaissent au fil des audits.</p>'}</div>
       ${other.length ? `<div class="card"><h2>Autres sites</h2><table><tbody>${other.map((r) => `<tr><td><b>${esc(host(r.url))}</b></td><td>${esc(ST[r.status] || r.status)}</td><td class="small muted">${esc(r.error || '')}</td><td>${r.status === 'blocked' ? `<a class="btn ghost sm" style="text-decoration:none" href="#audit">Scanner en navigateur visible</a>` : ''}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
@@ -663,13 +665,13 @@ async function viewSuivi() {
         <div class="actions" style="margin-top:8px"><button class="btn sm" id="saddgo">Ajouter</button></div>
         <div class="hint" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"><b>Ou importer une liste (CSV)</b> : url obligatoire ; typologie, secteur, contexte, contact_nom, contact_email, client facultatifs. Séparateur point-virgule (Excel) ou virgule. <a href="/api/suivi/modele.csv">Télécharger le modèle</a></div>
         <div class="actions" style="margin-top:6px"><input type="file" id="scsv" accept=".csv,text/csv,text/plain"><span class="small muted" id="scsvres"></span></div></details>
-      <div class="card" style="padding:6px 0">${rows.length ? `<table class="suivi2"><thead><tr><th>Site</th><th style="width:130px">État</th><th style="width:96px">Potentiel</th><th>Constat principal</th><th style="width:160px">Statut commercial</th><th style="width:150px"></th></tr></thead><tbody>
+      <div class="card" style="padding:6px 0">${rows.length ? `<table class="suivi2"><thead><tr><th>Site</th><th style="width:130px">État</th><th style="width:96px">Potentiel</th><th>Prochaine étape</th><th style="width:160px">Statut commercial</th><th style="width:150px"></th></tr></thead><tbody>
         ${rows.map((r) => { const i = d.rows.indexOf(r); const [cls, lbl, why] = stateOf(r); const f = (r.findings || [])[0]; const more = (r.findings || []).length - 1; const isOpen = open.has(r.host); const pg = pagesTxt(r); return `
         <tr class="s2-row${isOpen ? ' on' : ''}" data-h="${esc(r.host)}">
           <td>${r.capture && !r.running ? `<input type="checkbox" class="s-pick" data-cap="${esc(r.capture)}"${picked.has(r.capture) ? ' checked' : ''} title="Cocher pour ré-analyser ce site" onclick="event.stopPropagation()"> ` : ''}<span class="s2-car">${isOpen ? '▾' : '▸'}</span> <b>${esc(r.host)}</b>${r.client ? ` <span class="tag">${esc(r.client)}</span>` : ''}<div class="small muted">${r.capture ? fmtDate(r.lastAt) : `ajouté le ${fmtDate(r.lastAt)}`}${r.cmp ? ` · CMP ${esc(r.cmp)}` : ''}${r.stale ? ` · <span class="tag warn" title="Analysé ${r.analyzedWith ? `en v${esc(r.analyzedWith)}` : 'avec une version antérieure'} : une ré-analyse donne le rapport à jour">à ré-analyser</span>` : ''}</div></td>
           <td><span class="st ${cls}" title="${esc(why)}">${esc(lbl)}</span>${r.running ? ` <a class="small" href="#job/${encodeURIComponent(r.running.job)}" onclick="event.stopPropagation()">suivre</a> · <a class="small" href="#" data-stopjob="${esc(r.running.job)}">${r.running.state === 'En cours' ? 'arrêter' : 'retirer'}</a>` : ''}</td>
-          <td>${r.potential ? `<span class="pot2 ${potClass(r.potential)}">${esc(r.potential)}</span>` : '<span class="muted">—</span>'}</td>
-          <td>${f ? `${lvTag(f.level)} <span>${esc(f.label)}</span>${more > 0 ? ` <span class="small muted">+${more}</span>` : ''}` : `<span class="small muted">${r.capture ? 'Aucun constat notable' : '—'}</span>`}</td>
+          <td>${r.potential ? `<span class="pot2 ${potClass(r.potential)}">${esc(r.potential)}</span>` : '<span class="muted">-</span>'}</td>
+          <td>${(() => { const T = r.target; const nx = T && T.steps.find((x) => x.id === T.next); if (nx) { const c = STEP_ST[nx.status] || STEP_ST['à vérifier']; return `<span class="st ${c[1]}">${c[2]}</span> <b>${esc(nx.title)}</b><div class="small muted">${esc(nx.action || '')}${(r.findings || []).length ? ` · ${(r.findings || []).length} constat(s)` : ''}</div>`; } return f ? `${lvTag(f.level)} <span>${esc(f.label)}</span>${more > 0 ? ` <span class="small muted">+${more}</span>` : ''}` : `<span class="small muted">${r.capture ? 'Aucun constat notable' : '-'}</span>`; })()}</td>
           <td><select class="s-st" data-i="${i}" onclick="event.stopPropagation()">${d.statuses.map((st) => `<option${st === r.follow.status ? ' selected' : ''}>${esc(st)}</option>`).join('')}</select>${r.sent ? `<div class="small ${r.sent.outdated ? '' : 'muted'}" style="margin-top:3px" title="Rapport noté comme envoyé le ${esc(fmtDate(r.sent.at))} (v${esc(r.sent.version || '?')})">${r.sent.outdated ? '⚠ rapport envoyé corrigé depuis' : `rapport envoyé le ${esc(fmtDate(r.sent.at))}`}</div>` : ''}</td>
           <td class="s2-act">${r.capture && r.email && !r.running ? `<a class="btn sm" data-val="${encodeURIComponent(r.capture)}" href="#valider/${encodeURIComponent(r.capture)}" onclick="event.stopPropagation()" style="text-decoration:none" title="Relire et valider avant envoi (constats, rapport, mail)">✓ Valider</a>` : ''}${!r.running ? `<button class="btn ghost sm" data-scan="${i}" title="${esc(r.url)}${pg.length ? ` + ${esc(pg.join(', '))}` : ''} · navigateur visible">${r.capture ? '↻' : '▶ Scanner'}</button>` : ''}</td>
         </tr>
@@ -747,7 +749,7 @@ async function viewValidate(id) {
   const row = (attr, key, on, body) => `<label class="val-row${on ? '' : ' off'}"><input type="checkbox" ${attr}="${esc(key)}"${on ? ' checked' : ''}><div>${body}</div></label>`;
   const qs = d.quality;
   $('#view').innerHTML = `
-    <div class="head"><div><h1>Valider avant envoi — ${esc(d.domain)}</h1>
+    <div class="head"><div><h1>Valider avant envoi · ${esc(d.domain)}</h1>
       <p class="sub">Scan du ${fmtDate(d.capturedAt)} · <a href="#capture/${encodeURIComponent(id)}">retour à l'audit</a>. Décoche ce qui ne doit pas partir : c'est retiré du mail <b>et</b> du rapport client.</p></div></div>
     <div class="val-q ${Q[qs.status][0]}"><b>${Q[qs.status][1]}</b>${qs.reasons.length ? `<ul>${qs.reasons.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ' : tous les scénarios sont passés.'}
       ${qs.status === 'warn' ? '<label class="val-ack"><input type="checkbox" id="vAck"> J\'ai vérifié ce scan, je peux valider quand même</label>' : ''}
@@ -788,8 +790,8 @@ async function viewProfile() {
   const P = await api('/api/profile');
   const F = P.findings;
   const admin = P.canEditOffers !== false;
-  const AXES = { consent: 'Outils et consentement', cm: 'Consent Mode', collect: 'Collecte first-party et server-side', ads: 'Signaux publicitaires', perf: 'Performances et capacité à tester', other: 'Autres constats' };
-  const groups = Object.entries(AXES).map(([ax, label]) => ({ ax, label, items: Object.entries(F).filter(([, f]) => (AXES[f.axis] ? f.axis : 'other') === ax) })).filter((g) => g.items.length);
+  const AXES = { consent: '1. Conformité', cm: '2. Consent Mode', ads: '3. Signaux de conversion', collect: '4. Collecte first-party', perf: 'Performances et tests' }; // v0.37.28 : étapes du parcours cible
+  const groups = Object.entries(AXES).map(([ax, label]) => ({ ax, label, items: Object.entries(F).filter(([, f]) => (AXES[f.axis] ? f.axis : 'perf') === ax) })).filter((g) => g.items.length);
   const trigEd = (o) => {
     const on = new Set(listOf(o.triggers));
     return groups.map((g) => {
@@ -816,7 +818,7 @@ async function viewProfile() {
       <h2>Identité</h2>
       <div class="grid2">
         <div><label for="pn">Nom de l'agence</label><input id="pn" type="text" value="${esc(P.name)}"></div>
-        <div><label for="ps">Signature (rapport et mails)</label><input id="ps" type="text" value="${esc(P.signature)}" placeholder="Prénom Nom — Agence"></div>
+        <div><label for="ps">Signature (rapport et mails)</label><input id="ps" type="text" value="${esc(P.signature)}" placeholder="Prénom Nom · Agence"></div>
       </div>
       <label>Angle du rapport</label>
       <div class="seg" id="pa"><button type="button" data-v="media" class="${P.angle === 'media' ? 'on' : ''}">Média : signaux publicitaires d'abord</button><button type="button" data-v="conformite" class="${P.angle === 'conformite' ? 'on' : ''}">Conformité : consentement d'abord</button></div>
@@ -940,8 +942,9 @@ function pagesCount() {
 // ============ Vues : formulaires ============
 function viewAudit() {
   $('#view').innerHTML = `
-    <h1>Audit prospect</h1>
-    <p class="sub">Consentement, mode de collecte, perte estimée et combo cible, à partir de trois passages : sans choix, après refus, après acceptation.</p>
+    <h1>Nouvel audit</h1>
+    <p class="sub">Trois passages sur le site (sans choix, après refus, après acceptation), puis le parcours cible : conformité, Consent Mode, signaux de conversion, collecte first-party.</p>
+    <div class="tabs" style="margin:6px 0 16px"><a href="#audit" class="${'scan' === 'scan' ? 'on' : ''}" style="text-decoration:none">Scanner le site</a><a href="#import" class="${'scan' === 'import' ? 'on' : ''}" style="text-decoration:none">Importer des HAR</a></div>
     <div class="grid2">
       <div class="card">
         <h2>Nouveau scan</h2>
@@ -965,7 +968,7 @@ function viewAudit() {
           <label class="check"><input id="pdmchk" type="checkbox" checked> Analyser aussi la mesure des parcours <span class="muted">(events en place / manquants)</span></label>
           <label class="check"><input id="uxchk" type="checkbox" onchange="document.getElementById('uxctx').style.display = this.checked ? 'block' : 'none'"> <span>Captures UX et Core Web Vitals <span class="muted">(captures desktop et mobile, HTML des pages, vitesse vécue par les visiteurs : 2 à 4 minutes de plus)</span></span></label>
           <div id="uxctx" style="display:none;border:1px solid var(--line,#e3e5ec);border-radius:8px;padding:10px 12px;margin:6px 0">
-            <div class="small muted" style="margin-bottom:6px">Contexte du site (facultatif) : oriente l'axe Performances et capacité à tester, et la fiche de préparation.</div>
+            <div class="small muted" style="margin-bottom:6px">Contexte du site (facultatif) : oriente l'axe Performances et tests, et la préparation du rendez-vous.</div>
             <div class="grid2">
               <div><label for="cx-type">Type de site</label><select id="cx-type"><option value="">Non précisé</option><option>E-commerce</option><option>Génération de leads / devis</option><option>Assurance, banque, mutuelle</option><option>Réservation, tourisme</option><option>Abonnement, SaaS</option><option>Contenu, média</option><option>Autre</option></select></div>
               <div><label for="cx-obj">Objectif principal</label><select id="cx-obj"><option value="">Non précisé</option><option>Achat</option><option>Demande de devis</option><option>Souscription en ligne</option><option>Prise de rendez-vous</option><option>Création de compte, inscription</option><option>Contact, demande de rappel</option><option>Autre</option></select></div>
@@ -1048,8 +1051,9 @@ function viewPdmForm() {
 function viewImport() {
   const files = { pre: null, post: null };
   $('#view').innerHTML = `
-    <h1>Importer des HAR</h1>
-    <p class="sub">Pour les sites qui bloquent l'automatisation : capture faite à la main dans ton navigateur (extension ou DevTools), analysée ici avec le même moteur.</p>
+    <h1>Nouvel audit</h1>
+    <p class="sub">Pour les sites qui bloquent le scan : capture faite à la main dans ton navigateur (extension ou DevTools), analysée ici avec le même moteur.</p>
+    <div class="tabs" style="margin:6px 0 16px"><a href="#audit" class="${'import' === 'scan' ? 'on' : ''}" style="text-decoration:none">Scanner le site</a><a href="#import" class="${'import' === 'import' ? 'on' : ''}" style="text-decoration:none">Importer des HAR</a></div>
     <div class="card">
       <div class="drop" id="drop"><b>Dépose deux fichiers .har</b><br>ou <a href="#" id="pick">choisis-les</a> · avant consentement, puis après refus ou acceptation
         <input type="file" id="fi" accept=".har,application/json" multiple hidden></div>
@@ -1250,7 +1254,7 @@ async function viewJourney(id) {
     <div class="grid4" style="margin:20px 0">
       <div class="kpi"><div class="l">Étapes</div><div class="v">${j.steps.length}</div><div class="small muted">dont routes SPA et changements de domaine</div></div>
       <div class="kpi"><div class="l">Events couche de données</div><div class="v">${dl.length}</div><div class="small muted">${dl.reduce((a, e) => a + e.count, 0)} pushes</div></div>
-      <div class="kpi"><div class="l">Events envoyés aux outils</div><div class="v">${hits.length}</div><div class="small muted">${[...new Set(hits.map((h) => h.tool))].join(' · ') || '—'}</div></div>
+      <div class="kpi"><div class="l">Events envoyés aux outils</div><div class="v">${hits.length}</div><div class="small muted">${[...new Set(hits.map((h) => h.tool))].join(' · ') || '-'}</div></div>
       <div class="kpi ${j.quality.length ? 'kpi-warn' : ''}"><div class="l">Valeurs vides ou invalides</div><div class="v">${j.quality.length}</div><div class="small muted">dans les pushes</div></div>
     </div>
     ${j.checks.length ? `<div class="card"><h2>Continuité entre domaines</h2>${checksTable(j.checks)}</div>` : ''}
@@ -1339,7 +1343,7 @@ function viewJob(id) {
   };
   const setAlert = (a) => {
     $('#alert').innerHTML = a ? `<div class="alert"><span style="font-size:22px">👋</span><div>Action requise dans la fenêtre du navigateur<div style="font-weight:500;margin-top:4px">${esc(a.replace(/^\s*(🧩|👉)\s*/, ''))}</div></div></div>` : '';
-    document.title = a ? '⚠️ Action requise — TrackMap' : 'TrackMap';
+    document.title = a ? '⚠️ Action requise · TrackMap' : 'TrackMap';
   };
   current = new EventSource(`/api/jobs/${id}/stream`);
   current.addEventListener('line', (e) => { const d = JSON.parse(e.data); if (d.line) { add(d.line); track(d.line); } setAlert(d.alert); });
@@ -1360,13 +1364,14 @@ function viewJob(id) {
 
 // ============ Vue : rapport d'audit ============
 const ST = {
-  ok: ['ok', '✅ OK'], ko: ['ko', '❌ À corriger'], partiel: ['warn', '🟠 Partiel'],
-  'à vérifier': ['na', '❔ À vérifier'], 'n/a': ['na', '➖ Sans objet'],
+  // v0.37.28 : mêmes pastilles que les étapes, sans émojis
+  ok: ['ok', 'En place'], ko: ['ko', 'À corriger'], partiel: ['warn', 'Partiel'],
+  'à vérifier': ['na', 'À vérifier'], 'n/a': ['na', 'Sans objet'],
 };
 const stBadge = (s) => { const [c, l] = ST[s] || ['na', s]; return `<span class="st ${c}">${esc(l)}</span>`; };
 const listOf = (v) => (Array.isArray(v) ? v : []);
 
-const rangeTxt = (a) => (Math.round(a[0] * 100) === Math.round(a[1] * 100) ? pct(a[0]) : `${pct(a[0])} – ${pct(a[1])}`);
+const rangeTxt = (a) => (Math.round(a[0] * 100) === Math.round(a[1] * 100) ? pct(a[0]) : `${pct(a[0])} - ${pct(a[1])}`);
 
 // Recalage de la perte : modale (saisies client → serveur → summary.json recalculé, lu par tous les blocs)
 function openCalibration(id, L, B, cmp) {
@@ -1383,8 +1388,8 @@ function openCalibration(id, L, B, cmp) {
     <label for="calSrc">Source des chiffres</label>
     <input id="calSrc" type="text" placeholder="stats ${esc(cmp || 'CMP')} sept. · GA4 Navigateurs 90 j" value="${esc(i.source || '')}">
     <ul class="list small muted" style="margin-top:10px">
-      <li><b>Refus</b> : statistiques de ${esc(cmp || 'la CMP')} (taux de refus ou « continuer sans accepter »). Moyenne publiée : ${B ? pct(B.consentRefusal.value) : '—'} (${esc(B ? B.consentRefusal.source : '')}).</li>
-      <li><b>Safari / iOS</b> : GA4 → Rapports → Technologie → Navigateur, 90 derniers jours. Moyenne publiée : ${B ? pct(B.browserShare.value.safari) : '—'} (StatCounter France).</li>
+      <li><b>Refus</b> : statistiques de ${esc(cmp || 'la CMP')} (taux de refus ou « continuer sans accepter »). Moyenne publiée : ${B ? pct(B.consentRefusal.value) : '-'} (${esc(B ? B.consentRefusal.source : '')}).</li>
+      <li><b>Safari / iOS</b> : GA4 → Rapports → Technologie → Navigateur, 90 derniers jours. Moyenne publiée : ${B ? pct(B.browserShare.value.safari) : '-'} (StatCounter France).</li>
       <li><b>Bloqueurs</b> : uniquement si mesuré (écart logs serveur / GA4, ou commandes back-office / GA4). Aucune source publique fiable.</li>
     </ul>
     <div class="err small" id="calErr" style="color:#c0392b;min-height:18px"></div>
@@ -1417,6 +1422,8 @@ function openCalibration(id, L, B, cmp) {
 // ============ Prospection (profil agence, constats, offres, mail) ============
 const BATCH_ST = { queued: 'en attente', running: 'en cours', done: 'terminé', stopped: 'arrêté', interrupted: 'interrompu' };
 const LV = { 'Élevé': 'e', Moyen: 'm', Faible: 'f' };
+// v0.37.28 : statut d'une étape, même échelle et mêmes couleurs que les niveaux des constats (Élevé rouge, Moyen orange, Faible gris)
+const STEP_ST = { prioritaire: ['s-todo', 'ko', 'Prioritaire'], 'à traiter': ['s-mid', 'warn', 'À traiter'], 'à vérifier': ['s-check', 'na', 'À vérifier'], 'en place': ['s-ok', 'ok', 'En place'], 'sans objet': ['s-na', 'na', 'Sans objet'] };
 const lvTag = (l) => `<span class="lv lv-${LV[l] || 'f'}">${esc(l)}</span>`;
 const potClass = (p) => `p-${String(p || 'faible').toLowerCase()}`;
 function findingsList(fs, n) {
@@ -1426,7 +1433,7 @@ function openMail(p) {
   document.getElementById('mailModal') && document.getElementById('mailModal').remove();
   const e = p.email || { subject: '', body: '' };
   document.body.insertAdjacentHTML('beforeend', `<div class="modal-bg" id="mailModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mlT" style="max-width:720px">
-    <h2 id="mlT" style="margin-top:0">Mail d'approche — ${esc(p.domain)}</h2>
+    <h2 id="mlT" style="margin-top:0">Mail d'approche · ${esc(p.domain)}</h2>
     <p class="small muted" style="margin-top:-4px">Les ${listOf(e.findings).length} constats les plus parlants, l'offre qui les couvre et la signature du profil agence. Modifiable avant copie.</p>
     <label for="mlS">Objet</label><input id="mlS" type="text" value="${esc(e.subject)}">
     <label for="mlB">Message</label><textarea id="mlB" class="mail-ta" rows="16">${esc(e.body)}</textarea>
@@ -1446,7 +1453,7 @@ async function loadProspect(id) {
   if (opp) {
     // v0.37.27 : une seule page d'audit. Parcours cible (4 étapes) puis constats : observé · impact · action (registre core/findings.js)
     const T = p.target || { steps: [] };
-    const SC = { 'à traiter': ['s-todo', 'ko', 'À traiter'], 'à vérifier': ['s-check', 'warn', 'À vérifier'], 'en place': ['s-ok', 'ok', 'En place'], 'sans objet': ['s-na', 'na', 'Sans objet'] };
+    const SC = STEP_ST;
     const lab = Object.fromEntries(p.findings.map((f) => [f.id, f.label]));
     const nx = T.steps.find((x) => x.id === T.next);
     opp.innerHTML = `<div class="card" style="margin-top:18px"><div class="section-t"><h2>Parcours cible</h2><span class="small muted">${T.done} / ${T.applicable} étape(s) en place · potentiel ${esc(p.potential)} · ${p.adsTools.length ? `${p.adsTools.length} partenaire(s) publicitaire(s)` : 'aucune balise publicitaire'}</span></div>
@@ -1516,7 +1523,7 @@ async function viewCapture(id) {
         <button type="button" id="re" title="Recalcule l'analyse à partir des captures de ce scan, sans relancer de navigateur">↻ Ré-analyser</button>
         <div class="mm-t">Approfondir</div>
         <button type="button" id="convj" title="Une fenêtre s'ouvre : accepte le bandeau, puis fais le chemin (produit, panier, début de commande, sans payer ; ou formulaire avec des données de test) et ferme la fenêtre. Le parcours est rattaché à cet audit.">🛒 ${s.conversionJourney ? 'Refaire' : 'Enregistrer'} le parcours de conversion</button>
-        <a href="/api/captures/${encodeURIComponent(id)}/cro" target="_blank" rel="noopener" title="Page interne, jamais envoyée : maturité CRO, questions de cadrage pour le rendez-vous, captures UX si le scan les a faites">◎ Préparer un rendez-vous CRO</a>
+        <a href="/api/captures/${encodeURIComponent(id)}/cro" target="_blank" rel="noopener" title="Page interne, jamais envoyée : où en est le site sur le parcours cible, questions par étape, et questions CRO si un outil de test est en place">◎ Préparer le rendez-vous</a>
         <button type="button" id="topdm" title="Plan de marquage complet déduit du site (mission)">▤ Plan de marquage détaillé</button>
         <div class="mm-t">Fichiers</div>
         <a href="/api/captures/${encodeURIComponent(id)}/download">⤓ Télécharger summary.json</a>
@@ -1555,7 +1562,7 @@ async function viewCapture(id) {
       <div style="margin-top:6px">Relance en navigateur visible et accepte toi-même la bannière, ou importe des HAR.</div>${s.scanMode && !s.scanMode.headed ? '<div style="margin-top:8px"><button class="btn sm retry-scan" data-chrome="0">↻ Relancer en navigateur visible</button></div>' : ''}</div>` : ''}
     ${s.valid === false ? '' : `
     <div id="opp"><p class="muted" style="margin-top:18px">Chargement…</p></div>
-    <div id="agency-offers"></div>
+    <div id="agency-offers" style="margin-bottom:18px"></div>
     ${L ? (() => {
       // v0.37.27 : ce que deviennent les visiteurs qui refusent, outil par outil (plus de « ≈ 0 % perdu » : un ping sans cookie n'est pas une visite comptée)
       const REF = {
@@ -1570,11 +1577,12 @@ async function viewCapture(id) {
         <div class="actions" style="margin-top:8px"><button type="button" class="btn ghost sm cal-cta" data-cal="1">${L.calibrated ? '✎ Modifier les chiffres du client' : '✎ Recaler avec les chiffres du client'}</button></div></div>`;
     })() : ''}
     <div id="compare"></div>
+    <h2 class="tech-h" style="margin-top:10px">Approfondir <span class="small muted" style="font-weight:400">· parcours, events par objectif, conteneurs</span></h2>
     <div id="journey"></div>
     <div id="containers"></div>
     <h2 class="tech-h" style="margin-top:10px">Preuves détaillées <span class="small muted" style="font-weight:400">· repliées par défaut</span></h2>
     <div class="card tech" data-fold-default="closed">
-      <div class="section-t"><h2>Contrôles techniques</h2><span class="small muted">${esc(combo.scoring || '')}</span></div>
+      <div class="section-t"><h2>Contrôles techniques</h2><span class="small muted">contrôle par contrôle, avec la preuve observée</span></div>
       <table><thead><tr><th style="width:28%">Contrôle</th><th style="width:14%">Statut</th><th>Preuve</th></tr></thead><tbody>
         ${combo.checks.map((c) => `<tr><td><b>${esc(c.label)}</b></td><td>${stBadge(c.status)}</td><td class="ev">${esc(c.evidence)}${srcLinks(SOURCES && SOURCES.byCheck[c.id])}</td></tr>`).join('')}
       </tbody></table>
@@ -1586,7 +1594,7 @@ async function viewCapture(id) {
         ${L && (L.byTool || []).length ? `<table class="small" style="margin:8px 0 10px"><thead><tr><th>Outil analytics</th><th>Perte par refus</th><th>Pourquoi</th></tr></thead><tbody>${L.byTool.map((t) => `<tr><td><b>${esc(t.tool)}</b><div class="muted">mode ${esc(t.scenario)}</div></td><td>≈ ${rangeTxt(t.range)}</td><td>${esc(t.note)}</td></tr>`).join('')}</tbody></table>` : ''}
         ${L && L.cookieless ? `<p>${esc(L.cookieless.label)}</p>` : ''}
         ${loss.attribution ? `<p><b>Attribution :</b> ${esc(loss.attribution.label)}<br><span class="muted">${esc(loss.attribution.impact)}</span></p>` : ''}
-        ${L ? `<div class="assume small">${esc(L.assumptions)} — <a href="#" data-cal="1">${L.calibrated ? 'Modifier' : 'Recaler avec les chiffres du client'}</a>${L.calibrated && L.inputs.recaleLe ? `<span class="muted"> · recalé le ${fmtDate(L.inputs.recaleLe)}</span>` : ''}</div>` : ''}
+        ${L ? `<div class="assume small">${esc(L.assumptions)} · <a href="#" data-cal="1">${L.calibrated ? 'Modifier' : 'Recaler avec les chiffres du client'}</a>${L.calibrated && L.inputs.recaleLe ? `<span class="muted"> · recalé le ${fmtDate(L.inputs.recaleLe)}</span>` : ''}</div>` : ''}
       </div>
       <div class="card tech" data-fold-default="closed">
         <h2>Preuves cookies</h2>
@@ -1602,7 +1610,7 @@ async function viewCapture(id) {
         ${listOf(m.collection).map((c) => `<tr><td><b>${esc(c.tool)}</b>${c.ids && c.ids.length ? `<div class="small mono muted">${esc(c.ids.join(', '))}</div>` : ''}</td>
           <td><span class="st ${/^(D|E|S3)$/.test(c.scenario) ? 'ok' : /^(B|C|S2)$/.test(c.scenario) ? 'warn' : 'ko'}">${esc(c.scenario)}</span><div class="small muted">${esc(c.label)}</div></td>
           <td class="mono small">${esc(c.endpoint)}<div class="muted">${c.hits} hit(s)${c.serverSide === 'partiel' ? ' · server-side partiel' : ''}</div></td>
-          <td class="small">${c.errors ? `<span class="st ko">${c.errors} erreur(s) HTTP ${esc((c.errorCodes || []).join('/'))}</span>${(c.errorServer || []).length ? `<div class="muted">server: ${esc(c.errorServer.join(', '))}</div>` : ''}${(c.errorEvents || []).length ? `<div class="muted mono">${esc(c.errorEvents.slice(0, 4).join(', '))}</div>` : ''}` : c.errors === 0 ? '<span class="st ok">OK</span>' : '—'}${(c.genericIds || []).length ? '<div><span class="st warn">ID générique</span></div>' : ''}</td>
+          <td class="small">${c.errors ? `<span class="st ko">${c.errors} erreur(s) HTTP ${esc((c.errorCodes || []).join('/'))}</span>${(c.errorServer || []).length ? `<div class="muted">server: ${esc(c.errorServer.join(', '))}</div>` : ''}${(c.errorEvents || []).length ? `<div class="muted mono">${esc(c.errorEvents.slice(0, 4).join(', '))}</div>` : ''}` : c.errors === 0 ? '<span class="st ok">OK</span>' : '-'}${(c.genericIds || []).length ? '<div><span class="st warn">ID générique</span></div>' : ''}</td>
           <td>${esc(c.visits)}</td><td>${esc(c.safariId)}</td><td>${esc(c.campaign)}</td></tr>`).join('') || '<tr><td colspan="7" class="muted">Aucun outil de mesure détecté</td></tr>'}
       </tbody></table>
     </div>
@@ -1610,8 +1618,8 @@ async function viewCapture(id) {
     ${m.tags && (m.tags.containers || []).length ? `<div class="card tech" data-fold-default="closed">
       <div class="section-t"><h2>Origine des tags</h2><span class="small muted">${esc(m.tags.source || 'origine non disponible (HAR sans initiateurs)')}</span></div>
       <div class="grid2">
-        <div><h3>Containers chargés</h3><table><tbody>${m.tags.containers.map((c) => `<tr><td class="mono small"><b>${esc(c.id)}</b></td><td class="small">${esc(c.type)}</td><td class="small">${c.loadedBy ? `chargé par <b>${esc(c.loadedBy)}</b>` : '<span class="muted">—</span>'}</td></tr>`).join('')}</tbody></table></div>
-        <div><h3>Outils et container porteur</h3><table><tbody>${(m.tags.tools || []).map((t) => `<tr><td class="small"><b>${esc(t.tool)}</b><div class="muted">${esc(t.category || '')}</div></td><td class="small">${t.loadedBy ? esc(t.loadedBy) : '<span class="muted">non déterminé</span>'}</td></tr>`).join('') || '<tr><td class="muted small">—</td></tr>'}</tbody></table></div>
+        <div><h3>Containers chargés</h3><table><tbody>${m.tags.containers.map((c) => `<tr><td class="mono small"><b>${esc(c.id)}</b></td><td class="small">${esc(c.type)}</td><td class="small">${c.loadedBy ? `chargé par <b>${esc(c.loadedBy)}</b>` : '<span class="muted">-</span>'}</td></tr>`).join('')}</tbody></table></div>
+        <div><h3>Outils et container porteur</h3><table><tbody>${(m.tags.tools || []).map((t) => `<tr><td class="small"><b>${esc(t.tool)}</b><div class="muted">${esc(t.category || '')}</div></td><td class="small">${t.loadedBy ? esc(t.loadedBy) : '<span class="muted">non déterminé</span>'}</td></tr>`).join('') || '<tr><td class="muted small">-</td></tr>'}</tbody></table></div>
       </div></div>` : ''}
 
     ${pre.length || refuse.length ? `<div class="card tech" data-fold-default="closed">
@@ -1765,7 +1773,7 @@ async function renderJourney(s) {
     <table><thead><tr><th style="width:28%">Objectif (supposé)</th><th>Events trouvés sur le site</th><th style="width:14%">Envoi vu vers GA4</th><th style="width:20%">Constat</th></tr></thead><tbody>
       ${O.rows.map((r) => `<tr><td><b>${esc(r.label)}</b></td>
         <td class="small">${nameList(r)}${r.missing.length && r.measuredBy.length ? `<div class="muted" style="margin-top:3px">recommandés non trouvés : ${r.missing.map((n) => `<span class="mono">${esc(n)}</span>`).join(', ')}</div>` : ''}</td>
-        <td class="small">${r.sentToGa4 === 'oui' ? '<span class="st ok">Oui</span>' : r.sentToGa4 === 'non vu' ? '<span class="st warn">Non vu</span>' : '<span class="muted">—</span>'}</td>
+        <td class="small">${r.sentToGa4 === 'oui' ? '<span class="st ok">Oui</span>' : r.sentToGa4 === 'non vu' ? '<span class="st warn">Non vu</span>' : '<span class="muted">-</span>'}</td>
         <td><span class="st ${vClass[r.cls]}">${esc(r.verdictLabel)}</span></td></tr>`).join('') || '<tr><td colspan="4" class="muted">Aucun objectif identifié : régénère le plan avec le bon secteur.</td></tr>'}
     </tbody></table>
     ${O.noise.length ? `<p class="small muted" style="margin-top:10px">${O.noise.length} event(s) technique(s) ignoré(s) (CMP, chargement) : ${O.noise.slice(0, 5).map((n) => `<span class="mono">${esc(n)}</span>`).join(', ')}${O.noise.length > 5 ? '…' : ''}</p>` : ''}
@@ -1813,7 +1821,7 @@ function implementation(e, tms, tool) {
     adobe_websdk: `Web SDK · <span class="mono">${esc(t.adobe_websdk.eventType)}</span>`,
     piano: `Piano · <span class="mono">${esc(t.piano.event)}</span>`,
   }[tool];
-  const name = `${e.event} — ${TOOLS[tool].short}`;
+  const name = `${e.event} · ${TOOLS[tool].short}`;
   const rule = {
     gtm: e.event === 'page_view' ? 'Déclencheur : All Pages (ou History Change en SPA)' : `Déclencheur : Événement personnalisé = <span class="mono">${esc(trig)}</span>`,
     launch: e.event === 'page_view' ? 'Événement : ACDL Data Pushed <span class="mono">page_view</span> (ou Library Loaded)' : `Événement : ACDL Data Pushed, event = <span class="mono">${esc(trig)}</span> · data elements en « computed state »`,
@@ -1896,7 +1904,7 @@ function gtmBlock(cid, g, seen) {
   const ga4 = g.ga4Events || [];
   return `<div style="margin-bottom:12px"><b class="mono">${esc(cid)}</b> <span class="muted small">(${esc(g.host || '')})</span>
     <table style="margin-top:6px"><tbody>
-      <tr><td style="width:38%" class="small"><b>Tags actifs</b></td><td class="small">${Object.entries(byTool).map(([k, n]) => `${esc(k)} ×${n}`).join(' · ') || '—'}${g.customTemplates ? ` · modèles de la galerie ×${g.customTemplates}` : ''}</td></tr>
+      <tr><td style="width:38%" class="small"><b>Tags actifs</b></td><td class="small">${Object.entries(byTool).map(([k, n]) => `${esc(k)} ×${n}`).join(' · ') || '-'}${g.customTemplates ? ` · modèles de la galerie ×${g.customTemplates}` : ''}</td></tr>
       ${paused && !(g.issues || []).length ? `<tr><td class="small"><b>Tags en pause</b></td><td class="small"><span class="st warn">${paused}</span> à nettoyer (dette de container)</td></tr>` : ''}
       ${Object.keys(listeners).length ? `<tr><td class="small"><b>Déclencheurs automatiques</b></td><td class="small">${Object.entries(listeners).map(([k, n]) => `${esc(k)} ×${n}`).join(' · ')}</td></tr>` : ''}
       ${(g.issues || []).map((i) => `<tr><td class="small"><b>${esc(i.label)}</b></td><td class="small"><span class="st ${i.level === 'ko' ? 'ko' : i.level === 'warn' ? 'warn' : 'na'}">${i.count}</span> <span class="muted">${esc(i.items.slice(0, 6).join(' · '))}${i.count > 6 ? '…' : ''}</span></td></tr>`).join('')}
@@ -1904,7 +1912,7 @@ function gtmBlock(cid, g, seen) {
     </tbody></table>
     ${(g.tags || []).length ? `<details style="margin-top:6px"><summary class="small" style="cursor:pointer">Voir les ${g.tags.length} tags (${esc(g.source === 'export' ? 'export' : g.source)}${g.version ? ` · version ${esc(g.version)}` : ''})</summary>
       <table style="margin-top:6px"><thead><tr><th>Tag</th><th>Type</th><th>Event</th><th>Déclencheurs</th><th>Consent.</th></tr></thead><tbody>
-      ${g.tags.map((t) => `<tr${t.paused ? ' style="opacity:.5"' : ''}><td class="small">${esc(t.name)}${t.paused ? ' <span class="badge b-none">pause</span>' : ''}</td><td class="small">${esc(t.type)}</td><td class="small mono">${esc(t.event || '')}</td><td class="small">${esc(t.triggers.join(', '))}</td><td class="small">${esc({ needed: 'requis', notNeeded: 'non requis', notSet: '—' }[t.consent] || t.consent)}</td></tr>`).join('')}
+      ${g.tags.map((t) => `<tr${t.paused ? ' style="opacity:.5"' : ''}><td class="small">${esc(t.name)}${t.paused ? ' <span class="badge b-none">pause</span>' : ''}</td><td class="small">${esc(t.type)}</td><td class="small mono">${esc(t.event || '')}</td><td class="small">${esc(t.triggers.join(', '))}</td><td class="small">${esc({ needed: 'requis', notNeeded: 'non requis', notSet: '-' }[t.consent] || t.consent)}</td></tr>`).join('')}
       </tbody></table></details>` : ''}
     </div>`;
 }
@@ -2116,7 +2124,7 @@ async function viewPlan(id) {
   const noiseN = items.filter((it) => it.kind === 'site' && ['consent', 'technical'].includes(it.x.category)).length;
   // Plan de marquage existant du client : écarts avec ce que le site envoie
   const G = d.referenceGaps;
-  const refList = (list, fmt) => list.length ? `<ul class="list small" style="margin:6px 0 0">${list.slice(0, 25).map(fmt).join('')}${list.length > 25 ? `<li class="muted">… ${list.length - 25} de plus</li>` : ''}</ul>` : '<p class="small muted" style="margin:6px 0 0">—</p>';
+  const refList = (list, fmt) => list.length ? `<ul class="list small" style="margin:6px 0 0">${list.slice(0, 25).map(fmt).join('')}${list.length > 25 ? `<li class="muted">… ${list.length - 25} de plus</li>` : ''}</ul>` : '<p class="small muted" style="margin:6px 0 0">-</p>';
   const sentTag = (x) => (x.sent ? ' <span class="st ok" style="font-size:10.5px">envoyé à GA4</span>' : '');
   const refCard = `<div class="card" id="refc">
       <div class="section-t"><h2>Écarts avec le plan de marquage existant</h2><span>${G ? '<button class="btn ghost sm" id="refrep">⇪ Remplacer</button> <button class="btn ghost sm" id="refdel">Retirer</button>' : '<button class="btn sm" id="refimp">⇪ Importer le plan existant</button>'}</span></div>
@@ -2152,12 +2160,12 @@ async function viewPlan(id) {
         <div class="meta">
           <span class="tag">${fmtDate(d.generatedAt)}</span>
           ${isBrief ? '<span class="tag">Depuis brief + maquettes</span>' : ''}
-          ${isBrief ? `<span class="tag mint">${esc(VERTICALS[v.primary] || v.primary || '—')}</span>` : `<label class="tag mint vsel" title="Secteur : détermine les events recommandés">Secteur <select id="vsel">${Object.entries(VERTICALS).map(([k, t]) => `<option value="${k}"${k === v.primary ? ' selected' : ''}>${esc(t)}</option>`).join('')}${VERTICALS[v.primary] ? '' : `<option selected value="${esc(v.primary || '')}">${esc(v.primary || '—')}</option>`}</select></label>`}${(v.secondary || []).length ? `<span class="tag">+ ${esc(v.secondary.map((x) => VERTICALS[x] || x).join(', '))}</span>` : ''}
+          ${isBrief ? `<span class="tag mint">${esc(VERTICALS[v.primary] || v.primary || '-')}</span>` : `<label class="tag mint vsel" title="Secteur : détermine les events recommandés">Secteur <select id="vsel">${Object.entries(VERTICALS).map(([k, t]) => `<option value="${k}"${k === v.primary ? ' selected' : ''}>${esc(t)}</option>`).join('')}${VERTICALS[v.primary] ? '' : `<option selected value="${esc(v.primary || '')}">${esc(v.primary || '-')}</option>`}</select></label>`}${(v.secondary || []).length ? `<span class="tag">+ ${esc(v.secondary.map((x) => VERTICALS[x] || x).join(', '))}</span>` : ''}
           ${[...(stack.platform || []), ...(stack.tms || [])].map((x) => `<span class="tag">${esc(x)}</span>`).join('')}
           ${(stack.tools || []).map((x) => `<span class="tag">${esc((TOOLS[x] || {}).label || x)}</span>`).join('')}
           ${d.consent && d.consent.cmp ? `<span class="tag">CMP ${esc(d.consent.cmp)}${d.consent.ok ? '' : ' (non acceptée)'}</span>` : ''}
         </div>
-        ${v.forced ? `<div class="small muted" style="margin-top:8px">Secteur imposé (TrackMap avait déduit : ${esc(VERTICALS[v.detected] || v.detected || '—')})</div>` : (v.reasons || []).length ? `<div class="small muted" style="margin-top:8px">Secteur déduit de : ${esc(v.reasons.join(', '))} · pas le bon ? change-le, les events recommandés suivent</div>` : ''}
+        ${v.forced ? `<div class="small muted" style="margin-top:8px">Secteur imposé (TrackMap avait déduit : ${esc(VERTICALS[v.detected] || v.detected || '-')})</div>` : (v.reasons || []).length ? `<div class="small muted" style="margin-top:8px">Secteur déduit de : ${esc(v.reasons.join(', '))} · pas le bon ? change-le, les events recommandés suivent</div>` : ''}
         <div id="vchange" class="small" style="margin-top:8px;display:none">Les events recommandés dépendent du secteur. <button class="btn sm" id="vrerun">↻ Régénérer avec ce secteur</button></div>
       </div>
       <div class="actions" style="margin-top:0">
@@ -2174,7 +2182,7 @@ async function viewPlan(id) {
       <div class="kpi"><div class="l">Events métier</div><div class="v">${evs.filter((e) => e.custom).length}</div><div class="small muted">sans équivalent standard</div></div>
       <div class="kpi ${(d.openQuestions || []).length ? 'kpi-warn' : ''}"><div class="l">Questions au client</div><div class="v">${(d.openQuestions || []).length}</div><div class="small muted">points ambigus du brief</div></div>
     </div>` : `${pagesCard}<div class="grid4" style="margin:20px 0">
-      <div class="kpi ${ga4Seen ? 'accent' : ''}"><div class="l">Envoyés à GA4</div><div class="v">${ga4Seen ? cnt('sent') : '—'}</div><div class="small muted">${ga4Seen ? 'vus partir pendant le parcours' : 'plan généré avant ce suivi : régénère-le pour le savoir'}</div></div>
+      <div class="kpi ${ga4Seen ? 'accent' : ''}"><div class="l">Envoyés à GA4</div><div class="v">${ga4Seen ? cnt('sent') : '-'}</div><div class="small muted">${ga4Seen ? 'vus partir pendant le parcours' : 'plan généré avant ce suivi : régénère-le pour le savoir'}</div></div>
       <div class="kpi kpi-warn"><div class="l">Prévus, envoi non vu</div><div class="v">${cnt('present') + cnt('other')}</div><div class="small muted">${cnt('present')} dans le container ou le dataLayer · ${cnt('other')} sous un autre nom</div></div>
       <div class="kpi ${critAbsent ? 'kpi-ko' : ''}"><div class="l">Absents</div><div class="v">${cnt('absent')}</div><div class="small muted">dont ${critAbsent} critique(s) · recommandés pour ce secteur</div></div>
       <div class="kpi"><div class="l">Events techniques</div><div class="v">${noiseN}</div><div class="small muted">CMP, chargement… écartés d'office (voir en bas)</div></div>
@@ -2203,13 +2211,13 @@ async function viewPlan(id) {
 
     ${(d.multiDomain || []).length ? `<div class="card"><div class="section-t"><h2>Continuité entre domaines</h2><span class="small muted">d'après le parcours enregistré</span></div>${checksTable(d.multiDomain)}</div>` : ''}
 
-    <details class="card" style="padding:16px 20px"><summary style="cursor:pointer;font-weight:600">Écartés et events techniques (<span id="outn"></span>) <span class="small muted" style="font-weight:400">— archivés, réversibles à tout moment</span></summary>
+    <details class="card" style="padding:16px 20px"><summary style="cursor:pointer;font-weight:600">Écartés et events techniques (<span id="outn"></span>) <span class="small muted" style="font-weight:400">· archivés, réversibles à tout moment</span></summary>
       <table class="plan-t" style="margin-top:10px"><thead><tr><th style="width:96px">Priorité</th><th style="width:30%">Event · à quoi il sert</th><th>Constaté pendant le scan</th><th style="width:19%">Décision</th></tr></thead><tbody id="out"></tbody></table>
     </details>
 
     ${isBrief ? `<div class="grid2">
       <div class="card"><h2>KPIs du brief</h2>
-        ${(d.kpis || []).length ? `<table><tbody>${d.kpis.map((k) => `<tr><td style="width:40%"><b>${esc(k.name)}</b>${k.description ? `<div class="small muted">${esc(k.description)}</div>` : ''}</td><td class="small mono">${esc((k.events || []).join(', ') || '—')}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Aucun KPI explicite dans le brief.</p>'}
+        ${(d.kpis || []).length ? `<table><tbody>${d.kpis.map((k) => `<tr><td style="width:40%"><b>${esc(k.name)}</b>${k.description ? `<div class="small muted">${esc(k.description)}</div>` : ''}</td><td class="small mono">${esc((k.events || []).join(', ') || '-')}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Aucun KPI explicite dans le brief.</p>'}
         ${(d.openQuestions || []).length ? `<h3 style="margin-top:16px">Questions à poser au client</h3><ul class="list small">${d.openQuestions.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>` : ''}
       </div>
       <div class="card"><h2>Écrans lus</h2>

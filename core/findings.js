@@ -5,7 +5,8 @@
 //
 // Champs :
 //   label  libellé en langage client (rapport, validation, paramétrage des offres)
-//   axis   consent | cm | collect | ads | other | perf (axes du rapport et des déclencheurs d'offres)
+//   axis   étape du parcours cible : consent (Conformité) | cm (Consent Mode) | ads (Signaux de conversion) |
+//          collect (Collecte first-party) | perf (Performances et tests, en complément)
 //   media  pèse sur la performance des campagnes (départage le choix des constats du mail en angle média)
 //   proof  'observe' : établi par une requête, un cookie ou un paramètre relevé pendant le scan
 //          'a_confirmer' : déduit ou non visible depuis le navigateur ; reste dans le rapport, n'entre JAMAIS dans le mail
@@ -223,31 +224,30 @@ const REGISTRY = {
     action: "Faire l'inventaire des partenaires utiles et retirer les autres.",
   },
 
-  // ---------- Qualité de la mesure ----------
   no_conversion_seen: {
     label: "Aucun événement de conversion observé sur les pages visitées",
-    axis: "other", media: true, proof: "a_confirmer",
+    axis: "ads", media: true, proof: "a_confirmer",
     mail: null,
     impact: "La mesure des conversions ne peut pas être vérifiée sur les pages visitées.",
     action: "Enregistrer un parcours de conversion (formulaire ou panier) pour la vérifier.",
   },
   invalid_events: {
     label: "Événements de mesure au nom invalide",
-    axis: "other", media: false, proof: "observe",
+    axis: "ads", media: false, proof: "observe",
     mail: "certains événements de mesure ont un nom invalide",
     impact: "Ces événements sont inexploitables dans les rapports.",
     action: "Corriger les noms d'événements (snake_case, jamais vide ni « undefined »).",
   },
   legacy_ua: {
     label: "Balise Universal Analytics résiduelle",
-    axis: "other", media: false, proof: "observe",
+    axis: "collect", media: false, proof: "observe",
     mail: "une ancienne balise Universal Analytics{d} est toujours appelée",
     impact: "Balise obsolète : requêtes inutiles, aucune donnée exploitable.",
     action: "Retirer la balise Universal Analytics.",
   },
   many_containers: {
     label: "Conteneurs de balises multiples",
-    axis: "other", media: false, proof: "observe",
+    axis: "collect", media: false, proof: "observe",
     mail: "la gestion des balises est répartie sur plusieurs conteneurs{d}",
     impact: "Gouvernance éclatée : doublons et oublis de consentement plus probables.",
     action: "Regrouper les balises dans un conteneur principal.",
