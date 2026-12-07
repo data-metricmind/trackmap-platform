@@ -150,7 +150,7 @@ tr:last-child td{border-bottom:0}
 .step.s-todo{border-color:#f3b9b9;background:#fffafa}.step.s-mid{border-color:#f2d49b;background:#fffcf5}.step.s-check{border-color:#d5d8e0;background:#fafbfc}.step.s-ok{border-color:#bfe6d6;background:#f6fcf9}.step.s-na{opacity:.6}
 .step.is-next{box-shadow:0 0 0 2px var(--mint,#00A882)}
 .step-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.step-n{width:22px;height:22px;border-radius:50%;background:#1C1C2E;color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
-.step ul{margin:6px 0 0;padding-left:16px}
+.step ul{margin:6px 0 0;padding-left:16px}.step-st{margin-top:6px}
 details.fnd{border-top:1px solid var(--line,#eef0f4);padding:8px 0}details.fnd:first-of-type{border-top:0}
 details.fnd>summary{cursor:pointer;display:flex;align-items:center;gap:8px;list-style:none}details.fnd>summary::-webkit-details-marker{display:none}
 .fnd-b{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:8px 0 2px 4px;font-size:13.5px}.fnd-b .k{color:var(--muted);font-weight:600}
@@ -1458,8 +1458,9 @@ async function loadProspect(id) {
     const nx = T.steps.find((x) => x.id === T.next);
     opp.innerHTML = `<div class="card" style="margin-top:18px"><div class="section-t"><h2>Parcours cible</h2><span class="small muted">${T.done} / ${T.applicable} étape(s) en place · potentiel ${esc(p.potential)} · ${p.adsTools.length ? `${p.adsTools.length} partenaire(s) publicitaire(s)` : 'aucune balise publicitaire'}</span></div>
       ${nx ? `<div class="next-step"><b>Prochaine étape : ${esc(nx.title)}</b>${nx.action ? ` · ${esc(nx.action)}` : ''}</div>` : '<div class="next-step"><b>Toutes les étapes vérifiables de l\'extérieur sont en place.</b></div>'}
-      <ol class="steps">${T.steps.map((st, i) => { const c = SC[st.status] || SC['à vérifier']; return `<li class="step ${c[0]}${st.id === T.next ? ' is-next' : ''}"><div class="step-h"><span class="step-n">${i + 1}</span><b>${esc(st.title)}</b><span class="st ${c[1]}">${c[2]}</span></div>
-        <div class="small muted" style="margin-top:6px">${esc(st.goal)}</div>${st.findings.length ? `<ul class="small">${st.findings.map((id) => `<li>${esc(lab[id] || id)}</li>`).join('')}</ul>` : ''}</li>`; }).join('')}</ol></div>
+      <ol class="steps">${T.steps.map((st, i) => { const c = SC[st.status] || SC['à vérifier']; return `<li class="step ${c[0]}${st.id === T.next ? ' is-next' : ''}"><div class="step-h"><span class="step-n">${i + 1}</span><b>${esc(st.title)}</b></div><div class="step-st"><span class="st ${c[1]}">${c[2]}</span></div>
+        ${st.seen && st.status !== 'sans objet' ? `<div class="small" style="margin-top:6px"><b>Constaté :</b> ${esc(st.seen)}</div>` : ''}${st.findings.length ? `<ul class="small">${st.findings.map((id) => `<li>${esc(lab[id] || id)}</li>`).join('')}</ul>` : ''}
+        <div class="small muted" style="margin-top:6px"><b>Cible :</b> ${esc(st.goal)}</div></li>`; }).join('')}</ol></div>
     <div class="card"><div class="section-t"><h2>Constats</h2><span class="small muted">clic pour le détail : observé · impact · action · <a href="#profile">offres de l'agence</a></span></div>
       ${p.findings.length ? p.findings.map((f) => `<details class="fnd"><summary>${lvTag(f.level)}<span>${esc(f.label)}</span>${f.proof === 'a_confirmer' ? '<span class="tag">à confirmer</span>' : ''}${f.media ? '<span class="mtag">campagnes</span>' : ''}</summary>
         <div class="fnd-b"><span class="k">Observé</span><span>${esc(f.detail || 'voir les preuves détaillées')}</span>${f.impact ? `<span class="k">Impact</span><span>${esc(f.impact)}</span>` : ''}${f.action ? `<span class="k">Action</span><span>${esc(f.action)}</span>` : ''}</div></details>`).join('') : '<p class="muted">Aucun constat notable sur les pages analysées.</p>'}
@@ -1565,15 +1566,19 @@ async function viewCapture(id) {
     <div id="agency-offers" style="margin-bottom:18px"></div>
     ${L ? (() => {
       // v0.37.27 : ce que deviennent les visiteurs qui refusent, outil par outil (plus de « ≈ 0 % perdu » : un ping sans cookie n'est pas une visite comptée)
+      // v0.37.31 : deux questions séparées. 1) Que fait chaque outil quand le visiteur refuse, et ce que ça change dans les rapports
+      // (la conformité reste à l'étape 1 du parcours cible). 2) Safari / iOS, qui touche aussi les visiteurs qui acceptent.
       const REF = {
-        cookieless: () => 'envoyés sans cookie (Consent Mode Advanced) : comptés dans les rapports seulement si la modélisation de la propriété GA4 est active, à vérifier dans GA4',
-        blocked: (t) => `non mesurés : environ ${rangeTxt(t.range)} des visites absentes de l'outil`,
-        collects: (t) => `mesurés sans consentement${t.hint ? ` (${t.hint})` : ''} : conforme seulement si l'outil est exempté et que c'est documenté`,
-        unknown: (t) => t.note || 'comportement après refus non capturé',
+        cookieless: () => ['envoie un signal sans cookie (mode Advanced)', 'visites comptées seulement si la modélisation de la propriété GA4 est active : à vérifier dans GA4'],
+        blocked: (t) => ['ne mesure rien', `environ ${rangeTxt(t.range)} des visites absentes de l'outil`],
+        collects: (t) => [`continue de mesurer${t.hint ? ` (${t.hint})` : ''}`, 'visites comptées ; la conformité est traitée à l\'étape Conformité du parcours cible'],
+        unknown: (t) => [t.note || 'comportement après refus non capturé', 'à vérifier'],
       };
-      return `<div class="card"><div class="section-t"><h2>Visiteurs qui refusent et Safari</h2><span class="small muted">${L.calibrated ? 'chiffres du site' : 'moyennes du marché, à recaler avec les chiffres du site'} ${calBadge}</span></div>
-        ${listOf(L.byTool).length ? `<table class="small"><thead><tr><th style="width:26%">Outil de mesure</th><th>Visiteurs qui refusent les cookies</th></tr></thead><tbody>${L.byTool.map((t) => `<tr><td><b>${esc(t.tool)}</b></td><td>${esc((REF[t.behavior] || REF.unknown)(t))}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Aucun outil de mesure d\'audience observé.</p>'}
-        ${L.visitorId && L.visitorId.share > 0 ? `<p style="margin-top:10px"><b>Safari / iOS :</b> identifiant visiteur limité à 7 jours, sur environ ${pct(L.visitorId.trafficShare || L.visitorId.share)} du trafic. ${esc(L.visitorId.impact || '')}.</p>` : ''}
+      return `<div class="card"><div class="section-t"><h2>Ce que la mesure ne voit pas</h2><span class="small muted">${L.calibrated ? 'chiffres du site' : 'moyennes du marché, à recaler avec les chiffres du site'} ${calBadge}</span></div>
+        <h3 style="margin:4px 0 6px">Visiteurs qui refusent les cookies</h3>
+        ${listOf(L.byTool).length ? `<table class="small"><thead><tr><th style="width:22%">Outil de mesure</th><th style="width:36%">Quand le visiteur refuse, l'outil…</th><th>Dans les rapports</th></tr></thead><tbody>${L.byTool.map((t) => { const [what, rep] = (REF[t.behavior] || REF.unknown)(t); return `<tr><td><b>${esc(t.tool)}</b></td><td>${esc(what)}</td><td>${esc(rep)}</td></tr>`; }).join('')}</tbody></table>` : '<p class="muted">Aucun outil de mesure d\'audience observé.</p>'}
+        ${L.visitorId && L.visitorId.share > 0 ? `<h3 style="margin:14px 0 6px">Visiteurs Safari / iOS <span class="small muted" style="font-weight:400">· environ ${pct(L.visitorId.trafficShare || L.visitorId.share)} du trafic, qu'ils acceptent ou non</span></h3>
+        <p class="small" style="margin:0">Identifiant visiteur limité à 7 jours : un visiteur qui revient après 7 jours compte comme nouveau. ${esc(L.visitorId.impact || '')}.</p>` : ''}
         <div class="actions" style="margin-top:8px"><button type="button" class="btn ghost sm cal-cta" data-cal="1">${L.calibrated ? '✎ Modifier les chiffres du client' : '✎ Recaler avec les chiffres du client'}</button></div></div>`;
     })() : ''}
     <div id="compare"></div>

@@ -1,5 +1,11 @@
 # TrackMap — CHANGELOG
 
+## v0.37.32 (2026-12-07) · Page d'audit : constaté d'abord
+
+- Cartes du parcours cible : chaque carte dit d'abord ce qui a été constaté sur le site (« Constaté : … », comme la synthèse du rapport), puis les constats, puis la cible en gris (« Cible : … »). Avant, la cible était affichée seule et se lisait comme un constat. Le statut est toujours sur sa propre ligne, sous le titre, sur les quatre cartes.
+- Consent Mode : quand l'état par défaut est bien déclaré, la synthèse commence par « État par défaut constaté : consentement déclaré dès l'arrivée », puis le mode par balise ; le mode Advanced reste « à valider avec votre DPO ».
+- « Visiteurs qui refusent et Safari » devient « Ce que la mesure ne voit pas », en deux blocs séparés : ce que fait chaque outil quand le visiteur refuse et ce que ça change dans les rapports (la conformité reste à l'étape Conformité), puis Safari / iOS, qui touche aussi les visiteurs qui acceptent.
+
 ## v0.37.31 (2026-12-07) · Textes du rapport en langage client
 
 - Synthèse du rapport réécrite pour un lecteur non expert, orientée conséquence : « Un outil collecte dès l'arrivée, avant tout choix du visiteur (Piano Analytics) ; il continue après « Tout refuser » », « Les balises Google attendent le choix du visiteur (mode Basic) », « Les données partent directement chez les éditeurs, sans relais sur votre domaine », « API Conversions Meta sans identifiant de déduplication ». Fini « pings », « par défaut », « relais first-party », « signal(aux) ».

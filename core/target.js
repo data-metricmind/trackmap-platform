@@ -25,7 +25,8 @@ function computeTarget(r, summary) {
     const fs = (r.findings || []).filter((f) => st.axes.includes((REGISTRY[f.id] || {}).axis) || (st.also || []).includes(f.id));
     const strong = fs.filter((f) => f.level !== 'Faible' && (REGISTRY[f.id] || {}).proof !== 'a_confirmer');
     const status = st.applies && !st.applies(ctx) && !fs.length ? 'sans objet' : strong.some((f) => f.level === 'Élevé') ? 'prioritaire' : strong.length ? 'à traiter' : fs.length ? 'à vérifier' : 'en place';
-    return { id: st.id, title: st.title, goal: st.goal, status, findings: fs.map((f) => f.id), action: strong[0] ? (REGISTRY[strong[0].id] || {}).action : fs[0] ? (REGISTRY[fs[0].id] || {}).action : null };
+    const sy = (r.synth || []).find((x) => x.axis === st.title); // v0.37.31 : ce qui a été constaté (synthèse du rapport), distinct de la cible
+    return { id: st.id, title: st.title, goal: st.goal, seen: sy ? sy.seen : null, status, findings: fs.map((f) => f.id), action: strong[0] ? (REGISTRY[strong[0].id] || {}).action : fs[0] ? (REGISTRY[fs[0].id] || {}).action : null };
   });
   const next = steps.find((x) => x.status === 'prioritaire') || steps.find((x) => x.status === 'à traiter') || steps.find((x) => x.status === 'à vérifier') || null;
   return { ctx, steps, next: next ? next.id : null, done: steps.filter((x) => x.status === 'en place').length, applicable: steps.filter((x) => x.status !== 'sans objet').length };
