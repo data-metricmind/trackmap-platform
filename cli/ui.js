@@ -247,6 +247,19 @@ const siteKey = (u) => { try { return new URL(u).hostname.replace(/^www\./, '').
 // rapport envoyé avant « report » = corrigé depuis
 const VERSIONS = () => { let v = {}; try { v = JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'versions.json'), 'utf8')); } catch (_) { /* aucune exigence */ } try { v.current = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version; } catch (_) { /* version inconnue */ } return v; };
 // v0.37.21 : relecture avant envoi, enregistrée dans captures/<id>/review.json (écartés, mail retouché, validation)
+// v0.37.38 (B22) : journal des validations, pour mesurer le critère de sortie de la phase 1
+// (10 audits d'affilée envoyés sans correction manuelle du mail). Données locales : output/ n'est jamais versionné.
+const VLOG = path.join(OUTPUT, 'validations.jsonl');
+const readVlog = () => { try { return fs.readFileSync(VLOG, 'utf8').split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch (_) { return null; } }).filter(Boolean); } catch (_) { return []; } };
+const median = (a) => { const v = a.filter((x) => Number.isFinite(x)).sort((x, y) => x - y); if (!v.length) return null; const k = Math.floor(v.length / 2); return v.length % 2 ? v[k] : Math.round((v[k - 1] + v[k]) / 2); };
+function vlogSummary() {
+  const last = new Map(); readVlog().forEach((e) => last.set(e.capture, e)); // une validation par audit : la dernière compte
+  const list = [...last.values()].sort((a, b) => String(a.validatedAt).localeCompare(String(b.validatedAt)));
+  let streak = 0; for (let i = list.length - 1; i >= 0 && !list[i].corrected; i -= 1) streak += 1;
+  return { target: 10, streak, total: list.length, corrected: list.filter((e) => e.corrected).length,
+    medianReviewMin: median(list.map((e) => e.reviewMin)), medianScanMin: median(list.map((e) => e.scanToValidationMin)),
+    recent: list.slice(-10).reverse() };
+}
 const readReview = (id) => { try { return JSON.parse(fs.readFileSync(path.join(CAPTURES, id, 'review.json'), 'utf8')); } catch (_) { return null; } };
 const prospectReviewed = (s, profile, id) => {
   const rv = id ? readReview(id) : null; const pr = fresh('../core/prospect').prospectOf(s, profile, rv);
@@ -373,12 +386,19 @@ const server = http.createServer(async (req, res) => {
       const id = safeId(decodeURIComponent(m[1])); const s = id && readSummary(id);
       if (!s || !s.measurement) return json(res, 404, { error: 'Capture introuvable ou inexploitable' });
       const file = path.join(CAPTURES, id, 'review.json');
+      // B22 : première ouverture de la relecture, pour mesurer le temps de relecture
+      if (req.method === 'GET' && !(readReview(id) || {}).openedAt) { try { fs.writeFileSync(file, JSON.stringify({ ...(readReview(id) || {}), openedAt: new Date().toISOString() }, null, 2)); } catch (_) { /* lecture seule */ } }
       if (req.method === 'POST') {
         const b = JSON.parse(await readBody(req) || '{}'); const cur = readReview(id) || {};
         const ids = (x) => (Array.isArray(x) ? x.map((v) => String(v).slice(0, 120)).slice(0, 200) : []);
         const next = { ...cur, excludedFindings: ids(b.excludedFindings), excludedAttention: ids(b.excludedAttention), excludedRecos: ids(b.excludedRecos), mail: b.mail && typeof b.mail === 'object' ? { subject: String(b.mail.subject || '').slice(0, 300), body: String(b.mail.body || '').slice(0, 8000) } : null, updatedAt: new Date().toISOString() };
         if (b.validate === true) {
           next.validatedAt = new Date().toISOString(); next.validatedVersion = VERSIONS().current || null; next.validatedWithWarning = !!b.ack;
+          // B22 : une ligne par validation. « Corrigé » = mail retouché à la main ou constat retiré
+          const mins = (a, b) => (a && b ? Math.max(0, Math.round((new Date(b) - new Date(a)) / 60000)) : null);
+          const entry = { validatedAt: next.validatedAt, capture: id, site: siteKey(s.url), version: next.validatedVersion, mailEdited: !!next.mail, excludedFindings: next.excludedFindings.length, excludedAttention: next.excludedAttention.length, excludedRecos: next.excludedRecos.length, withWarning: next.validatedWithWarning, reviewMin: mins(cur.openedAt, next.validatedAt), scanToValidationMin: mins(s.capturedAt, next.validatedAt) };
+          entry.corrected = entry.mailEdited || entry.excludedFindings > 0;
+          try { fs.mkdirSync(OUTPUT, { recursive: true }); fs.appendFileSync(VLOG, `${JSON.stringify(entry)}\n`); } catch (_) { /* journal facultatif */ }
           const h = siteKey(s.url); if (h) { const all = readSuivi(); const f = all[h] || {}; f.sentVersion = next.validatedVersion; f.sentAt = next.validatedAt; f.sentCapture = id; f.updatedAt = next.validatedAt; all[h] = f; fs.writeFileSync(SUIVI, JSON.stringify(all, null, 2)); }
         }
         fs.writeFileSync(file, JSON.stringify(next, null, 2));
@@ -417,6 +437,7 @@ const server = http.createServer(async (req, res) => {
       return res.end(R.renderReport(R.applyReview(R.buildReport(s, P0), readReview(id), P0)));
     }
 
+    if (req.method === 'GET' && p === '/api/validations') return json(res, 200, vlogSummary());
     if (req.method === 'GET' && p === '/api/suivi') return json(res, 200, { statuses: SUIVI_ST, rows: suiviRows() });
     if (req.method === 'GET' && p === '/api/suivi/csv') {
       const q = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
