@@ -624,7 +624,20 @@ function comboTip(combo) {
 }
 
 // ============ Suivi des sites scannés ============
+// v0.37.38 (B22) : critère de sortie de la phase 1, mesuré à chaque « Valider avant envoi »
+async function paintVlog() {
+  let v; try { v = await api('/api/validations'); } catch (_) { return; }
+  const set = (h) => { window.__vlog = h; const el = $('#vlog'); if (el) el.innerHTML = h; };
+  if (!v.total) { set('<p class="small muted" style="margin:-6px 0 12px">Critère de la phase 1 (10 audits d\'affilée envoyés sans correction du mail) : mesuré à partir de la prochaine validation.</p>'); return; }
+  const ok = v.streak >= v.target;
+  const row = (e) => `<tr><td>${esc(e.site || '')}</td><td>${fmtDate(e.validatedAt)}</td><td>${e.corrected ? `<span class="st warn">corrigé</span> ${[e.mailEdited ? 'mail retouché' : '', e.excludedFindings ? `${e.excludedFindings} constat(s) retiré(s)` : ''].filter(Boolean).join(', ')}` : '<span class="st ok">sans correction</span>'}</td><td>${e.reviewMin != null ? `${e.reviewMin} min` : '-'}</td></tr>`;
+  set(`<details class="card" style="padding:12px 18px;margin-bottom:14px"><summary class="small"><b>Critère de la phase 1 : ${v.streak} / ${v.target}</b> audits d'affilée envoyés sans correction du mail${ok ? ' · atteint' : ''} · ${v.total} validé(s), ${v.corrected} corrigé(s)${v.medianReviewMin != null ? ` · relecture médiane ${v.medianReviewMin} min` : ''}${v.medianScanMin != null ? ` · scan → validation médian ${v.medianScanMin < 120 ? `${v.medianScanMin} min` : `${Math.round(v.medianScanMin / 60)} h`}` : ''}</summary>
+    <p class="small muted" style="margin:8px 0">Corrigé = mail retouché à la main ou constat retiré avant l'envoi. Journal local (output/validations.jsonl), une ligne par validation.</p>
+    <table class="small"><thead><tr><th>Site</th><th>Validé le</th><th>Résultat</th><th>Relecture</th></tr></thead><tbody>${v.recent.map(row).join('')}</tbody></table></details>`);
+}
+
 async function viewSuivi() {
+  paintVlog();
   // v0.37.7 : une ligne compacte par site (état, potentiel, constat principal, statut), détails dépliables ; scans en cours visibles et rafraîchis
   let d = await api('/api/suivi');
   const ST = { 'Analysé': ['ok', 'Prêt'], 'À vérifier': ['warn', 'À vérifier'], Partiel: ['ko', 'À refaire'], 'Bloqué': ['ko', 'À refaire'], 'À scanner': ['na', 'À scanner'] };
@@ -653,7 +666,7 @@ async function viewSuivi() {
     const count = (st) => d.rows.filter((r) => r.follow.status === st).length;
     const running = d.rows.filter((r) => r.running);
     $('#view').innerHTML = `
-      <div class="head"><div><h1>Suivi des sites</h1><p class="sub">Chaque site, son dernier audit et le statut commercial. Clique sur une ligne pour le détail.</p></div></div>
+      <div class="head"><div><h1>Suivi des sites</h1><p class="sub">Chaque site, son dernier audit et le statut commercial. Clique sur une ligne pour le détail.</p></div></div><div id="vlog">${window.__vlog || ''}</div>
       <div class="actions" style="margin:4px 0 14px;align-items:center">
         <select id="sfilt"><option value="">Tous les statuts (${d.rows.length})</option><option value="__val"${filt === '__val' ? ' selected' : ''}>À valider (${d.rows.filter(toVal).length})</option>${d.statuses.filter(count).map((st) => `<option${st === filt ? ' selected' : ''} value="${esc(st)}">${esc(st)} (${count(st)})</option>`).join('')}</select>
         <select id="ssort" title="Tri">${Object.entries(SORTS).map(([k, l]) => `<option value="${k}"${k === sortBy ? ' selected' : ''}>Trier : ${l}</option>`).join('')}</select>

@@ -1,5 +1,11 @@
 # TrackMap — CHANGELOG
 
+## v0.37.38 (2026-12-10) · Mesure du critère de la phase 1
+
+- Chaque « Valider avant envoi » est noté dans un journal local (output/validations.jsonl, jamais versionné) : site, version, mail retouché ou non, constats, points d'attention et recommandations retirés, temps de relecture (de la première ouverture de la relecture à la validation) et temps depuis le scan.
+- Suivi des sites : bandeau « Critère de la phase 1 : X / 10 audits d'affilée envoyés sans correction du mail », avec le nombre d'audits validés et corrigés, la relecture médiane et le détail des 10 dernières validations. « Corrigé » = mail retouché à la main ou constat retiré. Une seule ligne compte par audit (la dernière validation).
+- Les audits validés avant cette version ne sont pas comptés.
+
 ## v0.37.37 (2026-12-07) · Plans et parcours, suivi lisible
 
 - Nouvelle page « Plans et parcours » (Missions) : tous les plans de marquage (site ou brief) et parcours enregistrés, avec recherche ; le menu n'en montre que les plus récents et renvoie vers cette page (« voir tous »).
