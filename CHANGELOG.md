@@ -1,5 +1,12 @@
 # TrackMap — CHANGELOG
 
+## v0.37.39 (2026-12-14) · Gravité d'abord, repères CNIL sourcés, synthèse allégée
+
+- Règle de priorité écrite (docs/VOCABULAIRE.md) : la gravité passe d'abord, quelle que soit l'étape ; à gravité égale, l'ordre du parcours départage. C'était déjà le calcul de la prochaine étape, il est maintenant documenté avec les critères Élevé / Moyen / Faible.
+- Rapport, Conformité : quand un outil est actif avant le choix ou après refus, ligne « Repères CNIL » avec des décisions publiées par la CNIL et leur lien : Shein 150 M€ (septembre 2025, cookies publicitaires dès l'arrivée et après refus), Fnac 7 M€ (octobre 2026, refus non respecté dans l'application), 38 sanctions en procédure simplifiée entre juin et octobre 2026. Quand la collecte est sans base légale, l'implication cite l'exemple Shein. Rien dans le mail.
+- Synthèse du rapport : les encadrés de couleur par étape sont retirés (ils répétaient la colonne Statut du tableau).
+- Rapport : « ping sans cookie » devient « envoi sans cookie » partout.
+
 ## v0.37.38 (2026-12-10) · Mesure du critère de la phase 1
 
 - Chaque « Valider avant envoi » est noté dans un journal local (output/validations.jsonl, jamais versionné) : site, version, mail retouché ou non, constats, points d'attention et recommandations retirés, temps de relecture (de la première ouverture de la relecture à la validation) et temps depuis le scan.

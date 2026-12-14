@@ -34,7 +34,8 @@ function renderReport(r, { author } = {}) {
   const AXES = {
     [AXN.consent]: () => `<h2>${AXN.consent}</h2>
 ${r.famRows.length ? table7(table, ['Famille d\'outils', 'À quoi ça sert', 'Outils', 'Sans choix du visiteur', 'Après « Tout refuser »', 'Après acceptation', 'Verdict'], r.famRows.map((f) => `<tr><td><b>${esc(f.family)}</b></td><td>${esc(f.role)}</td><td>${esc(f.tools)}</td><td>${esc(f.pre)}</td><td>${esc(f.ref)}</td><td>${esc(f.acc)}</td><td>${esc(f.verdict)}</td></tr>`)) : '<p>Aucun outil de mesure ou publicitaire observé.</p>'}
-${r.attention.length ? `<h3>Points d'attention</h3>${table(['Outil', 'Ce qui se passe', 'Pourquoi c\'est un problème', 'Criticité'], r.attention.map((a) => `<tr><td><b>${esc(a.tool)}</b></td><td>${esc(a.what)}</td><td>${esc(a.why)}</td><td>${lvl(a.level)}</td></tr>`))}` : ''}`,
+${r.attention.length ? `<h3>Points d'attention</h3>${table(['Outil', 'Ce qui se passe', 'Pourquoi c\'est un problème', 'Criticité'], r.attention.map((a) => `<tr><td><b>${esc(a.tool)}</b></td><td>${esc(a.what)}</td><td>${esc(a.why)}</td><td>${lvl(a.level)}</td></tr>`))}` : ''}
+${r.cnilRef ? `<p class="small"><b>Repères CNIL.</b> ${r.cnilRef.map((x) => `${esc(x.text)} (<a href="${esc(x.url)}" target="_blank" rel="noopener">source CNIL</a>)`).join(' ; ')}.</p>` : ''}`,
     [AXN.cm]: () => `<h2>${AXN.cm}</h2>
 ${r.sigRows.length ? table(['Signal', 'Rôle', 'État par défaut', 'Statut'], r.sigRows.map((x) => `<tr><td class="mono">${esc(x.signal)}</td><td>${esc(x.label)}</td><td>${esc(x.def)}</td><td>${esc(x.status)}</td></tr>`)) : '<p>Aucun état de consentement lisible dans les envois Google.</p>'}
 ${r.seqTxt.length ? `<h3>Séquence observée</h3><ul>${r.seqTxt.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
@@ -84,7 +85,6 @@ ${(() => {
     : T.length ? `Aucun point prioritaire. À traiter : ${jn(T)}${V.length ? ` ; à vérifier : ${jn(V)}` : ''}.`
     : V.length ? `Aucun point à traiter ; des points restent à vérifier (${jn(V)}).` : 'Les étapes vérifiables de l\'extérieur sont en place.';
   return `<p>${r.angle === 'media' ? 'Ce diagnostic montre ce qui pèse sur la mesure et la performance de vos campagnes. ' : 'Ce diagnostic montre où en sont le consentement et la fiabilité de votre mesure. '}Réalisé de l'extérieur, sans accès à vos outils, il suit ${r.synth.filter((x) => x.axis !== AXN.perf).length} étapes, dans l'ordre où nous les traiterions avec vous${r.synth.some((x) => x.axis === AXN.perf) ? ', complétées par les performances et les tests' : ''}. ${lead}</p>
-<div class="axes">${r.synth.map((x, k) => `<div class="ax ax-${st(x)[0]}"><b>${x.axis === AXN.perf ? '' : `${k + 1}. `}${esc(x.axis)}</b><span>${st(x)[1]}</span></div>`).join('')}</div>
 ${table(['Étape', 'Ce qu\'on a constaté', 'Ce que ça implique', 'Statut'], r.synth.map((x) => `<tr><td><b>${esc(x.axis)}</b></td><td>${esc(x.seen)}</td><td>${esc(x.impact)}</td><td><span class="lvl lvl-${st(x)[0]}">${st(x)[1]}</span></td></tr>`))}`;
 })()}
 ${r.positives.length ? `<p><b>Points positifs :</b> ${esc(r.positives.join(' · '))}.</p>` : ''}
