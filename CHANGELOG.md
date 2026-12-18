@@ -1,5 +1,10 @@
 # TrackMap — CHANGELOG
 
+## v0.37.42 (2026-12-18) · Étapes lisibles d'un coup d'œil
+
+- Page d'audit, « Constats par étape » : chaque étape devient un bloc encadré, avec un liseré à gauche et un bandeau de titre teinté selon son statut (rouge Prioritaire, orange À traiter, gris À vérifier, vert En place).
+- Synthèse du rapport : même liseré de couleur à gauche de chaque étape ; un bloc n'est plus coupé entre deux pages à l'impression.
+
 ## v0.37.41 (2026-12-18) · Tests : contrôles critiques et jeu réservé
 
 - `npm test` affiche d'abord les contrôles critiques et leur détail : constats attendus présents, faux positifs évités, détail des constats, verdicts Consent Mode, scénarios, rapports sans méthode ni emoji, attentes documentées. C'est le chiffre à citer, plus le total.
