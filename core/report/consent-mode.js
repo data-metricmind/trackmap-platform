@@ -32,7 +32,7 @@ function consentMode(ctx) {
   const advName = advDest.length ? join(advDest) : 'Les balises Google';
   const DEST_SEQ = {
     advanced: (d) => `${d} envoie des signaux sans cookie (mode Advanced)`,
-    basic: (d) => (d === 'Google Ads' && ccmBefore ? `${d} : la balise de conversion et de remarketing attend le choix, mais la balise Google envoie des pings sans cookie de page vue vers Google (/ccm/collect)` : `${d} n'envoie rien (mode Basic)`),
+    basic: (d) => (d === 'Google Ads' && ccmBefore ? `${d} : la balise de conversion et de remarketing attend le choix, mais la balise Google envoie des envois sans cookie de page vue vers Google (/ccm/collect)` : `${d} n'envoie rien (mode Basic)`),
     advancedRelay: (d) => `${d} envoie des signaux sans cookie au relais server-side du site (mode Advanced)`,
     not_conditioned: (d) => `${d} part sans état de consentement`,
     granted_before: (d) => `${d} part avec un consentement accordé par défaut`,
@@ -57,8 +57,8 @@ function consentMode(ctx) {
     mode === 'absent' ? 'Les balises Google sont bloquées jusqu\'au choix du visiteur, mais ne transmettent aucun état de consentement : depuis mars 2024, Google Ads limite alors les audiences et la mesure des conversions des visiteurs de l\'Espace économique européen, et les refus ne sont pas modélisés. Le point concerne la performance publicitaire, pas la conformité.' : null,
     mode === 'Basic' && !anyAdv ? `Mode Basic : aucune donnée n'est envoyée à Google avant consentement ni après refus, conformément à la règle attendue. Les refus ne sont donc pas modélisés par Google${lossTxt ? ` (${lossTxt})` : ''}.` : null,
     mixed && basicDest.filter((d) => !(d === 'Google Ads' && ccmBefore)).length ? `${join(basicDest.filter((d) => !(d === 'Google Ads' && ccmBefore)))} : aucun envoi sans consentement (mode Basic), conforme à la règle attendue.` : null,
-    basicDest.includes('Google Ads') && ccmBefore ? 'Google Ads : conversions et remarketing attendent le choix du visiteur, mais la balise Google envoie dès l\'arrivée des pings sans cookie de page vue vers le domaine publicitaire de Google (/ccm/collect, gcs=G100) : même arbitrage à faire valider par le DPO que le mode Advanced.' : null,
-    anyAdv ? `${advName} : mode Advanced, des pings sans cookie partent ${relayOnly && advDest.every((d) => d === 'GA4') ? `vers le relais server-side du site (${ga4Relay.join(', ')}), qui peut les transmettre à Google,` : 'vers Google'} avant consentement et après refus ; Google les utilise pour modéliser les visites refusantes. Est-ce la configuration attendue ? La CNIL ne s'est pas prononcée sur ces envois : le choix doit être validé et documenté par le DPO. À défaut, le mode Basic n'envoie rien avant consentement.` : null,
+    basicDest.includes('Google Ads') && ccmBefore ? 'Google Ads : conversions et remarketing attendent le choix du visiteur, mais la balise Google envoie dès l\'arrivée des envois sans cookie de page vue vers le domaine publicitaire de Google (/ccm/collect, gcs=G100) : même arbitrage à faire valider par le DPO que le mode Advanced.' : null,
+    anyAdv ? `${advName} : mode Advanced, des envois sans cookie partent ${relayOnly && advDest.every((d) => d === 'GA4') ? `vers le relais server-side du site (${ga4Relay.join(', ')}), qui peut les transmettre à Google,` : 'vers Google'} avant consentement et après refus ; Google les utilise pour modéliser les visites refusantes. Est-ce la configuration attendue ? La CNIL ne s'est pas prononcée sur ces envois : le choix doit être validé et documenté par le DPO. À défaut, le mode Basic n'envoie rien avant consentement.` : null,
   ].filter(Boolean);
 
   return { cd, basicOnly, sigRows, missing, updOnly, unsetDest, mode, floodlightOut, floodlightIds, incoh, cbd, cbdList, advDest, anyAdv, mixed, advName, seqTxt, level2, conseq2 };

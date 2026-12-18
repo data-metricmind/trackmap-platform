@@ -4,7 +4,7 @@
 // Mettre à jour à chaque trimestre : date + source obligatoires.
 
 module.exports = {
-  updatedAt: '2026-10-07',
+  updatedAt: '2026-12-14',
   market: 'France',
 
   // Part de trafic par navigateur — StatCounter, France, tous devices, septembre 2026
@@ -20,6 +20,16 @@ module.exports = {
     value: 0.22,
     source: 'Commanders Act, Privacy Barometer 2025 (France, 78 % acceptation / 22 % refus)',
     url: 'https://www.commandersact.com/the-quantum-lounge/trends/privacy-barometer-2025/',
+  },
+
+  // Sanctions CNIL sur les traceurs (article 82 de la loi Informatique et Libertés). Décisions publiées par la CNIL uniquement.
+  // Affichées dans le rapport seulement si le site présente le même type de manquement (outil actif avant le choix ou après refus).
+  cnilSanctions: {
+    examples: [
+      { who: 'Shein', amount: '150 M€', date: 'septembre 2025', what: 'cookies publicitaires déposés dès l\'arrivée sur le site, et toujours déposés ou lus après un refus', url: 'https://www.cnil.fr/fr/cookies-deposes-sans-consentement-la-cnil-sanctionne-shein-dune-amende-de-150-millions-deuros' },
+      { who: 'Fnac', amount: '7 M€', date: 'octobre 2026', what: 'traceur déposé sans consentement dans l\'application mobile, malgré le refus de l\'utilisateur', url: 'https://www.cnil.fr/fr/sanction-cookies-app-fnac' },
+    ],
+    smallSites: { text: '38 sanctions en procédure simplifiée entre juin et octobre 2026 (302 800 € au total), notamment pour des cookies', url: 'https://www.cnil.fr/fr/thematique/cnil/sanctions' },
   },
 
   // Bloqueurs : aucune source publique fiable sur la part de visites dont l'analytics est bloqué.

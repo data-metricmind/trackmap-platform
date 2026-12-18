@@ -46,23 +46,23 @@ function conformite(ctx) {
     const cookieCheck = !!(refuseTested && !t.refuse && t.cookiesRefuse.length && !preBad);
     const refBad = !!(t.refuse || (t.cookiesRefuse.length && !cookieCheck));
     const analytics = t.category === 'Analytics' && !/google analytics|ga4/i.test(t.tool);
-    const verdict = !preBad && !refBad ? (t.ping || t.pingRefuse ? 'Pings sans cookie : à valider avec le DPO' : cookieCheck ? 'Cookie après refus : à vérifier' : refuseTested ? 'Conforme' : 'Conforme sans choix · refus non testé')
+    const verdict = !preBad && !refBad ? (t.ping || t.pingRefuse ? 'Envois sans cookie : à valider avec le DPO' : cookieCheck ? 'Cookie après refus : à vérifier' : refuseTested ? 'Conforme' : 'Conforme sans choix · refus non testé')
       : analytics ? (exemptHint(t.tool) ? 'Exemption probable, à confirmer' : 'Exemption à confirmer')
         : 'Non conforme';
-    return { ...t, family: familyOf(t.category), preTxt: !preBad && t.ping ? `Ping sans cookie (×${t.ping})` : sit(t.pre, t.cookiesPre), refTxt: !refuseTested ? 'Non testé' : !refBad && t.pingRefuse ? `Ping sans cookie (×${t.pingRefuse})${cookieCheck ? ` · cookie ${t.cookiesRefuse.slice(0, 2).join(', ')} présent en fin de parcours, à vérifier` : ''}` : cookieCheck ? `Cookie présent en fin de parcours (${t.cookiesRefuse.slice(0, 2).join(', ')}) : à vérifier` : sit(t.refuse, t.cookiesRefuse), verdict, bad: preBad || refBad, analytics, cookieCheck };
+    return { ...t, family: familyOf(t.category), preTxt: !preBad && t.ping ? `Envoi sans cookie (×${t.ping})` : sit(t.pre, t.cookiesPre), refTxt: !refuseTested ? 'Non testé' : !refBad && t.pingRefuse ? `Envoi sans cookie (×${t.pingRefuse})${cookieCheck ? ` · cookie ${t.cookiesRefuse.slice(0, 2).join(', ')} présent en fin de parcours, à vérifier` : ''}` : cookieCheck ? `Cookie présent en fin de parcours (${t.cookiesRefuse.slice(0, 2).join(', ')}) : à vérifier` : sit(t.refuse, t.cookiesRefuse), verdict, bad: preBad || refBad, analytics, cookieCheck };
   });
   const famRows = Object.values(rows1.reduce((acc, r) => {
     const k = r.family.name;
     (acc[k] = acc[k] || { family: r.family, tools: [], pre: [], ref: [], verdicts: new Set() });
-    acc[k].tools.push(r.tool); if (r.preTxt !== 'Rien' && !/^Ping/.test(r.preTxt)) acc[k].pre.push(r.tool); (acc[k].ping = acc[k].ping || []); if (/^Ping/.test(r.preTxt)) acc[k].ping.push(r.tool);
-    (acc[k].refPing = acc[k].refPing || []); if (refuseTested && /^Ping/.test(r.refTxt)) acc[k].refPing.push(r.tool); else if (refuseTested && r.cookieCheck) (acc[k].refCheck = acc[k].refCheck || []).push(r.tool); else if (refuseTested && r.refTxt !== 'Rien') acc[k].ref.push(r.tool);
-    if (refuseTested && r.cookieCheck && /^Ping/.test(r.refTxt)) (acc[k].refCheck = acc[k].refCheck || []).push(r.tool);
+    acc[k].tools.push(r.tool); if (r.preTxt !== 'Rien' && !/^Envoi/.test(r.preTxt)) acc[k].pre.push(r.tool); (acc[k].ping = acc[k].ping || []); if (/^Envoi/.test(r.preTxt)) acc[k].ping.push(r.tool);
+    (acc[k].refPing = acc[k].refPing || []); if (refuseTested && /^Envoi/.test(r.refTxt)) acc[k].refPing.push(r.tool); else if (refuseTested && r.cookieCheck) (acc[k].refCheck = acc[k].refCheck || []).push(r.tool); else if (refuseTested && r.refTxt !== 'Rien') acc[k].ref.push(r.tool);
+    if (refuseTested && r.cookieCheck && /^Envoi/.test(r.refTxt)) (acc[k].refCheck = acc[k].refCheck || []).push(r.tool);
     (acc[k].acc = acc[k].acc || []); if (r.accept) acc[k].acc.push(r.tool);
     acc[k].verdicts.add(r.verdict); return acc;
   }, {})).map((f) => ({
     family: f.family.name, role: f.family.role, tools: join(f.tools),
-    pre: [f.pre.length ? `Actif : ${join(f.pre)}` : null, (f.ping || []).length ? `Ping sans cookie : ${join(f.ping)}` : null].filter(Boolean).join(' · ') || 'Rien',
-    ref: !refuseTested ? 'Non testé' : [f.ref.length ? `Actif : ${join(f.ref)}` : null, (f.refPing || []).length ? `Ping sans cookie : ${join(f.refPing)}` : null, (f.refCheck || []).length ? `Cookie à vérifier : ${join(f.refCheck)}` : null].filter(Boolean).join(' · ') || 'Rien',
+    pre: [f.pre.length ? `Actif : ${join(f.pre)}` : null, (f.ping || []).length ? `Envoi sans cookie : ${join(f.ping)}` : null].filter(Boolean).join(' · ') || 'Rien',
+    ref: !refuseTested ? 'Non testé' : [f.ref.length ? `Actif : ${join(f.ref)}` : null, (f.refPing || []).length ? `Envoi sans cookie : ${join(f.refPing)}` : null, (f.refCheck || []).length ? `Cookie à vérifier : ${join(f.refCheck)}` : null].filter(Boolean).join(' · ') || 'Rien',
     acc: (f.acc || []).length ? `${f.acc.length} actif(s)` : 'Rien observé',
     verdict: f.verdicts.has('Non conforme') ? 'Non conforme' : [...f.verdicts].find((v) => /Exemption/.test(v)) || [...f.verdicts].find((v) => /Pings/.test(v)) || [...f.verdicts][0],
   }));
@@ -110,13 +110,13 @@ function conformite(ctx) {
   });
   if (googlePing.length && relayOnly) attention.push({
     tool: join(googlePing),
-    what: `Sans choix du visiteur${list(tr.afterRefuseCookielessPings).some((x) => !/microsoft/i.test(x.tool)) ? ', et après « Tout refuser »' : ''}, pings « sans cookie » du Consent Mode Advanced (gcs=G100) : GA4 vers le relais server-side du site (${ga4Relay.join(', ')})${ccmBefore ? ', et balise Google vers le domaine publicitaire de Google (/ccm/collect, page vue)' : ''}.`,
-    why: `Aucun cookie n'est lu ni déposé. Les envois GA4 arrivent sur le relais du site : ce qu'il transmet ensuite à Google n'est pas visible depuis le navigateur.${ccmBefore ? ' Les pings de la balise Google arrivent, eux, directement chez Google (adresse de la page, référent, horodatage, navigateur, et l\'adresse IP inhérente à toute requête).' : ''} La CNIL ne s'est pas prononcée sur ce mode : il doit être validé par le DPO, ou remplacé par le mode Basic.`,
+    what: `Sans choix du visiteur${list(tr.afterRefuseCookielessPings).some((x) => !/microsoft/i.test(x.tool)) ? ', et après « Tout refuser »' : ''}, envois « sans cookie » du Consent Mode Advanced (gcs=G100) : GA4 vers le relais server-side du site (${ga4Relay.join(', ')})${ccmBefore ? ', et balise Google vers le domaine publicitaire de Google (/ccm/collect, page vue)' : ''}.`,
+    why: `Aucun cookie n'est lu ni déposé. Les envois GA4 arrivent sur le relais du site : ce qu'il transmet ensuite à Google n'est pas visible depuis le navigateur.${ccmBefore ? ' Les envois de la balise Google arrivent, eux, directement chez Google (adresse de la page, référent, horodatage, navigateur, et l\'adresse IP inhérente à toute requête).' : ''} La CNIL ne s'est pas prononcée sur ce mode : il doit être validé par le DPO, ou remplacé par le mode Basic.`,
     level: 'Moyen',
   });
   else if (googlePing.length) attention.push({
     tool: join(googlePing),
-    what: `Envoi à Google dès l'arrivée, sans choix du visiteur${list(tr.afterRefuseCookielessPings).some((x) => !/microsoft/i.test(x.tool)) ? ', et après « Tout refuser »' : ''} : pings « sans cookie » du Consent Mode Advanced (gcs=G100).`,
+    what: `Envoi à Google dès l'arrivée, sans choix du visiteur${list(tr.afterRefuseCookielessPings).some((x) => !/microsoft/i.test(x.tool)) ? ', et après « Tout refuser »' : ''} : envois « sans cookie » du Consent Mode Advanced (gcs=G100).`,
     why: 'Aucun cookie n\'est lu ni déposé, mais chaque page vue est transmise à Google (adresse de la page, référent, horodatage, navigateur, et l\'adresse IP inhérente à toute requête). La CNIL ne s\'est pas prononcée sur ce mode : il doit être validé par le DPO, ou remplacé par le mode Basic.',
     level: 'Moyen',
   });

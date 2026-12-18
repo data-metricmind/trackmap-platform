@@ -1,5 +1,26 @@
 # TrackMap — CHANGELOG
 
+## v0.37.40 (2026-12-18) · Le radar : détecté, à faire, offre liée
+
+- Synthèse du rapport : une étape par bloc, de la plus urgente à la moins urgente (règle du 14/12) : ce qu'on a constaté, ce que ça implique, ce qu'il faut faire, notre accompagnement. Les étapes en place tiennent en une ligne à la fin. Remplace le tableau à quatre colonnes.
+- Page d'audit : « Constats par étape » remplace la liste à plat. Chaque étape reprend ses constats (dépliables), ce qu'il faut faire et l'offre liée ; chaque offre n'apparaît qu'une fois, à l'étape du premier constat qui la déclenche.
+- Collecte first-party : « Ce que ça change » (visites mieux comptées et attribuées, signaux publicitaires plus complets, une partie des envois bloqués récupérée selon l'audience) et « Ce que ça ne change pas » (les visiteurs qui refusent restent non mesurés, pas de hausse mécanique des visites), sur la page d'audit et dans le rapport.
+- Offre par défaut « Collecte first-party et server-side » reformulée sans promesse de volume. Un profil agence déjà enregistré garde sa propre formulation : à reprendre dans Réglages si besoin.
+- « Préparer le rendez-vous » : nouvelle question « Qu'attendez-vous du server-side ? » pour cadrer l'attente.
+
+## v0.37.39 (2026-12-14) · Gravité d'abord, repères CNIL sourcés, synthèse allégée
+
+- Règle de priorité écrite (docs/VOCABULAIRE.md) : la gravité passe d'abord, quelle que soit l'étape ; à gravité égale, l'ordre du parcours départage. C'était déjà le calcul de la prochaine étape, il est maintenant documenté avec les critères Élevé / Moyen / Faible.
+- Rapport, Conformité : quand un outil est actif avant le choix ou après refus, ligne « Repères CNIL » avec des décisions publiées par la CNIL et leur lien : Shein 150 M€ (septembre 2025, cookies publicitaires dès l'arrivée et après refus), Fnac 7 M€ (octobre 2026, refus non respecté dans l'application), 38 sanctions en procédure simplifiée entre juin et octobre 2026. Quand la collecte est sans base légale, l'implication cite l'exemple Shein. Rien dans le mail.
+- Synthèse du rapport : les encadrés de couleur par étape sont retirés (ils répétaient la colonne Statut du tableau).
+- Rapport : « ping sans cookie » devient « envoi sans cookie » partout.
+
+## v0.37.38 (2026-12-10) · Mesure du critère de la phase 1
+
+- Chaque « Valider avant envoi » est noté dans un journal local (output/validations.jsonl, jamais versionné) : site, version, mail retouché ou non, constats, points d'attention et recommandations retirés, temps de relecture (de la première ouverture de la relecture à la validation) et temps depuis le scan.
+- Suivi des sites : bandeau « Critère de la phase 1 : X / 10 audits d'affilée envoyés sans correction du mail », avec le nombre d'audits validés et corrigés, la relecture médiane et le détail des 10 dernières validations. « Corrigé » = mail retouché à la main ou constat retiré. Une seule ligne compte par audit (la dernière validation).
+- Les audits validés avant cette version ne sont pas comptés.
+
 ## v0.37.37 (2026-12-07) · Plans et parcours, suivi lisible
 
 - Nouvelle page « Plans et parcours » (Missions) : tous les plans de marquage (site ou brief) et parcours enregistrés, avec recherche ; le menu n'en montre que les plus récents et renvoie vers cette page (« voir tous »).
