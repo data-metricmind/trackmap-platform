@@ -124,10 +124,6 @@
       "hasNot": [
         "replay_consent_only"
       ]
-    },
-    "maturity": {
-      "tools": 3,
-      "measure": 2
     }
   },
   "qonto-coupure-reseau": {
@@ -253,9 +249,6 @@
         "safari_reassign",
         "tests_without_consent"
       ]
-    },
-    "maturity": {
-      "tools": 3
     }
   },
   "synthetique-integrations": {
@@ -386,10 +379,6 @@
         "flicker_risk"
       ]
     },
-    "maturity": {
-      "tools": 3,
-      "measure": 4
-    },
     "questions": {
       "covered": [
         "tools",
@@ -427,10 +416,6 @@
       "configured": [
         "AB Tasty"
       ]
-    },
-    "maturity": {
-      "tools": 0,
-      "measure": 2
     },
     "questions": {
       "ask": [
@@ -492,10 +477,6 @@
       "hasNot": [
         "flicker_risk"
       ]
-    },
-    "maturity": {
-      "tools": 3,
-      "measure": 4
     },
     "htmlHasNot": [
       "17,7 Mo"

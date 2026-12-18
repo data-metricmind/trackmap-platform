@@ -1,0 +1,2421 @@
+{
+  "url": "https://uk.focused.clinic/",
+  "capturedAt": "2026-11-26T11:01:41.876Z",
+  "analyzedAt": "2026-11-26T11:01:41.876Z",
+  "trackmapVersion": "0.37.19",
+  "scanMode": {
+    "headed": true,
+    "chrome": false
+  },
+  "consentMode": "Aucun hit Google avant consentement, gcs=G111 après acceptation → Basic Consent Mode",
+  "thirdPartyAfterRefuse": [
+    "a.clarity.ms",
+    "a24080190214.cdn.optimizely.com",
+    "affiliate.treated.com",
+    "api.superchat.de",
+    "cdn.optimizely.com",
+    "cdnjs.cloudflare.com",
+    "cookie-cdn.cookiepro.com",
+    "file-cdn.superchat.de",
+    "geolocation.onetrust.com",
+    "h.clarity.ms",
+    "js.monitor.azure.com",
+    "l.clarity.ms",
+    "logx.optimizely.com",
+    "privacyportal.cookiepro.com",
+    "script.hotjar.com",
+    "scripts.clarity.ms",
+    "static.hotjar.com",
+    "uksouth-1.in.applicationinsights.azure.com",
+    "vc.hotjar.io",
+    "widget.superchat.de",
+    "www.clarity.ms",
+    "www.googletagmanager.com"
+  ],
+  "newHostsAfterAccept": [
+    "alb.reddit.com",
+    "c.bing.com",
+    "c.clarity.ms",
+    "k.clarity.ms",
+    "www.facebook.com",
+    "www.redditstatic.com"
+  ],
+  "scenarios": {
+    "preconsent": {
+      "scenario": "preconsent",
+      "cmp": "OneTrust",
+      "consent": null,
+      "pages": [
+        "https://uk.focused.clinic/",
+        "https://app-uk.focused.clinic/start-consultation",
+        "https://app-uk.focused.clinic/questionaries/1c9043c1-a1dd-48a3-b62e-58793f24a2ca"
+      ],
+      "errors": [
+        "Cannot read properties of undefined (reading 'unshift')"
+      ],
+      "cro": [
+        {
+          "url": "https://cdn.optimizely.com/js/6003058178523136.js",
+          "keys": [
+            "Optimizely"
+          ]
+        },
+        {
+          "url": "https://data.focused.clinic/gtm.js",
+          "keys": [
+            "Optimizely"
+          ]
+        },
+        {
+          "url": "https://script.hotjar.com/modules.6632067c213632187291.js",
+          "keys": [
+            "Optimizely",
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://cdn.optimizely.com/js/6003058178523136.js",
+          "keys": [
+            "Optimizely"
+          ]
+        },
+        {
+          "url": "https://data.focused.clinic/gtm.js",
+          "keys": [
+            "Optimizely"
+          ]
+        },
+        {
+          "url": "https://script.hotjar.com/modules.6632067c213632187291.js",
+          "keys": [
+            "Optimizely",
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://data.focused.clinic/gtm.js",
+          "keys": [
+            "Optimizely"
+          ]
+        },
+        {
+          "url": "https://script.hotjar.com/modules.6632067c213632187291.js",
+          "keys": [
+            "Optimizely",
+            "AB Tasty"
+          ]
+        }
+      ],
+      "landingStatus": 200,
+      "cookies": [
+        {
+          "name": "td_optimizely_visitorId",
+          "domain": ".focused.clinic",
+          "expires": 1798282806,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "https://uk.focused.clinic_mwxfxxu06zvy6xrupza$$6003058178523136$$session_state",
+          "domain": "a24080190214.cdn.optimizely.com",
+          "expires": 1811242806.590282,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "PAPVisitorId",
+          "domain": ".treated.com",
+          "expires": 1827247748.689114,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "PAPVisitorId",
+          "domain": ".focused.clinic",
+          "expires": 1827226806,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "PAPVisitorId",
+          "domain": ".uk.focused.clinic",
+          "expires": 1827226806,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "__cf_bm",
+          "domain": ".cookiepro.com",
+          "expires": 1795692606.719602,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "_hjSession_6705123",
+          "domain": ".focused.clinic",
+          "expires": 1795692606,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "optimizelySession",
+          "domain": ".focused.clinic",
+          "expires": 1811242807,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "__cflb",
+          "domain": "privacyportal.cookiepro.com",
+          "expires": 1795692614.198948,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": ".AspNetCore.Antiforgery.RtGCWVXC8-4",
+          "domain": "app-uk.focused.clinic",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": false
+        },
+        {
+          "name": "ai_user",
+          "domain": "app-uk.focused.clinic",
+          "expires": 1827226814.559849,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_hjSessionUser_6705123",
+          "domain": ".focused.clinic",
+          "expires": 1827226823,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "https://app-uk.focused.clinic_mwxfxxu06zvy6xrupza$$6003058178523136$$session_state",
+          "domain": "a24080190214.cdn.optimizely.com",
+          "expires": 1811242822.617985,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "ai_session",
+          "domain": "app-uk.focused.clinic",
+          "expires": 1795692622.893571,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "OptanonConsent",
+          "domain": ".focused.clinic",
+          "expires": 1827226823,
+          "httpOnly": false,
+          "secure": false
+        }
+      ],
+      "storageKeys": [
+        "optimizely_data$$mwxfxxu06zvy6xrupza$$6003058178523136$$visitor_profile",
+        "blazor-resource-hash:Focused.App.Client",
+        "PAPVisitorId",
+        "optimizely_data$$pending_events",
+        "optimizely_data$$mwxfxxu06zvy6xrupza$$6003058178523136$$layer_states",
+        "optimizely_data$$https://uk.focused.clinic_mwxfxxu06zvy6xrupza$$6003058178523136$$session_state",
+        "optimizely_data$$mwxfxxu06zvy6xrupza$$6003058178523136$$contextual_mab",
+        "optimizely_data$$mwxfxxu06zvy6xrupza$$6003058178523136$$tracker_optimizely",
+        "optimizely_data$$mwxfxxu06zvy6xrupza$$6003058178523136$$session_state",
+        "optimizely_data$$mwxfxxu06zvy6xrupza$$6003058178523136$$variation_map"
+      ],
+      "har": "preconsent.har",
+      "initiators": "preconsent.initiators.json",
+      "totalRequests": 440,
+      "thirdPartyHosts": [
+        "a24080190214.cdn.optimizely.com",
+        "affiliate.treated.com",
+        "api.superchat.de",
+        "cdn.optimizely.com",
+        "cdnjs.cloudflare.com",
+        "cookie-cdn.cookiepro.com",
+        "file-cdn.superchat.de",
+        "g.clarity.ms",
+        "geolocation.onetrust.com",
+        "js.monitor.azure.com",
+        "logx.optimizely.com",
+        "n.clarity.ms",
+        "privacyportal.cookiepro.com",
+        "s.clarity.ms",
+        "script.hotjar.com",
+        "scripts.clarity.ms",
+        "static.hotjar.com",
+        "uksouth-1.in.applicationinsights.azure.com",
+        "widget.superchat.de",
+        "www.clarity.ms",
+        "www.googletagmanager.com"
+      ],
+      "googleHits": [],
+      "tmsFirstParty": [
+        {
+          "host": "data.focused.clinic",
+          "id": "GTM-T4N26XK5",
+          "gtg": false
+        },
+        {
+          "host": "data.focused.clinic",
+          "id": "GTM-T4N26XK5",
+          "gtg": false
+        },
+        {
+          "host": "data.focused.clinic",
+          "id": "GTM-T4N26XK5",
+          "gtg": false
+        }
+      ],
+      "gtgHealth": [
+        {
+          "host": "www.googletagmanager.com",
+          "id": "GTM-T4N26XK5"
+        },
+        {
+          "host": "www.googletagmanager.com",
+          "id": "GTM-T4N26XK5"
+        },
+        {
+          "host": "www.googletagmanager.com",
+          "id": "GTM-T4N26XK5"
+        }
+      ]
+    },
+    "refuse": {
+      "scenario": "refuse",
+      "cmp": "OneTrust",
+      "consent": {
+        "cmp": "OneTrust",
+        "method": "api",
+        "ok": true
+      },
+      "pages": [
+        "https://uk.focused.clinic/",
+        "https://app-uk.focused.clinic/start-consultation",
+        "https://app-uk.focused.clinic/questionaries/1c9043c1-a1dd-48a3-b62e-58793f24a2ca"
+      ],
+      "errors": [
+        "Cannot read properties of undefined (reading 'unshift')"
+      ],
+      "cro": [
+        {
+          "url": "https://cdn.optimizely.com/js/6003058178523136.js",
+          "keys": [
+            "Optimizely"
+          ]
+        },
+        {
+          "url": "https://data.focused.clinic/gtm.js",
+          "keys": [
+            "Optimizely"
+          ]
+        },
+        {
+          "url": "https://script.hotjar.com/modules.6632067c213632187291.js",
+          "keys": [
+            "Optimizely",
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://data.focused.clinic/gtm.js",
+          "keys": [
+            "Optimizely"
+          ]
+        },
+        {
+          "url": "https://script.hotjar.com/modules.6632067c213632187291.js",
+          "keys": [
+            "Optimizely",
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://cdn.optimizely.com/js/6003058178523136.js",
+          "keys": [
+            "Optimizely"
+          ]
+        },
+        {
+          "url": "https://data.focused.clinic/gtm.js",
+          "keys": [
+            "Optimizely"
+          ]
+        },
+        {
+          "url": "https://script.hotjar.com/modules.6632067c213632187291.js",
+          "keys": [
+            "Optimizely",
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://data.focused.clinic/gtm.js",
+          "keys": [
+            "Optimizely"
+          ]
+        },
+        {
+          "url": "https://script.hotjar.com/modules.6632067c213632187291.js",
+          "keys": [
+            "Optimizely",
+            "AB Tasty"
+          ]
+        }
+      ],
+      "landingStatus": 200,
+      "consentAt": "2026-11-26T11:00:39.841Z",
+      "reloadAt": "2026-11-26T11:00:44.859Z",
+      "cookies": [
+        {
+          "name": "td_optimizely_visitorId",
+          "domain": ".focused.clinic",
+          "expires": 1798282830,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "__cf_bm",
+          "domain": ".cookiepro.com",
+          "expires": 1795692630.656761,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "_hjSession_6705123",
+          "domain": ".focused.clinic",
+          "expires": 1795692630,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "PAPVisitorId",
+          "domain": ".treated.com",
+          "expires": 1827247785.919941,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "PAPVisitorId",
+          "domain": ".focused.clinic",
+          "expires": 1827226830,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "PAPVisitorId",
+          "domain": ".uk.focused.clinic",
+          "expires": 1827226830,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "OptanonAlertBoxClosed",
+          "domain": ".focused.clinic",
+          "expires": 1827226839,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_hjSessionUser_6705123",
+          "domain": ".focused.clinic",
+          "expires": 1827226861,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "https://uk.focused.clinic_mwxfygd7g8u3voq5p5o$$6003058178523136$$session_state",
+          "domain": "a24080190214.cdn.optimizely.com",
+          "expires": 1811242845.054511,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "optimizelySession",
+          "domain": ".focused.clinic",
+          "expires": 1811242846,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": ".AspNetCore.Antiforgery.RtGCWVXC8-4",
+          "domain": "app-uk.focused.clinic",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": false
+        },
+        {
+          "name": "ai_user",
+          "domain": "app-uk.focused.clinic",
+          "expires": 1827226852.15673,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "https://app-uk.focused.clinic_mwxfygd7g8u3voq5p5o$$6003058178523136$$session_state",
+          "domain": "a24080190214.cdn.optimizely.com",
+          "expires": 1811242859.81792,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "ai_session",
+          "domain": "app-uk.focused.clinic",
+          "expires": 1795692660.101299,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "OptanonConsent",
+          "domain": ".focused.clinic",
+          "expires": 1827226861,
+          "httpOnly": false,
+          "secure": false
+        }
+      ],
+      "storageKeys": [
+        "optimizely_data$$mwxfygd7g8u3voq5p5o$$6003058178523136$$tracker_optimizely",
+        "blazor-resource-hash:Focused.App.Client",
+        "PAPVisitorId",
+        "optimizely_data$$pending_events",
+        "optimizely_data$$mwxfygd7g8u3voq5p5o$$6003058178523136$$visitor_profile",
+        "optimizely_data$$mwxfygd7g8u3voq5p5o$$6003058178523136$$layer_states",
+        "optimizely_data$$mwxfygd7g8u3voq5p5o$$6003058178523136$$session_state",
+        "optimizely_data$$https://uk.focused.clinic_mwxfygd7g8u3voq5p5o$$6003058178523136$$session_state",
+        "optimizely_data$$mwxfygd7g8u3voq5p5o$$6003058178523136$$contextual_mab",
+        "optimizely_data$$mwxfygd7g8u3voq5p5o$$6003058178523136$$variation_map"
+      ],
+      "har": "refuse.har",
+      "initiators": "refuse.initiators.json",
+      "totalRequests": 502,
+      "thirdPartyHosts": [
+        "a.clarity.ms",
+        "a24080190214.cdn.optimizely.com",
+        "affiliate.treated.com",
+        "api.superchat.de",
+        "cdn.optimizely.com",
+        "cdnjs.cloudflare.com",
+        "cookie-cdn.cookiepro.com",
+        "file-cdn.superchat.de",
+        "geolocation.onetrust.com",
+        "h.clarity.ms",
+        "js.monitor.azure.com",
+        "l.clarity.ms",
+        "logx.optimizely.com",
+        "privacyportal.cookiepro.com",
+        "script.hotjar.com",
+        "scripts.clarity.ms",
+        "static.hotjar.com",
+        "uksouth-1.in.applicationinsights.azure.com",
+        "vc.hotjar.io",
+        "widget.superchat.de",
+        "www.clarity.ms",
+        "www.googletagmanager.com"
+      ],
+      "googleHits": [],
+      "tmsFirstParty": [
+        {
+          "host": "data.focused.clinic",
+          "id": "GTM-T4N26XK5",
+          "gtg": false
+        },
+        {
+          "host": "data.focused.clinic",
+          "id": "GTM-T4N26XK5",
+          "gtg": false
+        },
+        {
+          "host": "data.focused.clinic",
+          "id": "GTM-T4N26XK5",
+          "gtg": false
+        },
+        {
+          "host": "data.focused.clinic",
+          "id": "GTM-T4N26XK5",
+          "gtg": false
+        }
+      ],
+      "gtgHealth": [
+        {
+          "host": "www.googletagmanager.com",
+          "id": "GTM-T4N26XK5"
+        },
+        {
+          "host": "www.googletagmanager.com",
+          "id": "GTM-T4N26XK5"
+        },
+        {
+          "host": "www.googletagmanager.com",
+          "id": "GTM-T4N26XK5"
+        },
+        {
+          "host": "www.googletagmanager.com",
+          "id": "GTM-T4N26XK5"
+        }
+      ]
+    },
+    "accept": {
+      "scenario": "accept",
+      "cmp": "OneTrust",
+      "consent": {
+        "cmp": "OneTrust",
+        "method": "api",
+        "ok": true
+      },
+      "pages": [
+        "https://uk.focused.clinic/",
+        "https://app-uk.focused.clinic/start-consultation",
+        "https://app-uk.focused.clinic/questionaries/1c9043c1-a1dd-48a3-b62e-58793f24a2ca"
+      ],
+      "errors": [
+        "Cannot read properties of undefined (reading 'unshift')"
+      ],
+      "cro": [
+        {
+          "url": "https://cdn.optimizely.com/js/6003058178523136.js",
+          "keys": [
+            "Optimizely"
+          ]
+        },
+        {
+          "url": "https://data.focused.clinic/gtm.js",
+          "keys": [
+            "Optimizely"
+          ]
+        },
+        {
+          "url": "https://script.hotjar.com/modules.6632067c213632187291.js",
+          "keys": [
+            "Optimizely",
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://data.focused.clinic/gtm.js",
+          "keys": [
+            "Optimizely"
+          ]
+        },
+        {
+          "url": "https://script.hotjar.com/modules.6632067c213632187291.js",
+          "keys": [
+            "Optimizely",
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://cdn.optimizely.com/js/6003058178523136.js",
+          "keys": [
+            "Optimizely"
+          ]
+        },
+        {
+          "url": "https://data.focused.clinic/gtm.js",
+          "keys": [
+            "Optimizely"
+          ]
+        },
+        {
+          "url": "https://script.hotjar.com/modules.6632067c213632187291.js",
+          "keys": [
+            "Optimizely",
+            "AB Tasty"
+          ]
+        },
+        {
+          "url": "https://data.focused.clinic/gtm.js",
+          "keys": [
+            "Optimizely"
+          ]
+        },
+        {
+          "url": "https://script.hotjar.com/modules.6632067c213632187291.js",
+          "keys": [
+            "Optimizely",
+            "AB Tasty"
+          ]
+        }
+      ],
+      "landingRequested": "https://uk.focused.clinic/?utm_source=audit_test&utm_medium=test&utm_campaign=audit_test",
+      "landingFinal": "https://uk.focused.clinic/?utm_source=audit_test&utm_medium=test&utm_campaign=audit_test",
+      "landingRedirects": [],
+      "landingStatus": 200,
+      "landingAfterLoad": "https://uk.focused.clinic/?utm_source=audit_test&utm_medium=test&utm_campaign=audit_test",
+      "consentAt": "2026-11-26T11:01:14.167Z",
+      "reloadAt": "2026-11-26T11:01:19.197Z",
+      "cookies": [
+        {
+          "name": "td_optimizely_visitorId",
+          "domain": ".focused.clinic",
+          "expires": 1798282867,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "PAPVisitorId",
+          "domain": ".treated.com",
+          "expires": 1827247820.511059,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "PAPVisitorId",
+          "domain": ".focused.clinic",
+          "expires": 1827226867,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "PAPVisitorId",
+          "domain": ".uk.focused.clinic",
+          "expires": 1827226867,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "__cf_bm",
+          "domain": ".cookiepro.com",
+          "expires": 1795692667.860255,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "_hjSession_6705123",
+          "domain": ".focused.clinic",
+          "expires": 1795692667,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "OptanonAlertBoxClosed",
+          "domain": ".focused.clinic",
+          "expires": 1827226874,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_clck",
+          "domain": ".focused.clinic",
+          "expires": 1827226874,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "MUID",
+          "domain": ".bing.com",
+          "expires": 1829386874.342599,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "MR",
+          "domain": ".c.bing.com",
+          "expires": 1796295674.342663,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "SRM_B",
+          "domain": ".c.bing.com",
+          "expires": 1829386874.342705,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "SM",
+          "domain": ".c.clarity.ms",
+          "expires": -1,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "MUID",
+          "domain": ".clarity.ms",
+          "expires": 1829386874.445283,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "MR",
+          "domain": ".c.clarity.ms",
+          "expires": 1796295674.445307,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "ANONCHK",
+          "domain": ".c.clarity.ms",
+          "expires": 1795691474.445321,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "FPID",
+          "domain": ".focused.clinic",
+          "expires": 1830250896.04664,
+          "httpOnly": true,
+          "secure": true
+        },
+        {
+          "name": "FPLC",
+          "domain": ".focused.clinic",
+          "expires": 1795762874.586493,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "FPAU",
+          "domain": ".focused.clinic",
+          "expires": 1803466874.046688,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_fbp",
+          "domain": ".focused.clinic",
+          "expires": 1803466896.046712,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_hjSessionUser_6705123",
+          "domain": ".focused.clinic",
+          "expires": 1827226895,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_ga",
+          "domain": ".focused.clinic",
+          "expires": 1830250895.588599,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "https://uk.focused.clinic_mwxfz8x9fyemssde86$$6003058178523136$$session_state",
+          "domain": "a24080190214.cdn.optimizely.com",
+          "expires": 1811242879.396202,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "optimizelySession",
+          "domain": ".focused.clinic",
+          "expires": 1811242880,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": ".AspNetCore.Antiforgery.RtGCWVXC8-4",
+          "domain": "app-uk.focused.clinic",
+          "expires": -1,
+          "httpOnly": true,
+          "secure": false
+        },
+        {
+          "name": "ai_user",
+          "domain": "app-uk.focused.clinic",
+          "expires": 1827226886.651809,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "https://app-uk.focused.clinic_mwxfz8x9fyemssde86$$6003058178523136$$session_state",
+          "domain": "a24080190214.cdn.optimizely.com",
+          "expires": 1811242894.441087,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "ai_session",
+          "domain": "app-uk.focused.clinic",
+          "expires": 1795692694.705531,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "_ga_0MRM6KJYS2",
+          "domain": ".focused.clinic",
+          "expires": 1830250895.776983,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_rdt_uuid",
+          "domain": ".focused.clinic",
+          "expires": 1803466895,
+          "httpOnly": false,
+          "secure": true
+        },
+        {
+          "name": "OptanonConsent",
+          "domain": ".focused.clinic",
+          "expires": 1827226895,
+          "httpOnly": false,
+          "secure": false
+        },
+        {
+          "name": "_clsk",
+          "domain": ".focused.clinic",
+          "expires": 1795777296,
+          "httpOnly": false,
+          "secure": false
+        }
+      ],
+      "storageKeys": [
+        "optimizely_data$$mwxfz8x9fyemssde86$$6003058178523136$$visitor_profile",
+        "optimizely_data$$mwxfz8x9fyemssde86$$6003058178523136$$tracker_optimizely",
+        "blazor-resource-hash:Focused.App.Client",
+        "PAPVisitorId",
+        "optimizely_data$$pending_events",
+        "optimizely_data$$mwxfz8x9fyemssde86$$6003058178523136$$layer_states",
+        "_gcl_ls",
+        "optimizely_data$$mwxfz8x9fyemssde86$$6003058178523136$$session_state",
+        "optimizely_data$$mwxfz8x9fyemssde86$$6003058178523136$$variation_map",
+        "optimizely_data$$https://uk.focused.clinic_mwxfz8x9fyemssde86$$6003058178523136$$session_state",
+        "optimizely_data$$mwxfz8x9fyemssde86$$6003058178523136$$contextual_mab"
+      ],
+      "har": "accept.har",
+      "initiators": "accept.initiators.json",
+      "totalRequests": 535,
+      "thirdPartyHosts": [
+        "a24080190214.cdn.optimizely.com",
+        "affiliate.treated.com",
+        "alb.reddit.com",
+        "api.superchat.de",
+        "c.bing.com",
+        "c.clarity.ms",
+        "cdn.optimizely.com",
+        "cdnjs.cloudflare.com",
+        "cookie-cdn.cookiepro.com",
+        "file-cdn.superchat.de",
+        "geolocation.onetrust.com",
+        "js.monitor.azure.com",
+        "k.clarity.ms",
+        "logx.optimizely.com",
+        "privacyportal.cookiepro.com",
+        "script.hotjar.com",
+        "scripts.clarity.ms",
+        "static.hotjar.com",
+        "uksouth-1.in.applicationinsights.azure.com",
+        "widget.superchat.de",
+        "www.clarity.ms",
+        "www.facebook.com",
+        "www.googletagmanager.com",
+        "www.redditstatic.com"
+      ],
+      "googleHits": [
+        {
+          "time": "2026-11-26T11:01:14.387Z",
+          "host": "data.focused.clinic",
+          "path": "/g/collect",
+          "tid": "G-0MRM6KJYS2",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0",
+          "dlUtm": true
+        },
+        {
+          "time": "2026-11-26T11:01:19.393Z",
+          "host": "data.focused.clinic",
+          "path": "/34qt06fsa",
+          "tid": "G-0MRM6KJYS2",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r7l1",
+          "npa": "1",
+          "dlUtm": true
+        },
+        {
+          "time": "2026-11-26T11:01:19.827Z",
+          "host": "data.focused.clinic",
+          "path": "/34qt06fsa",
+          "tid": "G-0MRM6KJYS2",
+          "en": "chat_open",
+          "events": [
+            "chat_open"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r7l1",
+          "npa": "1",
+          "dlUtm": true
+        },
+        {
+          "time": "2026-11-26T11:01:28.284Z",
+          "host": "data.focused.clinic",
+          "path": "/34qt06fsa",
+          "tid": "G-0MRM6KJYS2",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r7l1",
+          "npa": "1",
+          "dlUtm": false
+        },
+        {
+          "time": "2026-11-26T11:01:35.591Z",
+          "host": "data.focused.clinic",
+          "path": "/34qt06fsa",
+          "tid": "G-0MRM6KJYS2",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r7l1",
+          "npa": "1",
+          "dlUtm": false
+        },
+        {
+          "time": "2026-11-26T11:01:35.774Z",
+          "host": "data.focused.clinic",
+          "path": "/34qt06fsa",
+          "tid": "G-0MRM6KJYS2",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r7l1",
+          "npa": "1",
+          "dlUtm": false
+        },
+        {
+          "time": "2026-11-26T11:01:35.777Z",
+          "host": "data.focused.clinic",
+          "path": "/34qt06fsa",
+          "tid": "G-0MRM6KJYS2",
+          "en": "questionnaire_start",
+          "events": [
+            "questionnaire_start"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r7l1",
+          "npa": "1",
+          "dlUtm": false
+        }
+      ],
+      "tmsFirstParty": [
+        {
+          "host": "data.focused.clinic",
+          "id": "GTM-T4N26XK5",
+          "gtg": false
+        },
+        {
+          "host": "data.focused.clinic",
+          "id": "GTM-T4N26XK5",
+          "gtg": false
+        },
+        {
+          "host": "data.focused.clinic",
+          "id": "GTM-T4N26XK5",
+          "gtg": false
+        },
+        {
+          "host": "data.focused.clinic",
+          "id": "GTM-T4N26XK5",
+          "gtg": false
+        }
+      ],
+      "gtgHealth": [
+        {
+          "host": "www.googletagmanager.com",
+          "id": "GTM-T4N26XK5"
+        },
+        {
+          "host": "www.googletagmanager.com",
+          "id": "GTM-T4N26XK5"
+        }
+      ]
+    }
+  },
+  "scenarioChecks": {
+    "preconsent": {
+      "status": "ok",
+      "reasons": [],
+      "label": null
+    },
+    "refuse": {
+      "status": "ok",
+      "reasons": [],
+      "label": null
+    },
+    "accept": {
+      "status": "ok",
+      "reasons": [],
+      "label": null
+    }
+  },
+  "cmp": {
+    "name": "OneTrust",
+    "identified": true,
+    "evidence": "CMP détectée : OneTrust"
+  },
+  "scanComplete": true,
+  "valid": true,
+  "measurement": {
+    "collection": [
+      {
+        "tool": "GA4",
+        "id": "ga4",
+        "kind": "analytics",
+        "scenario": "S2",
+        "clientScenario": "C",
+        "serverSide": true,
+        "endpoint": "data.focused.clinic",
+        "endpoints": [
+          "data.focused.clinic"
+        ],
+        "path": "/g/collect",
+        "hits": 7,
+        "ids": [
+          "G-0MRM6KJYS2"
+        ],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [
+          "page_view×5",
+          "chat_open×1",
+          "questionnaire_start×1"
+        ],
+        "evidence": "data.focused.clinic → IP 2600:1901:0:35c4:: ≠ site 2603:1061:14:130::1",
+        "label": "Sous-domaine, IP tierce",
+        "visits": "Préservé",
+        "safariId": "7 jours max",
+        "campaign": "Fenêtre 7 j"
+      },
+      {
+        "tool": "Meta Pixel",
+        "id": "meta",
+        "kind": "ads",
+        "scenario": "A",
+        "clientScenario": "A",
+        "serverSide": false,
+        "endpoint": "www.facebook.com",
+        "endpoints": [
+          "www.facebook.com"
+        ],
+        "path": "/tr",
+        "hits": 6,
+        "ids": [],
+        "genericIds": [],
+        "errors": 0,
+        "errorCodes": [],
+        "errorServer": [],
+        "errorEvents": [],
+        "noResponse": 0,
+        "events": [],
+        "evidence": "hit envoyé à www.facebook.com (domaine tiers)",
+        "label": "Tiers",
+        "visits": "Dégradé",
+        "safariId": "7 jours max",
+        "campaign": "Fragile"
+      }
+    ],
+    "pageIp": "2603:1061:14:130::1",
+    "ga4Properties": [
+      "G-0MRM6KJYS2"
+    ],
+    "consentDefault": {
+      "ad_storage": {
+        "code": "r",
+        "default": "denied"
+      },
+      "analytics_storage": {
+        "code": "r",
+        "default": "denied"
+      },
+      "ad_user_data": {
+        "code": "r",
+        "default": "denied"
+      },
+      "ad_personalization": {
+        "code": "r",
+        "default": "denied"
+      }
+    },
+    "consentByDestination": {
+      "destinations": {
+        "GA4": {
+          "dest": "GA4",
+          "verdict": "basic",
+          "label": "Basic",
+          "ids": [
+            "G-0MRM6KJYS2"
+          ],
+          "pre": 0,
+          "refuse": 0,
+          "accept": 7,
+          "refusePings": 0,
+          "refuseBad": 0,
+          "mechanismHidden": true,
+          "notes": []
+        }
+      },
+      "mixed": false,
+      "advanced": [],
+      "basic": [
+        "GA4"
+      ],
+      "faulty": [],
+      "text": "GA4 : Basic",
+      "source": "gcd décodé selon thyngster.com (nov. 2026), rétro-ingénierie non documentée par Google"
+    },
+    "tags": {
+      "source": "initiateurs réseau (capture)",
+      "containers": [
+        {
+          "id": "GTM-T4N26XK5",
+          "type": "GTM",
+          "host": "data.focused.clinic",
+          "loadedBy": "code de la page"
+        },
+        {
+          "id": "G-0MRM6KJYS2",
+          "type": "Google tag",
+          "host": "data.focused.clinic",
+          "loadedBy": "GTM-T4N26XK5"
+        }
+      ],
+      "tools": [
+        {
+          "tool": "Optimizely",
+          "category": "CRO",
+          "loadedBy": "code de la page"
+        },
+        {
+          "tool": "MS Clarity",
+          "category": "CRO",
+          "loadedBy": "GTM-T4N26XK5"
+        },
+        {
+          "tool": "Hotjar",
+          "category": "CRO",
+          "loadedBy": "GTM-T4N26XK5"
+        },
+        {
+          "tool": "Microsoft Ads (UET)",
+          "category": "Ads",
+          "loadedBy": null
+        },
+        {
+          "tool": "GA4 (endpoint first-party)",
+          "category": "Analytics",
+          "loadedBy": "GTM-T4N26XK5"
+        },
+        {
+          "tool": "Meta Pixel",
+          "category": "Ads",
+          "loadedBy": null
+        },
+        {
+          "tool": "GA4 (proxy)",
+          "category": "Analytics",
+          "loadedBy": "GTM-T4N26XK5"
+        }
+      ]
+    },
+    "consentSequence": {
+      "seq": [
+        {
+          "time": "2026-11-26T11:01:14.387Z",
+          "host": "data.focused.clinic",
+          "tid": "G-0MRM6KJYS2",
+          "en": "page_view",
+          "gcs": "G111",
+          "gcd": "13r3r3r2r5l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-26T11:01:19.393Z",
+          "host": "data.focused.clinic",
+          "tid": "G-0MRM6KJYS2",
+          "en": "page_view",
+          "gcs": "G111",
+          "gcd": "13r3r3r2r7l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-26T11:01:19.827Z",
+          "host": "data.focused.clinic",
+          "tid": "G-0MRM6KJYS2",
+          "en": "chat_open",
+          "gcs": "G111",
+          "gcd": "13r3r3r2r7l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-26T11:01:28.284Z",
+          "host": "data.focused.clinic",
+          "tid": "G-0MRM6KJYS2",
+          "en": "page_view",
+          "gcs": "G111",
+          "gcd": "13r3r3r2r7l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-26T11:01:35.591Z",
+          "host": "data.focused.clinic",
+          "tid": "G-0MRM6KJYS2",
+          "en": "page_view",
+          "gcs": "G111",
+          "gcd": "13r3r3r2r7l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-26T11:01:35.774Z",
+          "host": "data.focused.clinic",
+          "tid": "G-0MRM6KJYS2",
+          "en": "page_view",
+          "gcs": "G111",
+          "gcd": "13r3r3r2r7l1",
+          "status": 200
+        },
+        {
+          "time": "2026-11-26T11:01:35.777Z",
+          "host": "data.focused.clinic",
+          "tid": "G-0MRM6KJYS2",
+          "en": "questionnaire_start",
+          "gcs": "G111",
+          "gcd": "13r3r3r2r7l1",
+          "status": 200
+        }
+      ],
+      "incoherent": []
+    },
+    "harSanitized": false,
+    "acceptApplied": true,
+    "legacyUa": [],
+    "gaEvents": {
+      "invalid": [],
+      "sequence": [
+        {
+          "en": "page_view",
+          "status": 200
+        },
+        {
+          "en": "page_view",
+          "status": 200
+        },
+        {
+          "en": "chat_open",
+          "status": 200
+        },
+        {
+          "en": "page_view",
+          "status": 200
+        },
+        {
+          "en": "page_view",
+          "status": 200
+        },
+        {
+          "en": "page_view",
+          "status": 200
+        },
+        {
+          "en": "questionnaire_start",
+          "status": 200
+        }
+      ]
+    },
+    "trackers": {
+      "preConsent": [
+        {
+          "tool": "Optimizely",
+          "category": "CRO",
+          "hosts": [
+            "cdn.optimizely.com",
+            "a24080190214.cdn.optimizely.com",
+            "logx.optimizely.com"
+          ],
+          "gcs": {},
+          "calls": 4,
+          "loads": 6,
+          "cookies": [
+            "td_optimizely_visitorId",
+            "optimizelySession"
+          ],
+          "proof": {
+            "time": "2026-11-26T11:00:07.566Z",
+            "afterPageStartMs": 1430,
+            "request": "POST logx.optimizely.com/v1/events",
+            "status": 204,
+            "page": "uk.focused.clinic"
+          },
+          "firstUrl": "https://cdn.optimizely.com/js/6003058178523136.js",
+          "urls": [
+            "https://cdn.optimizely.com/js/6003058178523136.js",
+            "https://a24080190214.cdn.optimizely.com/client_storage/a24080190214.html",
+            "https://logx.optimizely.com/v1/events",
+            "https://logx.optimizely.com/v1/events",
+            "https://cdn.optimizely.com/js/6003058178523136.js",
+            "https://a24080190214.cdn.optimizely.com/client_storage/a24080190214.html",
+            "https://logx.optimizely.com/v1/events",
+            "https://cdn.optimizely.com/js/6003058178523136.js",
+            "https://a24080190214.cdn.optimizely.com/client_storage/a24080190214.html",
+            "https://logx.optimizely.com/v1/events"
+          ],
+          "anonymized": false,
+          "pages": [
+            "uk.focused.clinic",
+            "app-uk.focused.clinic"
+          ],
+          "loadedBy": "code de la page"
+        },
+        {
+          "tool": "MS Clarity",
+          "category": "CRO",
+          "hosts": [
+            "www.clarity.ms",
+            "scripts.clarity.ms",
+            "g.clarity.ms",
+            "s.clarity.ms",
+            "n.clarity.ms"
+          ],
+          "gcs": {},
+          "calls": 11,
+          "loads": 7,
+          "cookies": [],
+          "proof": {
+            "time": "2026-11-26T11:00:06.964Z",
+            "afterPageStartMs": 828,
+            "request": "POST g.clarity.ms/collect",
+            "status": 204,
+            "page": "uk.focused.clinic"
+          },
+          "firstUrl": "https://www.clarity.ms/tag/rfv5mcnahm",
+          "urls": [
+            "https://www.clarity.ms/tag/rfv5mcnahm",
+            "https://scripts.clarity.ms/0.8.79-beta/clarity.js",
+            "https://g.clarity.ms/collect",
+            "https://g.clarity.ms/collect",
+            "https://g.clarity.ms/collect",
+            "https://g.clarity.ms/collect",
+            "https://www.clarity.ms/tag/rfv5mcnahm",
+            "https://scripts.clarity.ms/0.8.79-beta/clarity.js",
+            "https://s.clarity.ms/collect",
+            "https://s.clarity.ms/collect",
+            "https://s.clarity.ms/collect",
+            "https://www.clarity.ms/tag/rfv5mcnahm",
+            "https://g.clarity.ms/collect",
+            "https://g.clarity.ms/collect",
+            "https://www.clarity.ms/tag/rfv5mcnahm",
+            "https://scripts.clarity.ms/0.8.79-beta/clarity.js",
+            "https://n.clarity.ms/collect",
+            "https://n.clarity.ms/collect"
+          ],
+          "anonymized": false,
+          "pages": [
+            "uk.focused.clinic",
+            "app-uk.focused.clinic"
+          ],
+          "loadedBy": "GTM-T4N26XK5"
+        }
+      ],
+      "preConsentLoadedOnly": [
+        "Hotjar"
+      ],
+      "preConsentCookielessPings": [],
+      "afterRefuseCookielessPings": [],
+      "afterRefuse": [
+        {
+          "tool": "MS Clarity",
+          "category": "CRO",
+          "hosts": [
+            "h.clarity.ms",
+            "www.clarity.ms",
+            "scripts.clarity.ms",
+            "a.clarity.ms",
+            "l.clarity.ms"
+          ],
+          "gcs": {},
+          "calls": 10,
+          "loads": 7,
+          "cookies": [],
+          "proof": {
+            "time": "2026-11-26T11:00:43.844Z",
+            "afterPageStartMs": 13631,
+            "request": "POST h.clarity.ms/collect",
+            "status": 204,
+            "page": "uk.focused.clinic"
+          },
+          "firstUrl": "https://h.clarity.ms/collect",
+          "urls": [
+            "https://h.clarity.ms/collect",
+            "https://www.clarity.ms/tag/rfv5mcnahm",
+            "https://scripts.clarity.ms/0.8.79-beta/clarity.js",
+            "https://a.clarity.ms/collect",
+            "https://a.clarity.ms/collect",
+            "https://a.clarity.ms/collect",
+            "https://www.clarity.ms/tag/rfv5mcnahm",
+            "https://scripts.clarity.ms/0.8.79-beta/clarity.js",
+            "https://a.clarity.ms/collect",
+            "https://a.clarity.ms/collect",
+            "https://a.clarity.ms/collect",
+            "https://www.clarity.ms/tag/rfv5mcnahm",
+            "https://l.clarity.ms/collect",
+            "https://www.clarity.ms/tag/rfv5mcnahm",
+            "https://scripts.clarity.ms/0.8.79-beta/clarity.js",
+            "https://a.clarity.ms/collect",
+            "https://a.clarity.ms/collect"
+          ],
+          "anonymized": false,
+          "pages": [
+            "uk.focused.clinic",
+            "app-uk.focused.clinic"
+          ],
+          "loadedBy": "GTM-T4N26XK5"
+        },
+        {
+          "tool": "Optimizely",
+          "category": "CRO",
+          "hosts": [
+            "cdn.optimizely.com",
+            "a24080190214.cdn.optimizely.com",
+            "logx.optimizely.com"
+          ],
+          "gcs": {},
+          "calls": 4,
+          "loads": 6,
+          "cookies": [
+            "td_optimizely_visitorId",
+            "optimizelySession"
+          ],
+          "proof": {
+            "time": "2026-11-26T11:00:46.014Z",
+            "afterPageStartMs": 15801,
+            "request": "POST logx.optimizely.com/v1/events",
+            "status": 204,
+            "page": "uk.focused.clinic"
+          },
+          "firstUrl": "https://cdn.optimizely.com/js/6003058178523136.js",
+          "urls": [
+            "https://cdn.optimizely.com/js/6003058178523136.js",
+            "https://a24080190214.cdn.optimizely.com/client_storage/a24080190214.html",
+            "https://logx.optimizely.com/v1/events",
+            "https://logx.optimizely.com/v1/events",
+            "https://cdn.optimizely.com/js/6003058178523136.js",
+            "https://a24080190214.cdn.optimizely.com/client_storage/a24080190214.html",
+            "https://logx.optimizely.com/v1/events",
+            "https://cdn.optimizely.com/js/6003058178523136.js",
+            "https://a24080190214.cdn.optimizely.com/client_storage/a24080190214.html",
+            "https://logx.optimizely.com/v1/events"
+          ],
+          "anonymized": false,
+          "pages": [
+            "uk.focused.clinic",
+            "app-uk.focused.clinic"
+          ],
+          "loadedBy": "code de la page"
+        }
+      ],
+      "cookiesPreConsent": [
+        {
+          "tool": "Optimizely",
+          "names": [
+            "td_optimizely_visitorId",
+            "optimizelySession"
+          ],
+          "domains": [
+            ".focused.clinic"
+          ]
+        },
+        {
+          "tool": "Post Affiliate Pro (affiliation)",
+          "names": [
+            "PAPVisitorId"
+          ],
+          "domains": [
+            ".treated.com",
+            ".focused.clinic",
+            ".uk.focused.clinic"
+          ]
+        },
+        {
+          "tool": "Hotjar",
+          "names": [
+            "_hjSession_6705123",
+            "_hjSessionUser_6705123"
+          ],
+          "domains": [
+            ".focused.clinic"
+          ]
+        }
+      ],
+      "cookiesAfterRefuse": [
+        {
+          "tool": "Optimizely",
+          "names": [
+            "td_optimizely_visitorId",
+            "optimizelySession"
+          ],
+          "domains": [
+            ".focused.clinic"
+          ]
+        },
+        {
+          "tool": "Hotjar",
+          "names": [
+            "_hjSession_6705123",
+            "_hjSessionUser_6705123"
+          ],
+          "domains": [
+            ".focused.clinic"
+          ]
+        },
+        {
+          "tool": "Post Affiliate Pro (affiliation)",
+          "names": [
+            "PAPVisitorId"
+          ],
+          "domains": [
+            ".treated.com",
+            ".focused.clinic",
+            ".uk.focused.clinic"
+          ]
+        }
+      ]
+    },
+    "loss": {
+      "basedOn": "GA4",
+      "calibrated": false,
+      "inputs": null,
+      "assumptions": "Hypothèses : moyennes France publiées (refus : Commanders Act 2025 · Safari : StatCounter) · bloqueurs non chiffrés",
+      "byTool": [
+        {
+          "tool": "GA4",
+          "id": "ga4",
+          "scenario": "C",
+          "behavior": "blocked",
+          "hint": null,
+          "range": [
+            0.22,
+            0.22
+          ],
+          "exposure": "faible",
+          "note": "ne collecte pas après refus → 22 % des visites perdues",
+          "label": "GA4 : ≈ 22 %"
+        }
+      ],
+      "visits": {
+        "value": 0.22,
+        "range": [
+          0.22,
+          0.22
+        ],
+        "blockersCounted": false,
+        "label": "≈ 22 % de visites perdues par refus sur GA4 · bloqueurs non chiffrés",
+        "detail": [
+          "Refus de consentement : 22 % (Commanders Act, Privacy Barometer 2025) — effet propre à chaque outil (voir détail par outil)",
+          "Bloqueurs : non chiffré, aucune source fiable · exposition faible (mode C)",
+          "Safari / iOS : 20 % du trafic (StatCounter France), ID visiteur limité à 7 jours"
+        ]
+      },
+      "cookieless": null,
+      "visitorId": {
+        "share": 0.2,
+        "trafficShare": 0.2,
+        "source": "StatCounter France",
+        "label": "≈ 20 % du trafic (Safari / iOS, StatCounter France) : ID visiteur limité à 7 jours",
+        "impact": "Nouveaux visiteurs surestimés, revisites et LTV sous-estimées"
+      },
+      "attribution": {
+        "label": "Fragile : fenêtre d'attribution ramenée à 7 j sur Safari, click IDs supprimés en navigation privée / liens Mail-Messages",
+        "impact": "Hausse du trafic direct / non attribué, ROAS sous-évalué sur les canaux payants"
+      },
+      "caveat": "Moyennes France publiées : à recaler avec les chiffres du client (stats CMP, GA4 navigateurs).",
+      "model": {
+        "consentMode": "basic",
+        "scenario": "C",
+        "blockExposure": "faible",
+        "safariCapped": true,
+        "tools": [
+          {
+            "tool": "GA4",
+            "id": "ga4",
+            "scenario": "C",
+            "hits": 7,
+            "behavior": "blocked",
+            "hint": null
+          }
+        ],
+        "refuseCaptured": true
+      }
+    },
+    "combo": {
+      "checks": [
+        {
+          "id": "cmp",
+          "label": "CMP en place",
+          "status": "ok",
+          "evidence": "CMP détectée : OneTrust"
+        },
+        {
+          "id": "consent_mode",
+          "label": "Consent Mode v2 (Basic attendu, Advanced à valider avec le DPO)",
+          "status": "ok",
+          "evidence": "Aucun hit Google avant consentement, gcs=G111 après acceptation → Basic Consent Mode — par balise : GA4 (G-0MRM6KJYS2) : Basic, aucun envoi sans consentement : conforme à la règle"
+        },
+        {
+          "id": "consent_default",
+          "label": "Consent Mode : refusé par défaut",
+          "status": "ok",
+          "evidence": "gcd=13r3r3r2r5l1 → refusé par défaut puis mis à jour ✓"
+        },
+        {
+          "id": "collect_reliable",
+          "label": "Endpoint de collecte fiable",
+          "status": "ok",
+          "evidence": "Aucune erreur HTTP sur 13 hits"
+        },
+        {
+          "id": "event_names",
+          "label": "Noms d'events et ID de mesure valides",
+          "status": "ok",
+          "evidence": "3 noms d'events, tous valides"
+        },
+        {
+          "id": "legacy_ua",
+          "label": "Aucune balise Universal Analytics résiduelle",
+          "status": "ok",
+          "evidence": "Aucun hit Universal Analytics"
+        },
+        {
+          "id": "pre_consent",
+          "label": "Aucun tracker avant consentement",
+          "status": "ko",
+          "evidence": "Cookies posés avant tout choix : Optimizely (td_optimizely_visitorId, optimizelySession) ; Post Affiliate Pro (affiliation) (PAPVisitorId) ; Hotjar (_hjSession_6705123, _hjSessionUser_6705123). Clarity collecte sans cookie _clck (mode sans cookie probable). Avant tout choix : Optimizely sur uk.focused.clinic, app-uk.focused.clinic (+1,4 s, cookie td_optimizely_visitorId/optimizelySession), MS Clarity via GTM-T4N26XK5 sur uk.focused.clinic, app-uk.focused.clinic (+0,8 s) — chargés sans collecte observée : Hotjar"
+        },
+        {
+          "id": "compliance",
+          "label": "Aucun tracker après refus",
+          "status": "ko",
+          "evidence": "Collecte après le clic \"refuser\" : MS Clarity via GTM-T4N26XK5 sur uk.focused.clinic, app-uk.focused.clinic, Optimizely sur uk.focused.clinic, app-uk.focused.clinic — cookies présents en fin de scénario refus : Optimizely (td_optimizely_visitorId, optimizelySession) ; Hotjar (_hjSession_6705123, _hjSessionUser_6705123) ; Post Affiliate Pro (affiliation) (PAPVisitorId)"
+        },
+        {
+          "id": "first_party",
+          "label": "Collecte sur même IP / même origine (D, E ou S3)",
+          "status": "partiel",
+          "evidence": "GA4 G-0MRM6KJYS2 : S2 (principal)"
+        },
+        {
+          "id": "server_side",
+          "label": "Server-side tagging",
+          "status": "ok",
+          "evidence": "sGTM détecté (hit GA4 envoyé à un sous-domaine 1st-party)"
+        },
+        {
+          "id": "visitor_id",
+          "label": "ID visiteur serveur conservé 13 mois sur Safari",
+          "status": "partiel",
+          "evidence": "FPID : 400 j, posé par le serveur (data.focused.clinic, Set-Cookie) → plafonné à 7 j sur Safari : IP différente du site"
+        },
+        {
+          "id": "enhanced_conversions",
+          "label": "Enhanced Conversions Google",
+          "status": "à vérifier",
+          "evidence": "Non observé (n'apparaît qu'au moment d'une conversion, aucune faite pendant le scan) — à vérifier dans Google Ads ou avec un parcours enregistré"
+        },
+        {
+          "id": "meta_capi",
+          "label": "Meta Conversions API + déduplication",
+          "status": "partiel",
+          "evidence": "event_id présent sur le pixel : déduplication possible si l'API Conversions est en place (envoi serveur invisible depuis le navigateur, à confirmer)"
+        },
+        {
+          "id": "utm_governance",
+          "label": "Gouvernance UTM / capture source côté serveur",
+          "status": "à vérifier",
+          "evidence": "Non observable en crawl — atelier"
+        }
+      ],
+      "score": "8,5/12",
+      "scoring": "✅ = 1 point, 🟠 = 0,5, ❌ = 0 ; ❔ et ➖ hors barème"
+    },
+    "offers": [
+      {
+        "id": "consent_compliance",
+        "title": "Mise en conformité consentement",
+        "promise": "Plus aucun tag avant consentement, Consent Mode v2 branché sur la CMP (Basic ou Advanced selon la politique du DPO)",
+        "deliverables": [
+          "Audit CMP ↔ TMS",
+          "Paramétrage Consent Mode v2 (4 signaux)",
+          "Recette accept / refus / sans choix"
+        ],
+        "duration": null,
+        "triggers": [
+          "cmp",
+          "consent_mode",
+          "consent_default",
+          "pre_consent",
+          "compliance"
+        ],
+        "because": [
+          "Aucun tracker avant consentement",
+          "Aucun tracker après refus"
+        ]
+      },
+      {
+        "id": "first_party_collection",
+        "title": "Collecte first-party & server-side",
+        "promise": "Récupérer les visites bloquées et un ID visiteur 13 mois sur Safari",
+        "deliverables": [
+          "sGTM sur même origine ou même IP (Stape, Addingwell, Google tag gateway)",
+          "ID visiteur serveur HttpOnly",
+          "Recette multi-navigateurs (Safari, Firefox strict, Brave)"
+        ],
+        "duration": null,
+        "triggers": [
+          "first_party",
+          "server_side",
+          "visitor_id",
+          "collect_reliable"
+        ],
+        "because": [
+          "Collecte sur même IP / même origine (D, E ou S3)",
+          "ID visiteur serveur conservé 13 mois sur Safari"
+        ]
+      },
+      {
+        "id": "ads_signals",
+        "title": "Signaux de conversion publicitaires",
+        "promise": "Mieux nourrir les algorithmes Google et Meta malgré la perte de cookies",
+        "deliverables": [
+          "Enhanced Conversions Google",
+          "Meta Conversions API + déduplication",
+          "Contrôle des taux de match"
+        ],
+        "duration": null,
+        "triggers": [
+          "enhanced_conversions",
+          "meta_capi"
+        ],
+        "because": [
+          "Enhanced Conversions Google",
+          "Meta Conversions API + déduplication"
+        ]
+      },
+      {
+        "id": "attribution_governance",
+        "title": "Gouvernance des campagnes & attribution",
+        "promise": "Réduire le trafic direct / non attribué",
+        "deliverables": [
+          "Charte UTM",
+          "Capture de la source côté serveur",
+          "KPIs taux d'arrivée par navigateur"
+        ],
+        "duration": null,
+        "triggers": [
+          "utm_governance"
+        ],
+        "because": [
+          "Gouvernance UTM / capture source côté serveur"
+        ]
+      },
+      {
+        "id": "tracking_plan",
+        "title": "Plan de marquage & recette",
+        "promise": "Des events business fiables et documentés, multi-outils",
+        "deliverables": [
+          "Plan de marquage (reverse-PDM)",
+          "dataLayer W3C/GA4",
+          "Recette automatisée"
+        ],
+        "duration": null,
+        "triggers": [
+          "*"
+        ],
+        "because": []
+      }
+    ],
+    "sources": [
+      {
+        "source": "StatCounter Global Stats — France, all platforms, Sept. 2026",
+        "url": "https://gs.statcounter.com/browser-market-share/all/france"
+      },
+      {
+        "source": "Commanders Act — Privacy Barometer 2025 (France, 78 % acceptation / 22 % refus)",
+        "url": "https://www.commandersact.com/the-quantum-lounge/trends/privacy-barometer-2025/"
+      }
+    ],
+    "benchmarksUpdatedAt": "2026-10-07"
+  },
+  "perf": {
+    "method": "transfer-v2",
+    "scenarios": {
+      "preconsent": {
+        "requests": 440,
+        "requests3p": 100,
+        "bytes": 8294512,
+        "bytes3p": 1169696,
+        "scripts3p": 48,
+        "scriptBytes3p": 1028833,
+        "toolScripts": 32,
+        "toolBytes": 373803,
+        "share3p": 0.23,
+        "ttfbMs": 49,
+        "pages": 1,
+        "categories": [
+          {
+            "category": "Domaines non identifiés",
+            "scripts": 16,
+            "bytes": 655030,
+            "tools": [
+              "widget.superchat.de",
+              "js.monitor.azure.com",
+              "cdnjs.cloudflare.com",
+              "affiliate.treated.com"
+            ]
+          },
+          {
+            "category": "Gestion du consentement",
+            "scripts": 12,
+            "bytes": 164904,
+            "tools": [
+              "OneTrust"
+            ]
+          },
+          {
+            "category": "Tests et expérimentation",
+            "scripts": 3,
+            "bytes": 109332,
+            "tools": [
+              "Optimizely"
+            ]
+          },
+          {
+            "category": "Analyse, écoute client et performance",
+            "scripts": 14,
+            "bytes": 99182,
+            "tools": [
+              "Hotjar",
+              "Microsoft Clarity"
+            ]
+          },
+          {
+            "category": "Gestion des balises",
+            "scripts": 3,
+            "bytes": 385,
+            "tools": [
+              "GTM"
+            ]
+          }
+        ],
+        "beforeDisplay": [
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "bytes": 164904
+          },
+          {
+            "tool": "Optimizely",
+            "category": "Tests et expérimentation",
+            "bytes": 109332
+          },
+          {
+            "tool": "Hotjar",
+            "category": "Analyse, écoute client et performance",
+            "bytes": 68551
+          },
+          {
+            "tool": "Microsoft Clarity",
+            "category": "Analyse, écoute client et performance",
+            "bytes": 29440
+          },
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "bytes": 385
+          }
+        ],
+        "beforeLoad": [
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "bytes": 164904
+          },
+          {
+            "tool": "Optimizely",
+            "category": "Tests et expérimentation",
+            "bytes": 109332
+          },
+          {
+            "tool": "Hotjar",
+            "category": "Analyse, écoute client et performance",
+            "bytes": 68551
+          },
+          {
+            "tool": "Microsoft Clarity",
+            "category": "Analyse, écoute client et performance",
+            "bytes": 29440
+          },
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "bytes": 385
+          }
+        ],
+        "tools": [
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "requests": 34,
+            "bytes": 203740,
+            "scripts": 12
+          },
+          {
+            "tool": "Optimizely",
+            "category": "Tests et expérimentation",
+            "requests": 10,
+            "bytes": 111614,
+            "scripts": 3
+          },
+          {
+            "tool": "Hotjar",
+            "category": "Analyse, écoute client et performance",
+            "requests": 7,
+            "bytes": 68551,
+            "scripts": 7
+          },
+          {
+            "tool": "Microsoft Clarity",
+            "category": "Analyse, écoute client et performance",
+            "requests": 18,
+            "bytes": 33750,
+            "scripts": 7
+          },
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "requests": 3,
+            "bytes": 385,
+            "scripts": 3
+          }
+        ]
+      },
+      "refuse": {
+        "requests": 502,
+        "requests3p": 133,
+        "bytes": 9853031,
+        "bytes3p": 1181232,
+        "scripts3p": 65,
+        "scriptBytes3p": 1032314,
+        "toolScripts": 41,
+        "toolBytes": 373162,
+        "share3p": 0.26,
+        "ttfbMs": 52,
+        "pages": 1,
+        "categories": [
+          {
+            "category": "Domaines non identifiés",
+            "scripts": 24,
+            "bytes": 659152,
+            "tools": [
+              "widget.superchat.de",
+              "js.monitor.azure.com",
+              "cdnjs.cloudflare.com",
+              "affiliate.treated.com"
+            ]
+          },
+          {
+            "category": "Gestion du consentement",
+            "scripts": 16,
+            "bytes": 164899,
+            "tools": [
+              "OneTrust"
+            ]
+          },
+          {
+            "category": "Tests et expérimentation",
+            "scripts": 4,
+            "bytes": 109410,
+            "tools": [
+              "Optimizely"
+            ]
+          },
+          {
+            "category": "Analyse, écoute client et performance",
+            "scripts": 17,
+            "bytes": 98468,
+            "tools": [
+              "Hotjar",
+              "Microsoft Clarity"
+            ]
+          },
+          {
+            "category": "Gestion des balises",
+            "scripts": 4,
+            "bytes": 385,
+            "tools": [
+              "GTM"
+            ]
+          }
+        ],
+        "beforeDisplay": [
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "bytes": 164899
+          },
+          {
+            "tool": "Optimizely",
+            "category": "Tests et expérimentation",
+            "bytes": 109410
+          },
+          {
+            "tool": "Hotjar",
+            "category": "Analyse, écoute client et performance",
+            "bytes": 66646
+          },
+          {
+            "tool": "Microsoft Clarity",
+            "category": "Analyse, écoute client et performance",
+            "bytes": 30631
+          },
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "bytes": 385
+          }
+        ],
+        "beforeLoad": [
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "bytes": 164899
+          },
+          {
+            "tool": "Optimizely",
+            "category": "Tests et expérimentation",
+            "bytes": 109410
+          },
+          {
+            "tool": "Hotjar",
+            "category": "Analyse, écoute client et performance",
+            "bytes": 66646
+          },
+          {
+            "tool": "Microsoft Clarity",
+            "category": "Analyse, écoute client et performance",
+            "bytes": 30631
+          },
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "bytes": 385
+          }
+        ],
+        "tools": [
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "requests": 43,
+            "bytes": 206009,
+            "scripts": 16
+          },
+          {
+            "tool": "Optimizely",
+            "category": "Tests et expérimentation",
+            "requests": 14,
+            "bytes": 111837,
+            "scripts": 4
+          },
+          {
+            "tool": "Hotjar",
+            "category": "Analyse, écoute client et performance",
+            "requests": 9,
+            "bytes": 66878,
+            "scripts": 8
+          },
+          {
+            "tool": "Microsoft Clarity",
+            "category": "Analyse, écoute client et performance",
+            "requests": 23,
+            "bytes": 35780,
+            "scripts": 9
+          },
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "requests": 4,
+            "bytes": 385,
+            "scripts": 4
+          }
+        ]
+      },
+      "accept": {
+        "requests": 535,
+        "requests3p": 149,
+        "bytes": 10612441,
+        "bytes3p": 1203188,
+        "scripts3p": 67,
+        "scriptBytes3p": 1052067,
+        "toolScripts": 40,
+        "toolBytes": 372609,
+        "share3p": 0.28,
+        "ttfbMs": 53,
+        "pages": 1,
+        "categories": [
+          {
+            "category": "Domaines non identifiés",
+            "scripts": 27,
+            "bytes": 679458,
+            "tools": [
+              "widget.superchat.de",
+              "js.monitor.azure.com",
+              "www.redditstatic.com",
+              "cdnjs.cloudflare.com",
+              "affiliate.treated.com"
+            ]
+          },
+          {
+            "category": "Gestion du consentement",
+            "scripts": 16,
+            "bytes": 164968,
+            "tools": [
+              "OneTrust"
+            ]
+          },
+          {
+            "category": "Tests et expérimentation",
+            "scripts": 4,
+            "bytes": 109410,
+            "tools": [
+              "Optimizely"
+            ]
+          },
+          {
+            "category": "Analyse, écoute client et performance",
+            "scripts": 18,
+            "bytes": 97846,
+            "tools": [
+              "Hotjar",
+              "Microsoft Clarity"
+            ]
+          },
+          {
+            "category": "Gestion des balises",
+            "scripts": 2,
+            "bytes": 385,
+            "tools": [
+              "GTM"
+            ]
+          }
+        ],
+        "beforeDisplay": [
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "bytes": 164968
+          },
+          {
+            "tool": "Optimizely",
+            "category": "Tests et expérimentation",
+            "bytes": 109410
+          },
+          {
+            "tool": "Hotjar",
+            "category": "Analyse, écoute client et performance",
+            "bytes": 66246
+          },
+          {
+            "tool": "Microsoft Clarity",
+            "category": "Analyse, écoute client et performance",
+            "bytes": 29800
+          },
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "bytes": 385
+          }
+        ],
+        "beforeLoad": [
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "bytes": 164968
+          },
+          {
+            "tool": "Optimizely",
+            "category": "Tests et expérimentation",
+            "bytes": 109410
+          },
+          {
+            "tool": "Hotjar",
+            "category": "Analyse, écoute client et performance",
+            "bytes": 66246
+          },
+          {
+            "tool": "Microsoft Clarity",
+            "category": "Analyse, écoute client et performance",
+            "bytes": 29800
+          },
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "bytes": 385
+          }
+        ],
+        "tools": [
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "requests": 43,
+            "bytes": 205898,
+            "scripts": 16
+          },
+          {
+            "tool": "Optimizely",
+            "category": "Tests et expérimentation",
+            "requests": 14,
+            "bytes": 111837,
+            "scripts": 4
+          },
+          {
+            "tool": "Hotjar",
+            "category": "Analyse, écoute client et performance",
+            "requests": 8,
+            "bytes": 66246,
+            "scripts": 8
+          },
+          {
+            "tool": "Microsoft Clarity",
+            "category": "Analyse, écoute client et performance",
+            "requests": 26,
+            "bytes": 36275,
+            "scripts": 10
+          },
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "requests": 2,
+            "bytes": 385,
+            "scripts": 2
+          },
+          {
+            "tool": "Meta Ads",
+            "category": "Publicité",
+            "requests": 6,
+            "bytes": 105,
+            "scripts": 0
+          },
+          {
+            "tool": "Microsoft Ads (UET)",
+            "category": "Publicité",
+            "requests": 1,
+            "bytes": 0,
+            "scripts": 0
+          }
+        ]
+      }
+    },
+    "acceptDelta": {
+      "requests3p": 16,
+      "toolScripts": -1,
+      "toolBytes": -553,
+      "from": "refuse"
+    },
+    "experimentationBeforeDisplay": [
+      "Optimizely"
+    ],
+    "limits": "Une visite par situation, un seul navigateur et un seul réseau : ordres de grandeur, pas des Core Web Vitals terrain."
+  },
+  "cro": {
+    "experimentation": [
+      {
+        "tool": "Optimizely",
+        "seen": {
+          "preconsent": true,
+          "refuse": true,
+          "accept": true
+        },
+        "kind": {
+          "preconsent": "collecte",
+          "refuse": "collecte",
+          "accept": "collecte"
+        },
+        "loadedBy": "code de la page",
+        "loading": "script de l'éditeur, chargé en direct par la page",
+        "assignment": "navigateur",
+        "waitsConsent": false,
+        "consentEvidence": "cookie optimizelySession déposé sans choix du visiteur",
+        "experiments": [],
+        "recording": null,
+        "sdk": null
+      }
+    ],
+    "stack": [
+      {
+        "category": "Analyse comportementale / replay",
+        "tool": "Hotjar",
+        "seen": {
+          "preconsent": "script",
+          "refuse": "collecte",
+          "accept": "script"
+        },
+        "loadedBy": "GTM-T4N26XK5",
+        "beforeChoice": true,
+        "loadedOnlyBeforeChoice": false
+      },
+      {
+        "category": "Analyse comportementale / replay",
+        "tool": "Microsoft Clarity",
+        "seen": {
+          "preconsent": "collecte",
+          "refuse": "collecte",
+          "accept": "collecte"
+        },
+        "loadedBy": "GTM-T4N26XK5",
+        "beforeChoice": true,
+        "loadedOnlyBeforeChoice": false
+      }
+    ],
+    "integrationsConfigured": [
+      {
+        "tool": "AB Tasty",
+        "via": "code de modules.6632067c213632187291.js",
+        "status": "intégration configurée, non chargée"
+      }
+    ]
+  },
+  "arrival": {
+    "utm": {
+      "status": "ok",
+      "text": "Paramètres de campagne conservés et transmis par le premier envoi Google Analytics",
+      "redirects": 0,
+      "bad": false
+    },
+    "landing": {
+      "delayMs": 220,
+      "onLanding": true,
+      "status": "ok",
+      "text": "Premier envoi Google Analytics 0,2 s après l'acceptation, sur la page d'arrivée",
+      "bad": false
+    }
+  }
+}

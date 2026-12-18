@@ -1,5 +1,12 @@
 # TrackMap — CHANGELOG
 
+## v0.37.41 (2026-12-18) · Tests : contrôles critiques et jeu réservé
+
+- `npm test` affiche d'abord les contrôles critiques et leur détail : constats attendus présents, faux positifs évités, détail des constats, verdicts Consent Mode, scénarios, rapports sans méthode ni emoji, attentes documentées. C'est le chiffre à citer, plus le total.
+- Chaque attente de test doit avoir sa raison écrite (champ « note »), contrôlée à chaque passage.
+- Jeu réservé (`test/holdout/`, `npm run test:holdout`, inclus dans `npm test`) : 5 vrais scans (beauté, sport en streaming, marque alimentaire, santé au Royaume-Uni, loisirs) jamais utilisés pour corriger ; seules les règles valables pour tous les rapports y sont vérifiées.
+- Retrait des contrôles du pré-score de maturité, qui n'est plus affiché.
+
 ## v0.37.40 (2026-12-18) · Le radar : détecté, à faire, offre liée
 
 - Synthèse du rapport : une étape par bloc, de la plus urgente à la moins urgente (règle du 14/12) : ce qu'on a constaté, ce que ça implique, ce qu'il faut faire, notre accompagnement. Les étapes en place tiennent en une ligne à la fin. Remplace le tableau à quatre colonnes.
