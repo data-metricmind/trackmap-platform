@@ -68,7 +68,7 @@ select{font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:
 .small{color:var(--muted);font-size:12.5px;margin:4px 0}
 @page{size:A4;margin:14mm 0}
 @media print{body{background:#fff}.bar{display:none}.doc{box-shadow:none;margin:0;max-width:none;padding:0 15mm;border-radius:0}tr,pre{break-inside:avoid}h2.annex{break-before:page}h2,h3{break-after:avoid;break-inside:avoid}.t7{table-layout:fixed}.t7 td,.t7 th{overflow-wrap:anywhere}.t7 th:nth-child(1){width:16%}.t7 th:nth-child(2){width:16%}.t7 th:nth-child(3){width:15%}.t7 th:nth-child(4),.t7 th:nth-child(5){width:14%}.t7 th:nth-child(6){width:13%}.t7 th:nth-child(7){width:12%}.t7 th{overflow-wrap:normal}table{font-size:11.5px}th,td{padding:6px 7px;hyphens:auto;overflow-wrap:break-word}th{font-size:10.5px}h2::after,h3::after{content:'';display:block;height:90px;margin-bottom:-90px}select{border:0;appearance:none;-webkit-appearance:none;padding:0}}
-.stp{margin:14px 0 18px;padding-bottom:10px;border-bottom:1px solid #E5E7EB}.stp h3{margin:0 0 6px;font-size:16px}.stp h3 .lvl{margin-left:8px;font-size:12px;vertical-align:middle}.stp p{margin:4px 0}
+.stp{margin:14px 0;padding:10px 14px;border:1px solid #E5E7EB;border-left:4px solid #9CA3AF;border-radius:8px;break-inside:avoid}.stp-h{border-left-color:#DC2626}.stp-m{border-left-color:#D97706}.stp-ok{border-left-color:#16A34A}.stp h3{margin:0 0 6px;font-size:16px}.stp h3 .lvl{margin-left:8px;font-size:12px;vertical-align:middle}.stp p{margin:4px 0}
 </style></head><body>
 <div class="bar"><button onclick="window.print()">Enregistrer en PDF</button><span>Texte modifiable directement dans la page avant export · les statuts se choisissent dans les menus</span></div>
 <article class="doc" contenteditable="true" spellcheck="true">
@@ -97,7 +97,7 @@ ${(() => {
   const open = items.filter((x) => x.status !== 'en place' && x.status !== 'sans objet');
   const done = items.filter((x) => x.status === 'en place');
   const block = (x) => { const t = stepOf(x); const act = t ? t.action : x.axis === AXN.perf ? perfAct : null; const off = t ? t.offers.filter((o) => shown.includes(o.id)) : [];
-    return `<div class="stp"><h3>${esc(x.axis)} <span class="lvl lvl-${st(x)[0]}">${st(x)[1]}</span></h3>
+    return `<div class="stp stp-${st(x)[0]}"><h3>${esc(x.axis)} <span class="lvl lvl-${st(x)[0]}">${st(x)[1]}</span></h3>
 <p><b>Ce qu'on a constaté :</b> ${esc(x.seen)}</p>
 <p><b>Ce que ça implique :</b> ${esc(x.impact)}</p>
 ${act ? `<p><b>Ce qu'il faut faire :</b> ${esc(act)}</p>` : ''}

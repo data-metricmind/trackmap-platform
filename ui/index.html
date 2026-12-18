@@ -150,7 +150,11 @@ tr:last-child td{border-bottom:0}
 .step.s-todo{border-color:#f3b9b9;background:#fffafa}.step.s-mid{border-color:#f2d49b;background:#fffcf5}.step.s-check{border-color:#d5d8e0;background:#fafbfc}.step.s-ok{border-color:#bfe6d6;background:#f6fcf9}.step.s-na{opacity:.6}
 .step.is-next{box-shadow:0 0 0 2px var(--mint,#00A882)}
 .step-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.step-n{width:22px;height:22px;border-radius:50%;background:#1C1C2E;color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
-.step ul{margin:6px 0 0;padding-left:16px}.grp{border-top:1px solid #E5E7EB;padding:12px 0 8px}.grp:first-child{border-top:0}.grp-h{display:flex;gap:10px;align-items:center;margin-bottom:6px}.grp-l{margin:6px 0 0 4px}.back{display:inline-block;font-size:13px;color:var(--muted,#6B7280);text-decoration:none;margin-bottom:6px}.back:hover{color:#00A882}.step-st{margin-top:6px}
+.step ul{margin:6px 0 0;padding-left:16px}.grp{border:1px solid #E5E7EB;border-left:4px solid #D5D8E0;border-radius:10px;padding:10px 14px 10px;margin:0 0 12px;background:#fff}.grp-h{display:flex;gap:10px;align-items:center;margin:-10px -14px 8px;padding:10px 14px;border-radius:0 9px 0 0;background:#F9FAFB;border-bottom:1px solid #E5E7EB}.grp-l{margin:8px 0 0 2px}
+.grp.s-todo{border-left-color:#DC2626}.grp.s-todo .grp-h{background:#FEF2F2}
+.grp.s-mid{border-left-color:#D97706}.grp.s-mid .grp-h{background:#FFFBEB}
+.grp.s-check{border-left-color:#9CA3AF}
+.grp.s-ok{border-left-color:#16A34A}.grp.s-ok .grp-h{background:#F0FDF4}.back{display:inline-block;font-size:13px;color:var(--muted,#6B7280);text-decoration:none;margin-bottom:6px}.back:hover{color:#00A882}.step-st{margin-top:6px}
 details.fnd{border-top:1px solid var(--line,#eef0f4);padding:8px 0}details.fnd:first-of-type{border-top:0}
 details.fnd>summary{cursor:pointer;display:flex;align-items:center;gap:8px;list-style:none}details.fnd>summary::-webkit-details-marker{display:none}
 .fnd-b{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:8px 0 2px 4px;font-size:13.5px}.fnd-b .k{color:var(--muted);font-weight:600}
@@ -1511,7 +1515,7 @@ async function loadProspect(id) {
         const used = new Set();
         const groups = T.steps.map((st, i) => [st, i]).filter(([st]) => st.findings.length).sort((a, b) => (RK[a[0].status] - RK[b[0].status]) || (a[1] - b[1])).map(([st]) => {
           const fs = p.findings.filter((f) => st.findings.includes(f.id)); fs.forEach((f) => used.add(f.id)); const c = SC[st.status] || SC['à vérifier'];
-          return `<div class="grp"><div class="grp-h"><b>${esc(st.title)}</b><span class="st ${c[1]}">${c[2]}</span></div>${fs.map(fRow).join('')}
+          return `<div class="grp ${c[0]}"><div class="grp-h"><b>${esc(st.title)}</b><span class="st ${c[1]}">${c[2]}</span></div>${fs.map(fRow).join('')}
             ${st.action ? `<div class="small grp-l"><b>Ce qu'il faut faire :</b> ${esc(st.action)}</div>` : ''}
             ${st.note ? `<div class="small muted grp-l"><b>Ce que ça change :</b> ${esc(st.note.change)}. <b>Ce que ça ne change pas :</b> ${esc(st.note.noChange)}.</div>` : ''}
             ${(st.offers || []).length ? `<div class="small grp-l"><b>Offre liée :</b> ${st.offers.map((o) => `<span class="pill mint">${esc(o.title)}</span>`).join(' ')}</div>` : ''}</div>`; });
