@@ -16,6 +16,8 @@ Lire d'abord `docs/ARCHITECTURE.md` (modules, flux, règles, ajout d'un constat,
 
 - `npm test` vert (registre des constats + non-régression sur les scans de test).
 - Une erreur relevée sur un vrai site devient un scan de test dans `test/fixtures/` avec l'attente qui l'aurait attrapée.
+- `test/holdout/` est un jeu réservé : 5 vrais scans jamais utilisés pour corriger. On ne les ouvre pas pour régler le code et on n'y écrit aucune attente propre au site. Si l'un échoue, on reproduit le problème sur un autre scan (ajouté à `test/fixtures/`), on corrige, puis on remplace le scan réservé.
+- Le chiffre à citer est celui des contrôles critiques (constats présents, faux positifs évités, verdicts, scénarios, rapport sans méthode), pas le total.
 - `CHANGELOG.md` en tête, en langage clair ; `package.json` version ; `config/versions.json` si le rapport (`report`) ou l'analyse (`analysis`) change pour un même scan.
 - Jamais de données client dans le dépôt : `captures/`, `output/`, `config/profile.json`, `config/users.json`, `config/sessions.json`, `config/secrets.json`, fichiers `.har`.
 

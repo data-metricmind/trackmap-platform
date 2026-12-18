@@ -1,0 +1,1714 @@
+{
+  "url": "https://www.carita.com/",
+  "capturedAt": "2026-11-17T09:26:01.000Z",
+  "analyzedAt": "2026-11-26T11:07:36.044Z",
+  "trackmapVersion": "0.37.19",
+  "scanMode": {
+    "headed": false,
+    "chrome": false
+  },
+  "consentMode": "⚠️ 18 hit(s) Google avant consentement SANS paramètre gcs → Consent Mode absent ou mal branché",
+  "thirdPartyAfterRefuse": [
+    "a2542a2332a3.w.hcaptcha.com",
+    "api.hcaptcha.com",
+    "c9b9c8befd20.w.hcaptcha.com",
+    "cdn.cookielaw.org",
+    "cdn.shopify.com",
+    "connect.facebook.net",
+    "error-analytics-sessions-production.shopifysvc.com",
+    "extensions.shopifycdn.com",
+    "forms.shopifyapps.com",
+    "geolocation.onetrust.com",
+    "google-analytics.com",
+    "js.hcaptcha.com",
+    "monorail-edge.shopifysvc.com",
+    "newassets.hcaptcha.com",
+    "otlp-http-production.shopifysvc.com",
+    "pay.shopify.com",
+    "privacyportal-eu.onetrust.com",
+    "region1.analytics.google.com",
+    "shop.app",
+    "shopify-assets.shopifycdn.com",
+    "www.googletagmanager.com",
+    "www.merchant-center-analytics.goog"
+  ],
+  "newHostsAfterAccept": [
+    "0725f4c0a9dd.w.hcaptcha.com",
+    "2d01a4391ba1.w.hcaptcha.com"
+  ],
+  "scenarios": {
+    "preconsent": {
+      "scenario": "preconsent",
+      "cmp": null,
+      "consent": null,
+      "pages": [],
+      "errors": [
+        "Failed to read a named property 'document' from 'Window': Blocked a frame with origin \"null\" from accessing a cross-origin frame.",
+        "anti-bot challenge non résolu",
+        "Bloqué par l'anti-bot"
+      ],
+      "har": "preconsent.har",
+      "landingStatus": 200,
+      "initiators": "preconsent.initiators.json",
+      "totalRequests": 1780,
+      "thirdPartyHosts": [
+        "02ecc5571192.w.hcaptcha.com",
+        "6016e670e801.w.hcaptcha.com",
+        "6493187.fls.doubleclick.net",
+        "6ea746e59257.w.hcaptcha.com",
+        "7363c3ef6cd1.w.hcaptcha.com",
+        "8343608.fls.doubleclick.net",
+        "ad.doubleclick.net",
+        "ade.googlesyndication.com",
+        "adservice.google.com",
+        "api.hcaptcha.com",
+        "bd40e6c46b17.w.hcaptcha.com",
+        "c5f0dbcba336.w.hcaptcha.com",
+        "cdn.cookielaw.org",
+        "cdn.shopify.com",
+        "connect.facebook.net",
+        "error-analytics-sessions-production.shopifysvc.com",
+        "extensions.shopifycdn.com",
+        "forms.shopifyapps.com",
+        "geolocation.onetrust.com",
+        "google-analytics.com",
+        "googleads.g.doubleclick.net",
+        "js.hcaptcha.com",
+        "k6-e4e4123be8e54363900a90353991ca93.ecs.us-west-1.on.aws",
+        "monorail-edge.shopifysvc.com",
+        "newassets.hcaptcha.com",
+        "otlp-http-production.shopifysvc.com",
+        "pagead2.googlesyndication.com",
+        "pay.shopify.com",
+        "privacyportal-eu.onetrust.com",
+        "region1.analytics.google.com",
+        "shop.app",
+        "shopify-assets.shopifycdn.com",
+        "www.facebook.com",
+        "www.google.com",
+        "www.google.fr",
+        "www.googletagmanager.com",
+        "www.merchant-center-analytics.goog"
+      ],
+      "googleHits": [
+        {
+          "time": "2026-11-17T09:26:17.251Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": null,
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0",
+          "dlUtm": false
+        },
+        {
+          "time": "2026-11-17T09:26:17.252Z",
+          "host": "ad.doubleclick.net",
+          "path": "/ccm/s/collect",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 204,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-17T09:26:17.393Z",
+          "host": "oatm.carita.com",
+          "path": "/g/collect",
+          "tid": "G-HFTBCS3Y7V",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13q3qPq2q7l1",
+          "npa": "1",
+          "dlUtm": false
+        },
+        {
+          "time": "2026-11-17T09:26:17.440Z",
+          "host": "oatm.carita.com",
+          "path": "/g/collect",
+          "tid": "G-HFTBCS3Y7V",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3rPr2r7l1",
+          "npa": "1",
+          "dlUtm": false
+        },
+        {
+          "time": "2026-11-17T09:26:17.455Z",
+          "host": "oatm.carita.com",
+          "path": "/g/collect",
+          "tid": "G-HFTBCS3Y7V",
+          "en": "user_engagement",
+          "events": [
+            "user_engagement"
+          ],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13q3qPq2q7l1",
+          "npa": "1",
+          "dlUtm": false
+        },
+        {
+          "time": "2026-11-17T09:26:17.457Z",
+          "host": "pagead2.googlesyndication.com",
+          "path": "/ccm/collect",
+          "tid": "AW-11083022758",
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13q3qPq2q5l1",
+          "npa": "1",
+          "dlUtm": false
+        },
+        {
+          "time": "2026-11-17T09:26:17.507Z",
+          "host": "google-analytics.com",
+          "path": "/collect",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-17T09:26:17.507Z",
+          "host": "region1.analytics.google.com",
+          "path": "/g/collect",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 204,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-17T09:26:17.536Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/11083022758/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13r3rPr2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-17T09:26:17.552Z",
+          "host": "oatm.carita.com",
+          "path": "/g/collect",
+          "tid": "G-HFTBCS3Y7V",
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13q3qPq2q6l1",
+          "npa": "1",
+          "dlUtm": false
+        },
+        {
+          "time": "2026-11-17T09:26:17.552Z",
+          "host": "oatm.carita.com",
+          "path": "/g/collect",
+          "tid": "G-HFTBCS3Y7V",
+          "en": "user_engagement",
+          "events": [
+            "user_engagement"
+          ],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13q3qPq2q7l1",
+          "npa": "1",
+          "dlUtm": false
+        },
+        {
+          "time": "2026-11-17T09:26:17.574Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;src=6493187;type=allus0;cat=allpa0;rcb=1;ord=1;num=8748170417572;npa=0;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=;u12=;u13=;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=undefined;u32=undefined;u33=undefined;u34=undefined;u35=undefined;u36=undefined;u37=undefined;u99=%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fcollections%2Flart-doffrir-coffrets-et-cartes-cadeaux;u100=1832329974.1794907570;gdid=dMDg0Yz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=2;_tu=CJA;gcu=1;auiddc=315211018.1794907577;gtm=45fe6bd1v9181632468z879647412za20gzb79647412zd79647412xeaxf1;gcs=G111;gcd=13r3rPr2r5l1;dma_cps=a;dma=1;dc_fmt=3;tag_exp=115938465~115938469~118897920~118897930~120213116~120385423~120412526~120420414~120469145~120469153~121191155~121246026~121246034~123785233;epver=2;ref=https%3A%2F%2Fwww.carita.com%2F;dc_random=1794907577_5z36_LIoScngCoIwbsyNORaZF0M-a7PrlA;~oref=https%3A%2F%2Fwww.carita.com%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fcollections%2Flart-doffrir-coffrets-et-cartes-cadeaux",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-17T09:26:17.580Z",
+          "host": "6493187.fls.doubleclick.net",
+          "path": "/activityi;src=6493187;type=allus0;cat=allpa0;rcb=1;ord=1;num=8748170417572;npa=0;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=;u12=;u13=;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=undefined;u32=undefined;u33=undefined;u34=undefined;u35=undefined;u36=undefined;u37=undefined;u99=%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fcollections%2Flart-doffrir-coffrets-et-cartes-cadeaux;u100=1832329974.1794907570;gdid=dMDg0Yz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=2;_tu=CJA;gcu=1;auiddc=315211018.1794907577;gtm=45fe6bd1v9181632468z879647412za20gzb79647412zd79647412xeaxf1;gcs=G111;gcd=13r3rPr2r5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938465~115938469~118897920~118897930~120213116~120385423~120412526~120420414~120469145~120469153~121191155~121246026~121246034~123785233;epver=2;ref=https%3A%2F%2Fwww.carita.com%2F;dc_random=1794907577_5z36_LIoScngCoIwbsyNORaZF0M-a7PrlA;_dc_test=1;~oref=https%3A%2F%2Fwww.carita.com%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fcollections%2Flart-doffrir-coffrets-et-cartes-cadeaux",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-17T09:26:17.590Z",
+          "host": "oatm.carita.com",
+          "path": "/g/collect",
+          "tid": "G-HFTBCS3Y7V",
+          "en": "user_engagement",
+          "events": [
+            "user_engagement"
+          ],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13q3qPq2q7l1",
+          "npa": "1",
+          "dlUtm": false
+        },
+        {
+          "time": "2026-11-17T09:26:17.597Z",
+          "host": "www.google.com",
+          "path": "/pagead/1p-user-list/11083022758/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13r3rPr2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-17T09:26:17.597Z",
+          "host": "www.google.fr",
+          "path": "/pagead/1p-user-list/11083022758/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13r3rPr2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-17T09:26:17.667Z",
+          "host": "6493187.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=CJy5x-TXjpgDFdALpggdJ2sMwA;src=6493187;type=allus0;cat=allpa0;rcb=1;ord=1;num=8748170417572;npa=0;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=;u12=;u13=;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=undefined;u32=undefined;u33=undefined;u34=undefined;u35=undefined;u36=undefined;u37=undefined;u99=%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fcollections%2Flart-doffrir-coffrets-et-cartes-cadeaux;u100=1832329974.1794907570;gdid=dMDg0Yz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=2;_tu=CJA;gcu=1;auiddc=315211018.1794907577;gtm=45fe6bd1v9181632468z879647412za20gzb79647412zd79647412xeaxf1;gcs=G111;gcd=13r3rPr2r5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115938465~115938469~118897920~118897930~120213116~120385423~120412526~120420414~120469145~120469153~121191155~121246026~121246034~123785233;epver=2;ref=https%3A%2F%2Fwww.carita.com%2F;dc_random=1794907577_5z36_LIoScngCoIwbsyNORaZF0M-a7PrlA;_dc_test=1;~oref=https%3A%2F%2Fwww.carita.com%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fcollections%2Flart-doffrir-coffrets-et-cartes-cadeaux",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-17T09:26:28.933Z",
+          "host": "www.google.com",
+          "path": "/ccm/collect",
+          "tid": null,
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3r3r2r5l1",
+          "npa": "0",
+          "dlUtm": false
+        },
+        {
+          "time": "2026-11-17T09:26:29.039Z",
+          "host": "oatm.carita.com",
+          "path": "/g/collect",
+          "tid": "G-HFTBCS3Y7V",
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3rPr2r6l1",
+          "npa": "0",
+          "dlUtm": false
+        },
+        {
+          "time": "2026-11-17T09:26:29.043Z",
+          "host": "oatm.carita.com",
+          "path": "/g/collect",
+          "tid": "G-HFTBCS3Y7V",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13q3qPq2q7l1",
+          "npa": "1",
+          "dlUtm": false
+        },
+        {
+          "time": "2026-11-17T09:26:29.052Z",
+          "host": "oatm.carita.com",
+          "path": "/g/collect",
+          "tid": "G-HFTBCS3Y7V",
+          "en": "page_view",
+          "events": [
+            "page_view"
+          ],
+          "status": 200,
+          "gcs": "G111",
+          "gcd": "13r3rPr2r7l1",
+          "npa": "1",
+          "dlUtm": false
+        },
+        {
+          "time": "2026-11-17T09:26:29.061Z",
+          "host": "oatm.carita.com",
+          "path": "/g/collect",
+          "tid": "G-HFTBCS3Y7V",
+          "en": "user_engagement",
+          "events": [
+            "user_engagement"
+          ],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13q3qPq2q7l1",
+          "npa": "1",
+          "dlUtm": false
+        },
+        {
+          "time": "2026-11-17T09:26:29.062Z",
+          "host": "pagead2.googlesyndication.com",
+          "path": "/ccm/collect",
+          "tid": "AW-11083022758",
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13q3qPq2q5l1",
+          "npa": "1",
+          "dlUtm": false
+        },
+        {
+          "time": "2026-11-17T09:26:29.116Z",
+          "host": "googleads.g.doubleclick.net",
+          "path": "/pagead/viewthroughconversion/11083022758/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13r3rPr2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-17T09:26:29.121Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;src=8343608;type=allus0;cat=viewc0;rcb=17;ord=9716726202573;npa=0;auiddc=315211018.1794907577;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=L'ART%20D'OFFRIR%20-%20COFFRETS%20ET%20CARTES%20CADEAUX;u12=62890977886538;u13=150;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=undefined;u32=undefined;u33=undefined;u34=undefined;u35=undefined;u36=undefined;u37=undefined;u99=%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fproducts%2Fcarte-cadeau-carita;u100=1832329974.1794907570;gdid=dMDg0Yz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=2;_tu=KFA;gtm=45fe6bd1v9190982608z879647412za20gzb79647412zd79647412xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=3;tag_exp=115616985~115938466~115938469~118012007~118897920~118897930~120213116~120385423~120412528~120420416~120469145~120469153~121191155~121246026~121246034~123785232;epver=2;ref=https%3A%2F%2Fwww.carita.com%2Fcollections%2Flart-doffrir-coffrets-et-cartes-cadeaux;dc_random=1794907589_AFIRKlYYVhypVSOhJfVy0OAWqr4Nz9QjWg;~oref=https%3A%2F%2Fwww.carita.com%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fproducts%2Fcarte-cadeau-carita",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-17T09:26:29.125Z",
+          "host": "8343608.fls.doubleclick.net",
+          "path": "/activityi;src=8343608;type=allus0;cat=viewc0;rcb=17;ord=9716726202573;npa=0;auiddc=315211018.1794907577;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=L'ART%20D'OFFRIR%20-%20COFFRETS%20ET%20CARTES%20CADEAUX;u12=62890977886538;u13=150;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=undefined;u32=undefined;u33=undefined;u34=undefined;u35=undefined;u36=undefined;u37=undefined;u99=%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fproducts%2Fcarte-cadeau-carita;u100=1832329974.1794907570;gdid=dMDg0Yz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=2;_tu=KFA;gtm=45fe6bd1v9190982608z879647412za20gzb79647412zd79647412xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115616985~115938466~115938469~118012007~118897920~118897930~120213116~120385423~120412528~120420416~120469145~120469153~121191155~121246026~121246034~123785232;epver=2;ref=https%3A%2F%2Fwww.carita.com%2Fcollections%2Flart-doffrir-coffrets-et-cartes-cadeaux;dc_random=1794907589_AFIRKlYYVhypVSOhJfVy0OAWqr4Nz9QjWg;_dc_test=1;~oref=https%3A%2F%2Fwww.carita.com%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fproducts%2Fcarte-cadeau-carita",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-17T09:26:29.129Z",
+          "host": "oatm.carita.com",
+          "path": "/g/collect",
+          "tid": "G-HFTBCS3Y7V",
+          "en": "user_engagement",
+          "events": [
+            "user_engagement"
+          ],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13q3qPq2q7l1",
+          "npa": "1",
+          "dlUtm": false
+        },
+        {
+          "time": "2026-11-17T09:26:29.136Z",
+          "host": "ad.doubleclick.net",
+          "path": "/activity;src=8343608;type=allus0;cat=allpa0;rcb=17;ord=1;num=9587353130654;npa=0;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=L'ART%20D'OFFRIR%20-%20COFFRETS%20ET%20CARTES%20CADEAUX;u12=62890977886538;u13=150;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=undefined;u32=undefined;u33=undefined;u34=undefined;u35=undefined;u36=undefined;u37=undefined;u99=%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fproducts%2Fcarte-cadeau-carita;u100=1832329974.1794907570;gdid=dMDg0Yz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=2;_tu=CJA;gcu=1;auiddc=315211018.1794907577;gtm=45fe6bd1v9190982608z879647412za20gzb79647412zd79647412xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=3;tag_exp=115616985~115938466~115938469~118012007~118897920~118897930~120213116~120385423~120412528~120420416~120469145~120469153~121191155~121246026~121246034~123785232;epver=2;ref=https%3A%2F%2Fwww.carita.com%2Fcollections%2Flart-doffrir-coffrets-et-cartes-cadeaux;dc_random=1794907589_YrSJWr1MVzhCi_rFRvGk_qK6Gv1PPl_r0w;~oref=https%3A%2F%2Fwww.carita.com%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fproducts%2Fcarte-cadeau-carita",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-17T09:26:29.138Z",
+          "host": "8343608.fls.doubleclick.net",
+          "path": "/activityi;src=8343608;type=allus0;cat=allpa0;rcb=17;ord=1;num=9587353130654;npa=0;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=L'ART%20D'OFFRIR%20-%20COFFRETS%20ET%20CARTES%20CADEAUX;u12=62890977886538;u13=150;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=undefined;u32=undefined;u33=undefined;u34=undefined;u35=undefined;u36=undefined;u37=undefined;u99=%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fproducts%2Fcarte-cadeau-carita;u100=1832329974.1794907570;gdid=dMDg0Yz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=2;_tu=CJA;gcu=1;auiddc=315211018.1794907577;gtm=45fe6bd1v9190982608z879647412za20gzb79647412zd79647412xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115616985~115938466~115938469~118012007~118897920~118897930~120213116~120385423~120412528~120420416~120469145~120469153~121191155~121246026~121246034~123785232;epver=2;ref=https%3A%2F%2Fwww.carita.com%2Fcollections%2Flart-doffrir-coffrets-et-cartes-cadeaux;dc_random=1794907589_YrSJWr1MVzhCi_rFRvGk_qK6Gv1PPl_r0w;_dc_test=1;~oref=https%3A%2F%2Fwww.carita.com%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fproducts%2Fcarte-cadeau-carita",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 302,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-17T09:26:29.146Z",
+          "host": "oatm.carita.com",
+          "path": "/g/collect",
+          "tid": "G-HFTBCS3Y7V",
+          "en": "user_engagement",
+          "events": [
+            "user_engagement"
+          ],
+          "status": 200,
+          "gcs": "G100",
+          "gcd": "13q3qPq2q7l1",
+          "npa": "1",
+          "dlUtm": false
+        },
+        {
+          "time": "2026-11-17T09:26:29.148Z",
+          "host": "region1.analytics.google.com",
+          "path": "/g/s/collect",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 204,
+          "gcs": "G111",
+          "gcd": "13r3rPr2r6l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-17T09:26:29.148Z",
+          "host": "region1.analytics.google.com",
+          "path": "/g/s/collect",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 204,
+          "gcs": "G111",
+          "gcd": "13r3rPr2r6l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-17T09:26:29.152Z",
+          "host": "www.google.com",
+          "path": "/pagead/1p-user-list/11083022758/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13r3rPr2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-17T09:26:29.152Z",
+          "host": "www.google.fr",
+          "path": "/pagead/1p-user-list/11083022758/",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": "13r3rPr2r5l1",
+          "npa": "0"
+        },
+        {
+          "time": "2026-11-17T09:26:29.227Z",
+          "host": "8343608.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=CPz9ierXjpgDFYfBUwgdOcUxdA;src=8343608;type=allus0;cat=viewc0;rcb=17;ord=9716726202573;npa=0;auiddc=315211018.1794907577;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=L'ART%20D'OFFRIR%20-%20COFFRETS%20ET%20CARTES%20CADEAUX;u12=62890977886538;u13=150;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=undefined;u32=undefined;u33=undefined;u34=undefined;u35=undefined;u36=undefined;u37=undefined;u99=%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fproducts%2Fcarte-cadeau-carita;u100=1832329974.1794907570;gdid=dMDg0Yz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=2;_tu=KFA;gtm=45fe6bd1v9190982608z879647412za20gzb79647412zd79647412xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115616985~115938466~115938469~118012007~118897920~118897930~120213116~120385423~120412528~120420416~120469145~120469153~121191155~121246026~121246034~123785232;epver=2;ref=https%3A%2F%2Fwww.carita.com%2Fcollections%2Flart-doffrir-coffrets-et-cartes-cadeaux;dc_random=1794907589_AFIRKlYYVhypVSOhJfVy0OAWqr4Nz9QjWg;_dc_test=1;~oref=https%3A%2F%2Fwww.carita.com%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fproducts%2Fcarte-cadeau-carita",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-17T09:26:29.227Z",
+          "host": "8343608.fls.doubleclick.net",
+          "path": "/activityi;dc_pre=CJuRiurXjpgDFR0Opggd1lASbQ;src=8343608;type=allus0;cat=allpa0;rcb=17;ord=1;num=9587353130654;npa=0;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=L'ART%20D'OFFRIR%20-%20COFFRETS%20ET%20CARTES%20CADEAUX;u12=62890977886538;u13=150;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=undefined;u32=undefined;u33=undefined;u34=undefined;u35=undefined;u36=undefined;u37=undefined;u99=%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fproducts%2Fcarte-cadeau-carita;u100=1832329974.1794907570;gdid=dMDg0Yz;uaa=arm;uab=64;uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0;uamb=0;uam=;uap=macOS;uapv=15.6.1;uaw=0;pscdl=noapi;frm=2;_tu=CJA;gcu=1;auiddc=315211018.1794907577;gtm=45fe6bd1v9190982608z879647412za20gzb79647412zd79647412xeaxf1;gcs=G111;gcd=13r3r3r2r5l1;dma_cps=a;dma=1;dc_fmt=2;tag_exp=115616985~115938466~115938469~118012007~118897920~118897930~120213116~120385423~120412528~120420416~120469145~120469153~121191155~121246026~121246034~123785232;epver=2;ref=https%3A%2F%2Fwww.carita.com%2Fcollections%2Flart-doffrir-coffrets-et-cartes-cadeaux;dc_random=1794907589_YrSJWr1MVzhCi_rFRvGk_qK6Gv1PPl_r0w;_dc_test=1;~oref=https%3A%2F%2Fwww.carita.com%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fproducts%2Fcarte-cadeau-carita",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": 200,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        }
+      ]
+    },
+    "refuse": {
+      "scenario": "refuse",
+      "cmp": null,
+      "consent": null,
+      "pages": [],
+      "errors": [
+        "Failed to read a named property 'document' from 'Window': Blocked a frame with origin \"null\" from accessing a cross-origin frame.",
+        "anti-bot challenge non résolu",
+        "Bloqué par l'anti-bot"
+      ],
+      "har": "refuse.har",
+      "landingStatus": 200,
+      "initiators": "refuse.initiators.json",
+      "totalRequests": 571,
+      "thirdPartyHosts": [
+        "a2542a2332a3.w.hcaptcha.com",
+        "api.hcaptcha.com",
+        "c9b9c8befd20.w.hcaptcha.com",
+        "cdn.cookielaw.org",
+        "cdn.shopify.com",
+        "connect.facebook.net",
+        "error-analytics-sessions-production.shopifysvc.com",
+        "extensions.shopifycdn.com",
+        "forms.shopifyapps.com",
+        "geolocation.onetrust.com",
+        "google-analytics.com",
+        "js.hcaptcha.com",
+        "monorail-edge.shopifysvc.com",
+        "newassets.hcaptcha.com",
+        "otlp-http-production.shopifysvc.com",
+        "pay.shopify.com",
+        "privacyportal-eu.onetrust.com",
+        "region1.analytics.google.com",
+        "shop.app",
+        "shopify-assets.shopifycdn.com",
+        "www.googletagmanager.com",
+        "www.merchant-center-analytics.goog"
+      ],
+      "googleHits": [
+        {
+          "time": "2026-11-17T09:29:46.100Z",
+          "host": "google-analytics.com",
+          "path": "/collect",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": -1,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        },
+        {
+          "time": "2026-11-17T09:29:46.100Z",
+          "host": "region1.analytics.google.com",
+          "path": "/g/collect",
+          "tid": null,
+          "en": null,
+          "events": [],
+          "status": -1,
+          "gcs": null,
+          "gcd": null,
+          "npa": null
+        }
+      ]
+    },
+    "accept": {
+      "scenario": "accept",
+      "cmp": null,
+      "consent": null,
+      "pages": [],
+      "errors": [
+        "Failed to read a named property 'document' from 'Window': Blocked a frame with origin \"null\" from accessing a cross-origin frame.",
+        "anti-bot challenge non résolu",
+        "Bloqué par l'anti-bot"
+      ],
+      "har": "accept.har",
+      "landingStatus": 200,
+      "initiators": "accept.initiators.json",
+      "totalRequests": 405,
+      "thirdPartyHosts": [
+        "0725f4c0a9dd.w.hcaptcha.com",
+        "2d01a4391ba1.w.hcaptcha.com",
+        "api.hcaptcha.com",
+        "cdn.cookielaw.org",
+        "cdn.shopify.com",
+        "error-analytics-sessions-production.shopifysvc.com",
+        "forms.shopifyapps.com",
+        "geolocation.onetrust.com",
+        "js.hcaptcha.com",
+        "monorail-edge.shopifysvc.com",
+        "newassets.hcaptcha.com",
+        "otlp-http-production.shopifysvc.com",
+        "pay.shopify.com",
+        "privacyportal-eu.onetrust.com",
+        "shop.app",
+        "shopify-assets.shopifycdn.com",
+        "www.googletagmanager.com"
+      ],
+      "googleHits": []
+    }
+  },
+  "scenarioChecks": {
+    "preconsent": {
+      "status": "ok",
+      "reasons": [],
+      "label": null
+    },
+    "refuse": {
+      "status": "ko",
+      "reasons": [
+        "bouton d'refus introuvable : aucun choix fait"
+      ],
+      "label": null
+    },
+    "accept": {
+      "status": "ko",
+      "reasons": [
+        "bouton d'acceptation introuvable : aucun choix fait"
+      ],
+      "label": null
+    }
+  },
+  "cmp": null,
+  "scanComplete": false,
+  "valid": true,
+  "measurement": {
+    "collection": [],
+    "pageIp": "2606:4700::6810:4f21",
+    "ga4Properties": [],
+    "consentDefault": null,
+    "consentByDestination": {
+      "destinations": {
+        "Floodlight": {
+          "dest": "Floodlight",
+          "verdict": "not_conditioned",
+          "label": "non conditionnée",
+          "ids": [],
+          "pre": 10,
+          "refuse": null,
+          "accept": 0,
+          "refusePings": 0,
+          "refuseBad": 0,
+          "mechanismHidden": false,
+          "notes": []
+        },
+        "GA4": {
+          "dest": "GA4",
+          "verdict": "not_conditioned",
+          "label": "non conditionnée",
+          "ids": [
+            "G-HFTBCS3Y7V"
+          ],
+          "pre": 13,
+          "refuse": null,
+          "accept": 0,
+          "refusePings": 0,
+          "refuseBad": 0,
+          "mechanismHidden": false,
+          "notes": []
+        },
+        "Google Ads": {
+          "dest": "Google Ads",
+          "verdict": "not_conditioned",
+          "label": "non conditionnée",
+          "ids": [
+            "AW-11083022758",
+            "11083022758"
+          ],
+          "pre": 8,
+          "refuse": null,
+          "accept": 0,
+          "refusePings": 0,
+          "refuseBad": 0,
+          "mechanismHidden": false,
+          "notes": []
+        }
+      },
+      "mixed": false,
+      "advanced": [],
+      "basic": [],
+      "faulty": [
+        "Floodlight",
+        "GA4",
+        "Google Ads"
+      ],
+      "text": "Floodlight : non conditionnée · GA4 : non conditionnée · Google Ads : non conditionnée",
+      "source": "gcd décodé selon thyngster.com (nov. 2026), rétro-ingénierie non documentée par Google"
+    },
+    "tags": {
+      "source": "initiateurs réseau (capture)",
+      "containers": [
+        {
+          "id": "GTM-P8N829T",
+          "type": "GTM",
+          "host": "www.googletagmanager.com",
+          "loadedBy": null
+        },
+        {
+          "id": "GTM-W5RMCCQV",
+          "type": "Google tag",
+          "host": "www.googletagmanager.com",
+          "loadedBy": "code de la page"
+        },
+        {
+          "id": "G-HFTBCS3Y7V",
+          "type": "Google tag",
+          "host": "www.googletagmanager.com",
+          "loadedBy": null
+        },
+        {
+          "id": "AW-11083022758",
+          "type": "Google tag",
+          "host": "www.googletagmanager.com",
+          "loadedBy": null
+        }
+      ],
+      "tools": [
+        {
+          "tool": "Meta Pixel",
+          "category": "Ads",
+          "loadedBy": "code de la page"
+        },
+        {
+          "tool": "Floodlight (Campaign Manager)",
+          "category": "Ads",
+          "loadedBy": "GTM / Google tag (paramètre gtm=, container non résolu)"
+        },
+        {
+          "tool": "GA4 (endpoint first-party)",
+          "category": "Analytics",
+          "loadedBy": "GTM / Google tag (paramètre gtm=, container non résolu)"
+        },
+        {
+          "tool": "Google Ads",
+          "category": "Ads",
+          "loadedBy": "GTM / Google tag (paramètre gtm=, container non résolu)"
+        },
+        {
+          "tool": "Meta Conversions API Gateway",
+          "category": "Ads",
+          "loadedBy": null
+        },
+        {
+          "tool": "GA4",
+          "category": "Analytics",
+          "loadedBy": "GTM / Google tag (paramètre gtm=, container non résolu)"
+        }
+      ]
+    },
+    "consentSequence": {
+      "seq": [],
+      "incoherent": []
+    },
+    "harSanitized": false,
+    "acceptApplied": false,
+    "legacyUa": [],
+    "gaEvents": {
+      "invalid": [],
+      "sequence": []
+    },
+    "trackers": {
+      "preConsent": [
+        {
+          "tool": "Meta Pixel",
+          "category": "Ads",
+          "hosts": [
+            "connect.facebook.net",
+            "www.facebook.com"
+          ],
+          "gcs": {},
+          "calls": 6,
+          "loads": 8,
+          "cookies": [
+            "_fbp"
+          ],
+          "proof": {
+            "time": "2026-11-17T09:26:09.702Z",
+            "afterPageStartMs": 7284,
+            "request": "GET www.facebook.com/tr/?id=2604303309659089&ev=PageView&dl=https%3A%2F%2Fwww.carita.com%2F&rl=&if=false…",
+            "status": 200,
+            "page": "carita.com"
+          },
+          "firstUrl": "https://connect.facebook.net/en_US/fbevents.js",
+          "urls": [
+            "https://connect.facebook.net/en_US/fbevents.js",
+            "https://connect.facebook.net/signals/config/2604303309659089?v=2.9.440&r=stable&domain=www.carita.com&hme=d95fd7ec52c8f925d30531caee324d5e2b2bc9230922d419f91d41eb0b7d63ea&ex_m=119%2C243%2C172%2C27%2C82%2C83%2C163%2C78%2C77%2C11%2C182%2C102%2C20%2C154%2C142%2C46%2C85%2C90%2C184%2C111%2C150%2C177%2C8%2C4%2C5%2C7%2C6%2C3%2C103%2C116%2C162%2C72%2C186%2C110%2C185%2C212%2C264%2C37%2C84%2C284%2C283%2C282%2C14%2C25%2C28%2C40%2C62%2C118%2C68%2C10%2C73%2C112%2C113%2C114%2C120%2C145%2C38%2C36%2C147%2C148%2",
+            "https://www.facebook.com/tr/?id=2604303309659089&ev=PageView&dl=https%3A%2F%2Fwww.carita.com%2F&rl=&if=false&ts=1794907569700&iw=false&sw=1440&sh=900&udwv[ph][0][v]=bcf1fdbae4485a52c9f8ac66fe56222cb73c6eb5b2b515e861e717579d9b0053&udwv[ph][0][s]=2&udwv[em][0][v]=c545d4b456e42bd4506c3b2a3e842c1d111125e71a6dec6f3b97184ea71747c4&udwv[em][0][s]=3&v=2.9.440&r=stable&a=shopify_web_pixel&ec=0&o=6174&aems=0%3B0&fbp=fb.1.1794907569694.799793988316367166&ler=empty&cdl=API_unavailable&sm=OPEN&se=%7B%22page_",
+            "https://www.facebook.com/tr/",
+            "https://connect.facebook.net/en_US/fbevents.js",
+            "https://connect.facebook.net/en_US/fbevents.js",
+            "https://connect.facebook.net/signals/config/2604303309659089?v=2.9.440&r=stable&domain=www.carita.com&hme=d95fd7ec52c8f925d30531caee324d5e2b2bc9230922d419f91d41eb0b7d63ea&ex_m=119%2C243%2C172%2C27%2C82%2C83%2C163%2C78%2C77%2C11%2C182%2C102%2C20%2C154%2C142%2C46%2C85%2C90%2C184%2C111%2C150%2C177%2C8%2C4%2C5%2C7%2C6%2C3%2C103%2C116%2C162%2C72%2C186%2C110%2C185%2C212%2C264%2C37%2C84%2C284%2C283%2C282%2C14%2C25%2C28%2C40%2C62%2C118%2C68%2C10%2C73%2C112%2C113%2C114%2C120%2C145%2C38%2C36%2C147%2C148%2",
+            "https://connect.facebook.net/signals/config/6442480929096570?v=2.9.440&r=stable&domain=www.carita.com&hme=d95fd7ec52c8f925d30531caee324d5e2b2bc9230922d419f91d41eb0b7d63ea&ex_m=119%2C243%2C172%2C27%2C82%2C83%2C163%2C78%2C77%2C11%2C182%2C102%2C20%2C154%2C142%2C46%2C85%2C90%2C184%2C111%2C150%2C177%2C8%2C4%2C5%2C7%2C6%2C3%2C103%2C116%2C162%2C72%2C186%2C110%2C185%2C212%2C264%2C37%2C84%2C284%2C283%2C282%2C14%2C25%2C28%2C40%2C62%2C118%2C68%2C10%2C73%2C112%2C113%2C114%2C120%2C145%2C38%2C36%2C147%2C148%2",
+            "https://www.facebook.com/tr/?id=2604303309659089&ev=PageView&dl=https%3A%2F%2Fwww.carita.com%2Fcollections%2Flart-doffrir-coffrets-et-cartes-cadeaux&rl=https%3A%2F%2Fwww.carita.com%2F&if=false&ts=1794907577395&iw=false&sw=1440&sh=900&udwv[em][0][v]=c545d4b456e42bd4506c3b2a3e842c1d111125e71a6dec6f3b97184ea71747c4&udwv[em][0][s]=3&v=2.9.440&r=stable&a=shopify_web_pixel&ec=0&o=6174&aems=0%3B0&fbp=fb.1.1794907569694.799793988316367166&ler=empty&cdl=API_unavailable&sm=OPEN&se=%7B%22page_url%22%3Atrue",
+            "https://www.facebook.com/tr/?id=6442480929096570&ev=PageView&dl=https%3A%2F%2Fwww.carita.com%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fcollections%2Flart-doffrir-coffrets-et-cartes-cadeaux&rl=https%3A%2F%2Fwww.carita.com%2F&if=true&ts=1794907577482&iw=false&cd[adsBlocked]=false&sw=2560&sh=1080&v=2.9.440&r=stable&a=tmSimo-GTM-WebTemplate&ec=0&o=20509&aems=0%3B0&fbp=fb.1.1794907569694.799793988316367166&ler=empty&cdl=API_unavailable",
+            "https://connect.facebook.net/en_US/fbevents.js",
+            "https://connect.facebook.net/signals/config/6442480929096570?v=2.9.440&r=stable&domain=www.carita.com&hme=d95fd7ec52c8f925d30531caee324d5e2b2bc9230922d419f91d41eb0b7d63ea&ex_m=119%2C243%2C172%2C27%2C82%2C83%2C163%2C78%2C77%2C11%2C182%2C102%2C20%2C154%2C142%2C46%2C85%2C90%2C184%2C111%2C150%2C177%2C8%2C4%2C5%2C7%2C6%2C3%2C103%2C116%2C162%2C72%2C186%2C110%2C185%2C212%2C264%2C37%2C84%2C284%2C283%2C282%2C14%2C25%2C28%2C40%2C62%2C118%2C68%2C10%2C73%2C112%2C113%2C114%2C120%2C145%2C38%2C36%2C147%2C148%2",
+            "https://www.facebook.com/tr/?id=6442480929096570&ev=ViewContent&dl=https%3A%2F%2Fwww.carita.com%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fproducts%2Fcarte-cadeau-carita&rl=https%3A%2F%2Fwww.carita.com%2Fcollections%2Flart-doffrir-coffrets-et-cartes-cadeaux&if=true&ts=1794907588986&iw=false&cd[adsBlocked]=false&cd[content_name]=CARTE%20CADEAU%20CARITA&cd[content_ids]=%5B%2262890977886538%22%5D&cd[contents]=%5B%7B%22id%22%3A%2262890",
+            "https://www.facebook.com/tr/?id=6442480929096570&ev=PageView&dl=https%3A%2F%2Fwww.carita.com%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fproducts%2Fcarte-cadeau-carita&rl=https%3A%2F%2Fwww.carita.com%2Fcollections%2Flart-doffrir-coffrets-et-cartes-cadeaux&if=true&ts=1794907588988&iw=false&cd[adsBlocked]=false&sw=2560&sh=1080&v=2.9.440&r=stable&a=tmSimo-GTM-WebTemplate&ec=1&o=20509&aems=0%3B0&fbp=fb.1.1794907569694.799793988316367166"
+          ],
+          "anonymized": false,
+          "pages": [
+            "carita.com",
+            "carita.com/collections/lart-doffrir-coffrets-et-cartes-cadeaux",
+            "carita.com/web-pixels@7c8e7afaw45178ba9pf12000acme993a4d3/custom/web-pixel-348193098@41/sandbox/modern/collections/lart-doffrir-coffrets-et-cartes-cadeaux",
+            "carita.com/web-pixels@7c8e7afaw45178ba9pf12000acme993a4d3/custom/web-pixel-348193098@41/sandbox/modern/products/carte-cadeau-carita"
+          ],
+          "loadedBy": "code de la page"
+        },
+        {
+          "tool": "Floodlight (Campaign Manager)",
+          "category": "Ads",
+          "hosts": [
+            "ad.doubleclick.net",
+            "6493187.fls.doubleclick.net",
+            "8343608.fls.doubleclick.net"
+          ],
+          "gcs": {},
+          "calls": 10,
+          "loads": 0,
+          "cookies": [
+            "IDE",
+            "test_cookie"
+          ],
+          "proof": {
+            "time": "2026-11-17T09:26:17.252Z",
+            "afterPageStartMs": 14834,
+            "request": "POST ad.doubleclick.net/ccm/s/collect?auid=315211018.1794907577&gtm=45He6bd1v79647412za200zd79647412xeaxf1&fmt=8",
+            "status": 204,
+            "page": null
+          },
+          "firstUrl": "https://ad.doubleclick.net/ccm/s/collect?auid=315211018.1794907577&gtm=45He6bd1v79647412za200zd79647412xeaxf1&fmt=8",
+          "urls": [
+            "https://ad.doubleclick.net/ccm/s/collect?auid=315211018.1794907577&gtm=45He6bd1v79647412za200zd79647412xeaxf1&fmt=8",
+            "https://ad.doubleclick.net/activity;src=6493187;type=allus0;cat=allpa0;rcb=1;ord=1;num=8748170417572;npa=0;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=;u12=;u13=;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=undefined;u32=undefined;u33=undefined;u34=undefined;u35=undefined;u36=undefined;u37=undefined;u99=%2Fweb-pixels%40",
+            "https://6493187.fls.doubleclick.net/activityi;src=6493187;type=allus0;cat=allpa0;rcb=1;ord=1;num=8748170417572;npa=0;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=;u12=;u13=;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=undefined;u32=undefined;u33=undefined;u34=undefined;u35=undefined;u36=undefined;u37=undefined;u99=%2Fweb",
+            "https://6493187.fls.doubleclick.net/activityi;dc_pre=CJy5x-TXjpgDFdALpggdJ2sMwA;src=6493187;type=allus0;cat=allpa0;rcb=1;ord=1;num=8748170417572;npa=0;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=;u12=;u13=;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=undefined;u32=undefined;u33=undefined;u34=undefined;u35=undefined;u36=",
+            "https://ad.doubleclick.net/activity;src=8343608;type=allus0;cat=viewc0;rcb=17;ord=9716726202573;npa=0;auiddc=315211018.1794907577;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=L'ART%20D'OFFRIR%20-%20COFFRETS%20ET%20CARTES%20CADEAUX;u12=62890977886538;u13=150;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=undefined;u32=undef",
+            "https://8343608.fls.doubleclick.net/activityi;src=8343608;type=allus0;cat=viewc0;rcb=17;ord=9716726202573;npa=0;auiddc=315211018.1794907577;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=L'ART%20D'OFFRIR%20-%20COFFRETS%20ET%20CARTES%20CADEAUX;u12=62890977886538;u13=150;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=undefined",
+            "https://ad.doubleclick.net/activity;src=8343608;type=allus0;cat=allpa0;rcb=17;ord=1;num=9587353130654;npa=0;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=L'ART%20D'OFFRIR%20-%20COFFRETS%20ET%20CARTES%20CADEAUX;u12=62890977886538;u13=150;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=undefined;u32=undefined;u33=undefined;u34",
+            "https://8343608.fls.doubleclick.net/activityi;src=8343608;type=allus0;cat=allpa0;rcb=17;ord=1;num=9587353130654;npa=0;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=L'ART%20D'OFFRIR%20-%20COFFRETS%20ET%20CARTES%20CADEAUX;u12=62890977886538;u13=150;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=undefined;u32=undefined;u33=und",
+            "https://8343608.fls.doubleclick.net/activityi;dc_pre=CPz9ierXjpgDFYfBUwgdOcUxdA;src=8343608;type=allus0;cat=viewc0;rcb=17;ord=9716726202573;npa=0;auiddc=315211018.1794907577;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=L'ART%20D'OFFRIR%20-%20COFFRETS%20ET%20CARTES%20CADEAUX;u12=62890977886538;u13=150;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=und",
+            "https://8343608.fls.doubleclick.net/activityi;dc_pre=CJuRiurXjpgDFR0Opggd1lASbQ;src=8343608;type=allus0;cat=allpa0;rcb=17;ord=1;num=9587353130654;npa=0;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=L'ART%20D'OFFRIR%20-%20COFFRETS%20ET%20CARTES%20CADEAUX;u12=62890977886538;u13=150;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u"
+          ],
+          "anonymized": false,
+          "gtmParam": "45He6bd1v79647412za200zd79647412xeaxf1",
+          "pages": [],
+          "loadedBy": "GTM / Google tag (paramètre gtm=, container non résolu)"
+        },
+        {
+          "tool": "GA4 (endpoint first-party)",
+          "category": "Analytics",
+          "hosts": [
+            "oatm.carita.com"
+          ],
+          "gcs": {
+            "G111": 3
+          },
+          "calls": 3,
+          "loads": 0,
+          "cookies": [
+            "FPID",
+            "FPLC",
+            "_ga",
+            "_ga_KEVDE1XFXC",
+            "_ga_HFTBCS3Y7V"
+          ],
+          "proof": {
+            "time": "2026-11-17T09:26:17.440Z",
+            "afterPageStartMs": 15022,
+            "request": "GET oatm.carita.com/g/collect?v=2&tid=G-HFTBCS3Y7V&gtm=45je6bd1v874271730z879647412za20gzb79647412zd79647412x…",
+            "status": 200,
+            "page": "carita.com/web-pixels@7c8e7afaw45178ba9pf12000acme993a4d3/custom/web-pixel-348193098@41/sandbox/modern/collections/lart-doffrir-coffrets-et-cartes-cadeaux"
+          },
+          "firstUrl": "https://oatm.carita.com/g/collect?v=2&tid=G-HFTBCS3Y7V&gtm=45je6bd1v874271730z879647412za20gzb79647412zd79647412xf1&_p=1794907577149&gcs=G100&gcd=13q3qPq2q7l1&npa=1&dma_cps=-&dma=1&ecid=1144933589&_eu=EAAAAGA&_fplc=0&cid=180131034.1794907577&ec_mode=c&frm=2&ir=1&ngs=1&pscdl=denied&rcb=19&sr=2560x1080&uaa=arm&uab=64&uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0&uam=&uamb=0&uap=macOS&uapv=15.6.1&uaw=0&ul=fr-fr&ur=FR-IDF&sst.rnd=653830252.1794907577&sst.ngs=1&sst.gch=1&sst.etld=google.",
+          "urls": [
+            "https://oatm.carita.com/g/collect?v=2&tid=G-HFTBCS3Y7V&gtm=45je6bd1v874271730z879647412za20gzb79647412zd79647412xf1&_p=1794907577149&gcs=G100&gcd=13q3qPq2q7l1&npa=1&dma_cps=-&dma=1&ecid=1144933589&_eu=EAAAAGA&_fplc=0&cid=180131034.1794907577&ec_mode=c&frm=2&ir=1&ngs=1&pscdl=denied&rcb=19&sr=2560x1080&uaa=arm&uab=64&uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0&uam=&uamb=0&uap=macOS&uapv=15.6.1&uaw=0&ul=fr-fr&ur=FR-IDF&sst.rnd=653830252.1794907577&sst.ngs=1&sst.gch=1&sst.etld=google.",
+            "https://oatm.carita.com/g/collect?v=2&tid=G-HFTBCS3Y7V&gtm=45je6bd1v874271730z879647412za20gzb79647412zd79647412xf1&_p=1794907577149&gcs=G111&gcu=1&gcd=13r3rPr2r7l1&npa=1&dma_cps=a&dma=1&ecid=1144933589&_eu=EAAAAGA&_fplc=0&cid=180131034.1794907577&ec_mode=c&frm=2&ir=1&ngs=1&pscdl=denied&rcb=19&sr=2560x1080&uaa=arm&uab=64&uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0&uam=&uamb=0&uap=macOS&uapv=15.6.1&uaw=0&ul=fr-fr&ur=FR-IDF&sst.rnd=653830252.1794907577&sst.ngs=1&sst.gch=1&sst.etld=g",
+            "https://oatm.carita.com/g/collect?v=2&tid=G-HFTBCS3Y7V&gtm=45je6bd1v874271730za20gzb79647412zd79647412xf1&_p=1794907577149&gcs=G100&gcu=1&gcd=13q3qPq2q7l1&npa=1&dma_cps=-&dma=1&gdid=dMDg0Yz&ecid=48234326&_eu=EAAAAGA&_fplc=0&cid=1500351902.1794907577&ec_mode=c&frm=2&gcut=3&ir=1&ngs=1&pscdl=denied&rcb=19&sr=2560x1080&uaa=arm&uab=64&uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0&uam=&uamb=0&uap=macOS&uapv=15.6.1&uaw=0&ul=fr-fr&ur=FR-IDF&sst.rnd=653830252.1794907577&sst.ngs=1&sst.gch=1&s",
+            "https://oatm.carita.com/g/collect?v=2&tid=G-HFTBCS3Y7V&gtm=45je6bd1v874271730z879647412za20gzb79647412zd79647412xf1&_p=1794907577149&gcs=G100&gcd=13q3qPq2q6l1&npa=1&dma_cps=-&dma=1&gdid=dMDg0Yz&ecid=48234326&_eu=EAAAAGA&_fplc=0&cid=1500351902.1794907577&ec_mode=c&frm=2&ir=1&pscdl=denied&rcb=19&sr=2560x1080&uaa=arm&uab=64&uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0&uam=&uamb=0&uap=macOS&uapv=15.6.1&uaw=0&ul=fr-fr&ur=FR-IDF&sst.rnd=653830252.1794907577&sst.gch=1&sst.etld=google.fr&s",
+            "https://oatm.carita.com/g/collect?v=2&tid=G-HFTBCS3Y7V&gtm=45je6bd1v874271730za20gzb79647412zd79647412xf1&_p=1794907577149&gcs=G100&gcu=1&gcd=13q3qPq2q7l1&npa=1&dma_cps=-&dma=1&gdid=dMDg0Yz&ecid=1137634339&_eu=EAAAAGQ&_fplc=0&cid=590733238.1794907578&ec_mode=c&frm=2&gcut=3&ir=1&ngs=1&pscdl=denied&rcb=19&sr=2560x1080&uaa=arm&uab=64&uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0&uam=&uamb=0&uap=macOS&uapv=15.6.1&uaw=0&ul=fr-fr&ur=FR-IDF&sst.rnd=653830252.1794907577&sst.ngs=1&sst.gch=1&",
+            "https://oatm.carita.com/g/collect?v=2&tid=G-HFTBCS3Y7V&gtm=45je6bd1v874271730za20gzb79647412zd79647412xf1&_p=1794907577149&gcs=G100&gcu=1&gcd=13q3qPq2q7l1&npa=1&dma_cps=-&dma=1&gdid=dMDg0Yz&ecid=1461625201&_eu=EAAAAGQ&_fplc=0&cid=1363656752.1794907578&ec_mode=c&frm=2&gcut=3&ir=1&ngs=1&pscdl=denied&rcb=19&sr=2560x1080&uaa=arm&uab=64&uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0&uam=&uamb=0&uap=macOS&uapv=15.6.1&uaw=0&ul=fr-fr&ur=FR-IDF&sst.rnd=653830252.1794907577&sst.ngs=1&sst.gch=1",
+            "https://oatm.carita.com/g/collect?v=2&tid=G-HFTBCS3Y7V&gtm=45je6bd1v874271730z879647412za20gzb79647412zd79647412xf1&_p=1794907588825&gcs=G111&gcd=13r3rPr2r6l1&npa=0&dma_cps=a&dma=1&ecid=1144933589&_eu=EAAAAGQ&_fplc=0&cid=1832329974.1794907570&ec_mode=c&frm=2&ir=1&pscdl=noapi&rcb=5&sr=2560x1080&uaa=arm&uab=64&uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0&uam=&uamb=0&uap=macOS&uapv=15.6.1&uaw=0&ul=fr-fr&ur=FR-IDF&sst.rnd=1791995756.1794907589&sst.gch=1&sst.etld=google.fr&sst.gcsub=reg",
+            "https://oatm.carita.com/g/collect?v=2&tid=G-HFTBCS3Y7V&gtm=45je6bd1v874271730z879647412za20gzb79647412zd79647412xf1&_p=1794907588825&gcs=G100&gcd=13q3qPq2q7l1&npa=1&dma_cps=-&dma=1&ecid=1720585394&_eu=EAAAAGA&_fplc=0&cid=751669622.1794907589&ec_mode=c&frm=2&ir=1&ngs=1&pscdl=denied&rcb=5&sr=2560x1080&uaa=arm&uab=64&uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0&uam=&uamb=0&uap=macOS&uapv=15.6.1&uaw=0&ul=fr-fr&ur=FR-IDF&sst.rnd=1791995756.1794907589&sst.ngs=1&sst.gch=1&sst.etld=google.",
+            "https://oatm.carita.com/g/collect?v=2&tid=G-HFTBCS3Y7V&gtm=45je6bd1v874271730z879647412za20gzb79647412zd79647412xf1&_p=1794907588825&gcs=G111&gcu=1&gcd=13r3rPr2r7l1&npa=1&dma_cps=a&dma=1&ecid=1720585394&_eu=EAAAAGA&_fplc=0&cid=751669622.1794907589&ec_mode=c&frm=2&ir=1&ngs=1&pscdl=denied&rcb=5&sr=2560x1080&uaa=arm&uab=64&uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0&uam=&uamb=0&uap=macOS&uapv=15.6.1&uaw=0&ul=fr-fr&ur=FR-IDF&sst.rnd=1791995756.1794907589&sst.ngs=1&sst.gch=1&sst.etld=g",
+            "https://oatm.carita.com/g/collect?v=2&tid=G-HFTBCS3Y7V&gtm=45je6bd1v874271730za20gzb79647412zd79647412xf1&_p=1794907588825&gcs=G100&gcu=1&gcd=13q3qPq2q7l1&npa=1&dma_cps=-&dma=1&gdid=dMDg0Yz&ecid=2070358526&_eu=EAAAAGQ&_fplc=0&cid=819110022.1794907589&ec_mode=c&frm=2&gcut=3&ir=1&ngs=1&pscdl=denied&rcb=5&sr=2560x1080&uaa=arm&uab=64&uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0&uam=&uamb=0&uap=macOS&uapv=15.6.1&uaw=0&ul=fr-fr&ur=FR-IDF&sst.rnd=1791995756.1794907589&sst.ngs=1&sst.gch=1&",
+            "https://oatm.carita.com/g/collect?v=2&tid=G-HFTBCS3Y7V&gtm=45je6bd1v874271730za20gzb79647412zd79647412xf1&_p=1794907588825&gcs=G100&gcu=1&gcd=13q3qPq2q7l1&npa=1&dma_cps=-&dma=1&gdid=dMDg0Yz&ecid=225230660&_eu=EAAAAGQ&_fplc=0&cid=125363192.1794907589&ec_mode=c&frm=2&gcut=3&ir=1&ngs=1&pscdl=denied&rcb=5&sr=2560x1080&uaa=arm&uab=64&uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0&uam=&uamb=0&uap=macOS&uapv=15.6.1&uaw=0&ul=fr-fr&ur=FR-IDF&sst.rnd=1791995756.1794907589&sst.ngs=1&sst.gch=1&s",
+            "https://oatm.carita.com/g/collect?v=2&tid=G-HFTBCS3Y7V&gtm=45je6bd1v874271730za20gzb79647412zd79647412xf1&_p=1794907588825&gcs=G100&gcu=1&gcd=13q3qPq2q7l1&npa=1&dma_cps=-&dma=1&gdid=dMDg0Yz&ecid=1281994583&_eu=EAAAAGQ&_fplc=0&cid=19552163.1794907589&ec_mode=c&frm=2&gcut=3&ir=1&ngs=1&pscdl=denied&rcb=5&sr=2560x1080&uaa=arm&uab=64&uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0&uam=&uamb=0&uap=macOS&uapv=15.6.1&uaw=0&ul=fr-fr&ur=FR-IDF&sst.rnd=1791995756.1794907589&sst.ngs=1&sst.gch=1&s"
+          ],
+          "anonymized": false,
+          "gtmParam": "45je6bd1v874271730z879647412za20gzb79647412zd79647412xf1",
+          "cookielessPings": 9,
+          "pages": [
+            "carita.com/web-pixels@7c8e7afaw45178ba9pf12000acme993a4d3/custom/web-pixel-348193098@41/sandbox/modern/collections/lart-doffrir-coffrets-et-cartes-cadeaux",
+            "carita.com/web-pixels@7c8e7afaw45178ba9pf12000acme993a4d3/custom/web-pixel-348193098@41/sandbox/modern/products/carte-cadeau-carita"
+          ],
+          "loadedBy": "GTM / Google tag (paramètre gtm=, container non résolu)"
+        },
+        {
+          "tool": "Google Ads",
+          "category": "Ads",
+          "hosts": [
+            "pagead2.googlesyndication.com",
+            "googleads.g.doubleclick.net",
+            "www.google.com",
+            "ade.googlesyndication.com",
+            "www.google.fr",
+            "adservice.google.com"
+          ],
+          "gcs": {},
+          "calls": 15,
+          "loads": 0,
+          "cookies": [
+            "test_cookie",
+            "_gcl_au"
+          ],
+          "proof": {
+            "time": "2026-11-17T09:26:17.536Z",
+            "afterPageStartMs": 15118,
+            "request": "GET googleads.g.doubleclick.net/pagead/viewthroughconversion/11083022758/?random=1794907577533&cv=11&fst=1794907577533&bg=ffffff&guid=ON&async=1&gtm=45be…",
+            "status": 200,
+            "page": null
+          },
+          "firstUrl": "https://pagead2.googlesyndication.com/ccm/collect?rcb=11&frm=2&apvc=0&ae=g&tid=AW-11083022758&dl=https%3A%2F%2Fwww.carita.com%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fcollections%2Flart-doffrir-coffrets-et-cartes-cadeaux&dr=https%3A%2F%2Fwww.carita.com%2F&top=https%3A%2F%2Fwww.carita.com%2F&scrsrc=www.googletagmanager.com&rnd=653830252.1794907577&navt=n&npa=1&ep.ads_data_redaction=0&did=dMDg0Yz&gdid=dMDg0Yz&_tu=CA&gtm=45be6bd1v91",
+          "urls": [
+            "https://pagead2.googlesyndication.com/ccm/collect?rcb=11&frm=2&apvc=0&ae=g&tid=AW-11083022758&dl=https%3A%2F%2Fwww.carita.com%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fcollections%2Flart-doffrir-coffrets-et-cartes-cadeaux&dr=https%3A%2F%2Fwww.carita.com%2F&top=https%3A%2F%2Fwww.carita.com%2F&scrsrc=www.googletagmanager.com&rnd=653830252.1794907577&navt=n&npa=1&ep.ads_data_redaction=0&did=dMDg0Yz&gdid=dMDg0Yz&_tu=CA&gtm=45be6bd1v91",
+            "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/11083022758/?random=1794907577533&cv=11&fst=1794907577533&bg=ffffff&guid=ON&async=1&gtm=45be6bd1v9104074934z879647412za20gzb79647412zd79647412xeaxf1&gcd=13r3rPr2r5l1&dma_cps=a&dma=1&tag_exp=115616986~115938465~115938469~118897920~118897930~120213116~120385423~120412526~120420416~120469145~120469153~121191155~121246026~121246034&rcb=11&frm=2&did=dMDg0Yz&gdid=dMDg0Yz&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=315211018.179490",
+            "https://www.google.com/rmkt/collect/11083022758/?random=1794907577533&cv=11&fst=1794907577533&fmt=8&bg=ffffff&guid=ON&async=1&gtm=45be6bd1v9104074934z879647412za20gzb79647412zd79647412xeaxf1&gcd=13r3rPr2r5l1&dma_cps=a&dma=1&tag_exp=115616986~115938465~115938469~118897920~118897930~120213116~120385423~120412526~120420416~120469145~120469153~121191155~121246026~121246034&rcb=11&frm=2&did=dMDg0Yz&gdid=dMDg0Yz&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=315211018.1794907577&uaa=arm&uab=64&uaf",
+            "https://ade.googlesyndication.com/ddm/activity/src=6493187;type=allus0;cat=allpa0;rcb=1;ord=1;num=5059305095761;npa=1;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=;u12=;u13=;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=undefined;u32=undefined;u33=undefined;u34=undefined;u35=undefined;u36=undefined;u37=undefined;u99=%2Fwe",
+            "https://ade.googlesyndication.com/ddm/activity/src=8343608;type=allus0;cat=allpa0;rcb=0;ord=1;num=3796020237839;npa=1;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=;u12=;u13=;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=undefined;u32=undefined;u33=undefined;u34=undefined;u35=undefined;u36=undefined;u37=undefined;u99=%2Fwe",
+            "https://www.google.com/pagead/1p-user-list/11083022758/?random=1794907577533&cv=11&fst=1794906000000&bg=ffffff&guid=ON&async=1&gtm=45be6bd1v9104074934z879647412za20gzb79647412zd79647412xeaxf1&gcd=13r3rPr2r5l1&dma_cps=a&dma=1&tag_exp=115616986~115938465~115938469~118897920~118897930~120213116~120385423~120412526~120420416~120469145~120469153~121191155~121246026~121246034&rcb=11&frm=2&did=dMDg0Yz&gdid=dMDg0Yz&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=315211018.1794907577&uaa=arm&uab=64&ua",
+            "https://www.google.fr/pagead/1p-user-list/11083022758/?random=1794907577533&cv=11&fst=1794906000000&bg=ffffff&guid=ON&async=1&gtm=45be6bd1v9104074934z879647412za20gzb79647412zd79647412xeaxf1&gcd=13r3rPr2r5l1&dma_cps=a&dma=1&tag_exp=115616986~115938465~115938469~118897920~118897930~120213116~120385423~120412526~120420416~120469145~120469153~121191155~121246026~121246034&rcb=11&frm=2&did=dMDg0Yz&gdid=dMDg0Yz&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=315211018.1794907577&uaa=arm&uab=64&uaf",
+            "https://adservice.google.com/ddm/fls/z/dc_pre=CJy5x-TXjpgDFdALpggdJ2sMwA;src=6493187;type=allus0;cat=allpa0;rcb=1;ord=1;num=8748170417572;npa=0;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=;u12=;u13=;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=undefined;u32=undefined;u33=undefined;u34=undefined;u35=undefined;u36=undefin",
+            "https://pagead2.googlesyndication.com/ccm/collect?rcb=14&frm=2&apvc=0&ae=g&tid=AW-11083022758&dl=https%3A%2F%2Fwww.carita.com%2Fweb-pixels%407c8e7afaw45178ba9pf12000acme993a4d3%2Fcustom%2Fweb-pixel-348193098%4041%2Fsandbox%2Fmodern%2Fproducts%2Fcarte-cadeau-carita&dr=https%3A%2F%2Fwww.carita.com%2Fcollections%2Flart-doffrir-coffrets-et-cartes-cadeaux&top=https%3A%2F%2Fwww.carita.com%2Fcollections%2Flart-doffrir-coffrets-et-cartes-cadeaux&scrsrc=www.googletagmanager.com&rnd=1791995756.1794907589&",
+            "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/11083022758/?random=1794907589115&cv=11&fst=1794907589115&bg=ffffff&guid=ON&async=1&gtm=45be6bd1v9104074934z879647412za20gzb79647412zd79647412xeaxf1&gcd=13r3rPr2r5l1&dma_cps=a&dma=1&tag_exp=115938466~115938468~118897920~118897930~120213116~120385422~120412526~120420416~120469145~120469153~121191155~121246026~121246034&rcb=14&frm=2&did=dMDg0Yz&gdid=dMDg0Yz&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=315211018.1794907577&uaa=a",
+            "https://www.google.com/rmkt/collect/11083022758/?random=1794907589115&cv=11&fst=1794907589115&fmt=8&bg=ffffff&guid=ON&async=1&gtm=45be6bd1v9104074934z879647412za20gzb79647412zd79647412xeaxf1&gcd=13r3rPr2r5l1&dma_cps=a&dma=1&tag_exp=115938466~115938468~118897920~118897930~120213116~120385422~120412526~120420416~120469145~120469153~121191155~121246026~121246034&rcb=14&frm=2&did=dMDg0Yz&gdid=dMDg0Yz&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=315211018.1794907577&uaa=arm&uab=64&uafvl=Chromiu",
+            "https://ade.googlesyndication.com/ddm/activity/src=8343608;type=allus0;cat=allpa0;rcb=17;ord=1;num=8988065748824;npa=1;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=L'ART%20D'OFFRIR%20-%20COFFRETS%20ET%20CARTES%20CADEAUX;u12=62890977886538;u13=150;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=undefined;u32=undefined;u33=un",
+            "https://ade.googlesyndication.com/ddm/activity/src=6493187;type=allus0;cat=allpa0;rcb=9;ord=1;num=3438833130971;npa=1;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=L'ART%20D'OFFRIR%20-%20COFFRETS%20ET%20CARTES%20CADEAUX;u12=62890977886538;u13=150;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=undefined;u32=undefined;u33=und",
+            "https://www.google.com/pagead/1p-user-list/11083022758/?random=1794907589115&cv=11&fst=1794906000000&bg=ffffff&guid=ON&async=1&gtm=45be6bd1v9104074934z879647412za20gzb79647412zd79647412xeaxf1&gcd=13r3rPr2r5l1&dma_cps=a&dma=1&tag_exp=115938466~115938468~118897920~118897930~120213116~120385422~120412526~120420416~120469145~120469153~121191155~121246026~121246034&rcb=14&frm=2&did=dMDg0Yz&gdid=dMDg0Yz&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=315211018.1794907577&uaa=arm&uab=64&uafvl=Chromi",
+            "https://www.google.fr/pagead/1p-user-list/11083022758/?random=1794907589115&cv=11&fst=1794906000000&bg=ffffff&guid=ON&async=1&gtm=45be6bd1v9104074934z879647412za20gzb79647412zd79647412xeaxf1&gcd=13r3rPr2r5l1&dma_cps=a&dma=1&tag_exp=115938466~115938468~118897920~118897930~120213116~120385422~120412526~120420416~120469145~120469153~121191155~121246026~121246034&rcb=14&frm=2&did=dMDg0Yz&gdid=dMDg0Yz&hn=www.googleadservices.com&npa=0&pscdl=noapi&auid=315211018.1794907577&uaa=arm&uab=64&uafvl=Chromiu",
+            "https://adservice.google.com/ddm/fls/z/dc_pre=CPz9ierXjpgDFYfBUwgdOcUxdA;src=8343608;type=allus0;cat=viewc0;rcb=17;ord=9716726202573;npa=0;auiddc=*;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=L'ART%20D'OFFRIR%20-%20COFFRETS%20ET%20CARTES%20CADEAUX;u12=62890977886538;u13=150;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=u",
+            "https://adservice.google.com/ddm/fls/z/dc_pre=CJuRiurXjpgDFR0Opggd1lASbQ;src=8343608;type=allus0;cat=allpa0;rcb=17;ord=1;num=9587353130654;npa=0;u1=desktop;u2=undefined;u3=undefined;u4=undefined;u5=undefined;u6=undefined;u7=undefined;u8=;u9=;u10=;u11=L'ART%20D'OFFRIR%20-%20COFFRETS%20ET%20CARTES%20CADEAUX;u12=62890977886538;u13=150;u14=;u15=;u16=;u17=;u18=undefined;u19=undefined;u20=undefined;u21=;u22=;u23=0;u24=;u25=;u26=undefined;u27=undefined;u28=undefined;u29=undefined;u30=undefined;u31=unde"
+          ],
+          "anonymized": false,
+          "gtmParam": "45be6bd1v9104074934z879647412za20gzb79647412zd79647412xeaxf1",
+          "cookielessPings": 2,
+          "pages": [],
+          "loadedBy": "GTM / Google tag (paramètre gtm=, container non résolu)"
+        },
+        {
+          "tool": "Meta Conversions API Gateway",
+          "category": "Ads",
+          "hosts": [
+            "k6-e4e4123be8e54363900a90353991ca93.ecs.us-west-1.on.aws"
+          ],
+          "gcs": {},
+          "calls": 3,
+          "loads": 0,
+          "cookies": [],
+          "proof": {
+            "time": "2026-11-17T09:26:17.485Z",
+            "afterPageStartMs": 15067,
+            "request": "POST k6-e4e4123be8e54363900a90353991ca93.ecs.us-west-1.on.aws/events?cee=no",
+            "status": 200,
+            "page": null
+          },
+          "firstUrl": "https://k6-e4e4123be8e54363900a90353991ca93.ecs.us-west-1.on.aws/events?cee=no",
+          "urls": [
+            "https://k6-e4e4123be8e54363900a90353991ca93.ecs.us-west-1.on.aws/events?cee=no",
+            "https://k6-e4e4123be8e54363900a90353991ca93.ecs.us-west-1.on.aws/events?cee=no",
+            "https://k6-e4e4123be8e54363900a90353991ca93.ecs.us-west-1.on.aws/events?cee=no"
+          ],
+          "anonymized": false,
+          "pages": [],
+          "loadedBy": null
+        },
+        {
+          "tool": "GA4",
+          "category": "Analytics",
+          "hosts": [
+            "google-analytics.com",
+            "region1.analytics.google.com"
+          ],
+          "gcs": {
+            "G111": 3
+          },
+          "calls": 5,
+          "loads": 0,
+          "cookies": [
+            "_ga",
+            "_ga_KEVDE1XFXC",
+            "_ga_HFTBCS3Y7V"
+          ],
+          "proof": {
+            "time": "2026-11-17T09:26:17.507Z",
+            "afterPageStartMs": 15089,
+            "request": "POST google-analytics.com/collect?v=2/G-HFTBCS3Y7V&blockcheck=1",
+            "status": 200,
+            "page": null
+          },
+          "firstUrl": "https://google-analytics.com/collect?v=2/G-HFTBCS3Y7V&blockcheck=1",
+          "urls": [
+            "https://google-analytics.com/collect?v=2/G-HFTBCS3Y7V&blockcheck=1",
+            "https://region1.analytics.google.com/g/collect?v=2/G-HFTBCS3Y7V&blockcheck=1",
+            "https://region1.analytics.google.com/measurement/conversion/?random=1536278616&fmt=8&cv=12&fst=1794907589102&tid=G-HFTBCS3Y7V&gtm=45j91e6bg0h2v874271730z879647412z99164810714za20gzb79647412zd79647412xf1&tag_exp=115938466~115938468~117549813~118897920~118897930~120213116~120385422~120412526~120420414~120469145~120469153~121246026~121246034&gap.sstd=5&rcb=5&gcs=G111&dma=1&dma_cps=a&npa=0&s3p=1&gacid=1832329974.1794907570&pscdl=noapi&uaa=arm&uab=64&uafvl=Chromium%3B153.0.8010.12%7CNot_A%2520Brand%3",
+            "https://region1.analytics.google.com/g/s/collect?dma=1&dma_cps=a&npa=0&gcs=G111&gcd=13r3rPr2r6l1&gtm=45j91e6bg0h2v874271730z879647412z99164810714za20gzb79647412zd79647412xf1&tag_exp=115938466~115938468~117549813~117549813~118897920~118897930~120213116~120385422~120412526~120420414~120469145~120469153~121246026~121246034&_is_sw=f6te&_tu=jAg&gap.sstd=5&_gsid=HFTBCS3Y7VlFSzt_XP7vD_5PeLGE_tSQ",
+            "https://region1.analytics.google.com/g/s/collect?dma=1&dma_cps=a&npa=0&gcs=G111&gcd=13r3rPr2r6l1&gtm=45j91e6bg0h2v874271730z879647412z99164810714za20gzb79647412zd79647412xf1&tag_exp=115938466~115938468~117549813~117549813~118897920~118897930~120213116~120385422~120412526~120420414~120469145~120469153~121246026~121246034&_is_sw=f6te&_tu=jAg&gap.sstd=5&_gsid=50B660WM0861Va2ljOu2UNFHMBniWmgw"
+          ],
+          "anonymized": false,
+          "gtmParam": "45j91e6bg0h2v874271730z879647412z99164810714za20gzb79647412zd79647412xf1",
+          "pages": [],
+          "loadedBy": "GTM / Google tag (paramètre gtm=, container non résolu)"
+        }
+      ],
+      "preConsentLoadedOnly": [],
+      "preConsentCookielessPings": [],
+      "afterRefuseCookielessPings": null,
+      "afterRefuse": null,
+      "cookiesPreConsent": [
+        {
+          "tool": "Google Analytics",
+          "names": [
+            "_ga",
+            "_ga_KEVDE1XFXC",
+            "_ga_HFTBCS3Y7V"
+          ],
+          "domains": [
+            "www.carita.com"
+          ]
+        },
+        {
+          "tool": "Meta",
+          "names": [
+            "_fbp"
+          ],
+          "domains": [
+            "www.carita.com"
+          ]
+        },
+        {
+          "tool": "Google Ads",
+          "names": [
+            "_gcl_au"
+          ],
+          "domains": [
+            "www.carita.com"
+          ]
+        },
+        {
+          "tool": "Google Analytics (server-side)",
+          "names": [
+            "FPID",
+            "FPLC"
+          ],
+          "domains": [
+            "oatm.carita.com"
+          ]
+        },
+        {
+          "tool": "Floodlight / DoubleClick",
+          "names": [
+            "IDE"
+          ],
+          "domains": [
+            "6493187.fls.doubleclick.net"
+          ]
+        }
+      ],
+      "cookiesAfterRefuse": [
+        {
+          "tool": "Google Analytics",
+          "names": [
+            "_ga",
+            "_ga_KEVDE1XFXC"
+          ],
+          "domains": [
+            "www.carita.com"
+          ]
+        }
+      ]
+    },
+    "loss": {
+      "basedOn": null,
+      "calibrated": false,
+      "inputs": null,
+      "assumptions": null,
+      "byTool": [],
+      "visits": null,
+      "cookieless": null,
+      "visitorId": {
+        "share": 0,
+        "trafficShare": 0.2,
+        "source": "StatCounter France",
+        "label": "Pas d'outil de mesure d'audience observé",
+        "impact": null
+      },
+      "attribution": null,
+      "caveat": "Aucun outil de mesure d'audience observé : perte non calculée.",
+      "model": {
+        "consentMode": "absent",
+        "scenario": "A",
+        "safariCapped": true,
+        "tools": [],
+        "refuseCaptured": false
+      }
+    },
+    "combo": {
+      "checks": [
+        {
+          "id": "cmp",
+          "label": "CMP en place",
+          "status": "ko",
+          "evidence": "Aucune CMP détectée"
+        },
+        {
+          "id": "consent_mode",
+          "label": "Consent Mode v2 (Basic attendu, Advanced à valider avec le DPO)",
+          "status": "à vérifier",
+          "evidence": "Acceptation NON appliquée par le script (bouton « Tout accepter » non trouvé ou sans effet) : contrôle impossible. ⚠️ 18 hit(s) Google avant consentement SANS paramètre gcs → Consent Mode absent ou mal branché — par balise : Floodlight : 10 envoi(s) avant choix sans état de consentement · GA4 (G-HFTBCS3Y7V) : 13 envoi(s) avant choix sans état de consentement · Google Ads (AW-11083022758, 11083022758) : 8 envoi(s) avant choix sans état de consentement"
+        },
+        {
+          "id": "consent_default",
+          "label": "Consent Mode : refusé par défaut",
+          "status": "à vérifier",
+          "evidence": "Acceptation NON appliquée par le script (bouton « Tout accepter » non trouvé ou sans effet) : contrôle impossible. Pas de paramètre gcd observé"
+        },
+        {
+          "id": "collect_reliable",
+          "label": "Endpoint de collecte fiable",
+          "status": "à vérifier",
+          "evidence": "Acceptation NON appliquée par le script (bouton « Tout accepter » non trouvé ou sans effet) : contrôle impossible. Aucun endpoint de collecte"
+        },
+        {
+          "id": "event_names",
+          "label": "Noms d'events et ID de mesure valides",
+          "status": "à vérifier",
+          "evidence": "Acceptation NON appliquée par le script (bouton « Tout accepter » non trouvé ou sans effet) : contrôle impossible. Pas de hit GA4"
+        },
+        {
+          "id": "legacy_ua",
+          "label": "Aucune balise Universal Analytics résiduelle",
+          "status": "ok",
+          "evidence": "Aucun hit Universal Analytics"
+        },
+        {
+          "id": "pre_consent",
+          "label": "Aucun tracker avant consentement",
+          "status": "ko",
+          "evidence": "Cookies posés avant tout choix : Google Analytics (_ga, _ga_KEVDE1XFXC, _ga_HFTBCS3Y7V) ; Meta (_fbp) ; Google Ads (_gcl_au) ; Google Analytics (server-side) (FPID, FPLC) ; Floodlight / DoubleClick (IDE). Avant tout choix : Meta Pixel sur carita.com, carita.com/collections/lart-doffrir-coffrets-et-cartes-cadeaux… (+7,3 s, cookie _fbp), Floodlight (Campaign Manager) via GTM / Google tag (paramètre gtm=, container non résolu) (+14,8 s, cookie IDE/test_cookie), GA4 (endpoint first-party) via GTM / Google tag (paramètre gtm=, container non résolu) [gcs=G111×3] sur carita.com/web-pixels@7c8e7afaw45178ba9pf12000acme993a4d3/custom/web-pixel-348193098@41/sandbox/modern/collections/lart-doffrir-coffrets-et-cartes-cadeaux, carita.com/web-pixels@7c8e7afaw45178ba9pf12000acme993a4d3/custom/web-pixel-348193098@41/sandbox/modern/products/carte-cadeau-carita (+15,0 s, cookie FPID/FPLC/_ga), Google Ads via GTM / Google tag (paramètre gtm=, container non résolu) (+15,1 s, cookie test_cookie/_gcl_au), Meta Conversions API Gateway (+15,1 s), GA4 via GTM / Google tag (paramètre gtm=, container non résolu) [gcs=G111×3] (+15,1 s, cookie _ga/_ga_KEVDE1XFXC/_ga_HFTBCS3Y7V)"
+        },
+        {
+          "id": "compliance",
+          "label": "Aucun tracker après refus",
+          "status": "à vérifier",
+          "evidence": "Refus NON appliqué par le script (bouton CMP introuvable) — contrôle impossible"
+        },
+        {
+          "id": "first_party",
+          "label": "Collecte sur même IP / même origine (D, E ou S3)",
+          "status": "à vérifier",
+          "evidence": "Acceptation NON appliquée par le script (bouton « Tout accepter » non trouvé ou sans effet) : contrôle impossible. Pas d'outil analytics détecté"
+        },
+        {
+          "id": "server_side",
+          "label": "Server-side tagging",
+          "status": "à vérifier",
+          "evidence": "Acceptation NON appliquée par le script (bouton « Tout accepter » non trouvé ou sans effet) : contrôle impossible. Hits envoyés directement aux éditeurs"
+        },
+        {
+          "id": "visitor_id",
+          "label": "ID visiteur serveur conservé 13 mois sur Safari",
+          "status": "à vérifier",
+          "evidence": "Acceptation NON appliquée par le script (bouton « Tout accepter » non trouvé ou sans effet) : contrôle impossible. Cookie visiteur non trouvé"
+        },
+        {
+          "id": "enhanced_conversions",
+          "label": "Enhanced Conversions Google",
+          "status": "à vérifier",
+          "evidence": "Acceptation NON appliquée par le script (bouton « Tout accepter » non trouvé ou sans effet) : contrôle impossible. Non observé (n'apparaît qu'au moment d'une conversion, aucune faite pendant le scan) — à vérifier dans Google Ads ou avec un parcours enregistré"
+        },
+        {
+          "id": "meta_capi",
+          "label": "Meta Conversions API + déduplication",
+          "status": "à vérifier",
+          "evidence": "Acceptation NON appliquée par le script (bouton « Tout accepter » non trouvé ou sans effet) : contrôle impossible. Pas de pixel Meta"
+        },
+        {
+          "id": "utm_governance",
+          "label": "Gouvernance UTM / capture source côté serveur",
+          "status": "à vérifier",
+          "evidence": "Non observable en crawl — atelier"
+        }
+      ],
+      "score": "1/3",
+      "scoring": "✅ = 1 point, 🟠 = 0,5, ❌ = 0 ; ❔ et ➖ hors barème"
+    },
+    "offers": [
+      {
+        "id": "consent_compliance",
+        "title": "Mise en conformité consentement",
+        "promise": "Plus aucun tag avant consentement, Consent Mode v2 branché sur la CMP (Basic ou Advanced selon la politique du DPO)",
+        "deliverables": [
+          "Audit CMP ↔ TMS",
+          "Paramétrage Consent Mode v2 (4 signaux)",
+          "Recette accept / refus / sans choix"
+        ],
+        "duration": null,
+        "triggers": [
+          "cmp",
+          "consent_mode",
+          "consent_default",
+          "pre_consent",
+          "compliance"
+        ],
+        "because": [
+          "CMP en place",
+          "Consent Mode v2 (Basic attendu, Advanced à valider avec le DPO)",
+          "Consent Mode : refusé par défaut",
+          "Aucun tracker avant consentement",
+          "Aucun tracker après refus"
+        ]
+      },
+      {
+        "id": "first_party_collection",
+        "title": "Collecte first-party & server-side",
+        "promise": "Récupérer les visites bloquées et un ID visiteur 13 mois sur Safari",
+        "deliverables": [
+          "sGTM sur même origine ou même IP (Stape, Addingwell, Google tag gateway)",
+          "ID visiteur serveur HttpOnly",
+          "Recette multi-navigateurs (Safari, Firefox strict, Brave)"
+        ],
+        "duration": null,
+        "triggers": [
+          "first_party",
+          "server_side",
+          "visitor_id",
+          "collect_reliable"
+        ],
+        "because": [
+          "Endpoint de collecte fiable",
+          "Collecte sur même IP / même origine (D, E ou S3)",
+          "Server-side tagging",
+          "ID visiteur serveur conservé 13 mois sur Safari"
+        ]
+      },
+      {
+        "id": "ads_signals",
+        "title": "Signaux de conversion publicitaires",
+        "promise": "Mieux nourrir les algorithmes Google et Meta malgré la perte de cookies",
+        "deliverables": [
+          "Enhanced Conversions Google",
+          "Meta Conversions API + déduplication",
+          "Contrôle des taux de match"
+        ],
+        "duration": null,
+        "triggers": [
+          "enhanced_conversions",
+          "meta_capi"
+        ],
+        "because": [
+          "Enhanced Conversions Google",
+          "Meta Conversions API + déduplication"
+        ]
+      },
+      {
+        "id": "attribution_governance",
+        "title": "Gouvernance des campagnes & attribution",
+        "promise": "Réduire le trafic direct / non attribué",
+        "deliverables": [
+          "Charte UTM",
+          "Capture de la source côté serveur",
+          "KPIs taux d'arrivée par navigateur"
+        ],
+        "duration": null,
+        "triggers": [
+          "utm_governance"
+        ],
+        "because": [
+          "Gouvernance UTM / capture source côté serveur"
+        ]
+      },
+      {
+        "id": "tracking_plan",
+        "title": "Plan de marquage & recette",
+        "promise": "Des events business fiables et documentés, multi-outils",
+        "deliverables": [
+          "Plan de marquage (reverse-PDM)",
+          "dataLayer W3C/GA4",
+          "Recette automatisée"
+        ],
+        "duration": null,
+        "triggers": [
+          "*"
+        ],
+        "because": []
+      }
+    ],
+    "sources": [
+      {
+        "source": "StatCounter Global Stats — France, all platforms, Sept. 2026",
+        "url": "https://gs.statcounter.com/browser-market-share/all/france"
+      },
+      {
+        "source": "Commanders Act — Privacy Barometer 2025 (France, 78 % acceptation / 22 % refus)",
+        "url": "https://www.commandersact.com/the-quantum-lounge/trends/privacy-barometer-2025/"
+      }
+    ],
+    "benchmarksUpdatedAt": "2026-10-07"
+  },
+  "perf": {
+    "method": "transfer-v2",
+    "scenarios": {
+      "preconsent": {
+        "requests": 1780,
+        "requests3p": 693,
+        "bytes": 38219778,
+        "bytes3p": 5609636,
+        "scripts3p": 483,
+        "scriptBytes3p": 5076808,
+        "toolScripts": 33,
+        "toolBytes": 3489284,
+        "share3p": 0.39,
+        "ttfbMs": 140,
+        "pages": 1,
+        "categories": [
+          {
+            "category": "Gestion des balises",
+            "scripts": 17,
+            "bytes": 2660418,
+            "tools": [
+              "GTM"
+            ]
+          },
+          {
+            "category": "Domaines non identifiés",
+            "scripts": 450,
+            "bytes": 1587524,
+            "tools": [
+              "newassets.hcaptcha.com",
+              "cdn.shopify.com",
+              "shopify-assets.shopifycdn.com",
+              "js.hcaptcha.com",
+              "extensions.shopifycdn.com"
+            ]
+          },
+          {
+            "category": "Publicité",
+            "scripts": 10,
+            "bytes": 678162,
+            "tools": [
+              "Meta Ads",
+              "Google Ads"
+            ]
+          },
+          {
+            "category": "Gestion du consentement",
+            "scripts": 6,
+            "bytes": 150704,
+            "tools": [
+              "OneTrust"
+            ]
+          }
+        ],
+        "beforeDisplay": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "bytes": 1620980
+          },
+          {
+            "tool": "Meta Ads",
+            "category": "Publicité",
+            "bytes": 434008
+          },
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "bytes": 150704
+          },
+          {
+            "tool": "Google Ads",
+            "category": "Publicité",
+            "bytes": 2921
+          }
+        ],
+        "beforeLoad": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "bytes": 1830970
+          },
+          {
+            "tool": "Meta Ads",
+            "category": "Publicité",
+            "bytes": 434008
+          },
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "bytes": 150704
+          },
+          {
+            "tool": "Google Ads",
+            "category": "Publicité",
+            "bytes": 2921
+          }
+        ],
+        "tools": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "requests": 22,
+            "bytes": 2660436,
+            "scripts": 17
+          },
+          {
+            "tool": "Meta Ads",
+            "category": "Publicité",
+            "requests": 14,
+            "bytes": 672418,
+            "scripts": 8
+          },
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "requests": 30,
+            "bytes": 215495,
+            "scripts": 6
+          },
+          {
+            "tool": "Google Ads",
+            "category": "Publicité",
+            "requests": 16,
+            "bytes": 7019,
+            "scripts": 2
+          },
+          {
+            "tool": "Floodlight (Campaign Manager)",
+            "category": "Publicité",
+            "requests": 9,
+            "bytes": 3138,
+            "scripts": 0
+          },
+          {
+            "tool": "GA4",
+            "category": "Mesure d'audience",
+            "requests": 5,
+            "bytes": 38,
+            "scripts": 0
+          },
+          {
+            "tool": "Meta Conversions API Gateway",
+            "category": "Publicité",
+            "requests": 3,
+            "bytes": 0,
+            "scripts": 0
+          }
+        ]
+      },
+      "refuse": {
+        "requests": 571,
+        "requests3p": 215,
+        "bytes": 31194106,
+        "bytes3p": 2779023,
+        "scripts3p": 159,
+        "scriptBytes3p": 2218305,
+        "toolScripts": 8,
+        "toolBytes": 522136,
+        "share3p": 0.38,
+        "ttfbMs": 96,
+        "pages": 1,
+        "categories": [
+          {
+            "category": "Domaines non identifiés",
+            "scripts": 151,
+            "bytes": 1696169,
+            "tools": [
+              "newassets.hcaptcha.com",
+              "cdn.shopify.com",
+              "shopify-assets.shopifycdn.com",
+              "js.hcaptcha.com",
+              "extensions.shopifycdn.com"
+            ]
+          },
+          {
+            "category": "Gestion des balises",
+            "scripts": 5,
+            "bytes": 371432,
+            "tools": [
+              "GTM"
+            ]
+          },
+          {
+            "category": "Gestion du consentement",
+            "scripts": 2,
+            "bytes": 150704,
+            "tools": [
+              "OneTrust"
+            ]
+          },
+          {
+            "category": "Publicité",
+            "scripts": 1,
+            "bytes": 0,
+            "tools": [
+              "Meta Ads"
+            ]
+          }
+        ],
+        "beforeDisplay": [
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "bytes": 0
+          }
+        ],
+        "beforeLoad": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "bytes": 210395
+          },
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "bytes": 150704
+          }
+        ],
+        "tools": [
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "requests": 5,
+            "bytes": 371432,
+            "scripts": 5
+          },
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "requests": 11,
+            "bytes": 215277,
+            "scripts": 2
+          },
+          {
+            "tool": "Meta Ads",
+            "category": "Publicité",
+            "requests": 1,
+            "bytes": 0,
+            "scripts": 1
+          },
+          {
+            "tool": "GA4",
+            "category": "Mesure d'audience",
+            "requests": 2,
+            "bytes": 0,
+            "scripts": 0
+          }
+        ]
+      },
+      "accept": {
+        "requests": 405,
+        "requests3p": 198,
+        "bytes": 31458900,
+        "bytes3p": 2509830,
+        "scripts3p": 152,
+        "scriptBytes3p": 1960089,
+        "toolScripts": 3,
+        "toolBytes": 361264,
+        "share3p": 0.49,
+        "ttfbMs": 84,
+        "pages": 1,
+        "categories": [
+          {
+            "category": "Domaines non identifiés",
+            "scripts": 149,
+            "bytes": 1598825,
+            "tools": [
+              "newassets.hcaptcha.com",
+              "cdn.shopify.com",
+              "shopify-assets.shopifycdn.com",
+              "js.hcaptcha.com"
+            ]
+          },
+          {
+            "category": "Gestion des balises",
+            "scripts": 1,
+            "bytes": 210560,
+            "tools": [
+              "GTM"
+            ]
+          },
+          {
+            "category": "Gestion du consentement",
+            "scripts": 2,
+            "bytes": 150704,
+            "tools": [
+              "OneTrust"
+            ]
+          }
+        ],
+        "beforeDisplay": [
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "bytes": 0
+          }
+        ],
+        "beforeLoad": [
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "bytes": 150704
+          }
+        ],
+        "tools": [
+          {
+            "tool": "OneTrust",
+            "category": "Gestion du consentement",
+            "requests": 11,
+            "bytes": 213369,
+            "scripts": 2
+          },
+          {
+            "tool": "GTM",
+            "category": "Gestion des balises",
+            "requests": 1,
+            "bytes": 210560,
+            "scripts": 1
+          }
+        ]
+      }
+    },
+    "acceptDelta": {
+      "requests3p": -17,
+      "toolScripts": -5,
+      "toolBytes": -160872,
+      "from": "refuse"
+    },
+    "experimentationBeforeDisplay": [],
+    "limits": "Une visite par situation, un seul navigateur et un seul réseau : ordres de grandeur, pas des Core Web Vitals terrain."
+  },
+  "cro": {
+    "experimentation": [],
+    "stack": [],
+    "integrationsConfigured": []
+  },
+  "arrival": null
+}

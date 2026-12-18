@@ -114,10 +114,9 @@ function check(name, exp, res) {
     (exp.measure.has || []).forEach((id) => ok(items.some((i) => i.id === id), `mesurabilité : ${id} (obtenu : ${items.map((i) => i.id).join(', ') || 'rien'})`));
     (exp.measure.hasNot || []).forEach((id) => ok(!items.some((i) => i.id === id), `mesurabilité : pas de ${id}`));
   }
-  // Pré-score de maturité et questions de cadrage (usage interne, core/cro.js)
-  if (exp.maturity || exp.questions) {
+  // Questions de cadrage de « Préparer le rendez-vous » (core/cro.js). v0.37.41 (B17) : plus de contrôle du pré-score de maturité, retiré de l'interface.
+  if (exp.questions) {
     const C = (() => { try { return require(path.join(ROOT, 'core', 'cro')); } catch (_) { return {}; } })();
-    if (exp.maturity && C.maturity) { const mt = C.maturity(res.summary || {}); Object.entries(exp.maturity).forEach(([ax, n]) => ok(mt[ax] && mt[ax].score === n, `pré-score ${ax} = ${n}/5 (obtenu : ${mt[ax] ? `${mt[ax].score} · ${mt[ax].rule}` : '-'})`)); }
     if (exp.questions && C.questions) { const qs = C.questions(res.summary || {}); Object.entries(exp.questions).forEach(([kind, ids]) => ids.forEach((qid) => ok((qs[kind] || []).some((x) => x.id === qid), `question ${qid} : ${kind} (obtenu : ${(qs[kind] || []).map((x) => x.id).join(', ')})`))); }
   }
   if (res.croOnly) return out;
@@ -164,7 +163,12 @@ if (args[0] === '--show') {
   process.exit(0);
 }
 
-let fail = 0; let pass = 0;
+// v0.37.41 (B21) : contrôles critiques = ce qui part chez le prospect ou fonde un verdict : constats présents ou absents (faux positifs),
+// détail d'un constat, verdict Consent Mode, scénarios, rapport sans mention de la méthode ni emoji, attente documentée.
+const CRITICAL = /^(constat présent|constat absent|verdict Consent Mode|scénario |rapport sans mention|rapport sans emoji|raison de l'attente)|cite «|ne cite pas/;
+const CAT = [['constats attendus présents', /^constat présent/], ['faux positifs évités', /^constat absent/], ['détail des constats', /cite «|ne cite pas/], ['verdicts Consent Mode', /^verdict Consent Mode/], ['scénarios sans choix / refus / acceptation', /^scénario /], ['rapports sans méthode ni emoji', /^rapport sans/], ['attentes documentées', /^raison de l'attente/]];
+const BY = {};
+let fail = 0; let pass = 0; let cPass = 0; let cFail = 0;
 const files = fs.readdirSync(FIX).filter((f) => f.endsWith('.summary.json')).sort();
 for (const f of files) {
   const key = f.replace(/\.summary\.json$/, '');
@@ -173,10 +177,14 @@ for (const f of files) {
   let res;
   try { res = analyse(f, exp); } catch (e) { console.log(`\n✗ ${key} : erreur ${e.message}`); fail++; continue; }
   const out = check(key, exp, res);
+  out.unshift({ ok: typeof exp.note === 'string' && exp.note.trim().length > 10, label: 'raison de l\'attente documentée (champ note)' });
   const ko = out.filter((x) => !x.ok);
   console.log(`\n${ko.length ? '✗' : '✓'} ${key}${exp.note ? ` · ${exp.note}` : ''}`);
   out.forEach((x) => { if (!x.ok || args.includes('-v')) console.log(`   ${x.ok ? '✓' : '✗'} ${x.label}`); });
   pass += out.length - ko.length; fail += ko.length;
+  out.forEach((x) => { if (CRITICAL.test(x.label)) { if (x.ok) cPass++; else cFail++; const g = CAT.find(([, re]) => re.test(x.label)); if (g) BY[g[0]] = (BY[g[0]] || 0) + 1; } });
 }
-console.log(`\n${fail ? '✗' : '✓'} ${pass} contrôle(s) OK, ${fail} en échec sur ${files.length} scan(s) de test`);
+console.log(`\n${cFail ? '✗' : '✓'} Contrôles critiques : ${cPass} / ${cPass + cFail} OK`);
+console.log(`   ${CAT.map(([n]) => `${n} ${BY[n] || 0}`).join(' · ')}`);
+console.log(`${fail ? '✗' : '✓'} ${pass} contrôle(s) OK au total, ${fail} en échec sur ${files.length} scan(s) de test`);
 process.exit(fail ? 1 : 0);
