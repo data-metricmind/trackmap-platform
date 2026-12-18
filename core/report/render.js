@@ -34,7 +34,8 @@ function renderReport(r, { author } = {}) {
   const AXES = {
     [AXN.consent]: () => `<h2>${AXN.consent}</h2>
 ${r.famRows.length ? table7(table, ['Famille d\'outils', 'À quoi ça sert', 'Outils', 'Sans choix du visiteur', 'Après « Tout refuser »', 'Après acceptation', 'Verdict'], r.famRows.map((f) => `<tr><td><b>${esc(f.family)}</b></td><td>${esc(f.role)}</td><td>${esc(f.tools)}</td><td>${esc(f.pre)}</td><td>${esc(f.ref)}</td><td>${esc(f.acc)}</td><td>${esc(f.verdict)}</td></tr>`)) : '<p>Aucun outil de mesure ou publicitaire observé.</p>'}
-${r.attention.length ? `<h3>Points d'attention</h3>${table(['Outil', 'Ce qui se passe', 'Pourquoi c\'est un problème', 'Criticité'], r.attention.map((a) => `<tr><td><b>${esc(a.tool)}</b></td><td>${esc(a.what)}</td><td>${esc(a.why)}</td><td>${lvl(a.level)}</td></tr>`))}` : ''}`,
+${r.attention.length ? `<h3>Points d'attention</h3>${table(['Outil', 'Ce qui se passe', 'Pourquoi c\'est un problème', 'Criticité'], r.attention.map((a) => `<tr><td><b>${esc(a.tool)}</b></td><td>${esc(a.what)}</td><td>${esc(a.why)}</td><td>${lvl(a.level)}</td></tr>`))}` : ''}
+${r.cnilRef ? `<p class="small"><b>Repères CNIL.</b> ${r.cnilRef.map((x) => `${esc(x.text)} (<a href="${esc(x.url)}" target="_blank" rel="noopener">source CNIL</a>)`).join(' ; ')}.</p>` : ''}`,
     [AXN.cm]: () => `<h2>${AXN.cm}</h2>
 ${r.sigRows.length ? table(['Signal', 'Rôle', 'État par défaut', 'Statut'], r.sigRows.map((x) => `<tr><td class="mono">${esc(x.signal)}</td><td>${esc(x.label)}</td><td>${esc(x.def)}</td><td>${esc(x.status)}</td></tr>`)) : '<p>Aucun état de consentement lisible dans les envois Google.</p>'}
 ${r.seqTxt.length ? `<h3>Séquence observée</h3><ul>${r.seqTxt.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
@@ -67,6 +68,7 @@ select{font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:
 .small{color:var(--muted);font-size:12.5px;margin:4px 0}
 @page{size:A4;margin:14mm 0}
 @media print{body{background:#fff}.bar{display:none}.doc{box-shadow:none;margin:0;max-width:none;padding:0 15mm;border-radius:0}tr,pre{break-inside:avoid}h2.annex{break-before:page}h2,h3{break-after:avoid;break-inside:avoid}.t7{table-layout:fixed}.t7 td,.t7 th{overflow-wrap:anywhere}.t7 th:nth-child(1){width:16%}.t7 th:nth-child(2){width:16%}.t7 th:nth-child(3){width:15%}.t7 th:nth-child(4),.t7 th:nth-child(5){width:14%}.t7 th:nth-child(6){width:13%}.t7 th:nth-child(7){width:12%}.t7 th{overflow-wrap:normal}table{font-size:11.5px}th,td{padding:6px 7px;hyphens:auto;overflow-wrap:break-word}th{font-size:10.5px}h2::after,h3::after{content:'';display:block;height:90px;margin-bottom:-90px}select{border:0;appearance:none;-webkit-appearance:none;padding:0}}
+.stp{margin:14px 0 18px;padding-bottom:10px;border-bottom:1px solid #E5E7EB}.stp h3{margin:0 0 6px;font-size:16px}.stp h3 .lvl{margin-left:8px;font-size:12px;vertical-align:middle}.stp p{margin:4px 0}
 </style></head><body>
 <div class="bar"><button onclick="window.print()">Enregistrer en PDF</button><span>Texte modifiable directement dans la page avant export · les statuts se choisissent dans les menus</span></div>
 <article class="doc" contenteditable="true" spellcheck="true">
@@ -83,9 +85,26 @@ ${(() => {
   const lead = P.length ? `Point${P.length > 1 ? 's' : ''} prioritaire${P.length > 1 ? 's' : ''} : ${jn(P)}${T.length ? ` ; à traiter ensuite : ${jn(T)}` : ''}.`
     : T.length ? `Aucun point prioritaire. À traiter : ${jn(T)}${V.length ? ` ; à vérifier : ${jn(V)}` : ''}.`
     : V.length ? `Aucun point à traiter ; des points restent à vérifier (${jn(V)}).` : 'Les étapes vérifiables de l\'extérieur sont en place.';
-  return `<p>${r.angle === 'media' ? 'Ce diagnostic montre ce qui pèse sur la mesure et la performance de vos campagnes. ' : 'Ce diagnostic montre où en sont le consentement et la fiabilité de votre mesure. '}Réalisé de l'extérieur, sans accès à vos outils, il suit ${r.synth.filter((x) => x.axis !== AXN.perf).length} étapes, dans l'ordre où nous les traiterions avec vous${r.synth.some((x) => x.axis === AXN.perf) ? ', complétées par les performances et les tests' : ''}. ${lead}</p>
-<div class="axes">${r.synth.map((x, k) => `<div class="ax ax-${st(x)[0]}"><b>${x.axis === AXN.perf ? '' : `${k + 1}. `}${esc(x.axis)}</b><span>${st(x)[1]}</span></div>`).join('')}</div>
-${table(['Étape', 'Ce qu\'on a constaté', 'Ce que ça implique', 'Statut'], r.synth.map((x) => `<tr><td><b>${esc(x.axis)}</b></td><td>${esc(x.seen)}</td><td>${esc(x.impact)}</td><td><span class="lvl lvl-${st(x)[0]}">${st(x)[1]}</span></td></tr>`))}`;
+  return `<p>${r.angle === 'media' ? 'Ce diagnostic montre ce qui pèse sur la mesure et la performance de vos campagnes. ' : 'Ce diagnostic montre où en sont le consentement et la fiabilité de votre mesure. '}Réalisé de l'extérieur, sans accès à vos outils, il suit ${r.synth.filter((x) => x.axis !== AXN.perf).length} étapes${r.synth.some((x) => x.axis === AXN.perf) ? ', complétées par les performances et les tests' : ''}, présentées de la plus urgente à la moins urgente. ${lead}</p>
+${(() => {
+  // v0.37.40 (B28) : une étape = un bloc « constaté → implication → ce qu'il faut faire → notre accompagnement », dans l'ordre de gravité
+  // (à égalité, ordre du parcours) ; les étapes en place ou sans objet tiennent en une ligne à la fin.
+  const { RANK } = require('../target');
+  const T = r.target || { steps: [] }; const shown = r.offers.filter((o) => o.because.some((f) => f.level !== 'Faible')).slice(0, 2).map((o) => o.id);
+  const stepOf = (x) => T.steps.find((y) => y.title === x.axis) || null;
+  const perfAct = (r.recos.find((y) => y.axis === AXN.perf) || {}).action;
+  const items = r.synth.map((x, i) => [x, i]).sort((a, b) => ((RANK[a[0].status] ?? 2) - (RANK[b[0].status] ?? 2)) || (a[1] - b[1])).map((y) => y[0]);
+  const open = items.filter((x) => x.status !== 'en place' && x.status !== 'sans objet');
+  const done = items.filter((x) => x.status === 'en place');
+  const block = (x) => { const t = stepOf(x); const act = t ? t.action : x.axis === AXN.perf ? perfAct : null; const off = t ? t.offers.filter((o) => shown.includes(o.id)) : [];
+    return `<div class="stp"><h3>${esc(x.axis)} <span class="lvl lvl-${st(x)[0]}">${st(x)[1]}</span></h3>
+<p><b>Ce qu'on a constaté :</b> ${esc(x.seen)}</p>
+<p><b>Ce que ça implique :</b> ${esc(x.impact)}</p>
+${act ? `<p><b>Ce qu'il faut faire :</b> ${esc(act)}</p>` : ''}
+${t && t.note ? `<p class="small"><b>Ce que ça change :</b> ${esc(t.note.change)}. <b>Ce que ça ne change pas :</b> ${esc(t.note.noChange)}.</p>` : ''}
+${off.length ? `<p><b>Notre accompagnement :</b> ${esc(off.map((o) => o.title).join(', '))}.</p>` : ''}</div>`; };
+  return open.map(block).join('\n') + (done.length ? `<p><b>En place :</b> ${done.map((x) => `${esc(x.axis)} (${esc(x.seen)})`).join(' ; ')}.</p>` : '');
+})()}`;
 })()}
 ${r.positives.length ? `<p><b>Points positifs :</b> ${esc(r.positives.join(' · '))}.</p>` : ''}
 

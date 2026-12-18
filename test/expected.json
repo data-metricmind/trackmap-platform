@@ -741,9 +741,15 @@
       "Attend le consentement",
       "/ccm/collect",
       "Aucun point prioritaire\\. À traiter : conformité et collecte first-party",
-      "1\\. Conformité"
+      "Repères CNIL",
+      "Shein, 150 M€",
+      "faire :\\s+Vérifier et documenter",
+      "change pas :\\s+les visiteurs qui refusent",
+      "accompagnement :\\s+Collecte first-party"
     ],
     "htmlHasNot": [
+      "class=\"axes\"",
+      "[Pp]ings? sans cookie",
       "identifiant masqué",
       "GA4 \\(G-12345678\\)",
       "Floodlight et Google Ads : aucun envoi",

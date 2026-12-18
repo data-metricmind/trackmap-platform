@@ -49,3 +49,15 @@ Une étape prend le statut de son pire constat observé. Le menthe Metricmind se
 | identifiant visiteur | client ID, cookie _ga |
 | paramètres de campagne | UTM |
 | parcours cible, prochaine étape | combo cible, score |
+
+## Règle de priorité (décidée le 14/12)
+
+La gravité passe d'abord, quelle que soit l'étape. À gravité égale, l'ordre du parcours départage (conformité, Consent Mode, signaux de conversion, collecte first-party, performances et tests) : un risque légal n'est donc jamais devancé par un constat de même niveau.
+
+- **Élevé** : données publicitaires, CRM ou de mesure collectées sans base légale (outil actif avant le choix ou après refus, hors exemption) ; ou une destination qui ne reçoit pas le consentement, ou une collecte en erreur (perte de signal certaine).
+- **Moyen** : point à justifier ou documenter (exemption de mesure d'audience, envois sans cookie à valider avec le DPO) ; perte de signal partielle.
+- **Faible** : à confirmer (preuve indirecte) ou optimisation.
+
+Statut d'une étape = son constat le plus grave (Élevé : Prioritaire, Moyen : À traiter, Faible : À vérifier). Prochaine étape = la plus grave ; à égalité, la première du parcours. Les offres suivent le même ordre.
+
+Repères de sanctions CNIL : uniquement des décisions publiées par la CNIL (core/benchmarks.js, avec la source), affichés seulement si le site présente le même type de manquement.
