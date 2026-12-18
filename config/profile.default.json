@@ -37,7 +37,7 @@
     {
       "id": "first_party_collection",
       "title": "Collecte first-party et server-side",
-      "promise": "Récupérer les signaux bloqués et conserver l'identifiant visiteur 13 mois sur Safari",
+      "promise": "Des visites mieux comptées et mieux attribuées, un identifiant visiteur conservé 13 mois sur Safari et des signaux publicitaires plus complets ; les visiteurs qui refusent restent non mesurés",
       "deliverables": [
         "Mesure servie depuis votre propre domaine, moins exposée aux bloqueurs",
         "Identifiant visiteur conservé 13 mois, y compris sur Safari",

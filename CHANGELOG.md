@@ -1,5 +1,13 @@
 # TrackMap — CHANGELOG
 
+## v0.37.40 (2026-12-18) · Le radar : détecté, à faire, offre liée
+
+- Synthèse du rapport : une étape par bloc, de la plus urgente à la moins urgente (règle du 14/12) : ce qu'on a constaté, ce que ça implique, ce qu'il faut faire, notre accompagnement. Les étapes en place tiennent en une ligne à la fin. Remplace le tableau à quatre colonnes.
+- Page d'audit : « Constats par étape » remplace la liste à plat. Chaque étape reprend ses constats (dépliables), ce qu'il faut faire et l'offre liée ; chaque offre n'apparaît qu'une fois, à l'étape du premier constat qui la déclenche.
+- Collecte first-party : « Ce que ça change » (visites mieux comptées et attribuées, signaux publicitaires plus complets, une partie des envois bloqués récupérée selon l'audience) et « Ce que ça ne change pas » (les visiteurs qui refusent restent non mesurés, pas de hausse mécanique des visites), sur la page d'audit et dans le rapport.
+- Offre par défaut « Collecte first-party et server-side » reformulée sans promesse de volume. Un profil agence déjà enregistré garde sa propre formulation : à reprendre dans Réglages si besoin.
+- « Préparer le rendez-vous » : nouvelle question « Qu'attendez-vous du server-side ? » pour cadrer l'attente.
+
 ## v0.37.39 (2026-12-14) · Gravité d'abord, repères CNIL sourcés, synthèse allégée
 
 - Règle de priorité écrite (docs/VOCABULAIRE.md) : la gravité passe d'abord, quelle que soit l'étape ; à gravité égale, l'ordre du parcours départage. C'était déjà le calcul de la prochaine étape, il est maintenant documenté avec les critères Élevé / Moyen / Faible.

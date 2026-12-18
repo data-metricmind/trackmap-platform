@@ -15,21 +15,40 @@ const STEPS = [
     axes: ['collect'] },
 ];
 
+// v0.37.40 (B27) : ce que la collecte first-party / server-side change, et ce qu'elle ne change pas (pas plus de visites)
+const COLLECT_NOTE = {
+  change: 'des visites mieux comptées et mieux attribuées (un visiteur Safari qui revient reste reconnu), des signaux publicitaires plus complets, une partie des envois bloqués récupérée selon l\'audience',
+  noChange: 'les visiteurs qui refusent les cookies restent non mesurés ; le volume de visites n\'augmente pas mécaniquement',
+};
+// v0.37.40 (B28) : chaque offre est rattachée à une seule étape, celle du premier constat (élevé ou moyen) qui la déclenche
+const AXIS_STEP = { consent: 0, cm: 1, ads: 2, collect: 3 };
+function offerStep(o) {
+  const ix = (o.because || []).filter((f) => f.level !== 'Faible').map((f) => (f.id === 'tests_without_consent' ? 0 : AXIS_STEP[(REGISTRY[f.id] || {}).axis])).filter((x) => x != null);
+  return ix.length ? Math.min(...ix) : null;
+}
+
 function computeTarget(r, summary) {
   const m = (summary || {}).measurement || {};
   const ctx = r.targetCtx && !summary ? r.targetCtx : {
     google: Object.keys(m.consentByDestination || {}).length > 0 || (Array.isArray(m.consentByDestination) && m.consentByDestination.length > 0) || (r.findings || []).some((f) => (REGISTRY[f.id] || {}).axis === 'cm'),
     ads: (r.adsTools || []).length > 0 || (r.findings || []).some((f) => (REGISTRY[f.id] || {}).axis === 'ads'),
   };
-  const steps = STEPS.map((st) => {
+  const steps = STEPS.map((st, idx) => {
     const fs = (r.findings || []).filter((f) => st.axes.includes((REGISTRY[f.id] || {}).axis) || (st.also || []).includes(f.id));
     const strong = fs.filter((f) => f.level !== 'Faible' && (REGISTRY[f.id] || {}).proof !== 'a_confirmer');
     const status = st.applies && !st.applies(ctx) && !fs.length ? 'sans objet' : strong.some((f) => f.level === 'Élevé') ? 'prioritaire' : strong.length ? 'à traiter' : fs.length ? 'à vérifier' : 'en place';
     const sy = (r.synth || []).find((x) => x.axis === st.title); // v0.37.31 : ce qui a été constaté (synthèse du rapport), distinct de la cible
-    return { id: st.id, title: st.title, goal: st.goal, seen: sy ? sy.seen : null, status, findings: fs.map((f) => f.id), action: strong[0] ? (REGISTRY[strong[0].id] || {}).action : fs[0] ? (REGISTRY[fs[0].id] || {}).action : null };
+    const open = status !== 'en place' && status !== 'sans objet';
+    return { id: st.id, title: st.title, goal: st.goal, seen: sy ? sy.seen : null, impact: sy ? sy.impact : null, status, findings: fs.map((f) => f.id), action: strong[0] ? (REGISTRY[strong[0].id] || {}).action : fs[0] ? (REGISTRY[fs[0].id] || {}).action : null,
+      offers: (r.offers || []).filter((o) => offerStep(o) === idx).map((o) => ({ id: o.id, title: o.title })),
+      note: st.id === 'first_party' && open ? COLLECT_NOTE : null };
   });
   const next = steps.find((x) => x.status === 'prioritaire') || steps.find((x) => x.status === 'à traiter') || steps.find((x) => x.status === 'à vérifier') || null;
   return { ctx, steps, next: next ? next.id : null, done: steps.filter((x) => x.status === 'en place').length, applicable: steps.filter((x) => x.status !== 'sans objet').length };
 }
 
-module.exports = { computeTarget, STEPS };
+// Ordre de lecture : la gravité d'abord, l'ordre du parcours à égalité (docs/VOCABULAIRE.md, règle du 14/12)
+const RANK = { prioritaire: 0, 'à traiter': 1, 'à vérifier': 2, 'en place': 3, 'sans objet': 4 };
+const byGravity = (steps) => steps.map((x, i) => [x, i]).sort((a, b) => (RANK[a[0].status] - RANK[b[0].status]) || (a[1] - b[1])).map((x) => x[0]);
+
+module.exports = { computeTarget, STEPS, COLLECT_NOTE, byGravity, RANK };

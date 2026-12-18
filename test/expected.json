@@ -742,7 +742,10 @@
       "/ccm/collect",
       "Aucun point prioritaire\\. À traiter : conformité et collecte first-party",
       "Repères CNIL",
-      "Shein, 150 M€"
+      "Shein, 150 M€",
+      "faire :\\s+Vérifier et documenter",
+      "change pas :\\s+les visiteurs qui refusent",
+      "accompagnement :\\s+Collecte first-party"
     ],
     "htmlHasNot": [
       "class=\"axes\"",

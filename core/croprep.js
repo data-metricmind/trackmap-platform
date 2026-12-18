@@ -19,7 +19,7 @@ function renderPrep(s, id) {
     conformite: ['Qui valide le paramétrage du bandeau cookies et le déclenchement des balises, et à quelle fréquence est-il contrôlé ?', 'Les outils qui fonctionnent sans consentement (mesure d\'audience exemptée) ont-ils une configuration documentée ?'],
     consent_mode: ['Le mode du Consent Mode (Basic ou Advanced) a-t-il été choisi avec votre DPO ?', 'Qui paramètre les balises Google dans votre gestionnaire de balises ?'],
     signaux: ['Les conversions améliorées Google Ads et l\'API Conversions Meta sont-elles en place, et qui les suit ?', 'Comparez-vous les conversions des plateformes publicitaires à celles de votre back-office ?'],
-    first_party: ['Avez-vous un relais de collecte server-side ? Qui l\'héberge et l\'administre ?', 'Constatez-vous une hausse du trafic direct ou non attribué, en particulier sur Safari ?'],
+    first_party: ['Avez-vous un relais de collecte server-side ? Qui l\'héberge et l\'administre ?', 'Constatez-vous une hausse du trafic direct ou non attribué, en particulier sur Safari ?', 'Qu\'attendez-vous du server-side ? (à cadrer : des visites mieux comptées et attribuées, pas un volume de visites en hausse ; les refus restent non mesurés)'],
   };
   const open = T ? T.steps.filter((x) => !['en place', 'sans objet'].includes(x.status)) : [];
   const perf = s.perf && s.perf.method === 'transfer-v2' && s.perf.scenarios && Object.keys(s.perf.scenarios).length ? s.perf : null;

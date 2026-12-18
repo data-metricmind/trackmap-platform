@@ -150,7 +150,7 @@ tr:last-child td{border-bottom:0}
 .step.s-todo{border-color:#f3b9b9;background:#fffafa}.step.s-mid{border-color:#f2d49b;background:#fffcf5}.step.s-check{border-color:#d5d8e0;background:#fafbfc}.step.s-ok{border-color:#bfe6d6;background:#f6fcf9}.step.s-na{opacity:.6}
 .step.is-next{box-shadow:0 0 0 2px var(--mint,#00A882)}
 .step-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.step-n{width:22px;height:22px;border-radius:50%;background:#1C1C2E;color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
-.step ul{margin:6px 0 0;padding-left:16px}.back{display:inline-block;font-size:13px;color:var(--muted,#6B7280);text-decoration:none;margin-bottom:6px}.back:hover{color:#00A882}.step-st{margin-top:6px}
+.step ul{margin:6px 0 0;padding-left:16px}.grp{border-top:1px solid #E5E7EB;padding:12px 0 8px}.grp:first-child{border-top:0}.grp-h{display:flex;gap:10px;align-items:center;margin-bottom:6px}.grp-l{margin:6px 0 0 4px}.back{display:inline-block;font-size:13px;color:var(--muted,#6B7280);text-decoration:none;margin-bottom:6px}.back:hover{color:#00A882}.step-st{margin-top:6px}
 details.fnd{border-top:1px solid var(--line,#eef0f4);padding:8px 0}details.fnd:first-of-type{border-top:0}
 details.fnd>summary{cursor:pointer;display:flex;align-items:center;gap:8px;list-style:none}details.fnd>summary::-webkit-details-marker{display:none}
 .fnd-b{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:8px 0 2px 4px;font-size:13.5px}.fnd-b .k{color:var(--muted);font-weight:600}
@@ -1501,9 +1501,23 @@ async function loadProspect(id) {
       <ol class="steps">${T.steps.map((st, i) => { const c = SC[st.status] || SC['à vérifier']; return `<li class="step ${c[0]}${st.id === T.next ? ' is-next' : ''}"><div class="step-h"><span class="step-n">${i + 1}</span><b>${esc(st.title)}</b></div><div class="step-st"><span class="st ${c[1]}">${c[2]}</span></div>
         ${st.seen && st.status !== 'sans objet' ? `<div class="small" style="margin-top:6px"><b>Constaté :</b> ${esc(st.seen)}</div>` : ''}${st.findings.length ? `<ul class="small">${st.findings.map((id) => `<li>${esc(lab[id] || id)}</li>`).join('')}</ul>` : ''}
         <div class="small muted" style="margin-top:6px"><b>Cible :</b> ${esc(st.goal)}</div></li>`; }).join('')}</ol></div>
-    <div class="card"><div class="section-t"><h2>Constats</h2><span class="small muted">clic pour le détail : observé · impact · action · <a href="#profile">offres de l'agence</a></span></div>
-      ${p.findings.length ? p.findings.map((f) => `<details class="fnd"><summary>${lvTag(f.level)}<span>${esc(f.label)}</span>${f.proof === 'a_confirmer' ? '<span class="tag">à confirmer</span>' : ''}${f.media ? '<span class="mtag">campagnes</span>' : ''}</summary>
-        <div class="fnd-b"><span class="k">Observé</span><span>${esc(f.detail || 'voir les preuves détaillées')}</span>${f.impact ? `<span class="k">Impact</span><span>${esc(f.impact)}</span>` : ''}${f.action ? `<span class="k">Action</span><span>${esc(f.action)}</span>` : ''}</div></details>`).join('') : '<p class="muted">Aucun constat notable sur les pages analysées.</p>'}
+    <div class="card"><div class="section-t"><h2>Constats par étape</h2><span class="small muted">du plus urgent au moins urgent · clic sur un constat pour le détail : observé · impact · action</span></div>
+      ${(() => {
+        // v0.37.40 (B28) : constats regroupés par étape : détecté, ce qu'il faut faire, offre liée ; ordre de gravité, parcours à égalité
+        if (!p.findings.length) return '<p class="muted">Aucun constat notable sur les pages analysées.</p>';
+        const RK = { prioritaire: 0, 'à traiter': 1, 'à vérifier': 2, 'en place': 3, 'sans objet': 4 };
+        const fRow = (f) => `<details class="fnd"><summary>${lvTag(f.level)}<span>${esc(f.label)}</span>${f.proof === 'a_confirmer' ? '<span class="tag">à confirmer</span>' : ''}${f.media ? '<span class="mtag">campagnes</span>' : ''}</summary>
+        <div class="fnd-b"><span class="k">Observé</span><span>${esc(f.detail || 'voir les preuves détaillées')}</span>${f.impact ? `<span class="k">Impact</span><span>${esc(f.impact)}</span>` : ''}${f.action ? `<span class="k">Action</span><span>${esc(f.action)}</span>` : ''}</div></details>`;
+        const used = new Set();
+        const groups = T.steps.map((st, i) => [st, i]).filter(([st]) => st.findings.length).sort((a, b) => (RK[a[0].status] - RK[b[0].status]) || (a[1] - b[1])).map(([st]) => {
+          const fs = p.findings.filter((f) => st.findings.includes(f.id)); fs.forEach((f) => used.add(f.id)); const c = SC[st.status] || SC['à vérifier'];
+          return `<div class="grp"><div class="grp-h"><b>${esc(st.title)}</b><span class="st ${c[1]}">${c[2]}</span></div>${fs.map(fRow).join('')}
+            ${st.action ? `<div class="small grp-l"><b>Ce qu'il faut faire :</b> ${esc(st.action)}</div>` : ''}
+            ${st.note ? `<div class="small muted grp-l"><b>Ce que ça change :</b> ${esc(st.note.change)}. <b>Ce que ça ne change pas :</b> ${esc(st.note.noChange)}.</div>` : ''}
+            ${(st.offers || []).length ? `<div class="small grp-l"><b>Offre liée :</b> ${st.offers.map((o) => `<span class="pill mint">${esc(o.title)}</span>`).join(' ')}</div>` : ''}</div>`; });
+        const rest = p.findings.filter((f) => !used.has(f.id));
+        return groups.join('') + (rest.length ? `<div class="grp"><div class="grp-h"><b>Performances et tests</b></div>${rest.map(fRow).join('')}</div>` : '');
+      })()}
       <div class="small muted" style="margin-top:8px">Les constats « à confirmer » restent dans le rapport mais ne sortent jamais dans le mail. ${esc(p.scoreRule)}</div></div>`;
   }
   const ao = $('#agency-offers');
