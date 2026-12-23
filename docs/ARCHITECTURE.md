@@ -114,7 +114,7 @@ Ces règles viennent du socle Metricmind (skill `metricmind-foundation`) : en ca
 
 ## 5. Tests
 
-`npm test` lance `test/registry.js` (cohérence du registre des constats), puis `test/regression.js` sur les scans de `test/fixtures/*.summary.json`, avec les attentes de `test/expected.json` : `findings`, `notFindings`, `detailHas`, `htmlHas`, `htmlHasNot`, `recoHas`, et une `note` qui explique le cas.
+`npm test` tourne aussi sur GitHub à chaque demande de fusion (`.github/workflows/test.yml`). Il lance `test/registry.js` (cohérence du registre des constats), `test/rules.js` (étapes jamais vertes sans preuve, règle Meta, mêmes offres partout), `test/holdout.js` (jeu réservé) et `test/regression.js` sur les scans de `test/fixtures/*.summary.json`, avec les attentes de `test/expected.json` : `findings`, `notFindings`, `detailHas`, `htmlHas`, `htmlHasNot`, `recoHas`, et une `note` qui explique le cas.
 
 **Chaque erreur relevée sur un vrai site devient un scan de test**, avec l'attente qui l'aurait attrapée. Rien ne part tant que tout n'est pas vert. Au 4 décembre : 360 contrôles sur 24 scans.
 

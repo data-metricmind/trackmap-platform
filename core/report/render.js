@@ -1,6 +1,7 @@
 // report/render.js — Rendu HTML du rapport client : version détaillée, bascule Court / Détaillé, annexe des preuves.
 // Extrait de core/report.js (v0.37.29) sans changement de comportement.
 const { esc, list, AXN, STATUS } = require('./util');
+const { shownOffers } = require('../profile');
 
 const table7 = (table, head, rows) => table(head, rows).replace('<table>', '<table class="t7">');
 
@@ -90,13 +91,13 @@ ${(() => {
   // v0.37.40 (B28) : une étape = un bloc « constaté → implication → ce qu'il faut faire → notre accompagnement », dans l'ordre de gravité
   // (à égalité, ordre du parcours) ; les étapes en place ou sans objet tiennent en une ligne à la fin.
   const { RANK } = require('../target');
-  const T = r.target || { steps: [] }; const shown = r.offers.filter((o) => o.because.some((f) => f.level !== 'Faible')).slice(0, 2).map((o) => o.id);
+  const T = r.target || { steps: [] }; 
   const stepOf = (x) => T.steps.find((y) => y.title === x.axis) || null;
   const perfAct = (r.recos.find((y) => y.axis === AXN.perf) || {}).action;
   const items = r.synth.map((x, i) => [x, i]).sort((a, b) => ((RANK[a[0].status] ?? 2) - (RANK[b[0].status] ?? 2)) || (a[1] - b[1])).map((y) => y[0]);
   const open = items.filter((x) => x.status !== 'en place' && x.status !== 'sans objet');
   const done = items.filter((x) => x.status === 'en place');
-  const block = (x) => { const t = stepOf(x); const act = t ? t.action : x.axis === AXN.perf ? perfAct : null; const off = t ? t.offers.filter((o) => shown.includes(o.id)) : [];
+  const block = (x) => { const t = stepOf(x); const act = t ? t.action : x.axis === AXN.perf ? perfAct : null; const off = t ? t.offers : [];
     return `<div class="stp stp-${st(x)[0]}"><h3>${esc(x.axis)} <span class="lvl lvl-${st(x)[0]}">${st(x)[1]}</span></h3>
 <p><b>Ce qu'on a constaté :</b> ${esc(x.seen)}</p>
 <p><b>Ce que ça implique :</b> ${esc(x.impact)}</p>
@@ -114,7 +115,7 @@ ${r.order.map((ax) => AXES[ax] ? AXES[ax]() : '').filter(Boolean).map((h, k) => 
 <p>${r.recos.filter((x) => x.p === 'P1').length ? 'Les actions P1 sont à traiter en premier' : 'Pas d\'action bloquante'}${r.recos.some((x) => x.p === 'À étudier') ? ' ; les actions « À étudier » relèvent d\'un choix à faire avec votre DPO' : ''} ; les statuts se mettent à jour au fil du projet.</p>
 ${table(['Axe', 'Priorité', 'Action', 'Owner', 'Statut'], r.recos.map((x) => `<tr><td>${esc(x.axis)}</td><td><b>${esc(x.p)}</b></td><td>${esc(x.action)}${x.code ? `<pre>${esc(x.code)}</pre>` : ''}</td><td>${esc(x.owner)}</td><td contenteditable="false"><select><option>À faire</option><option>En cours</option><option>Fait</option></select></td></tr>`))}
 
-${(() => { const strong = r.offers.filter((o) => o.because.some((f) => f.level !== 'Faible')).slice(0, 2); return strong.length ? `<h2>Notre accompagnement</h2>
+${(() => { const strong = shownOffers(r.offers); return strong.length ? `<h2>Notre accompagnement</h2>
 <p>Ce que nous proposons pour traiter les points principaux, à ajuster après un échange sur vos priorités.</p>
 ${strong.map((o) => `<div class="offer2"><h3>${esc(o.title)}${o.price ? ` <span style="font-weight:400;color:var(--muted)">· ${esc(o.price)}</span>` : ''}</h3><p><b>Ce que nous avons vu</b></p><ul>${o.because.filter((f) => f.level !== 'Faible').map((f) => `<li>${esc(f.label)}</li>`).join('')}</ul><p><b>Ce que nous faisons</b></p><ul>${(o.deliverables || []).map((d) => `<li>${esc(d)}</li>`).join('')}</ul><p><b>Ce que vous y gagnez :</b> ${esc(o.promise)}.</p></div>`).join('')}` : ''; })()}
 

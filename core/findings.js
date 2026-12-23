@@ -198,8 +198,8 @@ const REGISTRY = {
   meta_no_dedup: {
     label: "Meta : pas de déduplication navigateur / serveur",
     axis: "ads", media: true, proof: "observe",
-    mail: "le pixel Meta n'envoie pas d'identifiant d'événement : un envoi serveur ne peut pas être dédupliqué",
-    impact: "Un envoi serveur (API Conversions) ne pourra pas être dédupliqué : conversions comptées en double.",
+    mail: "les conversions Meta partent à la fois du navigateur et d'une passerelle serveur, sans identifiant commun : elles peuvent être comptées en double",
+    impact: "Deux envois sans identifiant commun : Meta peut compter deux fois la même conversion.",
     action: "Ajouter un identifiant d'événement commun au pixel et à l'API Conversions.",
   },
   meta_capi_unverified: {

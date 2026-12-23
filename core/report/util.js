@@ -18,7 +18,7 @@ const FAMILY = {
 };
 const familyOf = (cat) => FAMILY[cat] || { name: cat || 'Autre', role: '' };
 const COOKIE_CAT = { 'Google Analytics': 'Analytics', 'Google Analytics (server-side)': 'Analytics', Piano: 'Analytics', Wizaly: 'Analytics', 'Adobe ECID': 'Analytics', 'Adobe AAM/ECID (tiers)': 'Ads', Contentsquare: 'CRO', 'MS Clarity': 'CRO', Hotjar: 'CRO', 'AB Tasty': 'CRO', Optimizely: 'CRO', 'Zeta Global': 'CRM/Email', Klaviyo: 'CRM/Email', Nosto: 'Personalisation', 'YouTube (vidéo intégrée)': 'Media' };
-const WEIGHT = { 'Élevé': 3, Moyen: 2, Faible: 1 };
+const { WEIGHT } = require('../findings'); // définition unique
 // v0.37.4 : GA4 et Google Ads séparés (avant, « Google Analytics » et « Google Ads » donnaient tous deux « google » : cookies _ga attribués à Google Ads)
 const brand = (t) => /bing|uet|microsoft ads/i.test(t) ? 'msads' : /floodlight|campaign manager/i.test(t) ? 'floodlight' : /^ga4\b|google analytics|google signals/i.test(t) ? 'ga4' : /google ads|adwords/i.test(t) ? 'gads' : cleanTool(t).toLowerCase().replace(/\s*(pixel|ads|insight|analytics|global|\(.*\))\s*/g, ' ').trim().split(' ')[0];
 

@@ -598,7 +598,7 @@ async function viewBatch(id) {
           <td><div class="pot ${potClass(r.potential)}" style="padding:6px"><b style="font-size:16px">${esc(r.potential)}</b><div class="small">${r.score} pts</div></div></td>
           <td class="small">${r.adsTools.length ? `<b>${r.adsTools.length}</b> partenaire(s)<div class="muted">${esc(r.adsTools.slice(0, 4).join(', '))}${r.adsTools.length > 4 ? '…' : ''}</div>` : '<span class="muted">aucune balise vue</span>'}</td>
           <td>${findingsList(r.findings, 3)}</td>
-          <td class="small">${esc(r.offers.slice(0, 2).join(' · ') || '-')}${r.offers.length > 2 ? `<div class="muted">+ ${r.offers.length - 2}</div>` : ''}</td>
+          <td class="small">${esc(r.offers.join(' · ') || '-')}</td>
           <td><div style="display:flex;flex-direction:column;gap:6px"><button class="btn sm" data-mail="${i}">✉ Mail</button><a class="btn ghost sm" style="text-decoration:none;text-align:center" href="#capture/${encodeURIComponent(r.capture)}">Audit</a><a class="btn ghost sm" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="/api/captures/${encodeURIComponent(r.capture)}/report">Rapport</a></div></td></tr>`).join('')}
       </tbody></table>` : '<p class="muted">Les résultats apparaissent au fil des audits.</p>'}</div>
       ${other.length ? `<div class="card"><h2>Autres sites</h2><table><tbody>${other.map((r) => `<tr><td><b>${esc(host(r.url))}</b></td><td>${esc(ST[r.status] || r.status)}</td><td class="small muted">${esc(r.error || '')}</td><td>${r.status === 'blocked' ? `<a class="btn ghost sm" style="text-decoration:none" href="#audit">Scanner en navigateur visible</a>` : ''}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
@@ -1528,10 +1528,9 @@ async function loadProspect(id) {
   if (ao) {
     const prof = await api('/api/profile').catch(() => null);
     const offers = prof ? listOf(prof.offers) : [];
-    const matched = new Set(listOf(p.offers));
-    // v0.37.13 : comme dans le rapport, 2 offres au plus, portées par un constat élevé ou moyen : ce qu'on a vu → ce qu'on fait → ce que le client y gagne
+    // v0.37.43 : offres choisies par core/profile.js (shownOffers), les mêmes que dans le rapport et dans le même ordre : ce qu'on a vu → ce qu'on fait → ce que le client y gagne
     const seen = (o) => p.findings.filter((f) => f.level !== 'Faible' && listOf(o.triggers).includes(f.id));
-    const list = offers.filter((o) => matched.has(o.title) && seen(o).length).slice(0, 2);
+    const list = listOf(p.offers).map((t) => offers.find((o) => o.title === t)).filter(Boolean);
     ao.innerHTML = list.length ? `<h2 style="margin-top:6px">Accompagnement proposé <span class="small muted" style="font-weight:400">· offres de ${esc(prof.name)}, comme dans le rapport</span></h2>
       <div class="grid2">${list.map((o) => `<div class="offer"><h3>${esc(o.title)}${o.price ? ` <span class="small muted" style="font-weight:400">· ${esc(o.price)}</span>` : ''}</h3>
       <div class="small" style="margin-top:6px"><b>Ce que nous avons vu</b></div><ul class="list small">${seen(o).map((f) => `<li>${esc(f.label)}</li>`).join('')}</ul>
