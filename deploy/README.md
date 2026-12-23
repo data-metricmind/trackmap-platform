@@ -14,12 +14,14 @@ But : savoir si les scans faits depuis un serveur donnent le même résultat que
 
 ## Le test
 
-1. `deploy/gcp.sh ouvrir`, puis http://localhost:3910 : créer ton compte et scanner 10 sites.
-2. Scanner les mêmes sites en local, le même jour et avec la même version.
+1. `deploy/gcp.sh scanner` : le serveur refait tout seul tes 10 derniers sites scannés en local, avec les mêmes pages. Laisser le Mac allumé pendant ce temps.
+2. En cas d'écart sur un site scanné il y a plus d'une semaine : refaire le scan local, le site a pu changer.
 3. `deploy/gcp.sh comparer` : identique, écart ou bloqué, site par site. Critère : au moins 8 sites sur 10 identiques.
 4. `deploy/gcp.sh arreter`, ou `supprimer` pour tout effacer.
 
 Mettre à jour le serveur : `git pull`, puis `deploy/gcp.sh envoyer`.
+
+Voir l'interface du serveur : `deploy/gcp.sh ouvrir`, puis http://localhost:3910.
 
 ## Limites
 

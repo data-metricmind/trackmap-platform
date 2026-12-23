@@ -11,6 +11,7 @@ Usage : deploy/gcp.sh <commande>
   creer      crée la machine (payante tant qu'elle tourne) et installe TrackMap
   envoyer    envoie la version du dossier (dernier commit) et met à jour le serveur
   ouvrir     ouvre l'accès : http://localhost:$LPORT (Ctrl+C pour fermer)
+  scanner    refait sur le serveur tes 10 derniers sites scannés en local (ou : scanner 5), avec les mêmes pages
   comparer   rapatrie les résultats du serveur et les compare à tes scans locaux
   arreter    arrête la machine (il ne reste que le disque à payer)
   demarrer   la redémarre
@@ -55,6 +56,14 @@ case "${1:-}" in
   ouvrir)
     echo "TrackMap (serveur) : http://localhost:$LPORT · Ctrl+C pour fermer"
     ssh_vm -- -N -L "$LPORT:127.0.0.1:3000" -o ExitOnForwardFailure=yes ;;
+  scanner)
+    N=${2:-10}; case "$N" in *[!0-9]*|"") echo "Nombre attendu : deploy/gcp.sh scanner 10"; exit 1 ;; esac
+    LISTE=$(node cli/compare-serveur.js --sites captures "$N")
+    [ -n "$LISTE" ] || { echo "Aucun scan local fiable dans captures/"; exit 1; }
+    printf 'Sites :\n%s\n' "$(printf '%s\n' "$LISTE" | cut -f1)"
+    echo "Compte quelques minutes par site. Laisse le Mac allumé jusqu'à la fin."
+    printf '%s\n' "$LISTE" | ssh_vm --command='sudo -u trackmap env HOME=/var/lib/trackmap bash /opt/trackmap/deploy/scanner.sh'
+    echo "Ensuite : deploy/gcp.sh comparer" ;;
   comparer)
     rm -rf output/serveur; mkdir -p output/serveur
     # summary.json seulement : ni HAR ni captures d'écran

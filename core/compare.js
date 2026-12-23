@@ -52,4 +52,4 @@ function comparePlaces(local, server, profile) {
   return { result, why };
 }
 
-module.exports = { compareScans, comparePlaces };
+module.exports = { compareScans, comparePlaces, reliable };
