@@ -2,6 +2,7 @@
 // Extrait de core/report.js (v0.37.29) sans changement de comportement.
 const { esc, list, AXN, STATUS } = require('./util');
 const { shownOffers } = require('../profile');
+const SOURCES = require('../../config/sources.json').sources;
 
 const table7 = (table, head, rows) => table(head, rows).replace('<table>', '<table class="t7">');
 
@@ -121,6 +122,12 @@ ${strong.map((o) => `<div class="offer2"><h3>${esc(o.title)}${o.price ? ` <span 
 
 ${r.outside.length ? `<h2>Observations hors périmètre</h2><ul>${r.outside.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
 
+${list(r.deadlines).length ? `<h2>Échéances à venir</h2>
+<p>Changements annoncés par Google qui peuvent concerner votre site, d'après ce que nous y avons observé. Ce ne sont pas des anomalies : ils sont à anticiper.</p>
+${r.deadlines.map((d) => `<div class="stp"><h3>${esc(d.when)} : ${esc(d.title)}</h3>
+<p><b>Pourquoi vous :</b> ${esc(d.seen)}.</p><p><b>Ce qui change :</b> ${esc(d.text)}${d.extra ? ` ${esc(d.extra)}` : ''}</p><p><b>À faire :</b> ${esc(d.action)}</p>
+<p class="small">${d.reported ? 'Date annoncée par Google à ses clients par e-mail, rapportée par la presse spécialisée. ' : ''}Sources : ${d.sources.map((k) => SOURCES[k]).filter(Boolean).map((x) => `<a href="${esc(x.url)}">${esc(x.publisher)}</a>`).join(', ')}.</p></div>`).join('')}` : ''}
+
 <h2>Périmètre et limites</h2>
 <ul>${r.limits.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
 ${annexHtml(r.annex, table)}
@@ -137,7 +144,7 @@ const renderReportFull = renderReport;
 // Exécuté dans la page du rapport (injecté tel quel) : marque les parties détaillées et gère la bascule
 function reportModesClient() {
   var doc = document.querySelector('article.doc'); if (!doc) return;
-  var KEEP = /^(Synthèse|Recommandations|Notre accompagnement|Périmètre et limites)/;
+  var KEEP = /^(Synthèse|Recommandations|Notre accompagnement|Échéances à venir|Périmètre et limites)/;
   var keep = true; var sec = ''; var limDone = false;
   Array.prototype.slice.call(doc.children).forEach(function (el) {
     if (el.tagName === 'H2') { sec = el.textContent.trim(); keep = KEEP.test(sec); }

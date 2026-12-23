@@ -47,6 +47,7 @@ Principe : **la capture enregistre, l'analyse établit les faits, le rapport les
 | | `core/croprep.js` | Page interne « Préparer le rendez-vous » (jamais envoyée) : parcours cible, questions par étape, questions CRO si un outil de test est en place |
 | Commercial | `core/findings.js` | **Registre unique des constats** : libellé client, axe, poids média, niveau de preuve (`observe` / `a_confirmer`), phrase du mail ; choix des constats du mail (`topFindings`) |
 | | `core/target.js` | Parcours cible en 4 étapes (conformité, Consent Mode, signaux de conversion, collecte first-party) à partir des constats ; prochaine étape |
+| | `core/deadlines.js` | « Échéances à venir » : changements annoncés par les éditeurs, avec condition observable, date et sources. Information seulement : ni constat, ni mail. À compléter à chaque veille |
 | | `core/profile.js` | Profil agence, offres et déclencheurs (lit le registre) |
 | | `core/prospect.js` | Score d'opportunité, ligne de suivi, mail d'approche (lit le registre) |
 | | `core/objectives.js` | « Ce que le site mesure » par objectif business |
