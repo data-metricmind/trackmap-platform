@@ -2,6 +2,7 @@
 // rules.js — Règles de cohérence (v0.37.43), lancées par npm test. Elles valent pour tous les scans de test, plus quelques cas construits.
 // 1. Une étape n'est « en place » ou « sans objet » que si les situations dont elle dépend ont été observées de façon fiable.
 // 2. Meta : « pas de déduplication » seulement si le pixel et la passerelle sont tous deux visibles, sans identifiant commun.
+// 5. Échéances à venir : seulement si observé, jamais dans le mail.
 // 4. Combo cible : palier de collecte de l'outil de mesure principal, jamais deviné quand aucun envoi n'est observé.
 // 3. Offres : les mêmes sur la page d'audit, dans le rapport, dans le suivi et dans le mail.
 const fs = require('fs'); const path = require('path');
@@ -57,6 +58,30 @@ for (const [n, want] of Object.entries(TIER)) { const T = R.buildReport(load(n),
 const macif = R.buildReport(load('macif-v036'), P).target.tier; t(macif.others.some((o) => /Piano/.test(o.tool) && o.tier === 2), 'Palier Macif : Piano au palier 2 doit être signalé à côté de GA4');
 const e = load('macif-v036'); e.measurement.collection.forEach((c) => { if (c.id === 'ga4') { c.clientScenario = 'E'; } }); t(R.buildReport(e, P).target.tier.current === 4, 'Palier même origine : attendu 4');
 t(R.applyReview(R.buildReport(load('cofidis-2026-11-25'), P), { excludedFindings: ['safari_id'] }, P).target.tier.current === 1, 'Relecture : le palier de collecte est perdu');
+
+// Échéances à venir (core/deadlines.js) : seulement si observé, dans le rapport, jamais dans le mail ni dans les constats
+const { deadlinesFor, DEADLINES } = require('../core/deadlines'); const SRC = require('../config/sources.json');
+const ids = (n, d) => deadlinesFor(load(n), new Date(d || '2026-12-23')).map((x) => x.id).join(',');
+t(ids('aesio-2026-12-03') === 'sgtm_ip,ga4_ads_ip', 'Échéances Aesio : relais server-side + GA4 et Google Ads attendus');
+t(ids('thoiry-2026-11-23') === 'ga4_ads_ip', 'Échéances Thoiry : pas de relais server-side, seule l\'échéance GA4 / Google Ads attendue');
+t(ids('cofidis-2026-11-25') === '' && ids('amex-2026-11-19') === '', 'Échéances : rien sans relais server-side ni Google Analytics');
+t(deadlinesFor(load('aesio-2026-12-03'), new Date('2027-01-10'))[0].when === 'À partir du 11 janvier 2027' && deadlinesFor(load('aesio-2026-12-03'), new Date('2027-01-11'))[0].when === 'Depuis le 11 janvier 2027', 'Échéances : passage de « à partir du » à « depuis le »');
+t(DEADLINES.every((d) => d.sources.length && d.sources.every((k) => SRC.sources[k])), 'Échéances : une source inconnue');
+t(Object.values({ ...SRC.byCheck, ...SRC.byOffer }).flat().every((k) => SRC.sources[k]), 'sources.json : un renvoi vers une source inconnue');
+{ const s = load('aesio-2026-12-03'); const p = prospectOf(s, P); t(/Échéances à venir/.test(textOf(R.renderReport(R.buildReport(s, P)))) && !/adresse IP|11 janvier/i.test(p.email.body), 'Échéances : dans le rapport, pas dans le mail'); }
+t(!/Échéances à venir/.test(textOf(R.renderReport(R.buildReport(load('cofidis-2026-11-25'), P)))), 'Échéances : section vide affichée');
+// Balise Google chargée par gtm.js, et résolution d'identité (sans confondre load.gtm.site.com avec ad.gt)
+const { containerOfUrl } = require('../core/measurement'); const { resolveVendor } = require('../core/vendors');
+t(containerOfUrl('https://www.googletagmanager.com/gtm.js?id=G-ABC123').loader === 'gtm.js' && !containerOfUrl('https://www.googletagmanager.com/gtag/js?id=G-ABC123').loader, 'Balise Google : installation par gtm.js mal reconnue');
+{ const s = load('thoiry-2026-11-23'); s.measurement.tags.containers.push({ id: 'G-ABC123', type: 'Google tag', loader: 'gtm.js' }); t(deadlinesFor(s).some((x) => x.id === 'gtag_unsupported' && x.when === 'Prochainement'), 'Échéances : balise Google chargée par gtm.js non signalée'); }
+t(resolveVendor('https://a.ad.gt/api').tool === 'Audigent' && resolveVendor('https://load.gtm.site.fr/gtm.js?id=GTM-A').tool !== 'Audigent', 'Audigent confondu avec un relais load.gtm');
+
+// Serveur et local : même scan = identique ; blocage, écart et scan local douteux distingués
+const { comparePlaces } = require('../core/compare'); const cp = (a, b) => comparePlaces(a, b, P).result; const c25 = load('cofidis-2026-11-25');
+t(cp(c25, c25) === 'same', 'Serveur : un même scan doit être identique');
+t(cp(c25, { ...c25, valid: false }) === 'blocked', 'Serveur : site bloqué non signalé');
+t(cp(c25, load('cofidis-2026-11-24')) === 'diff', 'Serveur : acceptation manquée sur le serveur non signalée');
+t(cp(load('cofidis-2026-11-24'), c25) === 'skip', 'Serveur : scan local douteux pris pour référence');
 
 errs.forEach((e) => console.log(`   ✗ ${e}`));
 console.log(`${errs.length ? '✗' : '✓'} Règles de cohérence : ${ok} OK, ${errs.length} en échec`);

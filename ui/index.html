@@ -1514,6 +1514,9 @@ async function loadProspect(id) {
       })()}
       <div class="small muted" style="margin-top:8px">Les constats « à confirmer » restent dans le rapport mais ne sortent jamais dans le mail. ${esc(p.scoreRule)}</div></div>`;
   }
+  const dl = listOf(p.deadlines);
+  if (opp && dl.length) opp.insertAdjacentHTML('beforeend', `<div class="card"><div class="section-t"><h2>Échéances à venir</h2><span class="small muted">information, reprise dans le rapport, jamais dans le mail</span></div>
+    ${dl.map((d) => `<details class="fnd"><summary><span class="tag">${esc(d.when)}</span><span>${esc(d.title)}</span></summary><div class="fnd-b"><span class="k">Observé</span><span>${esc(d.seen)}</span><span class="k">Ce qui change</span><span>${esc(d.text)}${d.extra ? ` ${esc(d.extra)}` : ''}</span><span class="k">Action</span><span>${esc(d.action)}</span><span class="k">Sources</span><span>${d.reported ? 'date annoncée par e-mail aux clients Google, rapportée par la presse ' : ''}${srcLinks(d.sources)}</span></div></details>`).join('')}</div>`);
   const ao = $('#agency-offers');
   if (ao) {
     const prof = await api('/api/profile').catch(() => null);

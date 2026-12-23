@@ -60,6 +60,7 @@ function prospectOf(summary, profile, review) {
     target: computeTarget(r, summary), // v0.37.27 : parcours cible en 4 étapes
     top: topFindings(r).map((f) => f.label),
     offers: shownOffers(r.offers).map((o) => o.title), // v0.37.43 : les mêmes que dans le rapport, dans le même ordre
+    deadlines: r.deadlines || [], // v0.37.45 : jamais dans le mail
     email: emailFor(r, P),
   };
 }

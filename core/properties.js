@@ -82,7 +82,7 @@
     // --- E-commerce (GA4)
     currency: { type: 'string', desc: 'Devise ISO 4217', example: 'EUR', scope: 'event', exempt: false, names: { xdm: 'commerce.order.currencyCode' } },
     value: { type: 'number', desc: 'Valeur de l\'action (TTC, convention à fixer)', example: '49.90', scope: 'event', exempt: false, names: { piano: 'cart_turnovertaxincluded', xdm: 'commerce.order.priceTotal' } },
-    transaction_id: { type: 'string', desc: 'Identifiant unique de commande / contrat (dédoublonnage)', example: 'CMD-2026-000123', scope: 'event', exempt: false, names: { xdm: 'commerce.order.purchaseID' } },
+    transaction_id: { type: 'string', desc: 'Identifiant unique de commande / contrat, identique dans le navigateur, le serveur et le CRM (dédoublonnage)', example: 'CMD-2026-000123', scope: 'event', exempt: false, names: { xdm: 'commerce.order.purchaseID' } },
     tax: { type: 'number', desc: 'Montant des taxes', example: '8.32', scope: 'event', exempt: false },
     shipping: { type: 'number', desc: 'Frais de livraison', example: '4.90', scope: 'event', exempt: false },
     coupon: { type: 'string', desc: 'Code promo', example: 'BIENVENUE10', scope: 'event', exempt: false },
