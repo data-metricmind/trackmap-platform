@@ -1,5 +1,13 @@
 # TrackMap — CHANGELOG
 
+## v0.37.44 (2026-12-23) · Le combo cible en une ligne
+
+- Page d'audit : le « Combo cible » remplace les 4 grandes cartes, qui répétaient « Constats par étape ». Une ligne par étape : statut, constat principal, nombre d'autres constats.
+- Paliers de la collecte : domaine tiers, sous-domaine du site, même infrastructure, même origine, avec « vous êtes ici » et la cible (même infrastructure, celle qui garde l'identifiant au-delà de 7 jours sur Safari). Lu sur les envois de l'outil de mesure principal ; les autres outils sont signalés s'ils sont à un autre palier. Aucun envoi observé : aucun palier affiché.
+- La prochaine étape passe sous le combo ; ce qui est attendu à chaque étape se déplie en bas.
+- Quand l'acceptation n'a pas été observée, l'en-tête dit « publicité non vérifiée » au lieu de « aucune balise publicitaire ».
+- Le rapport client et le mail ne changent pas.
+
 ## v0.37.43 (2026-12-23) · Rien de vert sans preuve, Meta, mêmes offres partout
 
 - Une étape n'est plus « En place » ou « Sans objet » quand la situation dont elle dépend n'a pas été observée de façon fiable (acceptation non enregistrée, refus non testé, import partiel) : elle passe « À vérifier », sur la page d'audit comme dans le rapport. Cas Cofidis du 24/11 : le rapport annonçait le Consent Mode en place alors que l'acceptation n'avait pas été prise en compte.
