@@ -21,6 +21,7 @@ process.on('SIGTERM', onStop);
 
 (async () => {
   const host = new URL(startUrl).hostname.replace(/^www\./, '');
+  if (process.env.TRACKMAP_HEADLESS) { console.error('⛔ L\'enregistrement d\'un parcours demande un navigateur visible : à faire depuis TrackMap installé sur ton ordinateur.'); process.exit(1); }
   const browser = await chromium.launch({
     headless: false,
     executablePath: process.env.CHROMIUM_PATH || undefined,

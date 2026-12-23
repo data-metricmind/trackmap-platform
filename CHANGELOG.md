@@ -1,5 +1,12 @@
 # TrackMap — CHANGELOG
 
+## v0.37.46 (2026-12-23) · Tester TrackMap sur un serveur (facultatif)
+
+- `deploy/gcp.sh` : crée une machine Google Cloud à Paris, y installe TrackMap, ouvre un accès privé, l'arrête ou la supprime. Aucun port ouvert sur Internet, arrêt automatique chaque nuit. Mode d'emploi : `deploy/README.md`.
+- `deploy/gcp.sh comparer` : compare site par site les scans du serveur et ceux de ton ordinateur (identique, écart, bloqué).
+- Sur un serveur sans écran, le navigateur visible est ignoré et l'enregistrement d'un parcours renvoie vers l'installation locale.
+- Rien ne change pour l'usage en local.
+
 ## v0.37.45 (2026-12-23) · Échéances à venir et veille intégrée
 
 - Rapport et page d'audit : nouvelle section « Échéances à venir », affichée seulement si le site est concerné. Ce sont des informations, pas des constats : rien dans le mail, ni dans le statut des étapes, ni dans le potentiel.

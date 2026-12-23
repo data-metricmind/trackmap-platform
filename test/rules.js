@@ -76,6 +76,13 @@ t(containerOfUrl('https://www.googletagmanager.com/gtm.js?id=G-ABC123').loader =
 { const s = load('thoiry-2026-11-23'); s.measurement.tags.containers.push({ id: 'G-ABC123', type: 'Google tag', loader: 'gtm.js' }); t(deadlinesFor(s).some((x) => x.id === 'gtag_unsupported' && x.when === 'Prochainement'), 'Échéances : balise Google chargée par gtm.js non signalée'); }
 t(resolveVendor('https://a.ad.gt/api').tool === 'Audigent' && resolveVendor('https://load.gtm.site.fr/gtm.js?id=GTM-A').tool !== 'Audigent', 'Audigent confondu avec un relais load.gtm');
 
+// Serveur et local : même scan = identique ; blocage, écart et scan local douteux distingués
+const { comparePlaces } = require('../core/compare'); const cp = (a, b) => comparePlaces(a, b, P).result; const c25 = load('cofidis-2026-11-25');
+t(cp(c25, c25) === 'same', 'Serveur : un même scan doit être identique');
+t(cp(c25, { ...c25, valid: false }) === 'blocked', 'Serveur : site bloqué non signalé');
+t(cp(c25, load('cofidis-2026-11-24')) === 'diff', 'Serveur : acceptation manquée sur le serveur non signalée');
+t(cp(load('cofidis-2026-11-24'), c25) === 'skip', 'Serveur : scan local douteux pris pour référence');
+
 errs.forEach((e) => console.log(`   ✗ ${e}`));
 console.log(`${errs.length ? '✗' : '✓'} Règles de cohérence : ${ok} OK, ${errs.length} en échec`);
 process.exit(errs.length ? 1 : 0);
