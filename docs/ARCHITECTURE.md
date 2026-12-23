@@ -74,7 +74,7 @@ Principe : **la capture enregistre, l'analyse établit les faits, le rapport les
 | `cli/server.js` | Point d'entrée `npm run ui` : passe chaque requête par `core/auth.js`, puis par `cli/ui.js` |
 | `core/auth.js`, `ui/login.html`, `ui/auth-ui.js` | Comptes (admin / consultant), mots de passe scrypt, session en cookie HttpOnly |
 | `cli/ui.js` | Serveur HTTP sans framework : 59 routes `/api/*`, file des scans (un à la fois), suivi des sites, validation avant envoi, import CSV, ré-analyse |
-| `ui/index.html` | Toute l'interface : styles, routeur par `#hash`, écrans `view*` (suivi, nouvel audit = scan ou import, audit, valider, parcours, plan, brief, profil, lot). Menu : Prospection (suivi, nouvel audit), Missions (repliée), Réglages (profil, utilisateurs). La page d'audit est une seule vue : parcours cible, constats (observé · impact · action), accompagnement, visiteurs qui refusent et Safari, puis preuves détaillées repliées |
+| `ui/index.html` | Toute l'interface : styles, routeur par `#hash`, écrans `view*` (suivi, nouvel audit = scan ou import, audit, valider, parcours, plan, brief, profil, lot). Menu : Prospection (suivi, nouvel audit), Missions (repliée), Réglages (profil, utilisateurs). La page d'audit est une seule vue : combo cible (statut des 4 étapes, paliers de la collecte), constats (observé · impact · action), accompagnement, visiteurs qui refusent et Safari, puis preuves détaillées repliées |
 
 ### 2.4 Configuration
 

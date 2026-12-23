@@ -144,17 +144,18 @@ tr:last-child td{border-bottom:0}
 .synth{border-left:4px solid var(--mint)}
 /* v0.37.27 : parcours cible et constats (observation · impact · action) */
 .next-step{background:#eaf7f2;border:1px solid #bfe6d6;border-radius:10px;padding:10px 14px;margin:6px 0 14px}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
-.step{border:1px solid var(--line,#e5e7eb);border-radius:10px;padding:10px 12px;background:#fff}
-.step.s-todo{border-color:#f3b9b9;background:#fffafa}.step.s-mid{border-color:#f2d49b;background:#fffcf5}.step.s-check{border-color:#d5d8e0;background:#fafbfc}.step.s-ok{border-color:#bfe6d6;background:#f6fcf9}.step.s-na{opacity:.6}
-.step.is-next{box-shadow:0 0 0 2px var(--mint,#00A882)}
-.step-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.step-n{width:22px;height:22px;border-radius:50%;background:#1C1C2E;color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
-.step ul{margin:6px 0 0;padding-left:16px}.grp{border:1px solid #E5E7EB;border-left:4px solid #D5D8E0;border-radius:10px;padding:10px 14px 10px;margin:0 0 12px;background:#fff}.grp-h{display:flex;gap:10px;align-items:center;margin:-10px -14px 8px;padding:10px 14px;border-radius:0 9px 0 0;background:#F9FAFB;border-bottom:1px solid #E5E7EB}.grp-l{margin:8px 0 0 2px}
+.combo,.tiers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.combo li{border:1px solid var(--line,#e5e7eb);border-radius:10px;padding:10px 12px;background:#fff}.combo-t{font-weight:700;margin-bottom:6px}.combo .st{margin-bottom:6px}
+.combo .s-todo{border-color:#f3b9b9}.combo .s-mid{border-color:#f2d49b}.combo .s-ok{border-color:#bfe6d6}.combo .s-na{background:#fafbfc}.combo .is-next{box-shadow:0 0 0 2px var(--mint,#00A882)}
+.tiers-h{margin:16px 0 8px}.tiers{gap:4px}.tiers li{border-top:4px solid #D5D8E0;padding-top:6px;font-size:12.5px;color:var(--muted,#5d6273)}.tiers li b,.tiers li>span{display:block}.tiers .past{border-color:#1C1C2E}.tiers .here{border-color:#1C1C2E;color:#1C1C2E}
+.tiers .tier-tag{display:inline-block;margin:4px 4px 0 0;padding:1px 8px;border-radius:10px;font-weight:600;background:#1C1C2E;color:#fff}.tiers .tier-tag.goal{background:#fff;color:#1C1C2E;border:1px solid #1C1C2E}
+.combo-d summary{cursor:pointer;color:var(--muted,#5d6273)}.combo-d ol{margin:8px 0 0;padding-left:20px}.next-step{margin-top:14px}
+@media (max-width:900px){.combo,.tiers{grid-template-columns:1fr 1fr}}
+.grp{border:1px solid #E5E7EB;border-left:4px solid #D5D8E0;border-radius:10px;padding:10px 14px 10px;margin:0 0 12px;background:#fff}.grp-h{display:flex;gap:10px;align-items:center;margin:-10px -14px 8px;padding:10px 14px;border-radius:0 9px 0 0;background:#F9FAFB;border-bottom:1px solid #E5E7EB}.grp-l{margin:8px 0 0 2px}
 .grp.s-todo{border-left-color:#DC2626}.grp.s-todo .grp-h{background:#FEF2F2}
 .grp.s-mid{border-left-color:#D97706}.grp.s-mid .grp-h{background:#FFFBEB}
 .grp.s-check{border-left-color:#9CA3AF}
-.grp.s-ok{border-left-color:#16A34A}.grp.s-ok .grp-h{background:#F0FDF4}.back{display:inline-block;font-size:13px;color:var(--muted,#6B7280);text-decoration:none;margin-bottom:6px}.back:hover{color:#00A882}.step-st{margin-top:6px}
+.grp.s-ok{border-left-color:#16A34A}.grp.s-ok .grp-h{background:#F0FDF4}.back{display:inline-block;font-size:13px;color:var(--muted,#6B7280);text-decoration:none;margin-bottom:6px}.back:hover{color:#00A882}
 details.fnd{border-top:1px solid var(--line,#eef0f4);padding:8px 0}details.fnd:first-of-type{border-top:0}
 details.fnd>summary{cursor:pointer;display:flex;align-items:center;gap:8px;list-style:none}details.fnd>summary::-webkit-details-marker{display:none}
 .fnd-b{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:8px 0 2px 4px;font-size:13.5px}.fnd-b .k{color:var(--muted);font-weight:600}
@@ -266,9 +267,6 @@ pre.code{background:var(--navy);color:#e3e5f0;border-radius:8px;padding:12px 14p
 .copy{float:right;margin:-4px -4px 6px 6px}
 .welcome-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
 @media (max-width:980px){.welcome-steps{grid-template-columns:1fr}}
-.step{border:1px solid var(--line);border-radius:var(--radius);padding:14px;background:#fff}
-.step .n{width:24px;height:24px;border-radius:50%;background:var(--mint);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px;margin-bottom:8px}
-.step.soon{opacity:.6}
 </style>
 </head>
 <body>
@@ -333,7 +331,7 @@ const HELP = {
   'Visites non mesurées (estimation)': '<b>Part des visites absentes de l\'outil d\'analyse</b> : visiteurs qui refusent les cookies (si Consent Mode Basic) et bloqueurs de publicité, selon le mode de collecte.<br><br>Moyennes de marché France, pas les chiffres du site : à recaler avec ses données GA4.',
   'ID visiteur limité à 7 jours': '<b>Trafic Safari / iOS</b> dont l\'identifiant visiteur expire au bout de 7 jours (ITP). Effet : nouveaux visiteurs surestimés, revisites et valeur client sous-estimées.<br><br><b>Attendu</b> : cookie posé par un serveur sur la même IP que le site → 13 mois.',
   'Avant consentement / après refus': '<b>Nombre d\'outils qui collectent</b> (appels de collecte ou cookies) avant tout choix du visiteur, puis après « Tout refuser ».<br><br><b>Attendu</b> : 0 / 0, hors outils exemptés.',
-  'Combo cible': '<b>Le dispositif de mesure idéal</b>, contrôle par contrôle, avec la preuve observée.<br><br>Score : ✅ = 1 point, 🟠 = 0,5, ❌ = 0. ❔ (non vérifiable sans accès) et ➖ (sans objet) ne comptent pas.',
+  'Combo cible': '<b>La mesure visée, en 4 étapes</b> : conformité, Consent Mode, signaux de conversion, collecte first-party.<br><br>Une étape prend le statut de son constat le plus grave ; elle reste « À vérifier » si le site n\'a pas pu être observé.<br><br>Paliers de la collecte : la cible est « même infrastructure », celle qui garde l\'identifiant au-delà de 7 jours sur Safari.',
   'CMP en place': '<b>Bandeau de consentement</b> qui recueille le choix du visiteur.<br><br><b>Attendu</b> : bandeau affiché avant tout dépôt de cookie, « Accepter » et « Refuser » au même niveau.',
   'Consent Mode v2 (Basic ou Advanced selon DPO)': '<b>Transmission du choix aux tags Google</b> (paramètre gcs).<br>Basic : rien n\'est envoyé avant consentement. Advanced : pings sans cookie, modélisés par Google.<br><br><b>Attendu</b> : l\'un des deux, choisi avec le DPO.',
   'Consent Mode : refusé par défaut': '<b>État avant le choix</b>, lu dans le paramètre gcd des hits Google.<br><br><b>Attendu</b> : « refusé » par défaut (lettres p, q, r). Les lettres t, u, v = accordé par défaut : non conforme.',
@@ -612,20 +610,6 @@ async function viewBatch(id) {
   if (['running', 'queued'].includes(b.status)) window.batchTimer = setInterval(() => { if (!document.getElementById('mailModal')) draw().catch(() => {}); }, 5000);
 }
 
-// Infobulle de la note combo cible : règle de calcul + détail des contrôles du site
-function comboTip(combo) {
-  const ch = listOf(combo.checks);
-  const by = (st) => ch.filter((c) => c.status === st);
-  const ok = by('ok'), part = by('partiel'), ko = by('ko'), out = ch.filter((c) => ['à vérifier', 'n/a'].includes(c.status));
-  const li = (arr) => arr.map((c) => `· ${esc(c.label)}`).join('<br>');
-  return `<b>Combo cible : la configuration de mesure visée</b>, en ${ch.length} contrôles (consentement, Consent Mode, fiabilité de la collecte, first-party et server-side, signaux publicitaires).<br><br>`
-    + `<b>Calcul :</b> en place = 1 point, partiel = 0,5, absent = 0. Les contrôles non vérifiables de l'extérieur ou sans objet ne comptent pas dans le total.<br><br>`
-    + `<b>Ici ${esc(combo.score)}</b> : ${ok.length} en place, ${part.length} partiel(s), ${ko.length} absent(s), ${out.length} hors barème.`
-    + (ko.length ? `<br><br><b>Absents</b><br>${li(ko)}` : '')
-    + (part.length ? `<br><br><b>Partiels</b><br>${li(part)}` : '')
-    + (out.length ? `<br><br><b>Hors barème</b><br>${li(out)}` : '')
-    + '<br><br>Détail et preuves : onglet Détails techniques.';
-}
 
 // ============ Suivi des sites scannés ============
 // v0.37.38 (B22) : critère de sortie de la phase 1, mesuré à chaque « Valider avant envoi »
@@ -1495,16 +1479,22 @@ async function loadProspect(id) {
   const mb = $('#mailbtn'); if (mb) mb.onclick = () => openMail(p);
   const opp = $('#opp');
   if (opp) {
-    // v0.37.27 : une seule page d'audit. Parcours cible (4 étapes) puis constats : observé · impact · action (registre core/findings.js)
+    // v0.37.27 : une seule page d'audit. Combo cible (4 étapes) puis constats : observé · impact · action (registre core/findings.js)
     const T = p.target || { steps: [] };
     const SC = STEP_ST;
     const lab = Object.fromEntries(p.findings.map((f) => [f.id, f.label]));
     const nx = T.steps.find((x) => x.id === T.next);
-    opp.innerHTML = `<div class="card" style="margin-top:18px"><div class="section-t"><h2>Parcours cible</h2><span class="small muted">${T.done} / ${T.applicable} étape(s) en place · potentiel ${esc(p.potential)} · ${p.adsTools.length ? `${p.adsTools.length} partenaire(s) publicitaire(s)` : 'aucune balise publicitaire'}</span></div>
+    const sig = T.steps.find((x) => x.id === 'signaux') || {};
+    const pub = p.adsTools.length ? `${p.adsTools.length} partenaire(s) publicitaire(s)` : sig.unproven ? 'publicité non vérifiée' : 'aucune balise publicitaire';
+    // v0.37.44 : combo cible en une ligne (statut et constat principal par étape), paliers de la collecte, prochaine étape
+    const ti = T.tier;
+    opp.innerHTML = `<div class="card" style="margin-top:18px"><div class="section-t"><h2>Combo cible</h2><span class="small muted">${T.done} / ${T.applicable} étape(s) en place · potentiel ${esc(p.potential)} · ${pub}</span></div>
+      <ol class="combo">${T.steps.map((st, i) => { const c = SC[st.status] || SC['à vérifier']; return `<li class="${c[0]}${st.id === T.next ? ' is-next' : ''}"><div class="combo-t">${i + 1}. ${esc(st.title)}</div><span class="st ${c[1]}">${c[2]}</span>
+        <div class="small">${esc(st.short)}${st.more ? ` <span class="muted">+ ${st.more} autre${st.more > 1 ? 's' : ''}</span>` : ''}</div></li>`; }).join('')}</ol>
+      ${ti ? `<div class="tiers-h"><b>Paliers de la collecte</b> <span class="small muted">${esc(ti.detail)}${ti.others.length ? ` · aussi : ${ti.others.map((o) => `${esc(o.tool)} au palier ${o.tier}`).join(', ')}` : ''}</span></div>
+      <ol class="tiers">${ti.tiers.map((x, i) => { const n = i + 1; const here = n === ti.current; return `<li class="${here ? 'here' : ti.current && n < ti.current ? 'past' : ''}"${here ? ' aria-current="step"' : ''}><b>${n}. ${esc(x.label)}</b><span>${esc(x.safari)}</span>${here ? '<span class="tier-tag">vous êtes ici</span>' : ''}${n === ti.target && (!ti.current || ti.current < ti.target) ? '<span class="tier-tag goal">cible</span>' : ''}</li>`; }).join('')}</ol>` : ''}
       ${nx ? `<div class="next-step"><b>Prochaine étape : ${esc(nx.title)}</b>${nx.action ? ` · ${esc(nx.action)}` : ''}</div>` : '<div class="next-step"><b>Toutes les étapes vérifiables de l\'extérieur sont en place.</b></div>'}
-      <ol class="steps">${T.steps.map((st, i) => { const c = SC[st.status] || SC['à vérifier']; return `<li class="step ${c[0]}${st.id === T.next ? ' is-next' : ''}"><div class="step-h"><span class="step-n">${i + 1}</span><b>${esc(st.title)}</b></div><div class="step-st"><span class="st ${c[1]}">${c[2]}</span></div>
-        ${st.seen && st.status !== 'sans objet' ? `<div class="small" style="margin-top:6px"><b>Constaté :</b> ${esc(st.seen)}</div>` : ''}${st.findings.length ? `<ul class="small">${st.findings.map((id) => `<li>${esc(lab[id] || id)}</li>`).join('')}</ul>` : ''}
-        <div class="small muted" style="margin-top:6px"><b>Cible :</b> ${esc(st.goal)}</div></li>`; }).join('')}</ol></div>
+      <details class="small combo-d"><summary>Ce qui est attendu à chaque étape</summary><ol>${T.steps.map((st) => `<li><b>${esc(st.title)} :</b> ${esc(st.goal)}</li>`).join('')}</ol></details></div>
     <div class="card"><div class="section-t"><h2>Constats par étape</h2><span class="small muted">du plus urgent au moins urgent · clic sur un constat pour le détail : observé · impact · action</span></div>
       ${(() => {
         // v0.37.40 (B28) : constats regroupés par étape : détecté, ce qu'il faut faire, offre liée ; ordre de gravité, parcours à égalité
@@ -1582,7 +1572,7 @@ async function viewCapture(id) {
         <button type="button" id="re" title="Recalcule l'analyse à partir des captures de ce scan, sans relancer de navigateur">↻ Ré-analyser</button>
         <div class="mm-t">Approfondir</div>
         <button type="button" id="convj" title="Une fenêtre s'ouvre : accepte le bandeau, puis fais le chemin (produit, panier, début de commande, sans payer ; ou formulaire avec des données de test) et ferme la fenêtre. Le parcours est rattaché à cet audit.">🛒 ${s.conversionJourney ? 'Refaire' : 'Enregistrer'} le parcours de conversion</button>
-        <a href="/api/captures/${encodeURIComponent(id)}/cro" target="_blank" rel="noopener" title="Page interne, jamais envoyée : où en est le site sur le parcours cible, questions par étape, et questions CRO si un outil de test est en place">◎ Préparer le rendez-vous</a>
+        <a href="/api/captures/${encodeURIComponent(id)}/cro" target="_blank" rel="noopener" title="Page interne, jamais envoyée : où en est le site sur le combo cible, questions par étape, et questions CRO si un outil de test est en place">◎ Préparer le rendez-vous</a>
         <button type="button" id="topdm" title="Plan de marquage complet déduit du site (mission)">▤ Plan de marquage détaillé</button>
         <div class="mm-t">Fichiers</div>
         <a href="/api/captures/${encodeURIComponent(id)}/download">⤓ Télécharger summary.json</a>
@@ -1625,11 +1615,11 @@ async function viewCapture(id) {
     ${L ? (() => {
       // v0.37.27 : ce que deviennent les visiteurs qui refusent, outil par outil (plus de « ≈ 0 % perdu » : un ping sans cookie n'est pas une visite comptée)
       // v0.37.31 : deux questions séparées. 1) Que fait chaque outil quand le visiteur refuse, et ce que ça change dans les rapports
-      // (la conformité reste à l'étape 1 du parcours cible). 2) Safari / iOS, qui touche aussi les visiteurs qui acceptent.
+      // (la conformité reste à l'étape 1 du combo cible). 2) Safari / iOS, qui touche aussi les visiteurs qui acceptent.
       const REF = {
         cookieless: () => ['envoie un signal sans cookie (mode Advanced)', 'visites comptées seulement si la modélisation de la propriété GA4 est active : à vérifier dans GA4'],
         blocked: (t) => ['ne mesure rien', `environ ${rangeTxt(t.range)} des visites absentes de l'outil`],
-        collects: (t) => [`continue de mesurer${t.hint ? ` (${t.hint})` : ''}`, 'visites comptées ; la conformité est traitée à l\'étape Conformité du parcours cible'],
+        collects: (t) => [`continue de mesurer${t.hint ? ` (${t.hint})` : ''}`, 'visites comptées ; la conformité est traitée à l\'étape Conformité du combo cible'],
         unknown: (t) => [t.note || 'comportement après refus non capturé', 'à vérifier'],
       };
       return `<div class="card"><div class="section-t"><h2>Ce que la mesure ne voit pas</h2><span class="small muted">${L.calibrated ? 'chiffres du site' : 'moyennes du marché, à recaler avec les chiffres du site'} ${calBadge}</span></div>

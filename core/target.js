@@ -37,12 +37,37 @@ function offerStep(o) {
   return ix.length ? Math.min(...ix) : null;
 }
 
+// v0.37.44 : paliers de la collecte (étape 4 du combo cible), lus sur l'envoi de l'outil de mesure principal.
+// Le palier 3 est la cible : c'est lui qui garde l'identifiant sur Safari (même adresse IP que le site) ; un sous-domaine servi ailleurs ne suffit pas.
+const TIERS = [
+  { id: 'tiers', label: 'Domaine tiers', safari: 'Safari : 7 jours' },
+  { id: 'sous_domaine', label: 'Sous-domaine du site', safari: 'Safari : 7 jours' },
+  { id: 'meme_infra', label: 'Même infrastructure', safari: 'Safari : jusqu\'à 13 mois' },
+  { id: 'meme_origine', label: 'Même origine', safari: 'Safari : jusqu\'à 13 mois' },
+];
+const TARGET_TIER = 3;
+const TIER_OF = { A: 1, B: 2, C: 2, D: 3, E: 4, S1: 1, S2: 2, S3: 3 };
+const tierOf = (c) => TIER_OF[String(c.clientScenario || c.scenario || '').replace('?', '')] || null;
+function collectTier(m) {
+  const an = (Array.isArray(m.collection) ? m.collection : []).filter((c) => c.kind === 'analytics' && tierOf(c));
+  const byHits = [...an].sort((a, b) => (b.hits || 0) - (a.hits || 0)); const based = (m.loss || {}).basedOn;
+  const main = byHits.find((c) => c.tool === based) || byHits[0];
+  if (!main) return { tiers: TIERS, current: null, target: TARGET_TIER, tool: null, detail: 'Aucun envoi de mesure d\'audience observé : palier non déterminé', others: [] };
+  const current = tierOf(main); const ep = main.endpoint || '';
+  const detail = current === 1 ? `${main.tool} envoie directement à ${ep || 'l\'éditeur'}`
+    : current === 2 ? `${main.tool} passe par ${ep}, ${String(main.clientScenario || main.scenario).startsWith('B') ? 'qui pointe vers un prestataire' : /IP non disponible/.test(main.evidence || '') ? 'hébergement à vérifier' : 'servi par une autre infrastructure que le site'}`
+      : `${main.tool} passe par ${ep}, ${current === 3 ? 'servi par l\'infrastructure du site' : 'le domaine du site lui-même'}`;
+  const others = an.filter((c) => c !== main && tierOf(c) !== current).map((c) => ({ tool: c.tool, tier: tierOf(c) })).filter((x, i, l) => l.findIndex((y) => y.tool === x.tool && y.tier === x.tier) === i);
+  return { tiers: TIERS, current, target: TARGET_TIER, tool: main.tool, detail, others };
+}
+
 function computeTarget(r, summary) {
   const m = (summary || {}).measurement || {};
   const ctx = r.targetCtx && !summary ? r.targetCtx : {
     google: Object.keys(m.consentByDestination || {}).length > 0 || (Array.isArray(m.consentByDestination) && m.consentByDestination.length > 0) || (r.findings || []).some((f) => (REGISTRY[f.id] || {}).axis === 'cm'),
     ads: (r.adsTools || []).length > 0 || (r.findings || []).some((f) => (REGISTRY[f.id] || {}).axis === 'ads'),
     unreliable: unreliableScenarios(summary),
+    tier: collectTier(m),
   };
   const offers = shownOffers(r.offers);
   const steps = STEPS.map((st, idx) => {
@@ -53,7 +78,10 @@ function computeTarget(r, summary) {
     const status = unseen.length ? 'à vérifier' : raw;
     const sy = (r.synth || []).find((x) => x.axis === st.title); // v0.37.31 : ce qui a été constaté (synthèse du rapport), distinct de la cible
     const open = status !== 'en place' && status !== 'sans objet';
-    return { id: st.id, title: st.title, goal: st.goal, unproven: unseen.length > 0,
+    // Une ligne par étape : le constat le plus grave (les autres sont dans « Constats par étape »)
+    const lead = strong[0] || fs[0];
+    const short = unseen.length ? `Non observé de façon fiable ${unseen.map((k) => SITUATION[k]).join(' ni ')}` : lead ? (REGISTRY[lead.id] || {}).label : status === 'sans objet' ? 'Étape non concernée' : 'Rien à signaler';
+    return { id: st.id, title: st.title, goal: st.goal, short, more: unseen.length ? 0 : Math.max(0, fs.length - 1), unproven: unseen.length > 0,
       seen: unseen.length ? `Le site n'a pas pu être observé de façon fiable ${unseen.map((k) => SITUATION[k]).join(' ni ')}` : sy ? sy.seen : null,
       impact: unseen.length ? 'Aucune conclusion sur cette étape tant que ce point n\'est pas contrôlé' : sy ? sy.impact : null,
       status, findings: fs.map((f) => f.id), action: unseen.length ? `Contrôler cette étape ${unseen.map((k) => SITUATION[k]).join(' et ')}.` : strong[0] ? (REGISTRY[strong[0].id] || {}).action : fs[0] ? (REGISTRY[fs[0].id] || {}).action : null,
@@ -61,11 +89,11 @@ function computeTarget(r, summary) {
       note: st.id === 'first_party' && open ? COLLECT_NOTE : null };
   });
   const next = steps.find((x) => x.status === 'prioritaire') || steps.find((x) => x.status === 'à traiter') || steps.find((x) => x.status === 'à vérifier') || null;
-  return { ctx, steps, next: next ? next.id : null, done: steps.filter((x) => x.status === 'en place').length, applicable: steps.filter((x) => x.status !== 'sans objet').length };
+  return { ctx, steps, tier: ctx.tier, next: next ? next.id : null, done: steps.filter((x) => x.status === 'en place').length, applicable: steps.filter((x) => x.status !== 'sans objet').length };
 }
 
 // Ordre de lecture : la gravité d'abord, l'ordre du parcours à égalité (docs/VOCABULAIRE.md, règle du 14/12)
 const RANK = { prioritaire: 0, 'à traiter': 1, 'à vérifier': 2, 'en place': 3, 'sans objet': 4 };
 const byGravity = (steps) => steps.map((x, i) => [x, i]).sort((a, b) => (RANK[a[0].status] - RANK[b[0].status]) || (a[1] - b[1])).map((x) => x[0]);
 
-module.exports = { computeTarget, unreliableScenarios, AXIS_STEP, STEPS, COLLECT_NOTE, byGravity, RANK };
+module.exports = { computeTarget, collectTier, TIERS, unreliableScenarios, AXIS_STEP, STEPS, COLLECT_NOTE, byGravity, RANK };

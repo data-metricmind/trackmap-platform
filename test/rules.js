@@ -2,6 +2,7 @@
 // rules.js — Règles de cohérence (v0.37.43), lancées par npm test. Elles valent pour tous les scans de test, plus quelques cas construits.
 // 1. Une étape n'est « en place » ou « sans objet » que si les situations dont elle dépend ont été observées de façon fiable.
 // 2. Meta : « pas de déduplication » seulement si le pixel et la passerelle sont tous deux visibles, sans identifiant commun.
+// 4. Combo cible : palier de collecte de l'outil de mesure principal, jamais deviné quand aucun envoi n'est observé.
 // 3. Offres : les mêmes sur la page d'audit, dans le rapport, dans le suivi et dans le mail.
 const fs = require('fs'); const path = require('path');
 const ROOT = path.resolve(__dirname, '..'); const FIX = path.join(__dirname, 'fixtures');
@@ -49,6 +50,13 @@ for (const [name, status, evidence, want] of META) {
   const got = R.buildReport(s, P).findings.filter((f) => /^meta_/.test(f.id)).map((f) => f.id);
   t(want ? got.length === 1 && got[0] === want : !got.length, `Meta, ${name} : attendu ${want || 'aucun constat'}, obtenu ${got.join(', ') || 'aucun'}`);
 }
+
+// Combo cible : paliers de la collecte
+const TIER = { 'cofidis-2026-11-25': 1, 'thoiry-2026-11-23': 1, 'amex-2026-11-19': 2, 'aesio-2026-12-03': 2, 'mustela-2026-11-24': 2, 'macif-v036': 3, 'perf-cache': null };
+for (const [n, want] of Object.entries(TIER)) { const T = R.buildReport(load(n), P).target; t(T.tier.current === want, `Palier ${n} : attendu ${want}, obtenu ${T.tier.current}`); t(T.steps.every((x) => x.short), `Combo ${n} : une étape sans résumé`); }
+const macif = R.buildReport(load('macif-v036'), P).target.tier; t(macif.others.some((o) => /Piano/.test(o.tool) && o.tier === 2), 'Palier Macif : Piano au palier 2 doit être signalé à côté de GA4');
+const e = load('macif-v036'); e.measurement.collection.forEach((c) => { if (c.id === 'ga4') { c.clientScenario = 'E'; } }); t(R.buildReport(e, P).target.tier.current === 4, 'Palier même origine : attendu 4');
+t(R.applyReview(R.buildReport(load('cofidis-2026-11-25'), P), { excludedFindings: ['safari_id'] }, P).target.tier.current === 1, 'Relecture : le palier de collecte est perdu');
 
 errs.forEach((e) => console.log(`   ✗ ${e}`));
 console.log(`${errs.length ? '✗' : '✓'} Règles de cohérence : ${ok} OK, ${errs.length} en échec`);

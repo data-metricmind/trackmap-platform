@@ -14,6 +14,17 @@ Référence unique des mots et des couleurs affichés par TrackMap (page d'audit
 
 L'ordre est le même quel que soit l'angle du profil agence (média ou conformité) : l'angle joue sur le choix des constats du mail et le classement des offres.
 
+### Paliers de la collecte (étape 4)
+
+| Palier | Nom | Safari |
+|---|---|---|
+| 1 | Domaine tiers | 7 jours |
+| 2 | Sous-domaine du site, hébergé ailleurs (CNAME ou autre adresse IP) | 7 jours |
+| 3 | Même infrastructure que le site (même plage d'adresses IP) : la cible | jusqu'à 13 mois |
+| 4 | Même origine (chemin du site) | jusqu'à 13 mois |
+
+Ne pas dire « même site » : un sous-domaine est déjà le même site, c'est l'infrastructure qui compte pour Safari. Calcul : `collectTier` dans `core/target.js`.
+
 ## Une seule échelle
 
 | Niveau d'un constat | Statut d'une étape | Couleur |
@@ -48,7 +59,7 @@ Une étape prend le statut de son pire constat observé. « En place » et « Sa
 | visiteurs qui refusent les cookies | refusants, opt-out |
 | identifiant visiteur | client ID, cookie _ga |
 | paramètres de campagne | UTM |
-| parcours cible, prochaine étape | combo cible, score |
+| parcours cible, prochaine étape (rapport et mail) | combo cible (réservé à la page d'audit, usage interne), score |
 
 ## Règle de priorité (décidée le 14/12)
 
