@@ -437,6 +437,27 @@ const server = http.createServer(async (req, res) => {
       return res.end(R.renderReport(R.applyReview(R.buildReport(s, P0), readReview(id), P0)));
     }
 
+    // v0.37.47 : plusieurs rapports à la fois (cochés dans le suivi) : un PDF, ou un .zip au-delà
+    if (req.method === 'POST' && p === '/api/reports/pdf') {
+      const b = JSON.parse(await readBody(req) || '{}'); const ids = [...new Set((Array.isArray(b.captures) ? b.captures : []).map(String))];
+      if (!ids.length) return json(res, 400, { error: 'Aucun rapport coché' });
+      if (ids.length > 20) return json(res, 400, { error: '20 rapports à la fois au maximum' });
+      const R = fresh('../core/report'); const P0 = fresh('../core/profile').load(); const jobsPdf = []; const skipped = [];
+      ids.forEach((x) => {
+        const id = safeId(x); const s = id && readSummary(id);
+        if (!s || !s.measurement || s.valid === false) { skipped.push(s ? siteKey(s.url) : x); return; }
+        const base = `rapport-${siteKey(s.url)}-${String(s.capturedAt || '').slice(0, 10)}`.replace(/[^\w.-]/g, '_');
+        const n = jobsPdf.filter((y) => y.base === base).length;
+        jobsPdf.push({ base, name: `${base}${n ? `-${n + 1}` : ''}.pdf`, html: R.renderReport(R.applyReview(R.buildReport(s, P0), readReview(id), P0)) });
+      });
+      if (!jobsPdf.length) return json(res, 400, { error: 'Aucun des audits cochés ne permet de produire un rapport (scan bloqué ou incomplet)' });
+      const pdfs = await require('../core/pdf').htmlToPdf(jobsPdf.map((x) => x.html), { court: b.court === true });
+      const one = pdfs.length === 1; const data = one ? pdfs[0] : require('../core/zip').zip(jobsPdf.map((x, i) => ({ name: x.name, data: pdfs[i] })));
+      const name = one ? jobsPdf[0].name : `rapports-${new Date().toISOString().slice(0, 10)}.zip`;
+      res.writeHead(200, { 'Content-Type': one ? 'application/pdf' : 'application/zip', 'Content-Length': data.length, 'Content-Disposition': `attachment; filename="${name}"`, 'X-Skipped': encodeURIComponent(skipped.join(', ')) });
+      return res.end(data);
+    }
+
     if (req.method === 'GET' && p === '/api/validations') return json(res, 200, vlogSummary());
     if (req.method === 'GET' && p === '/api/suivi') return json(res, 200, { statuses: SUIVI_ST, rows: suiviRows() });
     if (req.method === 'GET' && p === '/api/suivi/csv') {

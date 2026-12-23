@@ -41,6 +41,7 @@ aside{width:280px;flex:none;background:var(--navy);color:#cfd0dc;display:flex;fl
 .nav [hidden],.hist [hidden]{display:none !important}
 .hist .more-pl{font-size:12px;color:#8d8fa6;padding:4px 10px;display:block;text-decoration:none}.hist{display:flex;flex-direction:column}.hist.msn-first .msn{order:-1}
 .nav button.sub{padding:7px 12px 7px 22px;font-size:13px;margin:0;color:#cfd0dc}
+.nav button.sub.soon:not(.active){color:#8d8fa6}
 .nav button.sub.active{color:#fff}
 .hist{flex:1;overflow:auto;padding:6px 12px 20px;border-top:1px solid var(--navy-3)}
 .hist h4{margin:14px 8px 6px;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#8d8fa6;font-weight:600}
@@ -149,6 +150,10 @@ tr:last-child td{border-bottom:0}
 .combo .s-todo{border-color:#f3b9b9}.combo .s-mid{border-color:#f2d49b}.combo .s-ok{border-color:#bfe6d6}.combo .s-na{background:#fafbfc}.combo .is-next{box-shadow:0 0 0 2px var(--mint,#00A882)}
 .tiers-h{margin:16px 0 8px}.tiers{gap:4px}.tiers li{border-top:4px solid #D5D8E0;padding-top:6px;font-size:12.5px;color:var(--muted,#5d6273)}.tiers li b,.tiers li>span{display:block}.tiers .past{border-color:#1C1C2E}.tiers .here{border-color:#1C1C2E;color:#1C1C2E}
 .tiers .tier-tag{display:inline-block;margin:4px 4px 0 0;padding:1px 8px;border-radius:10px;font-weight:600;background:#1C1C2E;color:#fff}.tiers .tier-tag.goal{background:#fff;color:#1C1C2E;border:1px solid #1C1C2E}
+.pickbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#eaf7f2;border:1px solid #bfe6d6;border-radius:10px;padding:10px 14px;margin:0 0 14px}.pickbar[hidden]{display:none}.pickbar label{margin:0;font-weight:400}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}.three>.q{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}.three h2{margin:0 0 10px;font-size:16px}.three dl{margin:0;font-size:13px}.three dt{color:var(--muted,#5d6273);margin-top:8px}.three dt:first-child{margin-top:0}.three dd{margin:0;overflow-wrap:anywhere}.three ol{margin:0;padding-left:20px;font-size:13px}.three li{margin-bottom:10px}.three li div{margin-top:2px}
+@media (max-width:1000px){.three{grid-template-columns:1fr}}
+.deeper{margin:18px 0}.deeper>summary{cursor:pointer;font-weight:600;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:#fff}.deeper[open]>summary{margin-bottom:14px}
 .combo-d summary{cursor:pointer;color:var(--muted,#5d6273)}.combo-d ol{margin:8px 0 0;padding-left:20px}.next-step{margin-top:14px}
 @media (max-width:900px){.combo,.tiers{grid-template-columns:1fr 1fr}}
 .grp{border:1px solid #E5E7EB;border-left:4px solid #D5D8E0;border-radius:10px;padding:10px 14px 10px;margin:0 0 12px;background:#fff}.grp-h{display:flex;gap:10px;align-items:center;margin:-10px -14px 8px;padding:10px 14px;border-radius:0 9px 0 0;background:#F9FAFB;border-bottom:1px solid #E5E7EB}.grp-l{margin:8px 0 0 2px}
@@ -273,16 +278,22 @@ pre.code{background:var(--navy);color:#e3e5f0;border-radius:8px;padding:12px 14p
 <aside>
   <div class="brand"><div class="logo">T</div><div><b>TrackMap</b><small>Metricmind · local · <span id="ver"></span></small></div></div>
   <div class="nav">
-    <div class="nav-g" data-group="audit"><span class="ic">◎</span>Prospection <span class="pill" style="margin-left:auto">avant-vente</span></div>
+    <div class="nav-g" data-group="audit"><span class="ic">◎</span>Pré-diagnostic</div>
     <button class="sub" data-nav="suivi" title="Tous les sites scannés : état du scan, potentiel, statut commercial"><span class="ic">›</span>Suivi des sites</button>
-    <button class="sub" data-nav="audit" title="Scanner un ou plusieurs sites, ou importer des HAR pour un site qui bloque le scan"><span class="ic">›</span>Nouvel audit</button>
-    <!-- v0.37.19 : outils de mission repliés par défaut (la prospection est l'usage courant) -->
-    <div class="nav-g" data-group="pdm" title="Plan de marquage et parcours : outils de mission"><span class="ic">▤</span>Missions <span class="pill" style="margin-left:auto">plan de marquage</span></div>
+    <button class="sub" data-nav="audit" title="Scanner un ou plusieurs sites, ou importer des HAR pour un site qui bloque le scan"><span class="ic">›</span>Nouveau pré-diagnostic</button>
+
+    <div class="nav-g" data-group="avenir"><span class="ic">◇</span>À venir</div>
+    <button class="sub soon" data-nav="avenir/tests"><span class="ic">›</span>Tests guidés</button>
+    <button class="sub soon" data-nav="avenir/connexions"><span class="ic">›</span>Audit connecté</button>
+    <button class="sub soon" data-nav="avenir/priorites"><span class="ic">›</span>Priorités par IA</button>
+    <button class="sub soon" data-nav="avenir/evolution"><span class="ic">›</span>Évolution mensuelle</button>
+
+    <div class="nav-g" data-group="pdm" title="Plan de marquage et parcours : outils de mission, sans nouveau développement"><span class="ic">▤</span>Plans de marquage</div>
     <button class="sub msn" data-nav="plans" title="Tous les plans de marquage et parcours enregistrés"><span class="ic">›</span>Plans et parcours</button>
     <button class="sub msn" data-nav="pdm" title="Nouveau plan de marquage déduit du site"><span class="ic">›</span>Nouveau plan depuis le site</button>
     <button class="sub msn" data-nav="brief"><span class="ic">›</span>Nouveau plan depuis un brief</button>
     <button class="sub msn" data-nav="record"><span class="ic">›</span>Enregistrer un parcours</button>
-    <!-- v0.37.30 : réglages en bas du menu (profil agence, utilisateurs pour l'administrateur) -->
+
     <div class="nav-g" data-group="settings"><span class="ic">⚙</span>Réglages</div>
     <button class="sub" data-nav="profile" title="Nom, signature, angle du rapport et offres de l'agence"><span class="ic">›</span>Profil agence et offres</button>
   </div>
@@ -470,6 +481,7 @@ const routes = {
   audit: viewAudit, plans: viewPlans, pdm: viewPdmForm, import: viewImport, brief: viewBrief, record: viewRecordForm, journey: viewJourney,
   capture: viewCapture, suivi: viewSuivi, plan: viewPlan, job: viewJob, batch: viewBatchForm, lot: viewBatch, profile: viewProfile,
   valider: viewValidate, // v0.37.21
+  avenir: viewSoon, // v0.37.47
 };
 function go(hash) { location.hash = hash; }
 async function render() {
@@ -478,9 +490,9 @@ async function render() {
   if (current && name !== 'job') { current.close(); current = null; }
   if (window.batchTimer) { clearInterval(window.batchTimer); window.batchTimer = null; }
   ['mailModal', 'calModal', 'lkModal'].forEach((x) => { const el = document.getElementById(x); if (el) el.remove(); });
-  document.querySelectorAll('[data-nav]').forEach((b) => b.classList.toggle('active', b.dataset.nav === (name === 'import' ? 'audit' : (name || 'suivi')))); // v0.37.30 : l'import fait partie de « Nouvel audit »
+  document.querySelectorAll('[data-nav]').forEach((b) => b.classList.toggle('active', b.dataset.nav === (name === 'import' ? 'audit' : name === 'avenir' ? `avenir/${rest[0]}` : (name || 'suivi')))); // v0.37.30 : l'import fait partie de « Nouvel audit »
   // Groupe actif : l'audit (scan, import, rapport d'audit) ou le plan de marquage (site, brief, parcours, plan)
-  const group = ['audit', 'import', 'capture', 'suivi', 'batch', 'lot', 'valider', ''].includes(name || '') ? 'audit' : ['plans', 'pdm', 'brief', 'record', 'journey', 'plan'].includes(name) ? 'pdm' : ['profile', 'comptes'].includes(name) ? 'settings' : null;
+  const group = ['audit', 'import', 'capture', 'suivi', 'batch', 'lot', 'valider', ''].includes(name || '') ? 'audit' : ['plans', 'pdm', 'brief', 'record', 'journey', 'plan'].includes(name) ? 'pdm' : ['profile', 'comptes'].includes(name) ? 'settings' : name === 'avenir' ? 'avenir' : null;
   document.querySelectorAll('.nav-g').forEach((g) => g.classList.toggle('active', g.dataset.group === group));
   // v0.37.35 : le bas du menu suit la page : audits récents en prospection, plans et parcours dans les missions
   // v0.37.36 : audits récents et plans de marquage toujours visibles ; dans les pages Missions, les plans passent en premier
@@ -493,7 +505,7 @@ async function render() {
 window.addEventListener('hashchange', render);
 // v0.37.20 : chaque groupe du menu (Prospection, Missions, Administration…) se replie / se déplie, état mémorisé ;
 // Prospection ouvert par défaut, les autres repliés ; les listes de plans et parcours suivent le groupe Missions
-const NAV_DEF = { audit: true };
+const NAV_DEF = { audit: true, avenir: true };
 function navState(g) { try { const v = localStorage.getItem(`nav_${g}`); if (v != null) return v === '1'; } catch (_) {} return g in NAV_DEF ? NAV_DEF[g] : false; }
 function navApply() {
   document.querySelectorAll('.nav .nav-g').forEach((h) => {
@@ -536,6 +548,28 @@ async function refreshHistory() {
       <div class="s">${fmtDate(p.generatedAt)}${p.source === 'brief' ? ' · brief' : ''}${p.vertical ? ` · ${esc(VERTICALS[p.vertical] || p.vertical)}` : ''}</div>
     </button>`).join('') + (plOk.length > 4 ? `<a class="more-pl" href="#plans">+ ${plOk.length - 4} plan(s) : voir tous</a>` : '') : '<div class="empty">Aucun plan pour l\'instant</div>';
   document.querySelectorAll('.hist .item').forEach((b) => b.classList.toggle('active', b.dataset.href === location.hash));
+}
+
+// ============ À venir (v0.37.47) ============
+// Ce qui est prévu mais pas développé : dit clairement, avec ce qui marche déjà. Une fonction livrée sort de cette liste et du menu « À venir ».
+const SOON = {
+  tests: { title: 'Tests guidés', what: 'Une liste de tests selon le type de site : arriver d\'une campagne, voir le formulaire ou le produit, commencer, terminer, refaire en refusant les cookies. Chaque test se coche quand l\'action est vue.',
+    gain: 'Savoir si les actions importantes sont vraiment envoyées. Un test non fait s\'affiche « non testé », jamais comme une erreur.',
+    now: 'Tu peux déjà enregistrer un parcours à la main : ouvre un audit, puis Autres actions, « Enregistrer le parcours de conversion ».' },
+  connexions: { title: 'Audit connecté', what: 'Avec un accès en lecture donné par le client : GA4 d\'abord, puis Google Tag Manager et Piano Analytics. Google Ads plus tard. Le plan de marquage du client peut servir de référence.',
+    gain: 'Suivre une action de bout en bout : prévue, envoyée par le site, reçue par l\'outil.',
+    now: 'Tu peux déjà importer un conteneur GTM, Adobe Launch ou Commanders Act depuis un audit, dans « Aller plus loin ».' },
+  priorites: { title: 'Priorités par IA', what: 'Relier les constats qui ont la même cause, les classer selon le contexte du client et adapter le texte au lecteur. Tu choisiras ton modèle, avec ta clé API.',
+    gain: 'Un ordre d\'action plus juste. Les constats restent établis par des règles : l\'IA n\'en crée pas et n\'en change pas.',
+    now: 'Les priorités suivent aujourd\'hui une règle fixe : la gravité d\'abord, puis l\'ordre des étapes.' },
+  evolution: { title: 'Évolution mensuelle', what: 'Refaire le même pré-diagnostic chaque mois et montrer les étapes gagnées ou perdues.',
+    gain: 'Une raison concrète de recontacter un prospect, et la preuve avant / après chez un client. Ce n\'est pas de la surveillance en continu.',
+    now: 'Tu peux déjà comparer deux audits d\'un même site : ouvre le plus récent, puis « Aller plus loin ».' },
+};
+function viewSoon(id) {
+  const f = SOON[id]; if (!f) { go('suivi'); return; }
+  $('#view').innerHTML = `<div class="head"><div><h1>${esc(f.title)} <span class="tag">à venir</span></h1><p class="sub">Pas encore développé. Voici ce qui est prévu.</p></div></div>
+    <div class="card"><h3 style="margin-top:0">Ce que ça fera</h3><p>${esc(f.what)}</p><h3>Ce que tu y gagnes</h3><p>${esc(f.gain)}</p><h3>En attendant</h3><p>${esc(f.now)}</p><div class="actions"><a class="btn ghost sm" href="#suivi" style="text-decoration:none">Voir mes sites</a></div></div>`;
 }
 
 // ============ Prospection en lot ============
@@ -634,8 +668,8 @@ async function viewSuivi() {
   // v0.37.8 : tri au choix (mémorisé dans ce navigateur)
   let sortBy = 'prio'; try { sortBy = localStorage.getItem('suiviSort') || 'prio'; } catch (_) {}
   const SORTS = { prio: 'Priorité', recent: 'Plus récents', potential: 'Potentiel', site: 'Site (A → Z)' };
-  const open = new Set();
-  const picked = new Set(); // v0.37.19 : sites cochés pour une ré-analyse ciblée
+  const open = new Set(); let courtPdf = false;
+  const picked = new Set(); // sites cochés : ré-analyse ciblée (v0.37.19), rapports PDF (v0.37.47)
   const stateOf = (r) => (r.running ? (r.running.alert ? ['warn', 'Action requise', 'Le scan attend une action dans la fenêtre du navigateur'] : r.running.state === 'En cours' ? ['blue', 'Scan en cours', ''] : ['blue', 'En file', 'Lancé après le scan en cours'])
     : [...(ST[r.scan] || ['na', r.scan]), r.scanNote || '']);
   const rankOf = (r) => (r.running ? RANK.run : RANK[(ST[r.scan] || ['na'])[0]] ?? 3);
@@ -659,11 +693,15 @@ async function viewSuivi() {
         <select id="sfilt"><option value="">Tous les statuts (${d.rows.length})</option><option value="__val"${filt === '__val' ? ' selected' : ''}>À valider (${d.rows.filter(toVal).length})</option>${d.statuses.filter(count).map((st) => `<option${st === filt ? ' selected' : ''} value="${esc(st)}">${esc(st)} (${count(st)})</option>`).join('')}</select>
         <select id="ssort" title="Tri">${Object.entries(SORTS).map(([k, l]) => `<option value="${k}"${k === sortBy ? ' selected' : ''}>Trier : ${l}</option>`).join('')}</select>
         <a class="btn ghost sm" href="/api/suivi/csv" style="text-decoration:none">⤓ Export CSV</a>
-        <button class="btn sm" id="repick"${picked.size ? '' : ' hidden'}>↻ Ré-analyser la sélection (<span id="npick">${picked.size}</span>)</button>
         ${d.rows.some((r) => r.stale && !r.running) ? `<button class="btn sm" id="reall" title="Analyses faites avec une version antérieure de l'outil : ré-analyse des captures existantes, sans relancer de scan">↻ Tout ré-analyser (${d.rows.filter((r) => r.stale && !r.running).length})</button>` : ''}
         <a class="btn ghost sm" href="#audit" style="text-decoration:none">Scanner des sites avec options</a>
         ${running.length ? `<span class="small muted">${running.length} scan(s) en cours ou en file · mise à jour automatique</span>` : ''}
       </div>
+      <div class="pickbar" id="pickbar"${picked.size ? '' : ' hidden'}><b><span id="npick">${picked.size}</span> site(s) coché(s)</b>
+        <button class="btn sm" id="pdfpick">⤓ Télécharger les rapports PDF</button>
+        <label class="small"><input type="checkbox" id="pdfcourt"${courtPdf ? ' checked' : ''}> version courte</label>
+        <button class="btn ghost sm" id="repick">↻ Ré-analyser</button>
+        <button class="btn ghost sm" id="unpick">Tout décocher</button></div>
       <details class="card" style="padding:14px 18px" ${d.rows.length ? '' : 'open'}><summary style="cursor:pointer;font-weight:600">+ Ajouter des sites au suivi</summary>
         <textarea id="sadd" class="mail-ta" rows="5" style="margin-top:10px" placeholder="https://www.site.fr&#10;https://billetterie.site.fr/&#10;autre-site.com/fr"></textarea>
         <input id="sclient" type="text" placeholder="Client (facultatif) : regroupe plusieurs sites sous un même nom" style="margin-top:8px">
@@ -671,10 +709,10 @@ async function viewSuivi() {
         <div class="actions" style="margin-top:8px"><button class="btn sm" id="saddgo">Ajouter</button></div>
         <div class="hint" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"><b>Ou importer une liste (CSV)</b> : url obligatoire ; typologie, secteur, contexte, contact_nom, contact_email, client facultatifs. Séparateur point-virgule (Excel) ou virgule. <a href="/api/suivi/modele.csv">Télécharger le modèle</a></div>
         <div class="actions" style="margin-top:6px"><input type="file" id="scsv" accept=".csv,text/csv,text/plain"><span class="small muted" id="scsvres"></span></div></details>
-      <div class="card" style="padding:6px 0">${rows.length ? `<table class="suivi2"><thead><tr><th>Site</th><th style="width:130px">État</th><th style="width:96px">Potentiel</th><th>Prochaine étape</th><th style="width:150px">Statut commercial</th><th style="width:230px"></th></tr></thead><tbody>
+      <div class="card" style="padding:6px 0">${rows.length ? `<table class="suivi2"><thead><tr><th><input type="checkbox" id="pickall" title="Tout cocher" aria-label="Tout cocher"> Site</th><th style="width:130px">État</th><th style="width:96px">Potentiel</th><th>Prochaine étape</th><th style="width:150px">Statut commercial</th><th style="width:230px"></th></tr></thead><tbody>
         ${rows.map((r) => { const i = d.rows.indexOf(r); const [cls, lbl, why] = stateOf(r); const f = (r.findings || [])[0]; const more = (r.findings || []).length - 1; const isOpen = open.has(r.host); const pg = pagesTxt(r); return `
         <tr class="s2-row${isOpen ? ' on' : ''}" data-h="${esc(r.host)}">
-          <td>${r.capture && !r.running ? `<input type="checkbox" class="s-pick" data-cap="${esc(r.capture)}"${picked.has(r.capture) ? ' checked' : ''} title="Cocher pour ré-analyser ce site" onclick="event.stopPropagation()"> ` : ''}<span class="s2-car">${isOpen ? '▾' : '▸'}</span> <b>${esc(r.host)}</b>${r.client ? ` <span class="tag">${esc(r.client)}</span>` : ''}<div class="small muted">${r.capture ? fmtDate(r.lastAt) : `ajouté le ${fmtDate(r.lastAt)}`}${r.cmp ? ` · CMP ${esc(r.cmp)}` : ''}${r.stale ? ` · <span class="tag warn" title="Analysé ${r.analyzedWith ? `en v${esc(r.analyzedWith)}` : 'avec une version antérieure'} : une ré-analyse donne le rapport à jour">à ré-analyser</span>` : ''}</div></td>
+          <td>${r.capture && !r.running ? `<input type="checkbox" class="s-pick" data-cap="${esc(r.capture)}"${picked.has(r.capture) ? ' checked' : ''} title="Cocher pour télécharger le rapport ou ré-analyser" aria-label="Cocher ${esc(r.host)}" onclick="event.stopPropagation()"> ` : ''}<span class="s2-car">${isOpen ? '▾' : '▸'}</span> <b>${esc(r.host)}</b>${r.client ? ` <span class="tag">${esc(r.client)}</span>` : ''}<div class="small muted">${r.capture ? fmtDate(r.lastAt) : `ajouté le ${fmtDate(r.lastAt)}`}${r.cmp ? ` · CMP ${esc(r.cmp)}` : ''}${r.stale ? ` · <span class="tag warn" title="Analysé ${r.analyzedWith ? `en v${esc(r.analyzedWith)}` : 'avec une version antérieure'} : une ré-analyse donne le rapport à jour">à ré-analyser</span>` : ''}</div></td>
           <td><span class="st ${cls}" title="${esc(why)}">${esc(lbl)}</span>${r.running ? ` <a class="small" href="#job/${encodeURIComponent(r.running.job)}" onclick="event.stopPropagation()">suivre</a> · <a class="small" href="#" data-stopjob="${esc(r.running.job)}">${r.running.state === 'En cours' ? 'arrêter' : 'retirer'}</a>` : ''}</td>
           <td>${r.potential ? `<span class="pot2 ${potClass(r.potential)}">${esc(r.potential)}</span>` : '<span class="muted">-</span>'}</td>
           <td>${(() => { const T = r.target; const nx = T && T.steps.find((x) => x.id === T.next); if (nx) { const c = STEP_ST[nx.status] || STEP_ST['à vérifier']; return `<span class="st ${c[1]}">${c[2]}</span> <b>${esc(nx.title)}</b><div class="small muted">${esc(nx.action || '')}${(r.findings || []).length ? ` · ${(r.findings || []).length} constat(s)` : ''}</div>`; } return f ? `${lvTag(f.level)} <span>${esc(f.label)}</span>${more > 0 ? ` <span class="small muted">+${more}</span>` : ''}` : `<span class="small muted">${r.capture ? 'Aucun constat notable' : '-'}</span>`; })()}</td>
@@ -693,7 +731,24 @@ async function viewSuivi() {
       </tbody></table>` : `<p class="muted" style="padding:14px 18px">${d.rows.length ? 'Aucun site avec ce statut.' : 'Aucun site pour l\'instant.'}</p>`}</div>`;
     $('#sfilt').onchange = (e) => { filt = e.target.value; try { localStorage.setItem('suiviFilt', filt); } catch (_) {} draw(); };
     $('#ssort').onchange = (e) => { sortBy = e.target.value; try { localStorage.setItem('suiviSort', sortBy); } catch (_) {} draw(); };
-    document.querySelectorAll('.s-pick').forEach((c) => { c.onchange = () => { if (c.checked) picked.add(c.dataset.cap); else picked.delete(c.dataset.cap); $('#npick').textContent = picked.size; $('#repick').hidden = !picked.size; }; });
+    const picks = [...document.querySelectorAll('.s-pick')];
+    const paintPick = () => { $('#npick').textContent = picked.size; $('#pickbar').hidden = !picked.size; if ($('#pickall')) $('#pickall').checked = picks.length > 0 && picks.every((c) => c.checked); };
+    picks.forEach((c) => { c.onchange = () => { if (c.checked) picked.add(c.dataset.cap); else picked.delete(c.dataset.cap); paintPick(); }; });
+    if ($('#pickall')) $('#pickall').onchange = (e) => { picks.forEach((c) => { c.checked = e.target.checked; if (c.checked) picked.add(c.dataset.cap); else picked.delete(c.dataset.cap); }); paintPick(); };
+    $('#unpick').onclick = () => { picked.clear(); picks.forEach((c) => { c.checked = false; }); paintPick(); };
+    $('#pdfcourt').onchange = (e) => { courtPdf = e.target.checked; };
+    $('#pdfpick').onclick = async (e) => {
+      const b = e.currentTarget; const t0 = b.textContent; b.disabled = true; b.textContent = `Préparation de ${picked.size} rapport(s)…`;
+      try {
+        const r = await fetch('/api/reports/pdf', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ captures: [...picked], court: courtPdf }) });
+        if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'Téléchargement impossible');
+        const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = ((r.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/) || [])[1] || 'rapports.zip';
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+        const sk = decodeURIComponent(r.headers.get('X-Skipped') || ''); toast(sk ? `Téléchargé. Sans rapport (scan bloqué ou incomplet) : ${sk}` : 'Rapports téléchargés. Pense à les relire avant envoi.');
+      } catch (err) { toast(err.message); }
+      if (b.isConnected) { b.disabled = false; b.textContent = t0; }
+    };
+    paintPick();
     $('#repick').onclick = async (e) => { e.target.disabled = true; try { const r = await api('/api/reanalyze-stale', { method: 'POST', body: JSON.stringify({ captures: [...picked] }) }); picked.clear(); toast(r.count ? `${r.count} ré-analyse(s) lancée(s), l'une après l'autre` : 'Rien à ré-analyser'); setTimeout(refresh, 4000); } catch (err) { e.target.disabled = false; toast(err.message); } };
     if ($('#reall')) $('#reall').onclick = async (e) => { e.target.disabled = true; try { const r = await api('/api/reanalyze-stale', { method: 'POST' }); toast(r.count ? `${r.count} ré-analyse(s) lancée(s), l'une après l'autre` : 'Tout est déjà à jour'); setTimeout(refresh, 4000); } catch (err) { e.target.disabled = false; toast(err.message); } };
     const save = async (i, patch) => {
@@ -948,7 +1003,7 @@ function pagesCount() {
 // ============ Vues : formulaires ============
 function viewAudit() {
   $('#view').innerHTML = `
-    <h1>Nouvel audit</h1>
+    <h1>Nouveau pré-diagnostic</h1>
     <p class="sub">Trois passages sur le site (sans choix, après refus, après acceptation), puis le parcours cible : conformité, Consent Mode, signaux de conversion, collecte first-party.</p>
     <div class="tabs" style="margin:6px 0 16px"><a href="#audit" class="${'scan' === 'scan' ? 'on' : ''}" style="text-decoration:none">Scanner le site</a><a href="#import" class="${'scan' === 'import' ? 'on' : ''}" style="text-decoration:none">Importer des HAR</a></div>
     <div class="grid2">
@@ -1078,7 +1133,7 @@ function viewPdmForm() {
 function viewImport() {
   const files = { pre: null, post: null };
   $('#view').innerHTML = `
-    <h1>Nouvel audit</h1>
+    <h1>Nouveau pré-diagnostic</h1>
     <p class="sub">Pour les sites qui bloquent le scan : capture faite à la main dans ton navigateur (extension ou DevTools), analysée ici avec le même moteur.</p>
     <div class="tabs" style="margin:6px 0 16px"><a href="#audit" class="${'import' === 'scan' ? 'on' : ''}" style="text-decoration:none">Scanner le site</a><a href="#import" class="${'import' === 'import' ? 'on' : ''}" style="text-decoration:none">Importer des HAR</a></div>
     <div class="card">
@@ -1488,7 +1543,13 @@ async function loadProspect(id) {
     const pub = p.adsTools.length ? `${p.adsTools.length} partenaire(s) publicitaire(s)` : sig.unproven ? 'publicité non vérifiée' : 'aucune balise publicitaire';
     // v0.37.44 : combo cible en une ligne (statut et constat principal par étape), paliers de la collecte, prochaine étape
     const ti = T.tier;
-    opp.innerHTML = `<div class="card" style="margin-top:18px"><div class="section-t"><h2>Combo cible</h2><span class="small muted">${T.done} / ${T.applicable} étape(s) en place · potentiel ${esc(p.potential)} · ${pub}</span></div>
+    // v0.37.47 : trois réponses d'abord (core/overview.js, mêmes textes que la première page du rapport)
+    const ov = p.overview || { families: [], situations: [] }; const prio = listOf(p.priorities); const toCheck = T.steps.filter((x) => x.status === 'à vérifier').map((x) => x.title);
+    const three = `<div class="three">
+      <section class="q"><h2>Qui est là ?</h2><dl>${ov.families.map((f) => `<dt>${esc(f.name)}</dt><dd>${esc(f.tools.join(', '))}</dd>`).join('') || '<dd class="muted">Aucun outil reconnu.</dd>'}</dl></section>
+      <section class="q"><h2>Que font-ils ?</h2><dl>${ov.situations.map((x) => `<dt>${esc(x.label)}</dt><dd>${esc(x.text)}</dd>`).join('')}</dl></section>
+      <section class="q"><h2>Que corriger en premier ?</h2>${prio.length ? `<ol>${prio.map((x) => { const c = SC[x.status] || SC['à vérifier']; return `<li><b>${esc(x.label)}</b> <span class="st ${c[1]}">${c[2]}</span><div class="muted">${esc(x.action || '')}</div></li>`; }).join('')}</ol>` : '<p class="small">Rien à corriger sur ce qui a pu être observé.</p>'}${toCheck.length ? `<p class="small muted" style="margin:0">Reste à vérifier : ${esc(toCheck.join(', '))}.</p>` : ''}</section></div>`;
+    opp.innerHTML = `${three}<div class="card" style="margin-top:18px"><div class="section-t"><h2>Combo cible</h2><span class="small muted">${T.done} / ${T.applicable} étape(s) en place · potentiel ${esc(p.potential)} · ${pub}</span></div>
       <ol class="combo">${T.steps.map((st, i) => { const c = SC[st.status] || SC['à vérifier']; return `<li class="${c[0]}${st.id === T.next ? ' is-next' : ''}"><div class="combo-t">${i + 1}. ${esc(st.title)}</div><span class="st ${c[1]}">${c[2]}</span>
         <div class="small">${esc(st.short)}${st.more ? ` <span class="muted">+ ${st.more} autre${st.more > 1 ? 's' : ''}</span>` : ''}</div></li>`; }).join('')}</ol>
       ${ti ? `<div class="tiers-h"><b>Paliers de la collecte</b> <span class="small muted">${esc(ti.detail)}${ti.others.length ? ` · aussi : ${ti.others.map((o) => `${esc(o.tool)} au palier ${o.tier}`).join(', ')}` : ''}</span></div>
@@ -1514,6 +1575,9 @@ async function loadProspect(id) {
       })()}
       <div class="small muted" style="margin-top:8px">Les constats « à confirmer » restent dans le rapport mais ne sortent jamais dans le mail. ${esc(p.scoreRule)}</div></div>`;
   }
+  const dl = listOf(p.deadlines);
+  if (opp && dl.length) opp.insertAdjacentHTML('beforeend', `<div class="card"><div class="section-t"><h2>Échéances à venir</h2><span class="small muted">information, reprise dans le rapport, jamais dans le mail</span></div>
+    ${dl.map((d) => `<details class="fnd"><summary><span class="tag">${esc(d.when)}</span><span>${esc(d.title)}</span></summary><div class="fnd-b"><span class="k">Observé</span><span>${esc(d.seen)}</span><span class="k">Ce qui change</span><span>${esc(d.text)}${d.extra ? ` ${esc(d.extra)}` : ''}</span><span class="k">Action</span><span>${esc(d.action)}</span><span class="k">Sources</span><span>${d.reported ? 'date annoncée par e-mail aux clients Google, rapportée par la presse ' : ''}${srcLinks(d.sources)}</span></div></details>`).join('')}</div>`);
   const ao = $('#agency-offers');
   if (ao) {
     const prof = await api('/api/profile').catch(() => null);
@@ -1611,6 +1675,7 @@ async function viewCapture(id) {
       <div style="margin-top:6px">Relance en navigateur visible et accepte toi-même la bannière, ou importe des HAR.</div>${s.scanMode && !s.scanMode.headed ? '<div style="margin-top:8px"><button class="btn sm retry-scan" data-chrome="0">↻ Relancer en navigateur visible</button></div>' : ''}</div>` : ''}
     ${s.valid === false ? '' : `
     <div id="opp"><p class="muted" style="margin-top:18px">Chargement…</p></div>
+    <details class="deeper" id="deeper"><summary>Aller plus loin <span class="small muted" style="font-weight:400">· offres, visiteurs non mesurés, évolution, conteneurs, preuves détaillées</span></summary>
     <div id="agency-offers" style="margin-bottom:18px"></div>
     ${L ? (() => {
       // v0.37.27 : ce que deviennent les visiteurs qui refusent, outil par outil (plus de « ≈ 0 % perdu » : un ping sans cookie n'est pas une visite comptée)
@@ -1679,7 +1744,9 @@ async function viewCapture(id) {
     </div>` : ''}
 
     ${listOf(m.sources).length ? `<p class="hint" style="margin-top:20px">Sources des moyennes : ${m.sources.map((x) => x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.source)}</a>` : esc(x.source)).join(' · ')}${m.benchmarksUpdatedAt ? ` (mise à jour ${esc(m.benchmarksUpdatedAt)})` : ''}${SOURCES ? ` · Sources réglementaires et navigateurs vérifiées le ${esc(SOURCES.verifiedAt)}${sourcesAge() > 90 ? ' <span class="st warn">à revérifier</span>' : ''}` : ''}</p>` : ''}
-    `}`;
+    </details>`}`;
+  // État de « Aller plus loin » gardé dans ce navigateur
+  if ($('#deeper')) { try { $('#deeper').open = localStorage.getItem('deeper') === '1'; } catch (_) {} $('#deeper').ontoggle = (e) => { try { localStorage.setItem('deeper', e.target.open ? '1' : '0'); } catch (_) {} }; }
   document.querySelectorAll('.retry-scan').forEach((rb) => rb.onclick = async (e) => {
     const b = e.currentTarget; b.disabled = true;
     const pages = [...new Set(Object.values(scen).flatMap((x) => listOf(x.pages)).map((u) => { try { return new URL(u).pathname; } catch (_) { return ''; } }).filter((p) => p && p !== '/'))].join(',');
