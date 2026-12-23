@@ -26,7 +26,7 @@ Principe : **la capture enregistre, l'analyse établit les faits, le rapport les
 
 ## 2. Les modules
 
-### 2.1 Prospection (le moteur utilisé tous les jours)
+### 2.1 Pré-diagnostic (le moteur utilisé tous les jours)
 
 | Étape | Fichier | Rôle |
 |---|---|---|
@@ -53,7 +53,7 @@ Principe : **la capture enregistre, l'analyse établit les faits, le rapport les
 | | `core/objectives.js` | « Ce que le site mesure » par objectif business |
 | Parcours | `cli/journey.js`, `core/journey.js` | Fenêtre visible, le consultant navigue ; chronologie des poussées dataLayer et des envois |
 
-### 2.2 Missions (plan de marquage)
+### 2.2 Plans de marquage
 
 | Fichier | Rôle |
 |---|---|
@@ -75,7 +75,9 @@ Principe : **la capture enregistre, l'analyse établit les faits, le rapport les
 | `cli/server.js` | Point d'entrée `npm run ui` : passe chaque requête par `core/auth.js`, puis par `cli/ui.js` |
 | `core/auth.js`, `ui/login.html`, `ui/auth-ui.js` | Comptes (admin / consultant), mots de passe scrypt, session en cookie HttpOnly |
 | `cli/ui.js` | Serveur HTTP sans framework : 59 routes `/api/*`, file des scans (un à la fois), suivi des sites, validation avant envoi, import CSV, ré-analyse |
-| `ui/index.html` | Toute l'interface : styles, routeur par `#hash`, écrans `view*` (suivi, nouvel audit = scan ou import, audit, valider, parcours, plan, brief, profil, lot). Menu : Prospection (suivi, nouvel audit), Missions (repliée), Réglages (profil, utilisateurs). La page d'audit est une seule vue : combo cible (statut des 4 étapes, paliers de la collecte), constats (observé · impact · action), accompagnement, visiteurs qui refusent et Safari, puis preuves détaillées repliées |
+| `ui/index.html` | Toute l'interface : styles, routeur par `#hash`, écrans `view*` (suivi, nouvel audit = scan ou import, audit, valider, parcours, plan, brief, profil, lot). Menu : Pré-diagnostic (suivi, nouveau pré-diagnostic), À venir (constante `SOON` : une fonction livrée en sort), Plans de marquage (replié, sans nouveau développement), Réglages (profil, utilisateurs). La page d'audit est une seule vue : l'essentiel (qui est là, que font-ils, que corriger en premier), combo cible (statut des 4 étapes, paliers de la collecte), constats (observé · impact · action), puis « Aller plus loin » (accompagnement, visiteurs qui refusent et Safari, évolution, conteneurs, preuves détaillées) |
+| `core/overview.js` | L'essentiel : outils présents, comportement par situation, 3 priorités prouvées au plus. Première page du rapport et haut de la page d'audit |
+| `core/pdf.js`, `core/zip.js` | Rapports cochés dans le suivi : PDF par le navigateur des scans, archive .zip sans dépendance (`POST /api/reports/pdf`) |
 
 ### 2.4 Configuration
 

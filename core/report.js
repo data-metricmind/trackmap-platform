@@ -224,7 +224,8 @@ function buildCore(s, profile) {
   if (angle === 'media') synth.forEach((x) => { if (x.axis === AXN.consent && /mise en demeure/.test(x.impact)) x.impact += ' ; risque de devoir couper des balises en urgence'; });
   recos.sort((a, b) => ORDER.indexOf(a.axis) - ORDER.indexOf(b.axis) || PR.indexOf(a.p) - PR.indexOf(b.p));
 
-  return { domain, date: s.capturedAt, cmp, synth, cnilRef, positives, blocking, famRows, attention, sigRows, seqTxt, conseq2, rows3, rows4, recos, outside, limits, annex, angle, order: ORDER, findings, offers, adsTools, profile: { name: P.name, signature: P.signature } };
+  const overview = require('./overview').buildOverview({ s, m, cmp, rows: rows1, refuseTested });
+  return { domain, date: s.capturedAt, cmp, overview, synth, cnilRef, positives, blocking, famRows, attention, sigRows, seqTxt, conseq2, rows3, rows4, recos, outside, limits, annex, angle, order: ORDER, findings, offers, adsTools, profile: { name: P.name, signature: P.signature } };
 }
 
 // v0.37.29 : rapport = enchaînement explicite, dans l'ordre :

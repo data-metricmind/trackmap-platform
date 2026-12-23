@@ -4,6 +4,7 @@
 // 2. Meta : « pas de déduplication » seulement si le pixel et la passerelle sont tous deux visibles, sans identifiant commun.
 // 5. Échéances à venir : seulement si observé, jamais dans le mail.
 // 4. Combo cible : palier de collecte de l'outil de mesure principal, jamais deviné quand aucun envoi n'est observé.
+// 6. L'essentiel : 3 priorités au plus, prouvées, et la relecture avant envoi s'y applique.
 // 3. Offres : les mêmes sur la page d'audit, dans le rapport, dans le suivi et dans le mail.
 const fs = require('fs'); const path = require('path');
 const ROOT = path.resolve(__dirname, '..'); const FIX = path.join(__dirname, 'fixtures');
@@ -82,6 +83,27 @@ t(cp(c25, c25) === 'same', 'Serveur : un même scan doit être identique');
 t(cp(c25, { ...c25, valid: false }) === 'blocked', 'Serveur : site bloqué non signalé');
 t(cp(c25, load('cofidis-2026-11-24')) === 'diff', 'Serveur : acceptation manquée sur le serveur non signalée');
 t(cp(load('cofidis-2026-11-24'), c25) === 'skip', 'Serveur : scan local douteux pris pour référence');
+
+// v0.37.47 : l'essentiel (première page du rapport, haut de la page d'audit), sur tous les scans de test
+const { priorities, situationTxt } = require('../core/overview'); const { REGISTRY: REG } = require('../core/findings');
+fs.readdirSync(path.join(__dirname, 'fixtures')).filter((f) => f.endsWith('.summary.json')).forEach((f) => {
+  const n = f.replace('.summary.json', ''); const s = load(n); if (!s.measurement || s.valid === false) return;
+  const r = R.buildReport(s, P); const pr = priorities(r.target); const leads = r.target.steps.filter((x) => pr.some((y) => y.step === x.title)).map((x) => x.lead);
+  t(pr.length <= 3 && leads.every((x) => x && REG[x].proof !== 'a_confirmer'), `Essentiel ${n} : une priorité sans preuve (${leads.join(', ')})`);
+  t(pr.every((x) => x.label && x.impact && x.action), `Essentiel ${n} : priorité incomplète`);
+  const txt = textOf(R.renderReport(r)); t(txt.indexOf("L'essentiel") >= 0 && txt.indexOf("L'essentiel") < txt.indexOf('Synthèse'), `Essentiel ${n} : absent du début du rapport`);
+});
+{ const s = load('cofidis-2026-11-24'); const o = R.buildReport(s, P).overview; t(situationTxt(o.situations.find((x) => x.id === 'accept')) === 'Non observé de façon fiable', 'Essentiel : acceptation douteuse présentée comme observée'); }
+{ const s = load('macif-v036'); const r = R.buildReport(s, P); const first = priorities(r.target)[0]; const id = r.target.steps.find((x) => x.title === first.step).lead;
+  const after = priorities(R.applyReview(R.buildReport(s, P), { excludedFindings: [id] }, P).target); t(!after.some((x) => x.label === first.label), 'Essentiel : un constat écarté à la relecture reste en première page'); }
+{ const s = load('macif-v036'); const r = R.buildReport(s, P); const a = r.attention.find((x) => r.overview.situations[0].tools.some((y) => y.tool === x.tool));
+  const x = R.applyReview(R.buildReport(s, P), { excludedAttention: r.attention.filter((y) => y.tool === a.tool).map((y) => R.reviewKey(`${y.tool}|${y.what}`)) }, P);
+  t(!x.overview.situations.slice(0, 2).some((y) => y.tools.some((z) => z.tool === a.tool)), 'Essentiel : un point d\'attention écarté reste en première page'); }
+{ // Archive .zip : relue par son répertoire central
+  const { zip, crc32 } = require('../core/zip'); const z = zip([{ name: 'a.pdf', data: Buffer.from('un') }, { name: 'é.pdf', data: Buffer.from('deux') }]);
+  const end = z.length - 22; let o = z.readUInt32LE(end + 16); const got = [];
+  for (let i = 0; i < z.readUInt16LE(end + 10); i++) { const len = z.readUInt16LE(o + 28); const at = z.readUInt32LE(o + 42); const size = z.readUInt32LE(o + 24); got.push([z.toString('utf8', o + 46, o + 46 + len), z.toString('utf8', at + 30 + len, at + 30 + len + size)].join('=')); o += 46 + len; }
+  t(got.join() === 'a.pdf=un,é.pdf=deux' && o === end && crc32(Buffer.from('123456789')) === 0xcbf43926, 'Archive .zip illisible'); }
 
 errs.forEach((e) => console.log(`   ✗ ${e}`));
 console.log(`${errs.length ? '✗' : '✓'} Règles de cohérence : ${ok} OK, ${errs.length} en échec`);

@@ -1,5 +1,14 @@
 # TrackMap — CHANGELOG
 
+## v0.37.47 (2026-12-23) · L'essentiel d'abord
+
+- Rapport client : nouvelle première page « L'essentiel », à lire en 30 secondes. Les 4 étapes et leur statut, 3 points au plus à corriger en premier, les outils du site et ce qu'ils font avant le choix, après un refus et après acceptation. Présente aussi dans la version courte.
+- Page d'audit : trois réponses en haut (Qui est là ? Que font-ils ? Que corriger en premier ?), puis le combo cible. Le reste est rangé dans « Aller plus loin », rien n'est supprimé.
+- Suivi des sites : coche plusieurs sites et télécharge leurs rapports en PDF d'un coup, en version complète ou courte (20 au maximum). Un seul rapport : un PDF. Plusieurs : un fichier .zip. Les constats écartés à la relecture n'y figurent pas.
+- Menu : Pré-diagnostic, À venir, Plans de marquage (replié), Réglages. « À venir » explique ce qui est prévu (tests guidés, audit connecté, priorités par IA, évolution mensuelle) et ce que tu peux déjà faire en attendant.
+- Relecture avant envoi : un point d'attention écarté sort aussi de la première page.
+- Aucun nouveau verdict : mêmes constats, présentés autrement.
+
 ## v0.37.46 (2026-12-23) · Tester TrackMap sur un serveur (facultatif)
 
 - `deploy/gcp.sh` : crée une machine Google Cloud à Paris, y installe TrackMap, ouvre un accès privé, l'arrête ou la supprime. Aucun port ouvert sur Internet, arrêt automatique chaque nuit. Mode d'emploi : `deploy/README.md`.
