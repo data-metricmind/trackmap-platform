@@ -1,5 +1,14 @@
 # TrackMap — CHANGELOG
 
+## v0.37.43 (2026-12-23) · Rien de vert sans preuve, Meta, mêmes offres partout
+
+- Une étape n'est plus « En place » ou « Sans objet » quand la situation dont elle dépend n'a pas été observée de façon fiable (acceptation non enregistrée, refus non testé, import partiel) : elle passe « À vérifier », sur la page d'audit comme dans le rapport. Cas Cofidis du 24/11 : le rapport annonçait le Consent Mode en place alors que l'acceptation n'avait pas été prise en compte.
+- Meta « pas de déduplication » : relevé seulement si le pixel et la passerelle Conversions API sont tous deux visibles, sans identifiant commun (Moyen). Sans envoi serveur visible, le point devient « API Conversions à confirmer » (Faible) et ne sort plus dans le mail. Avant, la règle était inversée.
+- « Préparer le rendez-vous » : nouvelle question quand Meta est présent : « Vos conversions Meta passent-elles par le navigateur, le serveur ou les deux ? ».
+- Offres : 2 au plus, les mêmes et dans le même ordre sur la page d'audit, dans le rapport, dans le suivi (et ses exports) et dans le mail.
+- Tests : nouvelles règles de cohérence (`test/rules.js`, incluses dans `npm test`), et tests lancés automatiquement sur GitHub à chaque demande de fusion.
+- Code : poids des niveaux, ordre des étapes et choix des offres définis une seule fois ; l'état de Meta est un code, plus une phrase relue par le rapport.
+
 ## v0.37.42 (2026-12-18) · Étapes lisibles d'un coup d'œil
 
 - Page d'audit, « Constats par étape » : chaque étape devient un bloc encadré, avec un liseré à gauche et un bandeau de titre teinté selon son statut (rouge Prioritaire, orange À traiter, gris À vérifier, vert En place).

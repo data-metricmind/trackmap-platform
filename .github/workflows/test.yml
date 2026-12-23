@@ -1,0 +1,22 @@
+# Lance npm test sur chaque demande de fusion et après fusion sur main (v0.37.43).
+# Les tests n'ont besoin d'aucune dépendance : pas d'installation, pas de navigateur.
+name: Tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntaxe
+        run: git ls-files '*.js' | xargs -n1 node --check
+      - name: Tests
+        run: npm test

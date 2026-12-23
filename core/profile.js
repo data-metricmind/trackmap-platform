@@ -9,7 +9,7 @@ const USER = path.join(ROOT, 'config', 'profile.json');
 const DEFAULT = path.join(ROOT, 'config', 'profile.default.json');
 
 // Constats possibles : registre unique dans core/findings.js (libellé, axe, media, preuve, phrase du mail)
-const { FINDINGS } = require('./findings');
+const { FINDINGS, WEIGHT } = require('./findings');
 
 function load() {
   const read = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (_) { return null; } };
@@ -52,7 +52,6 @@ function save(p) {
 function reset() { if (fs.existsSync(USER)) fs.unlinkSync(USER); return load(); }
 
 // Offres déclenchées par les constats, triées par poids des constats qui les déclenchent ; « * » = toujours, en dernier
-const WEIGHT = { 'Élevé': 3, Moyen: 2, Faible: 1 };
 function matchOffers(findings, profile) {
   const byId = Object.fromEntries((findings || []).map((f) => [f.id, f]));
   return (profile.offers || []).map((o) => {
@@ -63,4 +62,8 @@ function matchOffers(findings, profile) {
     .sort((a, b) => (a.because.length ? 0 : 1) - (b.because.length ? 0 : 1) || b.weight - a.weight);
 }
 
-module.exports = { FINDINGS, load, save, reset, validate, matchOffers, USER, DEFAULT };
+// v0.37.43 : offres montrées, même règle partout (page d'audit, rapport, suivi, mail) : 2 au plus, portées par un constat élevé ou moyen
+const MAX_OFFERS = 2;
+const shownOffers = (offers) => (offers || []).filter((o) => (o.because || []).some((f) => f.level !== 'Faible')).slice(0, MAX_OFFERS);
+
+module.exports = { FINDINGS, shownOffers, load, save, reset, validate, matchOffers, USER, DEFAULT };

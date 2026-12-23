@@ -24,7 +24,7 @@ L'ordre est le même quel que soit l'angle du profil agence (média ou conformit
 | aucun constat | En place | vert |
 | l'étape ne s'applique pas | Sans objet | gris clair |
 
-Une étape prend le statut de son pire constat observé. Le menthe Metricmind sert aux actions et à la marque, jamais à un statut.
+Une étape prend le statut de son pire constat observé. « En place » et « Sans objet » se prouvent aussi : si la situation nécessaire (sans choix, refus, acceptation) n'a pas été observée de façon fiable, l'étape est « À vérifier ». Le menthe Metricmind sert aux actions et à la marque, jamais à un statut.
 
 ## Un constat
 

@@ -1,7 +1,7 @@
 // prospect.js — Prospection : score d'opportunité expliqué, ligne de classement et mail d'approche
 // Tout part des constats normalisés du rapport (buildReport → findings) : aucun chiffre ni constat ajouté ici.
 const { buildReport } = require('./report');
-const { load } = require('./profile');
+const { load, shownOffers } = require('./profile');
 
 // Poids, phrases du mail et choix des constats du mail : registre unique core/findings.js
 const { WEIGHT, EMAIL_TXT, topFindings, REGISTRY } = require('./findings');
@@ -22,7 +22,9 @@ function emailFor(r, profile) {
   };
   // Offre qui couvre le plus de constats cités (à égalité : ordre du profil, déjà trié par poids)
   const cover = (o) => o.because.filter((f) => top.some((t) => t.id === f.id)).length;
-  const offer = [...(r.offers || [])].filter((o) => o.because.length).sort((a, b) => cover(b) - cover(a))[0] || null;
+  // v0.37.43 : seulement une offre présente dans le rapport (à défaut d'offre montrée : la mieux placée)
+  const shown = shownOffers(r.offers);
+  const offer = [...(shown.length ? shown : r.offers || [])].filter((o) => o.because.length).sort((a, b) => cover(b) - cover(a))[0] || null;
   const intro = String((P.email || {}).intro || '').trim() || `En regardant le site ${r.domain}, nous avons relevé ${top.length > 1 ? 'quelques points' : 'un point'} qui ${media ? 'pèse' + (top.length > 1 ? 'nt' : '') + ' sur la mesure et la performance de vos campagnes' : 'concerne' + (top.length > 1 ? 'nt' : '') + ' le consentement et la fiabilité de votre mesure'} :`;
   const closing = String((P.email || {}).closing || '').trim() || 'Nous avons formalisé ces constats dans un court diagnostic, réalisé de l\'extérieur et sans accès à vos outils. Auriez-vous 20 minutes dans les prochains jours pour que nous vous le présentions ?';
   const subject = media ? `${r.domain} : ${top.length} point${top.length > 1 ? 's' : ''} qui pèse${top.length > 1 ? 'nt' : ''} sur la mesure de vos campagnes` : `${r.domain} : consentement et mesure, ${top.length} point${top.length > 1 ? 's' : ''} relevé${top.length > 1 ? 's' : ''}`;
@@ -57,7 +59,7 @@ function prospectOf(summary, profile, review) {
     findings: r.findings.map((f) => { const g = REGISTRY[f.id] || {}; return { id: f.id, label: f.label, level: f.level, media: f.media, detail: f.detail, axis: g.axis || f.axis || null, proof: g.proof || 'observe', impact: g.impact || null, action: g.action || null }; }),
     target: computeTarget(r, summary), // v0.37.27 : parcours cible en 4 étapes
     top: topFindings(r).map((f) => f.label),
-    offers: r.offers.filter((o) => o.because.length).map((o) => o.title),
+    offers: shownOffers(r.offers).map((o) => o.title), // v0.37.43 : les mêmes que dans le rapport, dans le même ordre
     email: emailFor(r, P),
   };
 }

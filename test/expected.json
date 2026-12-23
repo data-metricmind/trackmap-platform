@@ -146,7 +146,7 @@
     }
   },
   "amex-2026-11-19": {
-    "note": "CMP propriétaire ; balises Google bloquées avant choix mais Consent Mode absent : la synthèse ne doit pas dire « signaux transmis correctement »",
+    "note": "CMP propriétaire ; balises Google bloquées avant choix mais Consent Mode absent : la synthèse ne doit pas dire « signaux transmis correctement » ; Meta sans event_id et sans envoi serveur visible = à confirmer, jamais « pas de déduplication » (v0.37.43)",
     "verdict": "Consent Mode absent",
     "scenarios": {
       "preconsent": "ok",
@@ -155,13 +155,14 @@
     },
     "findings": [
       "consent_mode_absent",
-      "meta_no_dedup",
+      "meta_capi_unverified",
       "ads_partners_many"
     ],
     "notFindings": [
       "ads_no_consent",
       "other_no_consent",
-      "analytics_exemption"
+      "analytics_exemption",
+      "meta_no_dedup"
     ],
     "synthHas": {
       "Consent Mode": "aucun état de consentement"
@@ -634,16 +635,17 @@
     ]
   },
   "cofidis-2026-11-25": {
-    "note": "Cofidis (CMP maison, Basic) : deux balises Google sans état de consentement après acceptation (AW-986239363, DC-10339717), pas « signaux non déclarés » global ; défaut absent mais signaux transmis à l'acceptation = sans effet en Basic ; analytics_storage sans objet sans GA4 ; UTM perdus à la redirection de l'adresse d'accueil ; Meta sans event_id = moyen ; 352 Ko sans « page ralentie »",
+    "note": "Cofidis (CMP maison, Basic) : deux balises Google sans état de consentement après acceptation (AW-986239363, DC-10339717), pas « signaux non déclarés » global ; défaut absent mais signaux transmis à l'acceptation = sans effet en Basic ; analytics_storage sans objet sans GA4 ; UTM perdus à la redirection de l'adresse d'accueil ; Meta sans event_id et sans envoi serveur visible = à confirmer (v0.37.43) ; 352 Ko sans « page ralentie »",
     "findings": [
       "consent_tags_unset",
       "utm_lost",
       "analytics_exemption",
-      "meta_no_dedup"
+      "meta_capi_unverified"
     ],
     "notFindings": [
       "consent_signals_missing",
-      "consent_default_missing"
+      "consent_default_missing",
+      "meta_no_dedup"
     ],
     "detailHas": {
       "consent_tags_unset": [

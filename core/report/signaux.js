@@ -2,6 +2,25 @@
 // Extrait de buildReport (core/report.js, v0.37.29) sans changement de comportement : reçoit ce qui a été calculé avant, rend ce qui sert après.
 const { list, join } = require('./util');
 
+// v0.37.43 : état de Meta. Un doublon n'est constaté que si les deux envois sont visibles (pixel et passerelle) sans identifiant commun ;
+// tout le reste dépend d'un envoi serveur invisible depuis le navigateur : à confirmer, jamais dans le mail.
+function metaState(check, m) {
+  if (!check || check.status === 'n/a') return null;
+  const ev = String(check.evidence || '');
+  const gateway = list(m.collection).some((c) => c.id === 'meta_capig') || /Passerelle/.test(ev);
+  if (gateway) return /event_id \(eid\) présent/.test(ev) ? 'passerelle_id' : check.status === 'partiel' && /pas d'event_id/.test(ev) ? 'doublon' : 'passerelle';
+  if (/relayé/.test(ev)) return 'relais';
+  return /event_id[^.]*présent/.test(ev) ? 'pixel_id' : 'pixel_sans_id';
+}
+const META_TXT = {
+  doublon: 'Pixel et passerelle Conversions API actifs, sans identifiant d\'événement (event_id) sur le pixel : une même conversion peut être comptée deux fois',
+  passerelle_id: 'Passerelle Conversions API détectée, identifiant d\'événement présent',
+  passerelle: 'Passerelle Conversions API détectée : identifiant d\'événement commun à vérifier',
+  relais: 'Pixel relayé par le domaine du site : identifiant d\'événement commun à vérifier si l\'API Conversions est en place',
+  pixel_id: 'Identifiant d\'événement (event_id) présent sur le pixel : déduplication possible si l\'API Conversions est en place (non visible depuis le navigateur)',
+  pixel_sans_id: 'Pixel sans identifiant d\'événement (event_id), aucun envoi serveur visible : à ajouter si l\'API Conversions est en place ou prévue',
+};
+
 function signaux(ctx) {
   const { s, angle, m, L, safariTxt, checks, rows1, cd, mode, cbdList, rows3 } = ctx;
   // ---------- Axe 4 : signaux publicitaires (si des balises publicitaires sont actives) ----------
@@ -14,8 +33,8 @@ function signaux(ctx) {
   if (!adsAccepted.length && angle === 'media') rows4.push({ item: 'Balises publicitaires', finding: 'Aucune balise publicitaire observée sur les pages visitées, même après acceptation', status: 'À confirmer' });
   if (adsAccepted.length) {
     rows4.push({ item: 'Partenaires publicitaires après acceptation', finding: `${adsAccepted.length} : ${join(adsAccepted.map((r) => r.tool))}`, status: adsAccepted.length > 6 ? 'Optimisable' : 'En place' });
-    const meta = checks.meta_capi;
-    if (meta && meta.status !== 'n/a') rows4.push({ item: 'Meta : déduplication navigateur / serveur', finding: meta.status === 'ok' ? 'Identifiant d\'événement présent ou relais first-party' : /Passerelle/.test(meta.evidence) && /event_id \(eid\) présent/.test(meta.evidence) ? 'Passerelle Conversions API détectée, identifiant d\'événement présent' : /Passerelle/.test(meta.evidence) ? 'Passerelle Conversions API détectée, sans identifiant d\'événement sur le pixel' : /event_id[^.]*présent/.test(meta.evidence) ? 'Identifiant d\'événement (event_id) présent sur le pixel : déduplication possible si l\'API Conversions est en place (non visible depuis le navigateur)' : 'Pixel sans identifiant d\'événement (event_id) : un envoi serveur éventuel ne peut pas être dédupliqué', status: meta.status === 'ok' ? 'En place' : meta.status === 'partiel' ? 'À confirmer' : 'Manquant' });
+    const meta = metaState(checks.meta_capi, m);
+    if (meta) rows4.push({ item: 'Meta : déduplication navigateur / serveur', kind: 'meta', state: meta, finding: META_TXT[meta], status: meta === 'doublon' ? 'Manquant' : 'À confirmer' });
     const ec0 = checks.enhanced_conversions;
     // Ancien verdict (≤ v0.26) : « ok » sur la seule présence du paramètre em → non vérifié sur une conversion
     const ec = ec0 && ec0.status === 'ok' && /^Paramètre em détecté$/.test(ec0.evidence || '') ? { ...ec0, status: 'partiel' } : ec0;
@@ -39,4 +58,4 @@ function signaux(ctx) {
   return { adsAccepted, ids, rows4, level4 };
 }
 
-module.exports = { signaux };
+module.exports = { signaux, metaState, META_TXT };

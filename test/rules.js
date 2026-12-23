@@ -1,0 +1,55 @@
+#!/usr/bin/env node
+// rules.js — Règles de cohérence (v0.37.43), lancées par npm test. Elles valent pour tous les scans de test, plus quelques cas construits.
+// 1. Une étape n'est « en place » ou « sans objet » que si les situations dont elle dépend ont été observées de façon fiable.
+// 2. Meta : « pas de déduplication » seulement si le pixel et la passerelle sont tous deux visibles, sans identifiant commun.
+// 3. Offres : les mêmes sur la page d'audit, dans le rapport, dans le suivi et dans le mail.
+const fs = require('fs'); const path = require('path');
+const ROOT = path.resolve(__dirname, '..'); const FIX = path.join(__dirname, 'fixtures');
+const R = require('../core/report'); const { prospectOf } = require('../core/prospect'); const { unreliableScenarios, STEPS } = require('../core/target');
+const prof = JSON.parse(fs.readFileSync(path.join(ROOT, 'config', 'profile.default.json'), 'utf8'));
+const P = { ...prof, angle: prof.angle || 'media', email: prof.email || {}, offers: prof.offers || [], custom: false };
+const load = (n) => JSON.parse(fs.readFileSync(path.join(FIX, `${n}.summary.json`), 'utf8'));
+const textOf = (h) => h.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+let ok = 0; const errs = []; const t = (cond, label) => { if (cond) ok++; else errs.push(label); };
+const statusOf = (r) => Object.fromEntries(r.target.steps.map((x) => [x.id, x.status]));
+
+for (const n of fs.readdirSync(FIX).filter((f) => f.endsWith('.summary.json')).map((f) => f.replace('.summary.json', ''))) {
+  const s = load(n); const r = R.buildReport(s, P); const html = R.renderReport(r); const p = prospectOf(s, P);
+  const bad = unreliableScenarios(s); const st = statusOf(r);
+  STEPS.filter((x) => x.needs.some((k) => bad.includes(k))).forEach((x) => t(!['en place', 'sans objet'].includes(st[x.id]), `${n} : ${x.title} « ${st[x.id]} » alors que la situation n'a pas été observée (${bad.join(', ')})`));
+  // Titres affichés dans « Notre accompagnement » du rapport
+  const sec = (html.split('<h2>Notre accompagnement</h2>')[1] || '').split('<h2>')[0]; const inReport = P.offers.map((o) => o.title).filter((x) => textOf(sec).includes(x));
+  t(p.offers.length <= 2 && p.offers.length === inReport.length && p.offers.every((x) => inReport.includes(x)), `${n} : offres du suivi (${p.offers.join(', ')}) différentes du rapport (${inReport.join(', ')})`);
+  t(p.target.steps.flatMap((x) => x.offers.map((o) => o.title)).every((x) => inReport.includes(x)), `${n} : la page d'audit cite une offre absente du rapport`);
+  if (inReport.length && p.email.offer) t(inReport.includes((P.offers.find((o) => o.id === p.email.offer) || {}).title), `${n} : le mail cite une offre absente du rapport`);
+}
+
+// Cofidis : acceptation non enregistrée le 24/11, réussie le 25/11
+const cof = R.buildReport(load('cofidis-2026-11-24'), P);
+t(statusOf(cof).consent_mode === 'à vérifier' && statusOf(cof).signaux === 'à vérifier', 'Cofidis 24/11 : Consent Mode et Signaux doivent être « à vérifier »');
+t(!/En place : Consent Mode/.test(textOf(R.renderReport(cof))), 'Cofidis 24/11 : le rapport annonce Consent Mode en place');
+t(statusOf(R.buildReport(load('cofidis-2026-11-25'), P)).consent_mode === 'prioritaire', 'Cofidis 25/11 : Consent Mode doit être prioritaire');
+// Relecture avant envoi : écarter un constat ne rend pas verte une étape non observée
+const rv = R.applyReview(R.buildReport(load('cofidis-2026-11-24'), P), { excludedFindings: ['safari_id'] }, P);
+t(statusOf(rv).consent_mode === 'à vérifier', 'Relecture : une étape non observée redevient « en place »');
+
+// Meta : cas construits à partir d'un vrai scan (preuve au format de core/measurement.js)
+const META = [
+  ['pixel seul, sans identifiant', 'ko', 'Pixel sans event_id → pas de déduplication CAPI (un envoi serveur éventuel n\'est pas vérifiable en crawl)', 'meta_capi_unverified'],
+  ['pixel seul, avec identifiant', 'partiel', 'event_id présent sur le pixel : déduplication possible si l\'API Conversions est en place', 'meta_capi_unverified'],
+  ['passerelle et pixel, sans identifiant', 'partiel', 'Passerelle Conversions API détectée (x/events?cee=, 3 requête(s)) : Meta en server-side partiel · pas d\'event_id (eid) sur le pixel : déduplication non vérifiable', 'meta_no_dedup'],
+  ['passerelle et pixel, avec identifiant', 'partiel', 'Passerelle Conversions API détectée (x/events?cee=, 3 requête(s)) · event_id (eid) présent sur le pixel : déduplication possible', 'meta_capi_unverified'],
+  ['passerelle sans pixel', 'partiel', 'Passerelle Conversions API détectée (x/events?cee=, 3 requête(s)) · aucun hit pixel observé', 'meta_capi_unverified'],
+  ['relais first-party', 'ok', 'Pixel relayé en 1st-party', 'meta_capi_unverified'],
+  ['acceptation non appliquée', 'à vérifier', 'Acceptation NON appliquée par le script : contrôle impossible. Pixel sans event_id → pas de déduplication CAPI', 'meta_capi_unverified'],
+  ['pas de Meta', 'n/a', 'Pas de pixel Meta', null],
+];
+for (const [name, status, evidence, want] of META) {
+  const s = load('thoiry-2026-11-23'); Object.assign(s.measurement.combo.checks.find((c) => c.id === 'meta_capi'), { status, evidence });
+  const got = R.buildReport(s, P).findings.filter((f) => /^meta_/.test(f.id)).map((f) => f.id);
+  t(want ? got.length === 1 && got[0] === want : !got.length, `Meta, ${name} : attendu ${want || 'aucun constat'}, obtenu ${got.join(', ') || 'aucun'}`);
+}
+
+errs.forEach((e) => console.log(`   ✗ ${e}`));
+console.log(`${errs.length ? '✗' : '✓'} Règles de cohérence : ${ok} OK, ${errs.length} en échec`);
+process.exit(errs.length ? 1 : 0);

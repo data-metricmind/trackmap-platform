@@ -1,19 +1,29 @@
 // target.js — Parcours cible (v0.37.27, échelle v0.37.28) : les constats du rapport rangés en 4 étapes, dans l'ordre où on les traite avec le client.
 // Statut d'une étape = son pire constat observé : Élevé → « prioritaire », Moyen → « à traiter » ; s'il ne reste que des constats faibles
 // ou à confirmer → « à vérifier » ; aucun constat → « en place » ; « sans objet » quand l'étape ne s'applique pas (pas de balise Google, pas de publicité).
+// v0.37.43 : « en place » et « sans objet » se prouvent aussi. Si une situation nécessaire à l'étape (needs) n'a pas été observée
+// de façon fiable, l'étape est « à vérifier », jamais verte.
 // Aucun nouveau verdict ici : tout vient des constats du rapport (registre core/findings.js).
 const { REGISTRY } = require('./findings');
+const { shownOffers } = require('./profile');
 
 const STEPS = [
   { id: 'conformite', title: 'Conformité', goal: 'Rien ne collecte avant le choix du visiteur ni après un refus ; les outils exemptés sont documentés.',
-    axes: ['consent'], also: ['tests_without_consent'] },
+    axes: ['consent'], also: ['tests_without_consent'], needs: ['preconsent', 'refuse'] },
   { id: 'consent_mode', title: 'Consent Mode', goal: 'Les balises Google reçoivent l\'état de consentement par défaut et sa mise à jour, sur toutes les pages ; le mode retenu est validé par le DPO.',
-    axes: ['cm'], applies: (ctx) => ctx.google },
+    axes: ['cm'], applies: (ctx) => ctx.google, needs: ['preconsent', 'accept'] },
   { id: 'signaux', title: 'Signaux de conversion', goal: 'Les conversions arrivent complètes aux plateformes : conversions améliorées Google Ads, API Conversions Meta dédupliquée, étapes du tunnel envoyées.',
-    axes: ['ads'], applies: (ctx) => ctx.ads },
+    axes: ['ads'], applies: (ctx) => ctx.ads, needs: ['accept'] },
   { id: 'first_party', title: 'Collecte first-party', goal: 'Les données passent par un relais sur un sous-domaine servi par l\'infrastructure du site (reverse proxy ou Google Tag Gateway) : identifiant visiteur conservé 13 mois sur Safari, campagnes rattachées à leur source.',
-    axes: ['collect'] },
+    axes: ['collect'], needs: ['accept'] },
 ];
+
+// Situations du scan qui n'ont pas été observées de façon fiable (absentes, ou contrôle de scénario en alerte)
+const SITUATION = { preconsent: 'sans choix du visiteur', refuse: 'après un refus', accept: 'après acceptation des cookies' };
+function unreliableScenarios(summary) {
+  const s = summary || {}; const sc = s.scenarios || {}; const checks = s.scenarioChecks || {};
+  return Object.keys(SITUATION).filter((k) => s.valid === false || !sc[k] || (checks[k] && checks[k].status !== 'ok') || (k === 'accept' && (s.measurement || {}).acceptApplied === false));
+}
 
 // v0.37.40 (B27) : ce que la collecte first-party / server-side change, et ce qu'elle ne change pas (pas plus de visites)
 const COLLECT_NOTE = {
@@ -21,9 +31,9 @@ const COLLECT_NOTE = {
   noChange: 'les visiteurs qui refusent les cookies restent non mesurés ; le volume de visites n\'augmente pas mécaniquement',
 };
 // v0.37.40 (B28) : chaque offre est rattachée à une seule étape, celle du premier constat (élevé ou moyen) qui la déclenche
-const AXIS_STEP = { consent: 0, cm: 1, ads: 2, collect: 3 };
+const AXIS_STEP = { consent: 0, cm: 1, ads: 2, collect: 3, perf: 4 };
 function offerStep(o) {
-  const ix = (o.because || []).filter((f) => f.level !== 'Faible').map((f) => (f.id === 'tests_without_consent' ? 0 : AXIS_STEP[(REGISTRY[f.id] || {}).axis])).filter((x) => x != null);
+  const ix = (o.because || []).filter((f) => f.level !== 'Faible').map((f) => (f.id === 'tests_without_consent' ? 0 : AXIS_STEP[(REGISTRY[f.id] || {}).axis])).filter((x) => x != null && x < STEPS.length);
   return ix.length ? Math.min(...ix) : null;
 }
 
@@ -32,15 +42,22 @@ function computeTarget(r, summary) {
   const ctx = r.targetCtx && !summary ? r.targetCtx : {
     google: Object.keys(m.consentByDestination || {}).length > 0 || (Array.isArray(m.consentByDestination) && m.consentByDestination.length > 0) || (r.findings || []).some((f) => (REGISTRY[f.id] || {}).axis === 'cm'),
     ads: (r.adsTools || []).length > 0 || (r.findings || []).some((f) => (REGISTRY[f.id] || {}).axis === 'ads'),
+    unreliable: unreliableScenarios(summary),
   };
+  const offers = shownOffers(r.offers);
   const steps = STEPS.map((st, idx) => {
     const fs = (r.findings || []).filter((f) => st.axes.includes((REGISTRY[f.id] || {}).axis) || (st.also || []).includes(f.id));
     const strong = fs.filter((f) => f.level !== 'Faible' && (REGISTRY[f.id] || {}).proof !== 'a_confirmer');
-    const status = st.applies && !st.applies(ctx) && !fs.length ? 'sans objet' : strong.some((f) => f.level === 'Élevé') ? 'prioritaire' : strong.length ? 'à traiter' : fs.length ? 'à vérifier' : 'en place';
+    const raw = st.applies && !st.applies(ctx) && !fs.length ? 'sans objet' : strong.some((f) => f.level === 'Élevé') ? 'prioritaire' : strong.length ? 'à traiter' : fs.length ? 'à vérifier' : 'en place';
+    const unseen = ['en place', 'sans objet'].includes(raw) ? st.needs.filter((k) => (ctx.unreliable || []).includes(k)) : [];
+    const status = unseen.length ? 'à vérifier' : raw;
     const sy = (r.synth || []).find((x) => x.axis === st.title); // v0.37.31 : ce qui a été constaté (synthèse du rapport), distinct de la cible
     const open = status !== 'en place' && status !== 'sans objet';
-    return { id: st.id, title: st.title, goal: st.goal, seen: sy ? sy.seen : null, impact: sy ? sy.impact : null, status, findings: fs.map((f) => f.id), action: strong[0] ? (REGISTRY[strong[0].id] || {}).action : fs[0] ? (REGISTRY[fs[0].id] || {}).action : null,
-      offers: (r.offers || []).filter((o) => offerStep(o) === idx).map((o) => ({ id: o.id, title: o.title })),
+    return { id: st.id, title: st.title, goal: st.goal, unproven: unseen.length > 0,
+      seen: unseen.length ? `Le site n'a pas pu être observé de façon fiable ${unseen.map((k) => SITUATION[k]).join(' ni ')}` : sy ? sy.seen : null,
+      impact: unseen.length ? 'Aucune conclusion sur cette étape tant que ce point n\'est pas contrôlé' : sy ? sy.impact : null,
+      status, findings: fs.map((f) => f.id), action: unseen.length ? `Contrôler cette étape ${unseen.map((k) => SITUATION[k]).join(' et ')}.` : strong[0] ? (REGISTRY[strong[0].id] || {}).action : fs[0] ? (REGISTRY[fs[0].id] || {}).action : null,
+      offers: offers.filter((o) => offerStep(o) === idx).map((o) => ({ id: o.id, title: o.title })),
       note: st.id === 'first_party' && open ? COLLECT_NOTE : null };
   });
   const next = steps.find((x) => x.status === 'prioritaire') || steps.find((x) => x.status === 'à traiter') || steps.find((x) => x.status === 'à vérifier') || null;
@@ -51,4 +68,4 @@ function computeTarget(r, summary) {
 const RANK = { prioritaire: 0, 'à traiter': 1, 'à vérifier': 2, 'en place': 3, 'sans objet': 4 };
 const byGravity = (steps) => steps.map((x, i) => [x, i]).sort((a, b) => (RANK[a[0].status] - RANK[b[0].status]) || (a[1] - b[1])).map((x) => x[0]);
 
-module.exports = { computeTarget, STEPS, COLLECT_NOTE, byGravity, RANK };
+module.exports = { computeTarget, unreliableScenarios, AXIS_STEP, STEPS, COLLECT_NOTE, byGravity, RANK };
