@@ -1,5 +1,16 @@
 # TrackMap — CHANGELOG
 
+## v0.37.45 (2026-12-23) · Échéances à venir et veille intégrée
+
+- Rapport et page d'audit : nouvelle section « Échéances à venir », affichée seulement si le site est concerné. Ce sont des informations, pas des constats : rien dans le mail, ni dans le statut des étapes, ni dans le potentiel.
+  - 11 janvier 2027 : adresse IP complète transmise aux outils publicitaires de Google par un conteneur server-side (sites avec un relais server-side).
+  - 1er février 2027 : adresse IP de Google Analytics utilisable par Google Ads en Europe (sites avec les deux outils, si les comptes sont liés).
+  - Sans date précise : balise Google chargée par le script de Google Tag Manager, installation que Google ne prendra plus en charge.
+- Les deux dates viennent d'e-mails de Google rapportés par la presse : le rapport le dit et donne les liens.
+- Outils de résolution d'identité reconnus (LiveRamp, ID5, Audigent, Unified ID 2.0, Permutive), avec une note sur leur blocage par Safari 27.
+- Plan de marquage GA4 : rappel sur `transaction_id` identique dans toutes les sources, et alerte si le remboursement n'est pas nommé « refund ».
+- Sources mises à jour (veille du 15/12). Les audits existants sont à ré-analyser pour relever les nouveaux outils.
+
 ## v0.37.44 (2026-12-23) · Le combo cible en une ligne
 
 - Page d'audit : le « Combo cible » remplace les 4 grandes cartes, qui répétaient « Constats par étape ». Une ligne par étape : statut, constat principal, nombre d'autres constats.

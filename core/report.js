@@ -242,6 +242,7 @@ function buildReport(s, profile) {
   let r = buildCore(s, profile);
   r = addPerf(r, s, profile);
   r = addParcours(r, s, profile);
+  r.deadlines = require('./deadlines').deadlinesFor(s); // v0.37.45 : échéances à venir (information, pas un constat)
   return withTarget(r, s);
 }
 
