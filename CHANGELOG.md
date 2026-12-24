@@ -5,7 +5,7 @@
 - Une règle d'écran unique, écrite dans docs/VOCABULAIRE.md : une seule flèche, à droite, seulement sur ce qui se replie ; un seul bouton vert par écran ; la couleur pour les statuts ; pas d'icône décorative ; chaque information une seule fois.
 - Menu à plat, sans groupes à ouvrir : Pré-diagnostic, À venir, Outils. Les plans et parcours enregistrés sont dans « Plans de marquage ».
 - Sites (ancien « Suivi des sites ») : lignes plus courtes. L'état s'affiche seulement s'il y a un problème, les actions secondaires sont dans le détail de la ligne.
-- Page d'audit : le combo cible d'abord, puis « À corriger en premier », « Outils du site » et « Ce qu'ils font ». La même action n'est plus écrite à trois endroits. Le mail d'approche est dans « Autres actions ».
+- Page d'audit : le combo cible d'abord, puis « À corriger en premier », « Outils du site » et « Ce qu'ils font ». La même action n'est plus écrite à trois endroits. Les paliers de collecte, qui ne concernent que l'étape 4, sont rangés dans ses constats au lieu d'être sous les 4 étapes. Le mail d'approche est dans « Autres actions ».
 - Nouveau pré-diagnostic : une adresse et un bouton. Les options et le mode d'emploi se déplient.
 - Agence et offres : les constats qui déclenchent une offre sont repliés.
 - Évolution entre deux audits : l'ancien score du combo cible est retiré.

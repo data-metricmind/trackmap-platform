@@ -16,6 +16,8 @@ L'ordre est le même quel que soit l'angle du profil agence (média ou conformit
 
 ### Paliers de la collecte (étape 4)
 
+À l'écran, ces paliers s'affichent uniquement dans les constats de l'étape 4 (« Collecte aujourd'hui… À viser… »), jamais sous les 4 étapes : on les confondait avec elles.
+
 | Palier | Nom | Safari |
 |---|---|---|
 | 1 | Domaine tiers | 7 jours |

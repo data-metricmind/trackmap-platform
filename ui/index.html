@@ -135,17 +135,15 @@ tr:last-child td{border-bottom:0}
 .synth{border-left:4px solid var(--mint)}
 /* v0.37.27 : parcours cible et constats (observation · impact · action) */
 .next-step{background:#eaf7f2;border:1px solid #bfe6d6;border-radius:10px;padding:10px 14px;margin:6px 0 14px}
-.combo,.tiers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.combo{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .combo li{border:1px solid var(--line,#e5e7eb);border-top:3px solid #C9CDD6;border-radius:0 0 10px 10px;padding:12px 14px;background:#fff}.combo-t{font-weight:700;margin-bottom:6px}.combo .st{margin-bottom:6px}
 .combo .s-todo{border-top-color:#DC2626}.combo .s-mid{border-top-color:#D97706}.combo .s-ok{border-top-color:#16A34A}
-.tiers-h{margin:20px 0 8px}.tiers{gap:4px}.tiers li{border-top:4px solid #D5D8E0;padding-top:6px;font-size:12.5px;color:var(--muted,#5d6273)}.tiers li b,.tiers li>span{display:block}.tiers .past{border-color:#1C1C2E}.tiers .here{border-color:#1C1C2E;color:#1C1C2E}
-.tiers .tier-tag{display:inline-block;margin:4px 4px 0 0;padding:1px 8px;border-radius:10px;font-weight:600;background:#1C1C2E;color:#fff}.tiers .tier-tag.goal{background:#fff;color:#1C1C2E;border:1px solid #1C1C2E}
 .pickbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#eaf7f2;border:1px solid #bfe6d6;border-radius:10px;padding:10px 14px;margin:0 0 14px}.pickbar[hidden]{display:none}.pickbar label{margin:0;font-weight:400}
 .three{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;margin:0 0 18px}.three>.q{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}.three h2{margin:0 0 10px}.three dl{margin:0;font-size:13px}.three dt{color:var(--muted,#5d6273);margin-top:8px}.three dt:first-child{margin-top:0}.three dd{margin:0;overflow-wrap:anywhere}.three ol{margin:0;padding-left:20px;font-size:13px}.three li{margin-bottom:10px}.three li div{margin-top:2px}
 @media (max-width:1000px){.three{grid-template-columns:1fr}}
 .deeper{margin:18px 0}.deeper>summary{font-weight:600;padding:14px 18px;border:1px solid var(--line);border-radius:10px;background:#fff}.deeper[open]>summary{margin-bottom:14px}
 .combo-d summary{cursor:pointer;color:var(--muted,#5d6273)}.combo-d ol{margin:8px 0 0;padding-left:20px}.next-step{margin-top:14px}
-@media (max-width:900px){.combo,.tiers{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.combo{grid-template-columns:1fr 1fr}}
 .grp{padding:18px 0 4px;border-top:1px solid var(--line)}.grp:first-of-type{border-top:0;padding-top:2px}.grp-h{display:flex;gap:10px;align-items:center;margin-bottom:6px}.grp-h .o{margin-left:auto;font-size:12px;color:var(--muted)}
 .back{display:inline-block;font-size:13px;color:var(--muted,#6B7280);text-decoration:none;margin-bottom:6px}.back:hover{color:#00A882}
 details.fnd{border-top:1px solid var(--line,#eef0f4);padding:9px 0}details.fnd>summary:hover{color:#00775c}details.fnd:first-of-type{border-top:0}
@@ -1487,9 +1485,7 @@ async function loadProspect(id) {
     HELP['Combo cible'] = `<b>Ce qui est attendu à chaque étape</b><br>${T.steps.map((st, i) => `${i + 1}. ${esc(st.goal)}`).join('<br>')}<br><br>Une étape prend le statut de son constat le plus grave.`;
     HELP['Constats'] = `Clique sur un constat : ce qui est observé, l'impact et l'action.<br><br>« à confirmer » : reste dans le rapport, ne sort jamais dans le mail.<br><br>${esc(p.scoreRule)}`;
     opp.innerHTML = `<div class="card"><div class="section-t"><h2>Combo cible</h2><span class="small muted">${T.done} étape${T.done > 1 ? 's' : ''} sur ${T.applicable} en place · potentiel ${esc(String(p.potential).toLowerCase())} · ${pub}</span></div>
-      <ol class="combo">${T.steps.map((st, i) => { const c = SC[st.status] || SC['à vérifier']; return `<li class="${c[0]}"><div class="combo-t">${i + 1}. ${esc(st.title)}</div><span class="st ${c[1]}">${c[2]}</span><div class="small">${esc(st.short)}</div></li>`; }).join('')}</ol>
-      ${ti ? `<div class="tiers-h"><b>Paliers de la collecte</b> <span class="small muted">${esc(ti.detail)}${ti.others.length ? ` · aussi : ${ti.others.map((o) => `${esc(o.tool)} au palier ${o.tier}`).join(', ')}` : ''}</span></div>
-      <ol class="tiers">${ti.tiers.map((x, i) => { const n = i + 1; const here = n === ti.current; return `<li class="${here ? 'here' : ti.current && n < ti.current ? 'past' : ''}"${here ? ' aria-current="step"' : ''}><b>${n}. ${esc(x.label)}</b><span>${esc(x.safari)}</span>${here ? '<span class="tier-tag">vous êtes ici</span>' : ''}${n === ti.target && (!ti.current || ti.current < ti.target) ? '<span class="tier-tag goal">cible</span>' : ''}</li>`; }).join('')}</ol>` : ''}</div>
+      <ol class="combo">${T.steps.map((st, i) => { const c = SC[st.status] || SC['à vérifier']; return `<li class="${c[0]}"><div class="combo-t">${i + 1}. ${esc(st.title)}</div><span class="st ${c[1]}">${c[2]}</span><div class="small">${esc(st.short)}</div></li>`; }).join('')}</ol></div>
     <div class="three">
       <section class="q"><h2>À corriger en premier</h2>${prio.length ? `<ol>${prio.map((x) => `<li><b>${esc(x.step)}</b><div>${esc(x.action || x.label)}</div></li>`).join('')}</ol>` : '<p class="small">Rien à corriger sur ce qui a pu être observé.</p>'}${toCheck.length ? `<p class="small muted" style="margin:0">Reste à vérifier : ${esc(toCheck.join(', '))}.</p>` : ''}</section>
       <section class="q"><h2>Outils du site</h2><dl>${ov.families.map((f) => `<dt>${esc(f.name)}</dt><dd>${esc(f.tools.join(', '))}</dd>`).join('') || '<dd class="muted">Aucun outil reconnu.</dd>'}</dl></section>
@@ -1501,10 +1497,14 @@ async function loadProspect(id) {
         const RK = { prioritaire: 0, 'à traiter': 1, 'à vérifier': 2, 'en place': 3, 'sans objet': 4 };
         const fRow = (f) => `<details class="fnd"><summary>${lvTag(f.level)}<span>${esc(f.label)}${f.proof === 'a_confirmer' ? ' <span class="small muted">à confirmer</span>' : ''}</span></summary>
         <div class="fnd-b"><span class="k">Observé</span><span>${esc(f.detail || 'voir les preuves détaillées')}</span>${f.impact ? `<span class="k">Impact</span><span>${esc(f.impact)}${f.media ? ' Touche les campagnes.' : ''}</span>` : ''}${f.action ? `<span class="k">Action</span><span>${esc(f.action)}</span>` : ''}</div></details>`;
+        // Paliers de collecte : ils ne concernent que l'étape 4, donc rangés avec elle, jamais sous les 4 étapes (v0.37.48)
+        const cur = ti && ti.current ? ti.tiers[ti.current - 1] : null; const goal = ti ? ti.tiers[ti.target - 1] : null; const low = (x) => esc(x.label.toLowerCase());
+        const tierRow = ti ? `<details class="fnd"><summary><span class="lv-t f">Niveau</span><span>${cur ? `Collecte aujourd'hui : ${low(cur)}${ti.current < ti.target ? `. À viser : ${low(goal)}` : ', le niveau visé'}` : `Niveau de collecte non observé. À viser : ${low(goal)}`}</span></summary>
+          <div class="fnd-b"><span class="k">Observé</span><span>${esc(ti.detail)}${ti.others.length ? ` · aussi : ${ti.others.map((o) => `${esc(o.tool)} (${low(ti.tiers[o.tier - 1])})`).join(', ')}` : ''}</span><span class="k">Les 4 niveaux</span><span>${ti.tiers.map((x, n) => `${n + 1}. ${n + 1 === ti.current ? `<b>${esc(x.label)}</b> (aujourd'hui)` : n + 1 === ti.target ? `<b>${esc(x.label)}</b> (à viser)` : esc(x.label)}`).join('<br>')}</span></div></details>` : '';
         const used = new Set();
-        const groups = T.steps.map((st, i) => [st, i]).filter(([st]) => st.findings.length).sort((a, b) => (RK[a[0].status] - RK[b[0].status]) || (a[1] - b[1])).map(([st]) => {
+        const groups = T.steps.map((st, i) => [st, i]).filter(([st]) => st.findings.length || (st.id === 'first_party' && ti)).sort((a, b) => (RK[a[0].status] - RK[b[0].status]) || (a[1] - b[1])).map(([st]) => {
           const fs = p.findings.filter((f) => st.findings.includes(f.id)); fs.forEach((f) => used.add(f.id)); const c = SC[st.status] || SC['à vérifier'];
-          return `<div class="grp"><div class="grp-h"><h3 style="margin:0">${esc(st.title)}</h3><span class="st ${c[1]}">${c[2]}</span>${(st.offers || []).length ? `<span class="o">Offre : ${st.offers.map((o) => esc(o.title)).join(', ')}</span>` : ''}</div>${fs.map(fRow).join('')}
+          return `<div class="grp"><div class="grp-h"><h3 style="margin:0">${esc(st.title)}</h3><span class="st ${c[1]}">${c[2]}</span>${(st.offers || []).length ? `<span class="o">Offre : ${st.offers.map((o) => esc(o.title)).join(', ')}</span>` : ''}</div>${st.id === 'first_party' ? tierRow : ''}${fs.map(fRow).join('')}
             ${st.note ? `<details class="fnd"><summary><span class="lv-t f"></span><span class="muted">Ce que la correction change, et ne change pas</span></summary><div class="fnd-b"><span class="k">Change</span><span>${esc(st.note.change)}.</span><span class="k">Ne change pas</span><span>${esc(st.note.noChange)}.</span></div></details>` : ''}</div>`; });
         const rest = p.findings.filter((f) => !used.has(f.id));
         return groups.join('') + (rest.length ? `<div class="grp"><div class="grp-h"><h3 style="margin:0">Performances et tests</h3></div>${rest.map(fRow).join('')}</div>` : '');
