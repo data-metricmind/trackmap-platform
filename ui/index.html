@@ -226,7 +226,7 @@ select{font:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px s
 .link{background:none;border:0;padding:0;color:#00775c;font:inherit;text-decoration:underline;cursor:pointer}
 .note{font-size:13px;color:var(--muted);margin:0 0 14px}
 .tlist{margin:14px 0 0;padding-left:20px}.tlist li{margin:0 0 10px}.risk{color:#93370d}
-.trow{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.trow:first-of-type{border-top:0}.trow .ts{width:92px;flex:none}.trow .tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.trow{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.section-t+.trow{border-top:0}#tlive .trow:first-child{border-top:0}.trow .ts{width:92px;flex:none}.trow .tx{flex:1;min-width:0;overflow-wrap:anywhere}
 .lv-t{display:inline-block;font-size:12px;font-weight:600;width:52px;flex:none}.lv-t.e{color:#b42318}.lv-t.m{color:#9a5b00}.lv-t.f{color:var(--muted);font-weight:400}
 .card.collapsed > :not(.fold-h){display:none}
 .card.collapsed > .fold-h{margin-bottom:0}
@@ -521,21 +521,26 @@ async function viewTests(id) {
   if (!id) {
     const rows = await api('/api/tests');
     $('#view').innerHTML = `<h1>Tests guidés</h1><p class="sub">Tu fais les actions importantes sur le site, TrackMap vérifie qu'elles sont envoyées aux outils.</p>
-      <div class="card" style="padding:6px 0">${rows.length ? `<table class="suivi2"><thead><tr><th>Site</th><th>Dernier résultat</th><th style="width:150px"></th></tr></thead><tbody>${rows.map((r) => `<tr><td><b>${esc(r.host)}</b></td><td>${r.result ? `${esc(testCount(r.result.count))}<div class="small muted">${esc(r.result.label)}, ${fmtDate(r.result.recordedAt)}</div>` : '<span class="muted">Pas encore testé</span>'}</td><td class="s2-act"><a class="btn ghost sm" style="text-decoration:none" href="#tests/${encodeURIComponent(r.capture)}">${r.result ? 'Ouvrir' : 'Commencer'}</a></td></tr>`).join('')}</tbody></table>` : '<p class="muted" style="padding:14px 18px">Fais d\'abord un pré-diagnostic : les tests partent de là.</p>'}</div>`;
+      <div class="card" style="padding:6px 0">${rows.length ? `<table class="suivi2"><thead><tr><th style="width:34%">Site</th><th>Derniers résultats</th><th style="width:150px"></th></tr></thead><tbody>${rows.map((r) => `<tr><td><b>${esc(r.host)}</b><div class="small muted">${esc(r.site || 'Type à choisir')}</div></td><td>${r.results.map((x) => `<div>${esc(x.label)} : ${esc(testCount(x.count))}</div>`).join('') || '<span class="muted">Pas encore testé</span>'}</td><td class="s2-act"><a class="btn ghost sm" style="text-decoration:none" href="#tests/${encodeURIComponent(r.capture)}">${r.results.length ? 'Ouvrir' : 'Commencer'}</a></td></tr>`).join('')}</tbody></table>` : '<p class="muted" style="padding:14px 18px">Fais d\'abord un pré-diagnostic : les tests partent de là.</p>'}</div>`;
     return;
   }
   const d = await api(`/api/captures/${encodeURIComponent(id)}/tests`);
-  let type = (d.running && d.running.type) || (d.result && d.result.type) || d.proposed || null;
+  let site = d.proposed ? d.proposed.id : ''; let type = d.running ? d.running.type : site ? d.sites[site].main : null;
   const top = (sub) => `<a class="back" href="#capture/${encodeURIComponent(id)}">Retour à ${esc(d.host)}</a><h1>Tests guidés</h1><p class="sub">${sub}</p>`;
   const prepare = () => {
+    const S = site ? d.sites[site] : null; const done = new Set(d.results.map((r) => r.type));
     $('#view').innerHTML = `${top(`${esc(d.host)}. Une fenêtre s'ouvre : tu navigues, les tests se cochent tout seuls.`)}
-      <div style="max-width:720px"><div class="card"><label style="margin-top:0">Type de parcours</label>
-        <div class="seg" id="ttype">${Object.entries(d.types).map(([k, t]) => `<button type="button" data-t="${k}" class="${k === type ? 'on' : ''}">${esc(t.label)}</button>`).join('')}</div>
-        ${type ? `<ol class="tlist">${d.types[type].tests.map((t) => `<li><b>${esc(t.label)}</b><div class="small muted">${esc(t.how)}</div>${t.risk ? `<div class="small risk">${esc(t.risk)} : seulement avec l'accord du client. Sinon, saute ce test.</div>` : ''}</li>`).join('')}</ol>
-        <div class="actions"><button class="btn" id="tgo">Ouvrir la fenêtre</button>${d.result ? '<button class="btn ghost sm" id="tback">Voir les derniers résultats</button>' : ''}</div>` : '<p class="small muted" style="margin:10px 0 0">Choisis le parcours principal du site.</p>'}<div class="err" id="err"></div></div></div>`;
+      <div style="max-width:720px"><div class="card"><label for="tsite" style="margin-top:0">Type de site</label>
+        <select id="tsite"><option value="">À choisir</option>${Object.entries(d.sites).map(([k, x]) => `<option value="${k}"${k === site ? ' selected' : ''}>${esc(x.label)}</option>`).join('')}</select>
+        ${d.proposed && site === d.proposed.id ? `<span class="small muted" style="margin-left:10px">${esc(d.proposed.why)}</span>` : ''}
+        ${S ? `<label>Parcours à tester</label><div class="seg" id="ttype">${[S.main, ...S.also].map((k) => `<button type="button" data-t="${k}" class="${k === type ? 'on' : ''}">${esc(d.types[k].label)}${done.has(k) ? ' (fait)' : ''}</button>`).join('')}</div>
+        <p class="small muted" style="margin:8px 0 0">Commence par « ${esc(d.types[S.main].label)} ». Les autres se testent à part, si le site les propose : chaque parcours garde son résultat.</p>
+        <ol class="tlist">${d.types[type].tests.map((t) => `<li><b>${esc(t.label)}</b><div class="small muted">${esc(t.how)}</div>${t.risk ? `<div class="small risk">${esc(t.risk)} : seulement avec l'accord du client. Sinon, saute ce test.</div>` : ''}</li>`).join('')}</ol>
+        <div class="actions"><button class="btn" id="tgo">Ouvrir la fenêtre</button>${d.results.length ? '<button class="btn ghost sm" id="tback">Voir les résultats</button>' : ''}</div>` : '<p class="small muted" style="margin:10px 0 0">Le type de site décide des parcours proposés. Ton choix est retenu pour ce site.</p>'}<div class="err" id="err"></div></div></div>`;
+    $('#tsite').onchange = (e) => { site = e.target.value; type = site ? d.sites[site].main : null; prepare(); };
     document.querySelectorAll('#ttype button').forEach((b) => { b.onclick = () => { type = b.dataset.t; prepare(); }; });
     if ($('#tback')) $('#tback').onclick = results;
-    if ($('#tgo')) $('#tgo').onclick = async (e) => { e.target.disabled = true; try { const { job } = await api(`/api/captures/${encodeURIComponent(id)}/tests`, { method: 'POST', body: JSON.stringify({ type }) }); live(job, []); } catch (err) { e.target.disabled = false; $('#err').textContent = err.message; } };
+    if ($('#tgo')) $('#tgo').onclick = async (e) => { e.target.disabled = true; try { const { job } = await api(`/api/captures/${encodeURIComponent(id)}/tests`, { method: 'POST', body: JSON.stringify({ type, site }) }); live(job, []); } catch (err) { e.target.disabled = false; $('#err').textContent = err.message; } };
   };
   const live = (job, already) => {
     const T = d.types[type].tests; const st = Object.fromEntries(T.map((t) => [t.id, { status: 'non_teste', detail: '' }])); const marked = new Set(already);
@@ -561,15 +566,15 @@ async function viewTests(id) {
     });
   };
   const results = () => {
-    const r = d.result; const order = { alerte: 0, a_verifier: 1, verifie: 2, non_teste: 3 };
-    $('#view').innerHTML = `${top(`${esc(d.host)}, ${esc(r.label.toLowerCase())}, testé le ${fmtDate(r.recordedAt)}.`)}
-      <div class="card"><h2>${esc(testCount(r.count))}</h2>
-        ${[...r.tests].sort((a, b) => order[a.status] - order[b.status]).map((t) => `<div class="trow"><div class="ts">${testPill(t.status, d.status)}</div><div class="tx"><b>${esc(t.label)}</b>${t.detail ? `<div class="small muted">${esc(t.detail)}</div>` : ''}</div></div>`).join('')}
-        ${r.count.non_teste ? '<p class="small muted" style="margin:12px 0 0">Non testé : l\'action n\'a pas été faite, on n\'en conclut rien.</p>' : ''}</div>
-      <div class="actions"><a class="btn" href="/api/captures/${encodeURIComponent(id)}/report" target="_blank" rel="noopener" style="text-decoration:none">Voir le rapport</a><button class="btn ghost" id="tredo">Refaire les tests</button></div>`;
+    const order = { alerte: 0, a_verifier: 1, verifie: 2, non_teste: 3 };
+    $('#view').innerHTML = `${top(`${esc(d.host)}. ${nb(d.results.length, 'parcours testé', 'parcours testés')}.`)}
+      ${d.results.map((r) => `<div class="card"><div class="section-t"><h2>${esc(r.label)}</h2><span class="small muted">${esc(testCount(r.count))} · ${fmtDate(r.recordedAt)}</span></div>
+        ${[...r.tests].sort((a, b) => order[a.status] - order[b.status]).map((t) => `<div class="trow"><div class="ts">${testPill(t.status, d.status)}</div><div class="tx"><b>${esc(t.label)}</b>${t.detail ? `<div class="small muted">${esc(t.detail)}</div>` : ''}</div></div>`).join('')}</div>`).join('')}
+      ${d.results.some((r) => r.count.non_teste) ? '<p class="note">Non testé : l\'action n\'a pas été faite, on n\'en conclut rien.</p>' : ''}
+      <div class="actions"><a class="btn" href="/api/captures/${encodeURIComponent(id)}/report" target="_blank" rel="noopener" style="text-decoration:none">Voir le rapport</a><button class="btn ghost" id="tredo">Refaire ou tester un autre parcours</button></div>`;
     $('#tredo').onclick = prepare;
   };
-  if (d.running) live(d.running.job, d.running.marks); else if (d.result) results(); else prepare();
+  if (d.running) live(d.running.job, d.running.marks); else if (d.results.length) results(); else prepare();
 }
 
 function viewSoon(id) {

@@ -155,10 +155,16 @@ function readPlan(f) {
   return d;
 }
 
+// Type de site choisi dans les tests guidés, par domaine
+const TYPOS = path.join(OUTPUT, 'typologies.json');
+const siteTypes = () => { try { return JSON.parse(fs.readFileSync(TYPOS, 'utf8')); } catch (_) { return {}; } };
+
 function readSummary(id) {
   let s; try { s = JSON.parse(fs.readFileSync(path.join(CAPTURES, id, 'summary.json'), 'utf8')); } catch (_) { return null; }
   // v0.37.23 : parcours de conversion rattaché à l'audit (cli/journey.js --for)
-  try { s.conversionJourney = JSON.parse(fs.readFileSync(path.join(CAPTURES, id, 'journey.json'), 'utf8')); } catch (_) { /* pas de parcours */ }
+  // v0.38.0 : un fichier par parcours testé (journey-<parcours>.json), en plus de l'ancien journey.json
+  try { s.conversionJourneys = fs.readdirSync(path.join(CAPTURES, id)).filter((f) => /^journey(-[a-z]+)?\.json$/.test(f)).sort().map((f) => { try { return JSON.parse(fs.readFileSync(path.join(CAPTURES, id, f), 'utf8')); } catch (_) { return null; } }).filter(Boolean); } catch (_) { s.conversionJourneys = []; }
+  [s.conversionJourney] = s.conversionJourneys;
   return s;
 }
 
@@ -974,8 +980,8 @@ const groupSites = (list) => {
     if (req.method === 'GET' && p === '/api/tests') {
       const G = fresh('../core/guided'); const seen = new Set();
       const rows = listCaptures().filter((c) => !c.broken && c.valid && c.host && !seen.has(c.host) && seen.add(c.host)).map((c) => {
-        const s = readSummary(c.id); const r = s && s.conversionJourney ? G.evaluate(s.conversionJourney, s) : null;
-        return { capture: c.id, host: c.host, capturedAt: c.capturedAt, result: r && { label: r.label, count: r.count, recordedAt: r.recordedAt } };
+        const s = readSummary(c.id); const site = s && G.proposeSite(s, siteTypes());
+        return { capture: c.id, host: c.host, capturedAt: c.capturedAt, site: site ? G.SITES[site.id].label : null, results: s ? G.evaluateAll(s).map((r) => ({ label: r.label, count: r.count, recordedAt: r.recordedAt })) : [] };
       });
       return json(res, 200, rows);
     }
@@ -984,12 +990,13 @@ const groupSites = (list) => {
       const id = safeId(decodeURIComponent(m[1])); const s = id && readSummary(id); if (!s) return json(res, 404, { error: 'Audit introuvable' });
       const G = fresh('../core/guided'); const run = [...jobs.values()].find((j) => j.guided && !j.done);
       if (req.method === 'GET') {
-        return json(res, 200, { host: siteKey(s.url), url: s.url, types: G.TYPES, status: G.STATUS, proposed: G.proposeType(s), result: s.conversionJourney ? G.evaluate(s.conversionJourney, s) : null, running: run && run.capture === id ? { job: run.id, type: run.guided, marks: (() => { try { return Object.keys(JSON.parse(fs.readFileSync(run.marks, 'utf8'))); } catch (_) { return []; } })() } : null });
+        return json(res, 200, { host: siteKey(s.url), url: s.url, types: G.TYPES, sites: Object.fromEntries(Object.entries(G.SITES).map(([k, x]) => [k, { label: x.label, main: x.main, also: x.also }])), status: G.STATUS, proposed: G.proposeSite(s, siteTypes()), results: G.evaluateAll(s), running: run && run.capture === id ? { job: run.id, type: run.guided, marks: (() => { try { return Object.keys(JSON.parse(fs.readFileSync(run.marks, 'utf8'))); } catch (_) { return []; } })() } : null });
       }
       if (req.method === 'POST') {
         const body = JSON.parse(await readBody(req) || '{}');
         if (!G.TYPES[body.type]) return json(res, 400, { error: 'Choisis le type de parcours' });
         if (run) return json(res, 409, { error: `Des tests sont déjà en cours sur ${siteKey(readSummary(run.capture).url)}` });
+        if (G.SITES[body.site]) fs.mkdirSync(OUTPUT, { recursive: true }), fs.writeFileSync(TYPOS, JSON.stringify({ ...siteTypes(), [siteKey(s.url)]: body.site }, null, 2));
         const marks = path.join(OUTPUT, `marks-${id}.json`); fs.mkdirSync(OUTPUT, { recursive: true }); fs.writeFileSync(marks, '{}');
         const args = [s.url, '--for', id, '--guided', body.type, '--marks', marks]; if (body.chrome) args.push('--chrome');
         const job = startJob('journey', `Tests guidés ${siteKey(s.url)}`, args, 'journey.js');

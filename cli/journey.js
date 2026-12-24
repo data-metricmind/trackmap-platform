@@ -79,7 +79,8 @@ process.on('SIGTERM', onStop);
   if (empty) console.log('Aucun test fait : les résultats précédents sont gardés.');
   if (forId && !empty && /^[\w.-]+$/.test(forId)) {
     const d = path.resolve('./captures', forId);
-    if (fs.existsSync(path.join(d, 'summary.json'))) { result.capture = forId; fs.writeFileSync(path.join(d, 'journey.json'), JSON.stringify(result)); console.log(`Parcours de conversion rattaché à l'audit ${forId}`); }
+    if (fs.existsSync(path.join(d, 'summary.json'))) { result.capture = forId; fs.writeFileSync(path.join(d, guided ? `journey-${guided}.json` : 'journey.json'), JSON.stringify(result)); // un fichier par parcours testé : le second n'efface pas le premier
+      console.log(`Parcours de conversion rattaché à l'audit ${forId}`); }
   }
   fs.writeFileSync(file, JSON.stringify(result, null, 2));
   console.log(`\n✔ JOURNEY ${file}`);

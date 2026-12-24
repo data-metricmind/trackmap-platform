@@ -96,4 +96,15 @@ L'interface est montrée à des clients et partagée avec des consultants. Avant
 | À vérifier | L'action a été faite, mais un événement inconnu ou un envoi non lisible est parti au même moment |
 | Non testé | L'action n'a pas été faite : on n'en conclut rien |
 
+| Type de site | Parcours principal | À tester aussi | Sites déjà vus |
+|---|---|---|---|
+| Assurance, banque, crédit | Devis ou souscription | Contact, création de compte | Macif, Generali, Aesio, Cofidis, Monabanq, American Express |
+| Tourisme, loisirs, réservation | Réservation | Contact, achat | Thoiry |
+| E-commerce | Achat en ligne | Contact, création de compte | Mustela |
+| Immobilier, service, B2B | Demande de contact | Devis, réservation | Cogedim |
+| Logiciel, abonnement, compte en ligne | Création de compte | Contact, devis | Qonto |
+| Marque ou média | Contenu et marque | Contact, achat | Teisseire |
+
+Définition : `SITES` et `TYPES` dans `core/guided.js` ; sites déjà classés : `config/typologies.json`.
+
 « Aucun envoi observé » ne s'écrit que si le consultant a cliqué « C'est fait » et que rien d'autre n'est parti.

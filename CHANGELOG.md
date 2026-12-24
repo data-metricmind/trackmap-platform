@@ -2,7 +2,10 @@
 
 ## v0.38.0 (2026-12-24) · Tests guidés
 
-- Nouvelle entrée « Tests guidés » : tu fais les actions importantes dans une fenêtre (accepter les cookies, voir un produit, ajouter au panier, commander ; ou commencer et envoyer un formulaire) et TrackMap coche ce qu'il voit partir, en direct.
+- Nouvelle entrée « Tests guidés » : tu fais les actions importantes dans une fenêtre et TrackMap coche ce qu'il voit partir, en direct.
+- Six types de site, définis à partir des sites déjà analysés : assurance / banque / crédit, tourisme / loisirs, e-commerce, immobilier / service / B2B, logiciel / compte en ligne, marque / média. Chacun a son parcours principal (devis, réservation, achat, contact, création de compte, contenu) et des parcours en plus.
+- Un site peut avoir plusieurs parcours testés, par exemple achat et contact : chacun garde son résultat et son tableau dans le rapport.
+- Les sites déjà faits sont classés d'avance (`config/typologies.json`). Pour un nouveau site, TrackMap propose un type avec sa raison, et retient ton choix.
 - Quatre résultats, jamais confondus : Vérifié, Alerte (envoi absent, en double ou incomplet), À vérifier (un événement inconnu ou un envoi non lisible au même moment), Non testé (aucune conclusion).
 - Bouton « C'est fait » : à cliquer quand une ligne ne se coche pas après l'action. Sans lui, TrackMap n'affirme jamais qu'un envoi manque.
 - Piano Analytics est maintenant lu pendant les tests. Pour un autre outil connu mais non lisible, le résultat est « À vérifier ».

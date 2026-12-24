@@ -127,6 +127,21 @@ t(parseHit({ url: () => 'https://stats.site.fr/event?s=123&idclient=a', postData
   t(f && !p.top.includes('conv_absent') && !/non mesurée/i.test(p.email.body), 'Tests guidés : étape non mesurée absente du rapport, ou sortie dans le mail'); }
 { const s = load('macif-v036'); s.conversionJourney = jy('lead', [], [], [ga('generate_lead', 100)]); t(!/Aucun formulaire n'a été rempli/.test(textOf(R.renderReport(R.buildReport(s, P)))), 'Rapport : « aucun formulaire rempli » alors qu\'un test l\'a envoyé'); }
 
+// Typologies : chaque test a une étape à contrôler ; les sites déjà faits ne sont jamais devinés ; un site neutre reste « à choisir »
+{ const G = require('../core/guided'); const { STEPS } = require('../core/conversion');
+  Object.entries(G.TYPES).forEach(([k, x]) => t(x.tests.every((y) => y.id === 'consent' || STEPS[k].some((z) => z.id === y.id)), `Parcours ${k} : un test n'a pas d'étape`));
+  Object.entries(G.SITES).forEach(([k, x]) => t([x.main, ...x.also].every((y) => G.TYPES[y]), `Typologie ${k} : parcours inconnu`));
+  const at = (url, pages, ctx, saved) => { const r = G.proposeSite({ url, scenarios: { accept: { pages: pages || [] } }, context: ctx }, saved); return r && r.id; };
+  t(at('https://www.monabanq.com/fr', ['https://www.monabanq.com/fr/contact']) === 'finance' && at('https://qonto.com/fr', ['https://qonto.com/fr/simulateur']) === 'logiciel', 'Typologie : site déjà classé mal proposé');
+  t(at('https://www.exemple.fr/', ['https://www.exemple.fr/contact']) === null, 'Typologie : devinée sur le seul mot « contact »');
+  t(at('https://www.exemple.fr/', ['https://www.exemple.fr/panier', 'https://www.exemple.fr/produits/a']) === 'ecommerce', 'Typologie : boutique non reconnue');
+  t(at('https://www.macif.fr/', [], null, { 'macif.fr': 'service' }) === 'service', 'Typologie : le choix du consultant ne passe pas en premier'); }
+t(res(jy('quote', [], [{ t: 1, event: 'wcb_entree' }], [ga('quote_complete', 100)]), 'quote_complete').status === 'verifie', 'Devis : tarif affiché non reconnu');
+t(res(jy('booking', [], [], [ga('add_to_cart', 100, { items: false, currency: null, value: null })]), 'add_to_cart').status === 'alerte', 'Réservation : envoi incomplet non signalé');
+t(res(jy('signup', [], [], [ga('sign_up', 100)]), 'sign_up').status === 'verifie' && res(jy('content', [mk('outbound_click', 900)], [], []), 'outbound_click').status === 'alerte', 'Compte ou marque : résultat faux');
+{ const s = load('macif-v036'); s.conversionJourneys = [jy('quote', [mk('quote_complete', 9000)]), jy('lead', [mk('generate_lead', 9000)])]; const r = R.buildReport(s, P); const x = textOf(R.renderReport(r)); const f = r.findings.filter((y) => y.id === 'conv_absent');
+  t(/Parcours de conversion : devis/.test(x) && /Parcours de conversion : demande de contact/.test(x) && f.length === 1 && /tarif/.test(f[0].detail) && /formulaire/.test(f[0].detail), 'Deux parcours testés : un seul dans le rapport, ou constat en double'); }
+
 errs.forEach((e) => console.log(`   ✗ ${e}`));
 console.log(`${errs.length ? '✗' : '✓'} Règles de cohérence : ${ok} OK, ${errs.length} en échec`);
 process.exit(errs.length ? 1 : 0);

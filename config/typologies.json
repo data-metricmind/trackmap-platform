@@ -1,0 +1,20 @@
+{
+  "_note": "Sites déjà analysés ou à analyser, classés une fois pour toutes (24/12/2026). Clé : nom du domaine sans extension. Un choix fait dans l'interface (output/typologies.json) passe avant.",
+  "aesio": "finance",
+  "generali": "finance",
+  "macif": "finance",
+  "cofidis": "finance",
+  "monabanq": "finance",
+  "americanexpress": "finance",
+  "cogedim": "service",
+  "midas": "service",
+  "qonto": "logiciel",
+  "sage": "logiciel",
+  "thoiry": "tourisme",
+  "pairidaiza": "tourisme",
+  "walibi": "tourisme",
+  "bellewaerde": "tourisme",
+  "mustela": "ecommerce",
+  "teisseire": "marque",
+  "lehning": "marque"
+}
