@@ -174,6 +174,11 @@ const REGISTRY = {
     impact: "Ces étapes n'alimentent ni la mesure ni l'optimisation des campagnes.",
     action: "Envoyer ces événements aux outils de mesure et de publicité concernés.",
   },
+  conv_absent: {
+    label: 'Étape de conversion non mesurée', axis: 'ads', media: true, proof: 'a_confirmer', mail: null,
+    impact: 'Sans cet envoi, ni la mesure ni les campagnes ne savent que l\'action a eu lieu.',
+    action: 'Confirmer avec l\'équipe technique, puis envoyer cette étape à la mesure d\'audience et aux plateformes publicitaires.',
+  },
   conv_dup: {
     label: "Étapes du tunnel envoyées en double",
     axis: "ads", media: true, proof: "observe",

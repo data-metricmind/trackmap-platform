@@ -26,7 +26,7 @@ Principe : **la capture enregistre, l'analyse établit les faits, le rapport les
 
 ## 2. Les modules
 
-### 2.1 Prospection (le moteur utilisé tous les jours)
+### 2.1 Pré-diagnostic (le moteur utilisé tous les jours)
 
 | Étape | Fichier | Rôle |
 |---|---|---|
@@ -47,12 +47,13 @@ Principe : **la capture enregistre, l'analyse établit les faits, le rapport les
 | | `core/croprep.js` | Page interne « Préparer le rendez-vous » (jamais envoyée) : parcours cible, questions par étape, questions CRO si un outil de test est en place |
 | Commercial | `core/findings.js` | **Registre unique des constats** : libellé client, axe, poids média, niveau de preuve (`observe` / `a_confirmer`), phrase du mail ; choix des constats du mail (`topFindings`) |
 | | `core/target.js` | Parcours cible en 4 étapes (conformité, Consent Mode, signaux de conversion, collecte first-party) à partir des constats ; prochaine étape |
+| | `core/deadlines.js` | « Échéances à venir » : changements annoncés par les éditeurs, avec condition observable, date et sources. Information seulement : ni constat, ni mail. À compléter à chaque veille |
 | | `core/profile.js` | Profil agence, offres et déclencheurs (lit le registre) |
 | | `core/prospect.js` | Score d'opportunité, ligne de suivi, mail d'approche (lit le registre) |
 | | `core/objectives.js` | « Ce que le site mesure » par objectif business |
 | Parcours | `cli/journey.js`, `core/journey.js` | Fenêtre visible, le consultant navigue ; chronologie des poussées dataLayer et des envois |
 
-### 2.2 Missions (plan de marquage)
+### 2.2 Plans de marquage
 
 | Fichier | Rôle |
 |---|---|
@@ -74,7 +75,12 @@ Principe : **la capture enregistre, l'analyse établit les faits, le rapport les
 | `cli/server.js` | Point d'entrée `npm run ui` : passe chaque requête par `core/auth.js`, puis par `cli/ui.js` |
 | `core/auth.js`, `ui/login.html`, `ui/auth-ui.js` | Comptes (admin / consultant), mots de passe scrypt, session en cookie HttpOnly |
 | `cli/ui.js` | Serveur HTTP sans framework : 59 routes `/api/*`, file des scans (un à la fois), suivi des sites, validation avant envoi, import CSV, ré-analyse |
-| `ui/index.html` | Toute l'interface : styles, routeur par `#hash`, écrans `view*` (suivi, nouvel audit = scan ou import, audit, valider, parcours, plan, brief, profil, lot). Menu : Prospection (suivi, nouvel audit), Missions (repliée), Réglages (profil, utilisateurs). La page d'audit est une seule vue : combo cible (statut des 4 étapes, paliers de la collecte), constats (observé · impact · action), accompagnement, visiteurs qui refusent et Safari, puis preuves détaillées repliées |
+| `ui/index.html` | Toute l'interface : styles, routeur par `#hash`, écrans `view*` (suivi, nouvel audit = scan ou import, audit, valider, parcours, plan, brief, profil, lot). Menu à plat : Pré-diagnostic (sites, nouveau pré-diagnostic), Audit (tests guidés), À venir (constante `SOON` : une fonction livrée en sort), Outils (plans de marquage sans nouveau développement, agence et offres, utilisateurs). Charte d'écran : docs/VOCABULAIRE.md. La page d'audit est une seule vue : l'essentiel (qui est là, que font-ils, que corriger en premier), combo cible (statut des 4 étapes, paliers de la collecte), constats (observé · impact · action), puis « Aller plus loin » (accompagnement, visiteurs qui refusent et Safari, évolution, conteneurs, preuves détaillées) |
+| `core/guided.js` | Tests guidés : liste par type de site, et résultat de chaque test (vérifié, alerte, à vérifier, non testé) calculé à la lecture depuis `journey.json` (`guided.marks` = « C'est fait »). Analyse des envois : `core/conversion.js` ; fenêtre et suivi en direct : `cli/journey.js --guided` |
+| `core/sites.js`, `config/typologies.json` | Type de site : parcours à tester, mots du rapport et du mail (« Pour vous »). Choix du consultant : `output/typologies.json` |
+| `core/carry.js` | Un nouveau scan reprend les tests guidés du même site (30 jours au plus) |
+| `core/overview.js` | L'essentiel : outils présents, comportement par situation, 3 priorités prouvées au plus. Première page du rapport et haut de la page d'audit |
+| `core/pdf.js`, `core/zip.js` | Rapports cochés dans le suivi : PDF par le navigateur des scans, archive .zip sans dépendance (`POST /api/reports/pdf`) |
 
 ### 2.4 Configuration
 

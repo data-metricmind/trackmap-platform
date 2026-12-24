@@ -1,5 +1,67 @@
 # TrackMap — CHANGELOG
 
+## v0.38.1 (2026-12-24) · Le rapport parle le métier du client
+
+- Première page du rapport : une ligne « Pour vous » par priorité, dans les mots du métier (réservations pour un parc, demandes et souscriptions pour un assureur, ventes pour une boutique, demandes de contact, créations de compte).
+- Mail d'approche : objet et introduction adaptés de la même façon. Les constats cités ne changent pas d'un mot.
+- Type de site visible et modifiable en haut de la page d'audit. S'il n'est pas sûr, TrackMap ne devine pas : le texte général reste.
+- La typologie d'une liste CSV importée est utilisée.
+- Un nouveau scan reprend les tests guidés déjà faits sur le même site depuis moins de 30 jours ; le rapport indique alors leur date.
+- Aucun constat, niveau ou statut ne dépend du type de site.
+
+## v0.38.0 (2026-12-24) · Tests guidés
+
+- Nouvelle entrée « Tests guidés » : tu fais les actions importantes dans une fenêtre et TrackMap coche ce qu'il voit partir, en direct.
+- Six types de site, définis à partir des sites déjà analysés : assurance / banque / crédit, tourisme / loisirs, e-commerce, immobilier / service / B2B, logiciel / compte en ligne, marque / média. Chacun a son parcours principal (devis, réservation, achat, contact, création de compte, contenu) et des parcours en plus.
+- Un site peut avoir plusieurs parcours testés, par exemple achat et contact : chacun garde son résultat et son tableau dans le rapport.
+- Les sites déjà faits sont classés d'avance (`config/typologies.json`). Pour un nouveau site, TrackMap propose un type avec sa raison, et retient ton choix.
+- Quatre résultats, jamais confondus : Vérifié, Alerte (envoi absent, en double ou incomplet), À vérifier (un événement inconnu ou un envoi non lisible au même moment), Non testé (aucune conclusion).
+- Bouton « C'est fait » : à cliquer quand une ligne ne se coche pas après l'action. Sans lui, TrackMap n'affirme jamais qu'un envoi manque.
+- Piano Analytics est maintenant lu pendant les tests. Pour un autre outil connu mais non lisible, le résultat est « À vérifier ».
+- Envoyer un formulaire ou acheter crée un vrai contact ou une vraie commande : l'écran le rappelle, à faire seulement avec l'accord du client.
+- Les résultats alimentent le tableau « Parcours de conversion » du rapport. Une étape faite sans aucun envoi devient un constat « à confirmer » : dans le rapport, jamais dans le mail.
+- Rapport : la limite « aucun formulaire rempli » n'apparaît plus quand un test en a envoyé un.
+- Preuves détaillées : Meta sans identifiant d'événement est « À vérifier », comme dans le constat (c'était « À corriger »).
+
+## v0.37.48 (2026-12-24) · Une interface plus claire
+
+- Une règle d'écran unique, écrite dans docs/VOCABULAIRE.md : une seule flèche, à droite, seulement sur ce qui se replie ; un seul bouton vert par écran ; la couleur pour les statuts ; pas d'icône décorative ; chaque information une seule fois.
+- Menu à plat, sans groupes à ouvrir : Pré-diagnostic, À venir, Outils. Les plans et parcours enregistrés sont dans « Plans de marquage ».
+- Sites (ancien « Suivi des sites ») : lignes plus courtes. L'état s'affiche seulement s'il y a un problème, les actions secondaires sont dans le détail de la ligne.
+- Page d'audit : le combo cible d'abord, puis « À corriger en premier », « Outils du site » et « Ce qu'ils font ». La même action n'est plus écrite à trois endroits. Les paliers de collecte, qui ne concernent que l'étape 4, sont rangés dans ses constats au lieu d'être sous les 4 étapes. Le mail d'approche est dans « Autres actions ».
+- Nouveau pré-diagnostic : une adresse et un bouton. Les options et le mode d'emploi se déplient.
+- Agence et offres : les constats qui déclenchent une offre sont repliés.
+- Évolution entre deux audits : l'ancien score du combo cible est retiré.
+- Le rapport client, le mail et les constats ne changent pas.
+
+## v0.37.47 (2026-12-23) · L'essentiel d'abord
+
+- Rapport client : nouvelle première page « L'essentiel », à lire en 30 secondes. Les 4 étapes et leur statut, 3 points au plus à corriger en premier, les outils du site et ce qu'ils font avant le choix, après un refus et après acceptation. Présente aussi dans la version courte.
+- Page d'audit : trois réponses en haut (Qui est là ? Que font-ils ? Que corriger en premier ?), puis le combo cible. Le reste est rangé dans « Aller plus loin », rien n'est supprimé.
+- Suivi des sites : coche plusieurs sites et télécharge leurs rapports en PDF d'un coup, en version complète ou courte (20 au maximum). Un seul rapport : un PDF. Plusieurs : un fichier .zip. Les constats écartés à la relecture n'y figurent pas.
+- Menu : Pré-diagnostic, À venir, Plans de marquage (replié), Réglages. « À venir » explique ce qui est prévu (tests guidés, audit connecté, priorités par IA, évolution mensuelle) et ce que tu peux déjà faire en attendant.
+- Relecture avant envoi : un point d'attention écarté sort aussi de la première page.
+- Aucun nouveau verdict : mêmes constats, présentés autrement.
+
+## v0.37.46 (2026-12-23) · Tester TrackMap sur un serveur (facultatif)
+
+- `deploy/gcp.sh` : crée une machine Google Cloud à Paris, y installe TrackMap, ouvre un accès privé, l'arrête ou la supprime. Aucun port ouvert sur Internet, arrêt automatique chaque nuit. Mode d'emploi : `deploy/README.md`.
+- `deploy/gcp.sh scanner` : le serveur refait tout seul tes 10 derniers sites scannés en local, avec les mêmes pages.
+- `deploy/gcp.sh comparer` : compare site par site les scans du serveur et ceux de ton ordinateur (identique, écart, bloqué).
+- Sur un serveur sans écran, le navigateur visible est ignoré et l'enregistrement d'un parcours renvoie vers l'installation locale.
+- Rien ne change pour l'usage en local.
+
+## v0.37.45 (2026-12-23) · Échéances à venir et veille intégrée
+
+- Rapport et page d'audit : nouvelle section « Échéances à venir », affichée seulement si le site est concerné. Ce sont des informations, pas des constats : rien dans le mail, ni dans le statut des étapes, ni dans le potentiel.
+  - 11 janvier 2027 : adresse IP complète transmise aux outils publicitaires de Google par un conteneur server-side (sites avec un relais server-side).
+  - 1er février 2027 : adresse IP de Google Analytics utilisable par Google Ads en Europe (sites avec les deux outils, si les comptes sont liés).
+  - Sans date précise : balise Google chargée par le script de Google Tag Manager, installation que Google ne prendra plus en charge.
+- Les deux dates viennent d'e-mails de Google rapportés par la presse : le rapport le dit et donne les liens.
+- Outils de résolution d'identité reconnus (LiveRamp, ID5, Audigent, Unified ID 2.0, Permutive), avec une note sur leur blocage par Safari 27.
+- Plan de marquage GA4 : rappel sur `transaction_id` identique dans toutes les sources, et alerte si le remboursement n'est pas nommé « refund ».
+- Sources mises à jour (veille du 15/12). Les audits existants sont à ré-analyser pour relever les nouveaux outils.
+
 ## v0.37.44 (2026-12-23) · Le combo cible en une ligne
 
 - Page d'audit : le « Combo cible » remplace les 4 grandes cartes, qui répétaient « Constats par étape ». Une ligne par étape : statut, constat principal, nombre d'autres constats.
