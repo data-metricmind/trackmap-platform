@@ -72,3 +72,15 @@ La gravité passe d'abord, quelle que soit l'étape. À gravité égale, l'ordre
 Statut d'une étape = son constat le plus grave (Élevé : Prioritaire, Moyen : À traiter, Faible : À vérifier). Prochaine étape = la plus grave ; à égalité, la première du parcours. Les offres suivent le même ordre.
 
 Repères de sanctions CNIL : uniquement des décisions publiées par la CNIL (core/benchmarks.js, avec la source), affichés seulement si le site présente le même type de manquement.
+
+## Charte d'écran (v0.37.48)
+
+L'interface est montrée à des clients et partagée avec des consultants. Avant d'ajouter un élément, vérifier :
+
+1. **Une information, un endroit.** Combo cible : où en est le site. « À corriger en premier » : quoi faire. Constats : la preuve.
+2. **Une seule flèche**, à droite, et seulement sur ce qui se replie. Rien d'ouvert par défaut n'a de flèche. Pas de « tout replier ».
+3. **Un seul bouton vert par écran** : l'action attendue. Les autres sont blancs ; les actions rares vont dans « Autres actions ».
+4. **La couleur pleine est réservée aux statuts** (Prioritaire, À traiter, À vérifier, En place). Le niveau d'un constat est un mot, sans pastille.
+5. **Pas d'icône** devant un titre, une entrée de menu ou un bouton.
+6. **Une phrase d'aide au plus** sous un titre. Le reste va dans l'info-bulle « ? » ou dans un bloc replié.
+7. **On signale l'exception, pas la norme** : un site prêt n'affiche rien, un site à refaire l'affiche.

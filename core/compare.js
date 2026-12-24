@@ -25,8 +25,6 @@ function compareScans(a, b, profile) {
   ];
   const ca = cmByDest(a); const cb = cmByDest(b); const dests = [...new Set([...Object.keys(ca), ...Object.keys(cb)])];
   dests.forEach((d) => { const x = ca[d]; const y = cb[d]; rows.push({ label: `Consent Mode · ${d}`, before: x ? x.label : 'Non vu', after: y ? y.label : 'Non vu', change: x && y && x.label === y.label ? 'same' : x && y && !x.ok && y.ok ? 'better' : x && y && x.ok && !y.ok ? 'worse' : 'changed', detail: '' }); });
-  const sa = ((a.measurement || {}).combo || {}).score; const sb = ((b.measurement || {}).combo || {}).score;
-  if (sa || sb) rows.push({ label: 'Combo cible', before: sa || '—', after: sb || '—', change: sa === sb ? 'same' : 'changed', detail: '' });
   return {
     a: { date: a.capturedAt, reliable: reliable(a) }, b: { date: b.capturedAt, reliable: reliable(b) },
     rows,

@@ -25,32 +25,22 @@ aside{width:280px;flex:none;background:var(--navy);color:#cfd0dc;display:flex;fl
 .brand .logo{width:30px;height:30px;border-radius:8px;background:var(--mint);display:grid;place-items:center;color:#fff;font-weight:800}
 .brand b{color:#fff;font-size:17px;letter-spacing:.2px}
 .brand small{display:block;color:#8d8fa6;font-size:11px}
-.nav{padding:4px 12px 10px;display:flex;flex-direction:column;gap:2px;flex:0 0 auto;justify-content:flex-start}
+.nav{padding:4px 12px 14px;display:flex;flex-direction:column;gap:2px;flex:0 0 auto}
 .nav > *{flex:0 0 auto}
-.nav button{background:transparent;border:0;color:#cfd0dc;text-align:left;padding:9px 12px;border-radius:8px;display:flex;gap:10px;align-items:center}
+.nav button{background:transparent;border:0;color:#cfd0dc;text-align:left;font-size:13.5px;padding:7px 12px;border-radius:8px;display:flex;gap:10px;align-items:center}
 .nav button:hover{background:var(--navy-2)}
 .nav button.active{background:var(--navy-3);color:#fff}
-.nav .ic{width:18px;text-align:center;opacity:.9}
-.nav-g{display:flex;gap:10px;align-items:center;color:#fff;font-weight:600;padding:10px 12px 4px;font-size:13.5px}
-.nav-g:not(:first-child){margin-top:8px}
-.nav-g.active{color:var(--mint)}
-/* v0.37.20 : chaque groupe du menu se replie / se déplie */
-.nav .nav-g{cursor:pointer;user-select:none}
-.nav .nav-g:hover{color:#fff}
-.nav-g .nav-car{font-size:11px;color:#8d8fa6;width:12px;text-align:center;flex:none}
+.nav h4,.hist h4{margin:18px 12px 6px;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#8d8fa6;font-weight:600}
 .nav [hidden],.hist [hidden]{display:none !important}
-.hist .more-pl{font-size:12px;color:#8d8fa6;padding:4px 10px;display:block;text-decoration:none}.hist{display:flex;flex-direction:column}.hist.msn-first .msn{order:-1}
-.nav button.sub{padding:7px 12px 7px 22px;font-size:13px;margin:0;color:#cfd0dc}
-.nav button.sub.soon:not(.active){color:#8d8fa6}
-.nav button.sub.active{color:#fff}
+.hist .more-pl{font-size:12px;color:#8d8fa6;padding:4px 10px;display:block;text-decoration:none}
+.nav button.soon:not(.active){color:#8d8fa6}
 .hist{flex:1;overflow:auto;padding:6px 12px 20px;border-top:1px solid var(--navy-3)}
-.hist h4{margin:14px 8px 6px;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#8d8fa6;font-weight:600}
-.hist .item{display:block;width:100%;background:transparent;border:0;color:#cfd0dc;text-align:left;padding:8px 10px;border-radius:8px}
+.hist .item{display:block;width:100%;background:transparent;border:0;color:#cfd0dc;text-align:left;padding:6px 12px;border-radius:8px}
 .hist .item:hover{background:var(--navy-2)}
 .hist .item.active{background:var(--navy-3);color:#fff}
-.hist .item .t{display:flex;justify-content:space-between;gap:6px;font-weight:600;color:#fff;font-size:13px}
+.hist .item .t{display:flex;justify-content:space-between;gap:6px;color:#cfd0dc;font-size:13px}
 .hist .item .s{font-size:11.5px;color:#8d8fa6;margin-top:1px}
-.hist .empty{font-size:12px;color:#8d8fa6;padding:4px 10px}
+.hist .empty{font-size:12px;color:#8d8fa6;padding:4px 12px}
 .pill{font-size:11px;padding:1px 7px;border-radius:20px;background:var(--navy-3);color:#fff;white-space:nowrap}
 .pill.mint{background:var(--mint)}
 .pill.red{background:#8e2a2a}
@@ -80,7 +70,7 @@ input:focus{outline:2px solid var(--mint);outline-offset:-1px;border-color:var(-
 .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:var(--mint);color:var(--mint)}
 .btn.sm{padding:6px 11px;font-size:12.5px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}.actions a.btn,.bar a.btn{line-height:1.45}
 .err{color:var(--ko);font-size:13px;margin-top:8px;min-height:1em}
 
 /* Drop zone */
@@ -102,7 +92,7 @@ input:focus{outline:2px solid var(--mint);outline-offset:-1px;border-color:var(-
 
 /* Report */
 .head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
 .tag{font-size:12px;padding:3px 9px;border-radius:20px;background:var(--na-bg);color:var(--ink)}
 .tag.mint{background:var(--mint-soft);color:#00775c}
 .tag.warn{background:#fef0c7;color:#93370d;white-space:nowrap}
@@ -138,7 +128,7 @@ tr:last-child td{border-bottom:0}
 .section-t{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .section-t h2{margin:0}
 /* CTA recalage (sous l'estimation de perte) */
-.cal-cta{margin-top:12px;width:100%;justify-content:center}
+.cal-cta{margin-top:12px}
 /* Sélecteur de secteur (plan) */
 .vsel select{border:0;background:transparent;font:inherit;color:inherit;font-weight:600;cursor:pointer;padding:0 2px}
 /* Synthèse « À retenir » */
@@ -146,23 +136,19 @@ tr:last-child td{border-bottom:0}
 /* v0.37.27 : parcours cible et constats (observation · impact · action) */
 .next-step{background:#eaf7f2;border:1px solid #bfe6d6;border-radius:10px;padding:10px 14px;margin:6px 0 14px}
 .combo,.tiers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.combo li{border:1px solid var(--line,#e5e7eb);border-radius:10px;padding:10px 12px;background:#fff}.combo-t{font-weight:700;margin-bottom:6px}.combo .st{margin-bottom:6px}
-.combo .s-todo{border-color:#f3b9b9}.combo .s-mid{border-color:#f2d49b}.combo .s-ok{border-color:#bfe6d6}.combo .s-na{background:#fafbfc}.combo .is-next{box-shadow:0 0 0 2px var(--mint,#00A882)}
-.tiers-h{margin:16px 0 8px}.tiers{gap:4px}.tiers li{border-top:4px solid #D5D8E0;padding-top:6px;font-size:12.5px;color:var(--muted,#5d6273)}.tiers li b,.tiers li>span{display:block}.tiers .past{border-color:#1C1C2E}.tiers .here{border-color:#1C1C2E;color:#1C1C2E}
+.combo li{border:1px solid var(--line,#e5e7eb);border-top:3px solid #C9CDD6;border-radius:0 0 10px 10px;padding:12px 14px;background:#fff}.combo-t{font-weight:700;margin-bottom:6px}.combo .st{margin-bottom:6px}
+.combo .s-todo{border-top-color:#DC2626}.combo .s-mid{border-top-color:#D97706}.combo .s-ok{border-top-color:#16A34A}
+.tiers-h{margin:20px 0 8px}.tiers{gap:4px}.tiers li{border-top:4px solid #D5D8E0;padding-top:6px;font-size:12.5px;color:var(--muted,#5d6273)}.tiers li b,.tiers li>span{display:block}.tiers .past{border-color:#1C1C2E}.tiers .here{border-color:#1C1C2E;color:#1C1C2E}
 .tiers .tier-tag{display:inline-block;margin:4px 4px 0 0;padding:1px 8px;border-radius:10px;font-weight:600;background:#1C1C2E;color:#fff}.tiers .tier-tag.goal{background:#fff;color:#1C1C2E;border:1px solid #1C1C2E}
 .pickbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#eaf7f2;border:1px solid #bfe6d6;border-radius:10px;padding:10px 14px;margin:0 0 14px}.pickbar[hidden]{display:none}.pickbar label{margin:0;font-weight:400}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}.three>.q{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}.three h2{margin:0 0 10px;font-size:16px}.three dl{margin:0;font-size:13px}.three dt{color:var(--muted,#5d6273);margin-top:8px}.three dt:first-child{margin-top:0}.three dd{margin:0;overflow-wrap:anywhere}.three ol{margin:0;padding-left:20px;font-size:13px}.three li{margin-bottom:10px}.three li div{margin-top:2px}
+.three{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;margin:0 0 18px}.three>.q{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}.three h2{margin:0 0 10px}.three dl{margin:0;font-size:13px}.three dt{color:var(--muted,#5d6273);margin-top:8px}.three dt:first-child{margin-top:0}.three dd{margin:0;overflow-wrap:anywhere}.three ol{margin:0;padding-left:20px;font-size:13px}.three li{margin-bottom:10px}.three li div{margin-top:2px}
 @media (max-width:1000px){.three{grid-template-columns:1fr}}
-.deeper{margin:18px 0}.deeper>summary{cursor:pointer;font-weight:600;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:#fff}.deeper[open]>summary{margin-bottom:14px}
+.deeper{margin:18px 0}.deeper>summary{font-weight:600;padding:14px 18px;border:1px solid var(--line);border-radius:10px;background:#fff}.deeper[open]>summary{margin-bottom:14px}
 .combo-d summary{cursor:pointer;color:var(--muted,#5d6273)}.combo-d ol{margin:8px 0 0;padding-left:20px}.next-step{margin-top:14px}
 @media (max-width:900px){.combo,.tiers{grid-template-columns:1fr 1fr}}
-.grp{border:1px solid #E5E7EB;border-left:4px solid #D5D8E0;border-radius:10px;padding:10px 14px 10px;margin:0 0 12px;background:#fff}.grp-h{display:flex;gap:10px;align-items:center;margin:-10px -14px 8px;padding:10px 14px;border-radius:0 9px 0 0;background:#F9FAFB;border-bottom:1px solid #E5E7EB}.grp-l{margin:8px 0 0 2px}
-.grp.s-todo{border-left-color:#DC2626}.grp.s-todo .grp-h{background:#FEF2F2}
-.grp.s-mid{border-left-color:#D97706}.grp.s-mid .grp-h{background:#FFFBEB}
-.grp.s-check{border-left-color:#9CA3AF}
-.grp.s-ok{border-left-color:#16A34A}.grp.s-ok .grp-h{background:#F0FDF4}.back{display:inline-block;font-size:13px;color:var(--muted,#6B7280);text-decoration:none;margin-bottom:6px}.back:hover{color:#00A882}
-details.fnd{border-top:1px solid var(--line,#eef0f4);padding:8px 0}details.fnd:first-of-type{border-top:0}
-details.fnd>summary{cursor:pointer;display:flex;align-items:center;gap:8px;list-style:none}details.fnd>summary::-webkit-details-marker{display:none}
+.grp{padding:18px 0 4px;border-top:1px solid var(--line)}.grp:first-of-type{border-top:0;padding-top:2px}.grp-h{display:flex;gap:10px;align-items:center;margin-bottom:6px}.grp-h .o{margin-left:auto;font-size:12px;color:var(--muted)}
+.back{display:inline-block;font-size:13px;color:var(--muted,#6B7280);text-decoration:none;margin-bottom:6px}.back:hover{color:#00A882}
+details.fnd{border-top:1px solid var(--line,#eef0f4);padding:9px 0}details.fnd>summary:hover{color:#00775c}details.fnd:first-of-type{border-top:0}
 .fnd-b{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:8px 0 2px 4px;font-size:13.5px}.fnd-b .k{color:var(--muted);font-weight:600}
 .synth-list{margin:0;padding-left:20px}.synth-list li{margin:8px 0}
 /* Liste « Lier à… » */
@@ -175,7 +161,6 @@ details.fnd>summary{cursor:pointer;display:flex;align-items:center;gap:8px;list-
 .plan-t td{vertical-align:top}
 /* Bandeau couverture repliable : une ligne par défaut */
 .cov1{background:#fff6e0;border:1px solid #f2c46d;border-left:5px solid #e29b00;border-radius:var(--radius);padding:10px 14px;margin-bottom:16px;font-size:13.5px}
-.cov1 summary{cursor:pointer;list-style:none}.cov1 summary::-webkit-details-marker{display:none}
 .cov1-more{color:#00775C;font-weight:600;margin-left:6px;white-space:nowrap}.cov1[open] .cov1-more{display:none}
 .cov1-sug{margin-top:6px}.cov1-sug a{color:#00775C;font-weight:600}
 /* Suivi du scan et scan bloqué */
@@ -187,7 +172,7 @@ details.fnd>summary{cursor:pointer;display:flex;align-items:center;gap:8px;list-
 .tabs button{background:none;border:0;padding:10px 16px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer}
 .tabs button.on{color:var(--ink);border-bottom-color:var(--mint)}
 .tabs a{padding:10px 16px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}.tabs a.on{color:var(--ink);border-bottom-color:var(--mint)}
-.more{position:relative;display:inline-block}.more summary{list-style:none;cursor:pointer}.more summary::-webkit-details-marker{display:none}
+.more{position:relative;display:inline-block}.more>summary{gap:6px}.more:not([open])>summary::after,.more>summary::after{margin:-4px 2px 0 0;transform:rotate(45deg)}.more[open]>summary::after{transform:rotate(-135deg);margin-top:3px}
 .more-menu{position:absolute;z-index:20;top:calc(100% + 4px);left:0;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:6px;min-width:240px;display:flex;flex-direction:column}
 .more-menu > *{background:none;border:0;text-align:left;padding:8px 10px;border-radius:6px;font:inherit;font-size:13.5px;color:var(--ink);text-decoration:none;cursor:pointer}
 .more-menu > *:hover{background:var(--bg)}
@@ -195,13 +180,13 @@ details.fnd>summary{cursor:pointer;display:flex;align-items:center;gap:8px;list-
 .more-menu > .mm-t:hover{background:none}
 .more-menu > .mm-t:not(:first-child){border-top:1px solid var(--line);margin-top:4px;padding-top:10px}
 .btn.navy{background:var(--navy);border-color:var(--navy);color:#fff}
-/* Suivi des sites (v0.37.6) : tableau tenu dans sa carte, note et statut à la largeur de leur colonne */
+/* Sites (v0.37.6) : tableau tenu dans sa carte, note et statut à la largeur de leur colonne */
 .rank.suivi{table-layout:fixed}.rank.suivi td:first-child{overflow-wrap:anywhere}.rank.suivi th:nth-child(3){width:96px!important}.rank.suivi th:last-child{width:118px!important}.rank.suivi td:last-child .btn{white-space:nowrap}.rank.suivi td .s-note,.rank.suivi td select{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
 /* Suivi compact (v0.37.7) */
 .suivi2{width:100%;border-collapse:collapse;table-layout:fixed}.suivi2 th{padding:10px 14px}.suivi2 td{padding:10px 14px;vertical-align:middle;border-bottom:1px solid var(--line)}
-.suivi2 td:first-child{overflow-wrap:anywhere}.s2-row{cursor:pointer}.s2-row:hover td,.s2-row.on td{background:#fafbfc}.s2-car{color:var(--muted);display:inline-block;width:12px}
+.suivi2 td:first-child{overflow-wrap:anywhere}.suivi2 .c-pick{width:34px;padding-right:0}.s2-row{cursor:pointer}.s2-row:hover td,.s2-row.on td{background:#fafbfc}.s2-car{display:inline-block;width:7px;height:7px;border:solid var(--muted);border-width:0 1.8px 1.8px 0;transform:rotate(-45deg);margin-left:12px;vertical-align:1px}.s2-row.on .s2-car{transform:rotate(45deg)}.s2-row .cut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .s2-row td:nth-child(4){font-size:13px}.s2-act{text-align:right;white-space:nowrap}.s2-act .btn{margin-left:4px}.suivi2 select{width:100%}
-.s2-det td{background:#fafbfc;padding:4px 14px 16px 40px}.s2-grid{display:grid;grid-template-columns:1fr 320px;gap:24px}@media (max-width:980px){.s2-grid{grid-template-columns:1fr}}
+.s2-det td{background:#fafbfc;padding:4px 14px 16px 48px}.s2-grid{display:grid;grid-template-columns:1fr 320px;gap:24px}@media (max-width:980px){.s2-grid{grid-template-columns:1fr}}
 .pot2{display:inline-block;font-weight:700;font-size:13px;padding:3px 10px;border-radius:8px;background:var(--bg)}.pot2.p-fort{background:#e3f6ef;color:#00775C}.pot2.p-moyen{background:#fff3df;color:#9a5b00}.pot2.p-faible{background:var(--na-bg);color:var(--muted)}
 /* Prospection */
 .opp{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:start}
@@ -209,16 +194,15 @@ details.fnd>summary{cursor:pointer;display:flex;align-items:center;gap:8px;list-
 .pot{border-radius:var(--radius);padding:14px;text-align:center;background:var(--bg)}
 .pot b{display:block;font-size:26px;line-height:1.1}.pot.p-fort{background:#e3f6ef;color:#00775C}.pot.p-moyen{background:#fff3df;color:#9a5b00}.pot.p-faible{background:var(--na-bg);color:var(--muted)}
 .fl{list-style:none;margin:0;padding:0}.fl li{padding:5px 0;border-bottom:1px solid var(--line);font-size:13px;display:flex;gap:8px;align-items:baseline}
-.lv{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap}.lv-e{background:#fde8e8;color:#b42318}.lv-m{background:#fff3df;color:#9a5b00}.lv-f{background:var(--na-bg);color:var(--muted)}
 .mtag{font-size:10.5px;color:#00775C;font-weight:700;margin-left:auto;white-space:nowrap}
 .val-sec h2{margin-top:0}
-.val-row{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-top:1px solid var(--line);cursor:pointer}
-.val-row:first-of-type{border-top:0}.val-row input{margin-top:3px;flex:none}.val-row.off > div{opacity:.45;text-decoration:line-through}
+.val-row{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;margin:0;font-weight:400;font-size:13.5px;border-top:1px solid var(--line);cursor:pointer}
+.val-row b{font-weight:600}.val-row:first-of-type{border-top:0}.val-row input{margin-top:3px;flex:none}.val-row.off > div{opacity:.45;text-decoration:line-through}
 .val-q{border-radius:var(--radius);padding:14px 16px;margin-bottom:18px;border:1px solid}.val-q ul{margin:6px 0 0 18px;padding:0}
 .val-ok{background:#ecfdf3;border-color:#abefc6;color:#05603a}.val-warn{background:#fffaeb;border-color:#fedf89;color:#93370d}.val-ko{background:#fef3f2;border-color:#fecdca;color:#b42318}
 .val-ack{display:block;margin-top:8px;font-weight:600}.val-sent{margin:-6px 0 18px;font-size:13px;color:var(--muted)}.val-sent.warn{color:#93370d;font-weight:600}
 .val-sec input[type=text]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit}
-.lvl{display:inline-block;font-size:11.5px;font-weight:700;border-radius:10px;padding:1px 8px;margin-right:4px}.lvl-h{background:#fee4e2;color:#b42318}.lvl-m{background:#fef0c7;color:#93370d}.lvl-l{background:var(--na-bg);color:var(--ink)}
+
 .mail-ta{width:100%;font:13px/1.5 inherit;font-family:inherit;border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical}
 .rank td{vertical-align:top}.rank .num{font-size:20px;font-weight:700}
 .prog{height:6px;background:var(--bg);border-radius:4px;overflow:hidden;margin:8px 0}.prog > div{height:100%;background:var(--mint)}
@@ -231,13 +215,21 @@ details.fnd>summary{cursor:pointer;display:flex;align-items:center;gap:8px;list-
 .assume{margin-top:12px;padding:10px 12px;background:var(--bg);border-radius:8px}
 /* Sections repliables (clic sur le titre) */
 .fold-h{cursor:pointer;user-select:none}
-.fold-h h2::before,h2.fold-h::before{content:'▾';display:inline-block;width:16px;color:var(--muted,#888)}
-.card.collapsed .fold-h h2::before,.card.collapsed h2.fold-h::before{transform:rotate(-90deg)}
+/* v0.37.48 : charte d'écran. Une seule flèche, à droite, et seulement sur ce qui se replie ; un seul bouton vert par écran ;
+   la couleur sert aux statuts ; pas d'icône devant un titre ou un bouton. */
+h2.fold-h{display:flex;align-items:center}.section-t.fold-h{justify-content:flex-start}.section-t.fold-h>.small{margin-left:4px}
+.fold-h::after,details>summary::after{content:'';flex:none;width:7px;height:7px;border:solid var(--muted);border-width:0 1.8px 1.8px 0;transform:rotate(45deg);transition:transform .15s;margin:-3px 4px 0 auto}
+.card.collapsed>.fold-h::after,details:not([open])>summary::after{transform:rotate(-45deg);margin-top:0}
+@media (max-width:1240px){aside{width:212px}.wrap{padding:24px 20px 60px}.suivi2.sites{min-width:800px}.suivi2.sites .c-pot{display:none}.card{overflow-x:auto}}
+details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px}details>summary::-webkit-details-marker{display:none}
+details>summary.inl{display:inline-flex;color:var(--muted)}details>summary.inl::after{margin-left:2px}
+select{font:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;max-width:100%}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}.bar .end{margin-left:auto;display:flex;gap:8px;align-items:center}
+.link{background:none;border:0;padding:0;color:#00775c;font:inherit;text-decoration:underline;cursor:pointer}
+.note{font-size:13px;color:var(--muted);margin:0 0 14px}
+.lv-t{display:inline-block;font-size:12px;font-weight:600;width:52px;flex:none}.lv-t.e{color:#b42318}.lv-t.m{color:#9a5b00}.lv-t.f{color:var(--muted);font-weight:400}
 .card.collapsed > :not(.fold-h){display:none}
 .card.collapsed > .fold-h{margin-bottom:0}
-#foldbar{position:fixed;right:18px;bottom:18px;display:none;gap:6px;z-index:40}
-#foldbar.on{display:flex}
-#foldbar button{font:inherit;font-size:12px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .muted{color:var(--muted)}
 .small{font-size:12px}
 
@@ -278,30 +270,21 @@ pre.code{background:var(--navy);color:#e3e5f0;border-radius:8px;padding:12px 14p
 <aside>
   <div class="brand"><div class="logo">T</div><div><b>TrackMap</b><small>Metricmind · local · <span id="ver"></span></small></div></div>
   <div class="nav">
-    <div class="nav-g" data-group="audit"><span class="ic">◎</span>Pré-diagnostic</div>
-    <button class="sub" data-nav="suivi" title="Tous les sites scannés : état du scan, potentiel, statut commercial"><span class="ic">›</span>Suivi des sites</button>
-    <button class="sub" data-nav="audit" title="Scanner un ou plusieurs sites, ou importer des HAR pour un site qui bloque le scan"><span class="ic">›</span>Nouveau pré-diagnostic</button>
-
-    <div class="nav-g" data-group="avenir"><span class="ic">◇</span>À venir</div>
-    <button class="sub soon" data-nav="avenir/tests"><span class="ic">›</span>Tests guidés</button>
-    <button class="sub soon" data-nav="avenir/connexions"><span class="ic">›</span>Audit connecté</button>
-    <button class="sub soon" data-nav="avenir/priorites"><span class="ic">›</span>Priorités par IA</button>
-    <button class="sub soon" data-nav="avenir/evolution"><span class="ic">›</span>Évolution mensuelle</button>
-
-    <div class="nav-g" data-group="pdm" title="Plan de marquage et parcours : outils de mission, sans nouveau développement"><span class="ic">▤</span>Plans de marquage</div>
-    <button class="sub msn" data-nav="plans" title="Tous les plans de marquage et parcours enregistrés"><span class="ic">›</span>Plans et parcours</button>
-    <button class="sub msn" data-nav="pdm" title="Nouveau plan de marquage déduit du site"><span class="ic">›</span>Nouveau plan depuis le site</button>
-    <button class="sub msn" data-nav="brief"><span class="ic">›</span>Nouveau plan depuis un brief</button>
-    <button class="sub msn" data-nav="record"><span class="ic">›</span>Enregistrer un parcours</button>
-
-    <div class="nav-g" data-group="settings"><span class="ic">⚙</span>Réglages</div>
-    <button class="sub" data-nav="profile" title="Nom, signature, angle du rapport et offres de l'agence"><span class="ic">›</span>Profil agence et offres</button>
+    <h4>Pré-diagnostic</h4>
+    <button data-nav="suivi">Sites</button>
+    <button data-nav="audit">Nouveau pré-diagnostic</button>
+    <h4>À venir</h4>
+    <button class="soon" data-nav="avenir/tests">Tests guidés</button>
+    <button class="soon" data-nav="avenir/connexions">Audit connecté</button>
+    <button class="soon" data-nav="avenir/priorites">Priorités par IA</button>
+    <button class="soon" data-nav="avenir/evolution">Évolution mensuelle</button>
+    <h4>Outils</h4>
+    <button data-nav="plans">Plans de marquage</button>
+    <button data-nav="profile">Agence et offres</button>
   </div>
   <div class="hist">
     <div id="h-batches" hidden></div>
-    <div class="aud"><h4>Audits récents</h4><div id="h-captures"></div></div>
-    <div class="msn"><h4>Plans de marquage</h4><div id="h-pdm"></div>
-    <h4>Parcours</h4><div id="h-journeys"></div></div>
+    <h4>Derniers sites</h4><div id="h-captures"></div>
   </div>
 </aside>
 <main><div class="wrap" id="view"></div></main>
@@ -315,6 +298,7 @@ pre.code{background:var(--navy);color:#e3e5f0;border-radius:8px;padding:12px 14p
 // ============ Utilitaires ============
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nb = (n, one, many) => `${n} ${n > 1 ? many || `${one}s` : one}`; // 1 site, 3 sites
 let PAGE_VERSION = null; // version du serveur au chargement de la page
 const api = async (url, opts = {}) => {
   const r = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...opts });
@@ -420,7 +404,8 @@ const foldKey = (h2) => 'fold:' + (h2.childNodes[0] ? h2.childNodes[0].textConte
 const foldGet = (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } };
 const foldSet = (k, v) => { try { localStorage.setItem(k, v ? '1' : '0'); } catch (_) {} };
 function decorateFolds(root) {
-  root.querySelectorAll('.card').forEach((card) => {
+  const long = /^#\/?(plan|journey)\//.test(location.hash); // pages de travail longues : toutes les cartes se replient
+  root.querySelectorAll(long ? '.card' : '.card[data-fold-default]').forEach((card) => {
     if (card.dataset.fold) return;
     const first = card.firstElementChild; if (!first) return;
     const head = first.tagName === 'H2' ? first : first.classList.contains('section-t') && first.querySelector(':scope > h2') ? first : null;
@@ -431,8 +416,6 @@ function decorateFolds(root) {
     const st = foldGet(card.dataset.foldKey);
     if (st === '1' || (st === null && card.dataset.foldDefault === 'closed')) card.classList.add('collapsed');
   });
-  const n = document.querySelectorAll('#view .card[data-fold]').length;
-  const bar = document.getElementById('foldbar'); if (bar) bar.classList.toggle('on', n >= 3);
 }
 document.addEventListener('click', (e) => {
   const head = e.target.closest('.fold-h'); if (!head) return;
@@ -440,8 +423,6 @@ document.addEventListener('click', (e) => {
   const card = head.closest('.card'); const on = !card.classList.contains('collapsed');
   card.classList.toggle('collapsed', on); foldSet(card.dataset.foldKey, on);
 });
-function foldAll(on) { document.querySelectorAll('#view .card[data-fold]').forEach((c) => { c.classList.toggle('collapsed', on); foldSet(c.dataset.foldKey, on); }); }
-document.body.insertAdjacentHTML('beforeend', '<div id="foldbar"><button type="button" onclick="foldAll(true)">▸ Tout replier</button><button type="button" onclick="foldAll(false)">▾ Tout déplier</button></div>');
 const tipbox = () => document.getElementById('tipbox');
 function decorate(root = document.getElementById('view')) {
   decorateFolds(root);
@@ -484,69 +465,36 @@ const routes = {
   avenir: viewSoon, // v0.37.47
 };
 function go(hash) { location.hash = hash; }
+// Entrée du menu allumée pour chaque page (v0.37.48 : menu à plat, sans groupes repliables)
+const navOf = (name, rest) => (name === 'import' ? 'audit' : name === 'avenir' ? `avenir/${rest[0]}` : ['pdm', 'brief', 'record', 'journey', 'plan'].includes(name) ? 'plans' : ['capture', 'valider', 'lot', 'batch', ''].includes(name || '') ? 'suivi' : name);
 async function render() {
   const [name, ...rest] = location.hash.replace(/^#\/?/, '').split('/');
-  const fn = routes[name] || (name ? viewAudit : routes.suivi || viewAudit); // v0.37.19 : accueil = suivi des sites
+  const fn = routes[name] || (name ? viewAudit : routes.suivi || viewAudit); // v0.37.19 : accueil = liste des sites
   if (current && name !== 'job') { current.close(); current = null; }
   if (window.batchTimer) { clearInterval(window.batchTimer); window.batchTimer = null; }
   ['mailModal', 'calModal', 'lkModal'].forEach((x) => { const el = document.getElementById(x); if (el) el.remove(); });
-  document.querySelectorAll('[data-nav]').forEach((b) => b.classList.toggle('active', b.dataset.nav === (name === 'import' ? 'audit' : name === 'avenir' ? `avenir/${rest[0]}` : (name || 'suivi')))); // v0.37.30 : l'import fait partie de « Nouvel audit »
-  // Groupe actif : l'audit (scan, import, rapport d'audit) ou le plan de marquage (site, brief, parcours, plan)
-  const group = ['audit', 'import', 'capture', 'suivi', 'batch', 'lot', 'valider', ''].includes(name || '') ? 'audit' : ['plans', 'pdm', 'brief', 'record', 'journey', 'plan'].includes(name) ? 'pdm' : ['profile', 'comptes'].includes(name) ? 'settings' : name === 'avenir' ? 'avenir' : null;
-  document.querySelectorAll('.nav-g').forEach((g) => g.classList.toggle('active', g.dataset.group === group));
-  // v0.37.35 : le bas du menu suit la page : audits récents en prospection, plans et parcours dans les missions
-  // v0.37.36 : audits récents et plans de marquage toujours visibles ; dans les pages Missions, les plans passent en premier
-  document.querySelector('.hist').classList.toggle('msn-first', group === 'pdm');
-  if (group && !navState(group)) navSet(group, true); // la page affichée ouvre son groupe du menu
+  document.querySelectorAll('[data-nav]').forEach((b) => b.classList.toggle('active', b.dataset.nav === navOf(name, rest))); // v0.37.30 : l'import fait partie de « Nouvel audit »
   document.querySelectorAll('.hist .item').forEach((b) => b.classList.toggle('active', b.dataset.href === location.hash));
   $('main').scrollTop = 0;
   try { await fn(...rest.map(decodeURIComponent)); } catch (e) { $('#view').innerHTML = `<div class="banner-ko">${esc(e.message)}</div>`; }
 }
 window.addEventListener('hashchange', render);
-// v0.37.20 : chaque groupe du menu (Prospection, Missions, Administration…) se replie / se déplie, état mémorisé ;
-// Prospection ouvert par défaut, les autres repliés ; les listes de plans et parcours suivent le groupe Missions
-const NAV_DEF = { audit: true, avenir: true };
-function navState(g) { try { const v = localStorage.getItem(`nav_${g}`); if (v != null) return v === '1'; } catch (_) {} return g in NAV_DEF ? NAV_DEF[g] : false; }
-function navApply() {
-  document.querySelectorAll('.nav .nav-g').forEach((h) => {
-    const g = h.dataset.group; const open = navState(g);
-    if (!h.querySelector('.nav-car')) h.insertAdjacentHTML('afterbegin', '<span class="nav-car"></span>');
-    h.querySelector('.nav-car').textContent = open ? '▾' : '▸';
-    let n = h.nextElementSibling; while (n && !n.classList.contains('nav-g')) { if (n.classList.contains('sub')) n.hidden = !open; n = n.nextElementSibling; }
-  });
-}
-function navSet(g, open) { try { localStorage.setItem(`nav_${g}`, open ? '1' : '0'); } catch (_) {} navApply(); }
-document.querySelector('.nav').addEventListener('click', (e) => { const h = e.target.closest('.nav-g'); if (h) navSet(h.dataset.group, !navState(h.dataset.group)); });
-new MutationObserver(navApply).observe(document.querySelector('.nav'), { childList: true }); // groupe Administration ajouté après connexion
-navApply();
 document.querySelectorAll('[data-nav]').forEach((b) => b.onclick = () => go(b.dataset.nav));
 
 // ============ Historique ============
 async function refreshHistory() {
-  const [caps, plans, journeys, lots] = await Promise.all([api('/api/captures').catch(() => []), api('/api/pdm').catch(() => []), api('/api/journeys').catch(() => []), api('/api/batches').catch(() => [])]);
+  const [caps, lots] = await Promise.all([api('/api/captures').catch(() => []), api('/api/batches').catch(() => [])]);
   $('#h-batches').innerHTML = lots.length ? lots.map((b) => `
     <button class="item" data-href="#lot/${encodeURIComponent(b.id)}" onclick="go('lot/${encodeURIComponent(b.id)}')">
       <div class="t"><span>${esc(b.name)}</span><span class="pill${b.status === 'done' ? ' mint' : ''}">${b.done}/${b.total}</span></div>
       <div class="s">${fmtDate(b.createdAt)} · ${esc(BATCH_ST[b.status] || b.status)}</div>
     </button>`).join('') : '<div class="empty">Aucun lot</div>';
-  $('#h-journeys').innerHTML = journeys.length ? journeys.slice(0, 3).map((j) => `
-    <button class="item" data-href="#journey/${encodeURIComponent(j.id)}" onclick="go('journey/${encodeURIComponent(j.id)}')">
-      <div class="t"><span>${esc(host(j.url))}</span><span class="pill">${j.steps} étapes</span></div>
-      <div class="s">${fmtDate(j.recordedAt)} · ${j.hosts} domaine(s)</div>
-    </button>`).join('') + (journeys.length > 3 ? `<a class="more-pl" href="#plans">+ ${journeys.length - 3} parcours : voir tous</a>` : '') : '<div class="empty">Aucun parcours</div>';
   // v0.37.35 : 6 derniers audits, un par site (le plus récent), dans le menu de la prospection
   const seenH = new Set(); const capOk = caps.filter((c) => !c.broken).sort((a, b) => String(b.capturedAt).localeCompare(String(a.capturedAt))).filter((c) => (seenH.has(c.host) ? false : seenH.add(c.host)));
   $('#h-captures').innerHTML = capOk.length ? capOk.slice(0, 5).map((c) => `
-    <button class="item" data-href="#capture/${encodeURIComponent(c.id)}" onclick="go('capture/${encodeURIComponent(c.id)}')">
+    <button class="item" title="${esc(fmtDate(c.capturedAt))}" data-href="#capture/${encodeURIComponent(c.id)}" onclick="go('capture/${encodeURIComponent(c.id)}')">
       <div class="t"><span>${esc(c.host)}</span>${c.valid ? '' : '<span class="pill red">invalide</span>'}</div>
-      <div class="s">${fmtDate(c.capturedAt)}${c.cmp ? ` · ${esc(c.cmp)}` : ''}${c.source === 'import' ? ' · import' : ''}</div>
-    </button>`).join('') + (capOk.length > 5 ? `<a class="more-pl" href="#suivi">+ ${capOk.length - 5} site(s) dans le suivi</a>` : '') : '<div class="empty">Aucun audit pour l\'instant</div>';
-  const plOk = plans.filter((p) => !p.broken); // v0.37.20 : 6 plans les plus récents dans le menu
-  $('#h-pdm').innerHTML = plOk.length ? plOk.slice(0, 4).map((p) => `
-    <button class="item" data-href="#plan/${encodeURIComponent(p.id)}" onclick="go('plan/${encodeURIComponent(p.id)}')">
-      <div class="t"><span>${esc(p.project || host(p.url) || p.id)}</span><span class="pill">${p.events} events</span></div>
-      <div class="s">${fmtDate(p.generatedAt)}${p.source === 'brief' ? ' · brief' : ''}${p.vertical ? ` · ${esc(VERTICALS[p.vertical] || p.vertical)}` : ''}</div>
-    </button>`).join('') + (plOk.length > 4 ? `<a class="more-pl" href="#plans">+ ${plOk.length - 4} plan(s) : voir tous</a>` : '') : '<div class="empty">Aucun plan pour l\'instant</div>';
+    </button>`).join('') : '<div class="empty">Aucun site pour l\'instant</div>';
   document.querySelectorAll('.hist .item').forEach((b) => b.classList.toggle('active', b.dataset.href === location.hash));
 }
 
@@ -620,9 +568,9 @@ async function viewBatch(id) {
       <div class="prog"><div style="width:${Math.round(100 * done / b.items.length)}%"></div></div>
       ${cur ? `<p class="small muted">Audit en cours : <b>${esc(host(cur.url))}</b></p>` : ''}
       <div class="actions" style="margin:10px 0 18px">
-        ${['running', 'queued'].includes(b.status) ? '<button class="btn ghost sm" id="bstop">■ Arrêter après ce site</button>' : ''}
-        ${['stopped', 'interrupted'].includes(b.status) && b.items.some((x) => x.status === 'pending') ? '<button class="btn sm" id="bres">▶ Reprendre</button>' : ''}
-        <a class="btn ghost sm" href="/api/batches/${encodeURIComponent(id)}/csv" style="text-decoration:none">⤓ Export CSV</a>
+        ${['running', 'queued'].includes(b.status) ? '<button class="btn ghost sm" id="bstop">Arrêter après ce site</button>' : ''}
+        ${['stopped', 'interrupted'].includes(b.status) && b.items.some((x) => x.status === 'pending') ? '<button class="btn sm" id="bres">Reprendre</button>' : ''}
+        <a class="btn ghost sm" href="/api/batches/${encodeURIComponent(id)}/csv" style="text-decoration:none">Export CSV</a>
       </div>
       <div class="card"><div class="section-t"><h2>Prospects classés</h2><span class="small muted">${ok.length} analysé(s)</span></div>
       ${ok.length ? `<table class="rank"><thead><tr><th style="width:3%">#</th><th style="width:15%">Site</th><th style="width:9%">Potentiel</th><th style="width:13%">Publicité</th><th>Constats principaux</th><th style="width:15%">Offres</th><th style="width:9%"></th></tr></thead><tbody>
@@ -631,7 +579,7 @@ async function viewBatch(id) {
           <td class="small">${r.adsTools.length ? `<b>${r.adsTools.length}</b> partenaire(s)<div class="muted">${esc(r.adsTools.slice(0, 4).join(', '))}${r.adsTools.length > 4 ? '…' : ''}</div>` : '<span class="muted">aucune balise vue</span>'}</td>
           <td>${findingsList(r.findings, 3)}</td>
           <td class="small">${esc(r.offers.join(' · ') || '-')}</td>
-          <td><div style="display:flex;flex-direction:column;gap:6px"><button class="btn sm" data-mail="${i}">✉ Mail</button><a class="btn ghost sm" style="text-decoration:none;text-align:center" href="#capture/${encodeURIComponent(r.capture)}">Audit</a><a class="btn ghost sm" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="/api/captures/${encodeURIComponent(r.capture)}/report">Rapport</a></div></td></tr>`).join('')}
+          <td><div style="display:flex;flex-direction:column;gap:6px"><button class="btn sm" data-mail="${i}">Mail</button><a class="btn ghost sm" style="text-decoration:none;text-align:center" href="#capture/${encodeURIComponent(r.capture)}">Audit</a><a class="btn ghost sm" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="/api/captures/${encodeURIComponent(r.capture)}/report">Rapport</a></div></td></tr>`).join('')}
       </tbody></table>` : '<p class="muted">Les résultats apparaissent au fil des audits.</p>'}</div>
       ${other.length ? `<div class="card"><h2>Autres sites</h2><table><tbody>${other.map((r) => `<tr><td><b>${esc(host(r.url))}</b></td><td>${esc(ST[r.status] || r.status)}</td><td class="small muted">${esc(r.error || '')}</td><td>${r.status === 'blocked' ? `<a class="btn ghost sm" style="text-decoration:none" href="#audit">Scanner en navigateur visible</a>` : ''}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
     document.querySelectorAll('[data-mail]').forEach((bt) => { bt.onclick = () => openMail(ok[Number(bt.dataset.mail)]); });
@@ -645,12 +593,12 @@ async function viewBatch(id) {
 }
 
 
-// ============ Suivi des sites scannés ============
+// ============ Sites scannés ============
 // v0.37.38 (B22) : critère de sortie de la phase 1, mesuré à chaque « Valider avant envoi »
 async function paintVlog() {
   let v; try { v = await api('/api/validations'); } catch (_) { return; }
   const set = (h) => { window.__vlog = h; const el = $('#vlog'); if (el) el.innerHTML = h; };
-  if (!v.total) { set('<p class="small muted" style="margin:-6px 0 12px">Critère de la phase 1 (10 audits d\'affilée envoyés sans correction du mail) : mesuré à partir de la prochaine validation.</p>'); return; }
+  if (!v.total) { set(''); return; }
   const ok = v.streak >= v.target;
   const row = (e) => `<tr><td>${esc(e.site || '')}</td><td>${fmtDate(e.validatedAt)}</td><td>${e.corrected ? `<span class="st warn">corrigé</span> ${[e.mailEdited ? 'mail retouché' : '', e.excludedFindings ? `${e.excludedFindings} constat(s) retiré(s)` : ''].filter(Boolean).join(', ')}` : '<span class="st ok">sans correction</span>'}</td><td>${e.reviewMin != null ? `${e.reviewMin} min` : '-'}</td></tr>`;
   set(`<details class="card" style="padding:12px 18px;margin-bottom:14px"><summary class="small"><b>Critère de la phase 1 : ${v.streak} / ${v.target}</b> audits d'affilée envoyés sans correction du mail${ok ? ' · atteint' : ''} · ${v.total} validé(s), ${v.corrected} corrigé(s)${v.medianReviewMin != null ? ` · relecture médiane ${v.medianReviewMin} min` : ''}${v.medianScanMin != null ? ` · scan → validation médian ${v.medianScanMin < 120 ? `${v.medianScanMin} min` : `${Math.round(v.medianScanMin / 60)} h`}` : ''}</summary>
@@ -668,7 +616,7 @@ async function viewSuivi() {
   // v0.37.8 : tri au choix (mémorisé dans ce navigateur)
   let sortBy = 'prio'; try { sortBy = localStorage.getItem('suiviSort') || 'prio'; } catch (_) {}
   const SORTS = { prio: 'Priorité', recent: 'Plus récents', potential: 'Potentiel', site: 'Site (A → Z)' };
-  const open = new Set(); let courtPdf = false;
+  const open = new Set(); let courtPdf = false; let addOpen = false;
   const picked = new Set(); // sites cochés : ré-analyse ciblée (v0.37.19), rapports PDF (v0.37.47)
   const stateOf = (r) => (r.running ? (r.running.alert ? ['warn', 'Action requise', 'Le scan attend une action dans la fenêtre du navigateur'] : r.running.state === 'En cours' ? ['blue', 'Scan en cours', ''] : ['blue', 'En file', 'Lancé après le scan en cours'])
     : [...(ST[r.scan] || ['na', r.scan]), r.scanNote || '']);
@@ -688,51 +636,49 @@ async function viewSuivi() {
     const count = (st) => d.rows.filter((r) => r.follow.status === st).length;
     const running = d.rows.filter((r) => r.running);
     $('#view').innerHTML = `
-      <div class="head"><div><h1>Suivi des sites</h1><p class="sub">Chaque site, son dernier audit et le statut commercial. Clique sur une ligne pour le détail.</p></div></div><div id="vlog">${window.__vlog || ''}</div>
-      <div class="actions" style="margin:4px 0 14px;align-items:center">
+      <div class="head" style="margin-bottom:18px"><h1>Sites</h1><a class="btn sm" href="#audit" style="text-decoration:none">Nouveau pré-diagnostic</a></div>
+      <div class="bar">
         <select id="sfilt"><option value="">Tous les statuts (${d.rows.length})</option><option value="__val"${filt === '__val' ? ' selected' : ''}>À valider (${d.rows.filter(toVal).length})</option>${d.statuses.filter(count).map((st) => `<option${st === filt ? ' selected' : ''} value="${esc(st)}">${esc(st)} (${count(st)})</option>`).join('')}</select>
-        <select id="ssort" title="Tri">${Object.entries(SORTS).map(([k, l]) => `<option value="${k}"${k === sortBy ? ' selected' : ''}>Trier : ${l}</option>`).join('')}</select>
-        <a class="btn ghost sm" href="/api/suivi/csv" style="text-decoration:none">⤓ Export CSV</a>
-        ${d.rows.some((r) => r.stale && !r.running) ? `<button class="btn sm" id="reall" title="Analyses faites avec une version antérieure de l'outil : ré-analyse des captures existantes, sans relancer de scan">↻ Tout ré-analyser (${d.rows.filter((r) => r.stale && !r.running).length})</button>` : ''}
-        <a class="btn ghost sm" href="#audit" style="text-decoration:none">Scanner des sites avec options</a>
-        ${running.length ? `<span class="small muted">${running.length} scan(s) en cours ou en file · mise à jour automatique</span>` : ''}
+        <select id="ssort" title="Tri">${Object.entries(SORTS).map(([k, l]) => `<option value="${k}"${k === sortBy ? ' selected' : ''}>${l}</option>`).join('')}</select>
+        <div class="end"><button class="btn ghost sm" id="addtg">Ajouter à la liste</button><a class="btn ghost sm" href="/api/suivi/csv" style="text-decoration:none">Export CSV</a></div>
       </div>
-      <div class="pickbar" id="pickbar"${picked.size ? '' : ' hidden'}><b><span id="npick">${picked.size}</span> site(s) coché(s)</b>
-        <button class="btn sm" id="pdfpick">⤓ Télécharger les rapports PDF</button>
+      <div class="pickbar" id="pickbar"${picked.size ? '' : ' hidden'}><b id="npick">${nb(picked.size, 'site coché', 'sites cochés')}</b>
+        <button class="btn sm navy" id="pdfpick">Télécharger les rapports PDF</button>
         <label class="small"><input type="checkbox" id="pdfcourt"${courtPdf ? ' checked' : ''}> version courte</label>
-        <button class="btn ghost sm" id="repick">↻ Ré-analyser</button>
+        <button class="btn ghost sm" id="repick">Ré-analyser</button>
         <button class="btn ghost sm" id="unpick">Tout décocher</button></div>
-      <details class="card" style="padding:14px 18px" ${d.rows.length ? '' : 'open'}><summary style="cursor:pointer;font-weight:600">+ Ajouter des sites au suivi</summary>
+      ${(() => { const run = running.length ? `${nb(running.length, 'scan')} en cours ou en file, mise à jour automatique` : ''; const st = d.rows.filter((r) => r.stale && !r.running).length; const up = st ? `${nb(st, 'analyse')} à mettre à jour, sans relancer de scan. <button class="link" id="reall">Tout mettre à jour</button>` : ''; return run || up ? `<p class="note">${[run, up].filter(Boolean).join(' · ')}</p>` : ''; })()}
+      <div class="card" id="addbox"${d.rows.length && !addOpen ? ' hidden' : ''}><h2>Ajouter des sites à la liste</h2>
         <textarea id="sadd" class="mail-ta" rows="5" style="margin-top:10px" placeholder="https://www.site.fr&#10;https://billetterie.site.fr/&#10;autre-site.com/fr"></textarea>
         <input id="sclient" type="text" placeholder="Client (facultatif) : regroupe plusieurs sites sous un même nom" style="margin-top:8px">
         <div class="hint">Une adresse par ligne. Les adresses d'un même domaine (sous-domaines, pages) forment <b>un seul site</b>, scanné en un parcours. Deux domaines différents = deux sites, reliés par le champ Client.</div>
         <div class="actions" style="margin-top:8px"><button class="btn sm" id="saddgo">Ajouter</button></div>
         <div class="hint" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"><b>Ou importer une liste (CSV)</b> : url obligatoire ; typologie, secteur, contexte, contact_nom, contact_email, client facultatifs. Séparateur point-virgule (Excel) ou virgule. <a href="/api/suivi/modele.csv">Télécharger le modèle</a></div>
-        <div class="actions" style="margin-top:6px"><input type="file" id="scsv" accept=".csv,text/csv,text/plain"><span class="small muted" id="scsvres"></span></div></details>
-      <div class="card" style="padding:6px 0">${rows.length ? `<table class="suivi2"><thead><tr><th><input type="checkbox" id="pickall" title="Tout cocher" aria-label="Tout cocher"> Site</th><th style="width:130px">État</th><th style="width:96px">Potentiel</th><th>Prochaine étape</th><th style="width:150px">Statut commercial</th><th style="width:230px"></th></tr></thead><tbody>
+        <div class="actions" style="margin-top:6px"><input type="file" id="scsv" accept=".csv,text/csv,text/plain"><span class="small muted" id="scsvres"></span></div></div>
+      <div class="card" style="padding:6px 0">${rows.length ? `<table class="suivi2 sites"><thead><tr><th class="c-pick"><input type="checkbox" id="pickall" title="Tout cocher" aria-label="Tout cocher"></th><th style="width:27%">Site</th><th class="c-pot" style="width:96px">Potentiel</th><th>Prochaine étape</th><th style="width:160px">Statut commercial</th><th style="width:196px"></th></tr></thead><tbody>
         ${rows.map((r) => { const i = d.rows.indexOf(r); const [cls, lbl, why] = stateOf(r); const f = (r.findings || [])[0]; const more = (r.findings || []).length - 1; const isOpen = open.has(r.host); const pg = pagesTxt(r); return `
         <tr class="s2-row${isOpen ? ' on' : ''}" data-h="${esc(r.host)}">
-          <td>${r.capture && !r.running ? `<input type="checkbox" class="s-pick" data-cap="${esc(r.capture)}"${picked.has(r.capture) ? ' checked' : ''} title="Cocher pour télécharger le rapport ou ré-analyser" aria-label="Cocher ${esc(r.host)}" onclick="event.stopPropagation()"> ` : ''}<span class="s2-car">${isOpen ? '▾' : '▸'}</span> <b>${esc(r.host)}</b>${r.client ? ` <span class="tag">${esc(r.client)}</span>` : ''}<div class="small muted">${r.capture ? fmtDate(r.lastAt) : `ajouté le ${fmtDate(r.lastAt)}`}${r.cmp ? ` · CMP ${esc(r.cmp)}` : ''}${r.stale ? ` · <span class="tag warn" title="Analysé ${r.analyzedWith ? `en v${esc(r.analyzedWith)}` : 'avec une version antérieure'} : une ré-analyse donne le rapport à jour">à ré-analyser</span>` : ''}</div></td>
-          <td><span class="st ${cls}" title="${esc(why)}">${esc(lbl)}</span>${r.running ? ` <a class="small" href="#job/${encodeURIComponent(r.running.job)}" onclick="event.stopPropagation()">suivre</a> · <a class="small" href="#" data-stopjob="${esc(r.running.job)}">${r.running.state === 'En cours' ? 'arrêter' : 'retirer'}</a>` : ''}</td>
-          <td>${r.potential ? `<span class="pot2 ${potClass(r.potential)}">${esc(r.potential)}</span>` : '<span class="muted">-</span>'}</td>
-          <td>${(() => { const T = r.target; const nx = T && T.steps.find((x) => x.id === T.next); if (nx) { const c = STEP_ST[nx.status] || STEP_ST['à vérifier']; return `<span class="st ${c[1]}">${c[2]}</span> <b>${esc(nx.title)}</b><div class="small muted">${esc(nx.action || '')}${(r.findings || []).length ? ` · ${(r.findings || []).length} constat(s)` : ''}</div>`; } return f ? `${lvTag(f.level)} <span>${esc(f.label)}</span>${more > 0 ? ` <span class="small muted">+${more}</span>` : ''}` : `<span class="small muted">${r.capture ? 'Aucun constat notable' : '-'}</span>`; })()}</td>
-          <td><select class="s-st" data-i="${i}" onclick="event.stopPropagation()">${d.statuses.map((st) => `<option${st === r.follow.status ? ' selected' : ''}>${esc(st)}</option>`).join('')}</select>${r.sent ? `<div class="small ${r.sent.outdated ? '' : 'muted'}" style="margin-top:3px" title="Rapport noté comme envoyé le ${esc(fmtDate(r.sent.at))} (v${esc(r.sent.version || '?')})">${r.sent.outdated ? '⚠ rapport envoyé corrigé depuis' : `rapport envoyé le ${esc(fmtDate(r.sent.at))}`}</div>` : ''}</td>
-          <td class="s2-act">${r.capture && !r.running ? `<a class="btn ghost sm" href="#capture/${encodeURIComponent(r.capture)}" onclick="event.stopPropagation()" style="text-decoration:none" title="Ouvrir l'audit">Audit</a>` : ''}${r.capture && r.email && !r.running ? `<a class="btn sm" data-val="${encodeURIComponent(r.capture)}" href="#valider/${encodeURIComponent(r.capture)}" onclick="event.stopPropagation()" style="text-decoration:none" title="Relire et valider avant envoi (constats, rapport, mail)">✓ Valider</a>` : ''}${!r.running ? `<button class="btn ghost sm" data-scan="${i}" title="${esc(r.url)}${pg.length ? ` + ${esc(pg.join(', '))}` : ''} · navigateur visible">${r.capture ? '↻' : '▶ Scanner'}</button>` : ''}</td>
+          <td class="c-pick">${r.capture && !r.running ? `<input type="checkbox" class="s-pick" data-cap="${esc(r.capture)}"${picked.has(r.capture) ? ' checked' : ''} title="Cocher pour télécharger le rapport ou ré-analyser" aria-label="Cocher ${esc(r.host)}" onclick="event.stopPropagation()">` : ''}</td>
+          <td><b>${esc(r.host)}</b>${lbl === 'Prêt' ? '' : ` <span class="st ${cls}" title="${esc(why)}">${esc(lbl)}</span>`}<div class="small muted">${r.capture ? fmtDate(r.lastAt) : `ajouté le ${fmtDate(r.lastAt)}`}${r.client ? ` · ${esc(r.client)}` : ''}${r.running ? ` · <a href="#job/${encodeURIComponent(r.running.job)}" onclick="event.stopPropagation()">suivre</a> · <a href="#" data-stopjob="${esc(r.running.job)}">${r.running.state === 'En cours' ? 'arrêter' : 'retirer'}</a>` : ''}</div></td>
+          <td class="c-pot">${r.potential ? (r.potential === 'Fort' ? '<b>Fort</b>' : esc(r.potential)) : ''}</td>
+          <td>${(() => { const T = r.target; const nx = T && T.steps.find((x) => x.id === T.next); if (nx) { const c = STEP_ST[nx.status] || STEP_ST['à vérifier']; return `${esc(nx.title)} <span class="st ${c[1]}">${c[2]}</span><div class="small muted cut" title="${esc(nx.action || '')}">${esc(nx.action || '')}</div>`; } return f ? `${lvTag(f.level)} <span>${esc(f.label)}</span>${more > 0 ? ` <span class="small muted">+${more}</span>` : ''}` : `<span class="small muted">${r.capture ? 'Aucun constat notable' : ''}</span>`; })()}</td>
+          <td><select class="s-st" data-i="${i}" onclick="event.stopPropagation()">${d.statuses.map((st) => `<option${st === r.follow.status ? ' selected' : ''}>${esc(st)}</option>`).join('')}</select>${r.sent ? `<div class="small ${r.sent.outdated ? '' : 'muted'}" style="margin-top:3px" title="Rapport noté comme envoyé le ${esc(fmtDate(r.sent.at))} (v${esc(r.sent.version || '?')})">${r.sent.outdated ? 'rapport envoyé corrigé depuis' : `rapport envoyé le ${esc(fmtDate(r.sent.at))}`}</div>` : ''}</td>
+          <td class="s2-act">${r.capture && !r.running ? `<a class="btn ghost sm" href="#capture/${encodeURIComponent(r.capture)}" onclick="event.stopPropagation()" style="text-decoration:none">Ouvrir</a>` : ''}${r.capture && r.email && !r.running ? `<a class="btn ghost sm" data-val="${encodeURIComponent(r.capture)}" href="#valider/${encodeURIComponent(r.capture)}" onclick="event.stopPropagation()" style="text-decoration:none" title="Relire et valider avant envoi (constats, rapport, mail)">Valider</a>` : ''}${!r.running && !r.capture ? `<button class="btn ghost sm" data-scan="${i}" title="${esc(r.url)}">Scanner</button>` : ''}<span class="s2-car" title="Détail"></span></td>
         </tr>
         ${isOpen ? `<tr class="s2-det"><td colspan="6"><div class="s2-grid">
-          <div>${why ? `<div class="small" style="margin-bottom:8px"><b>État du scan :</b> ${esc(why)}</div>` : ''}
-            ${r.findings && r.findings.length ? `<div class="small" style="margin-bottom:4px"><b>Constats (${r.findings.length})</b></div>${findingsList(r.findings)}` : ''}
+          <div>${r.cmp || r.stale ? `<div class="small" style="margin-bottom:8px">${[r.cmp ? `Bandeau cookies : ${esc(r.cmp)}` : '', r.stale ? 'analyse à mettre à jour' : ''].filter(Boolean).join(' · ')}</div>` : ''}${why ? `<div class="small" style="margin-bottom:8px"><b>État du scan :</b> ${esc(why)}</div>` : ''}
+            ${r.findings && r.findings.length ? `<div class="small" style="margin-bottom:4px"><b>${nb(r.findings.length, 'constat')}</b></div>${findingsList(r.findings, 5)}${r.findings.length > 5 && r.capture ? `<p class="small" style="margin:8px 0 0"><a href="#capture/${encodeURIComponent(r.capture)}">Voir les ${r.findings.length} constats</a></p>` : ''}` : ''}
             ${r.contact || r.typologie || r.secteur || r.contexte ? `<div class="small" style="margin-top:8px">${[r.contact ? `<b>Contact :</b> ${esc(r.contact.name || '')}${r.contact.email ? ` &lt;${esc(r.contact.email)}&gt;` : ''}` : '', r.typologie ? `<b>Typologie :</b> ${esc(r.typologie)}` : '', r.secteur ? `<b>Secteur :</b> ${esc(r.secteur)}` : '', r.contexte ? `<b>Contexte :</b> ${esc(r.contexte)}` : ''].filter(Boolean).join(' · ')}</div>` : ''}
             <div class="small muted" style="margin-top:8px">Départ : <span class="mono">${esc(r.url)}</span>${pg.length ? ` · + ${pg.length} page(s) : ${esc(pg.join(', '))}` : ''}</div></div>
           <div><label class="small" style="margin-top:0">Note</label><textarea class="s-note mail-ta" data-i="${i}" rows="3" placeholder="Contact, prochaine action…">${esc(r.follow.note)}</textarea>
             ${r.follow.updatedAt ? `<div class="small muted">Statut mis à jour le ${fmtDate(r.follow.updatedAt)}</div>` : ''}
-            <div class="actions" style="margin-top:8px">${r.capture ? `<a class="btn ghost sm" style="text-decoration:none" href="#capture/${encodeURIComponent(r.capture)}">Audit</a>` : ''}${r.email ? `<a class="btn ghost sm" style="text-decoration:none" target="_blank" rel="noopener" href="/api/captures/${encodeURIComponent(r.capture)}/report">Rapport</a>` : ''}${!r.running ? `<button class="btn ghost sm" data-scan="${i}">${r.capture ? '↻ Relancer' : '▶ Scanner'}</button>` : ''}${!r.running ? `<button class="btn ghost sm" data-edit="${i}" title="Ouvre le formulaire de scan pré-rempli : ajoute ou retire des pages, puis lance">Modifier les pages</button>` : ''}${r.capture ? '' : `<button class="btn ghost sm" data-rm="${i}">Retirer</button>`}</div></div>
+            <div class="actions" style="margin-top:8px">${r.email ? `<a class="btn ghost sm" style="text-decoration:none" target="_blank" rel="noopener" href="/api/captures/${encodeURIComponent(r.capture)}/report">Rapport</a>` : ''}${!r.running ? `<button class="btn ghost sm" data-scan="${i}">${r.capture ? 'Relancer le scan' : 'Scanner'}</button>` : ''}${!r.running ? `<button class="btn ghost sm" data-edit="${i}" title="Ouvre le formulaire de scan pré-rempli : ajoute ou retire des pages, puis lance">Modifier les pages</button>` : ''}${r.capture ? '' : `<button class="btn ghost sm" data-rm="${i}">Retirer</button>`}</div></div>
         </div></td></tr>` : ''}`; }).join('')}
-      </tbody></table>` : `<p class="muted" style="padding:14px 18px">${d.rows.length ? 'Aucun site avec ce statut.' : 'Aucun site pour l\'instant.'}</p>`}</div>`;
+      </tbody></table>` : `<p class="muted" style="padding:14px 18px">${d.rows.length ? 'Aucun site avec ce statut.' : 'Aucun site pour l\'instant.'}</p>`}</div><div id="vlog">${window.__vlog || ''}</div>`;
     $('#sfilt').onchange = (e) => { filt = e.target.value; try { localStorage.setItem('suiviFilt', filt); } catch (_) {} draw(); };
     $('#ssort').onchange = (e) => { sortBy = e.target.value; try { localStorage.setItem('suiviSort', sortBy); } catch (_) {} draw(); };
     const picks = [...document.querySelectorAll('.s-pick')];
-    const paintPick = () => { $('#npick').textContent = picked.size; $('#pickbar').hidden = !picked.size; if ($('#pickall')) $('#pickall').checked = picks.length > 0 && picks.every((c) => c.checked); };
+    const paintPick = () => { $('#npick').textContent = nb(picked.size, 'site coché', 'sites cochés'); $('#pickbar').hidden = !picked.size; if ($('#pickall')) $('#pickall').checked = picks.length > 0 && picks.every((c) => c.checked); };
     picks.forEach((c) => { c.onchange = () => { if (c.checked) picked.add(c.dataset.cap); else picked.delete(c.dataset.cap); paintPick(); }; });
     if ($('#pickall')) $('#pickall').onchange = (e) => { picks.forEach((c) => { c.checked = e.target.checked; if (c.checked) picked.add(c.dataset.cap); else picked.delete(c.dataset.cap); }); paintPick(); };
     $('#unpick').onclick = () => { picked.clear(); picks.forEach((c) => { c.checked = false; }); paintPick(); };
@@ -776,6 +722,7 @@ async function viewSuivi() {
       try { const x = await api('/api/suivi/import', { method: 'POST', body: JSON.stringify({ csv: txt }) }); toast(`${x.added.length} site(s) ajouté(s), ${x.updated.length} mis à jour${x.errors.length ? ` · ${x.errors.length} ligne(s) ignorée(s) ou corrigée(s) : ${x.errors.slice(0, 2).join(' · ')}` : ''}`); e.target.value = ''; refresh(); }
       catch (err) { toast(err.message); $('#scsvres').textContent = err.message; }
     };
+    $('#addtg').onclick = () => { addOpen = $('#addbox').hidden; $('#addbox').hidden = !addOpen; if (addOpen) $('#sadd').focus(); };
     $('#saddgo').onclick = async () => {
       try { const x = await api('/api/suivi/add', { method: 'POST', body: JSON.stringify({ urls: $('#sadd').value, client: ($('#sclient') || {}).value || '' }) }); toast(`${x.added.length} site(s) ajouté(s)`); refresh(); } catch (err) { toast(err.message); }
     };
@@ -795,7 +742,7 @@ async function viewValidate(id) {
   const rv = d.review || {};
   const exF = new Set(rv.excludedFindings || []); const exA = new Set(rv.excludedAttention || []); const exR = new Set(rv.excludedRecos || []);
   let mailOverride = rv.mail || null; let ack = false; let timer = null;
-  const lv = (x) => `<span class="lvl lvl-${x === 'Élevé' ? 'h' : x === 'Moyen' ? 'm' : 'l'}">${esc(x || '')}</span>`;
+  const lv = (x) => lvTag(x || '');
   const Q = { ok: ['val-ok', 'Scan complet'], warn: ['val-warn', 'Scan à vérifier'], ko: ['val-ko', 'Scan à refaire'] };
   const state = () => ({ excludedFindings: [...exF], excludedAttention: [...exA], excludedRecos: [...exR], mail: mailOverride });
   const canValidate = () => d.quality.status === 'ok' || (d.quality.status === 'warn' && ack);
@@ -810,29 +757,29 @@ async function viewValidate(id) {
   const row = (attr, key, on, body) => `<label class="val-row${on ? '' : ' off'}"><input type="checkbox" ${attr}="${esc(key)}"${on ? ' checked' : ''}><div>${body}</div></label>`;
   const qs = d.quality;
   $('#view').innerHTML = `
-    <div class="head"><div><h1>Valider avant envoi · ${esc(d.domain)}</h1>
-      <p class="sub">Scan du ${fmtDate(d.capturedAt)} · <a href="#capture/${encodeURIComponent(id)}">← retour à l'audit</a> · <a href="#suivi">suivi des sites</a>. Décoche ce qui ne doit pas partir : c'est retiré du mail <b>et</b> du rapport client.</p></div></div>
+    <div class="head"><div><a class="back" href="#capture/${encodeURIComponent(id)}">Retour à ${esc(d.domain)}</a><h1>Valider avant envoi</h1>
+      <p class="sub">${esc(d.domain)}, scan du ${fmtDate(d.capturedAt)}. Décoche ce qui ne doit pas partir : c'est retiré du mail et du rapport.</p></div></div>
     <div class="val-q ${Q[qs.status][0]}"><b>${Q[qs.status][1]}</b>${qs.reasons.length ? `<ul>${qs.reasons.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ' : tous les scénarios sont passés.'}
       ${qs.status === 'warn' ? '<label class="val-ack"><input type="checkbox" id="vAck"> J\'ai vérifié ce scan, je peux valider quand même</label>' : ''}
       ${qs.status === 'ko' ? `<div style="margin-top:8px"><a class="btn sm" href="#capture/${encodeURIComponent(id)}">Retour à l'audit pour relancer</a></div>` : ''}</div>
-    ${d.sent ? `<div class="val-sent${d.sent.outdated ? ' warn' : ''}">${d.sent.outdated ? '⚠ ' : ''}Rapport noté comme envoyé le ${fmtDate(d.sent.at)} (v${esc(d.sent.version || '?')})${d.sent.outdated ? ' : les rapports ont été corrigés depuis, à renvoyer si besoin.' : '.'}</div>` : ''}
-    <section class="card val-sec"><h2>1. Constats mis en avant</h2><p class="small muted">Ils alimentent le mail, la version courte du rapport et les offres proposées. « dans le mail » = retenu pour le mail (3 maximum, les plus forts).</p>
+    ${d.sent ? `<div class="val-sent${d.sent.outdated ? ' warn' : ''}">${''}Rapport noté comme envoyé le ${fmtDate(d.sent.at)} (v${esc(d.sent.version || '?')})${d.sent.outdated ? ' : les rapports ont été corrigés depuis, à renvoyer si besoin.' : '.'}</div>` : ''}
+    <section class="card val-sec"><h2>1. Constats mis en avant</h2><p class="small muted">Les 3 plus forts vont dans le mail.</p>
       ${(d.findings || []).map((f) => row('data-vf', f.id, !exF.has(f.id), `${lv(f.level)} <b>${esc(f.label)}</b>${f.detail ? ` <span class="muted">(${esc(f.detail)})</span>` : ''} <span class="tag mint val-inmail" hidden>dans le mail</span>`)).join('') || '<p class="muted">Aucun constat.</p>'}</section>
     <section class="card val-sec"><h2>2. Points d'attention du rapport</h2>
       ${(d.attention || []).map((a) => row('data-va', a.key, !exA.has(a.key), `${lv(a.level)} <b>${esc(a.tool)}</b> · ${esc(a.what)}<div class="small muted">${esc(a.why || '')}</div>`)).join('') || '<p class="muted">Aucun point d\'attention.</p>'}</section>
     <section class="card val-sec"><h2>3. Recommandations du rapport</h2>
-      ${(d.recos || []).map((x) => row('data-vr', x.key, !exR.has(x.key), `<span class="tag">${esc(x.p)}</span> <span class="muted small">${esc(x.axis || '')}</span><div>${esc(x.action)}</div>`)).join('') || '<p class="muted">Aucune recommandation.</p>'}</section>
+      ${(d.recos || []).map((x) => row('data-vr', x.key, !exR.has(x.key), `${esc(x.action)}<div class="small muted">${esc(x.p)} · ${esc(x.axis || '')}</div>`)).join('') || '<p class="muted">Aucune recommandation.</p>'}</section>
     <section class="card val-sec"><h2>4. Mail d'approche</h2>
       <p class="small muted" id="vMailNote">${mailOverride ? 'Modifié à la main : il ne suit plus les cases cochées. <a href="#" id="vReset">Revenir au mail proposé</a>' : 'Recalculé à chaque case cochée ou décochée. Tu peux le retoucher : ta version est gardée.'}</p>
       ${d.email && d.email.to ? `<div class="small" style="margin-bottom:6px"><b>À :</b> ${esc(d.email.toName ? `${d.email.toName} <${d.email.to}>` : d.email.to)} <button class="btn ghost sm" id="vCT" type="button">Copier l'adresse</button></div>` : '<div class="small muted" style="margin-bottom:6px">Aucun contact enregistré pour ce site (import CSV ou note du suivi).</div>'}
       <label for="vS">Objet</label><input id="vS" type="text" value="${esc(mailOverride ? mailOverride.subject : (d.email || {}).subject || '')}">
       <label for="vB">Message</label><textarea id="vB" class="mail-ta" rows="14">${esc(mailOverride ? mailOverride.body : (d.email || {}).body || '')}</textarea>
-      <div class="actions" style="margin-top:10px"><button class="btn ghost sm" id="vCS">Copier l'objet</button><button class="btn sm" id="vCB">Copier le message</button></div></section>
+      <div class="actions" style="margin-top:10px"><button class="btn ghost sm" id="vCS">Copier l'objet</button><button class="btn ghost sm" id="vCB">Copier le message</button></div></section>
     <section class="card val-sec"><h2>5. Rapport et validation</h2>
-      <div class="actions"><a class="btn ghost sm" href="/api/captures/${encodeURIComponent(id)}/report" target="_blank" rel="noopener" style="text-decoration:none">📄 Ouvrir le rapport client (PDF)</a>
-      <button class="btn sm" id="vGo">✓ Valider et noter comme envoyé</button></div>
+      <div class="actions"><a class="btn ghost sm" href="/api/captures/${encodeURIComponent(id)}/report" target="_blank" rel="noopener" style="text-decoration:none">Ouvrir le rapport client (PDF)</a>
+      <button class="btn sm" id="vGo">Valider et noter comme envoyé</button></div>
       <p class="small muted" id="vGoNote" style="margin-top:6px"></p></section>`;
-  const paintGo = () => { $('#vGo').disabled = !canValidate(); $('#vGoNote').textContent = canValidate() ? (d.review && d.review.validatedAt ? `Déjà validé le ${fmtDate(d.review.validatedAt)} (v${d.review.validatedVersion || '?'}) : valider à nouveau met à jour la date.` : 'Le suivi notera la date et la version de l\'outil.') : qs.status === 'ko' ? 'Validation impossible : scan à refaire.' : 'Coche « J\'ai vérifié ce scan » pour valider.'; };
+  const paintGo = () => { $('#vGo').disabled = !canValidate(); $('#vGoNote').textContent = canValidate() ? (d.review && d.review.validatedAt ? `Déjà validé le ${fmtDate(d.review.validatedAt)} (v${d.review.validatedVersion || '?'}) : valider à nouveau met à jour la date.` : 'La liste des sites notera la date et la version de l\'outil.') : qs.status === 'ko' ? 'Validation impossible : scan à refaire.' : 'Coche « J\'ai vérifié ce scan » pour valider.'; };
   const bind = (attr, set) => document.querySelectorAll(`[${attr}]`).forEach((c) => { c.onchange = () => { const k = c.getAttribute(attr); if (c.checked) set.delete(k); else set.add(k); c.closest('.val-row').classList.toggle('off', !c.checked); saveSoon(); }; });
   bind('data-vf', exF); bind('data-va', exA); bind('data-vr', exR);
   const onMail = () => { mailOverride = { subject: $('#vS').value, body: $('#vB').value }; $('#vMailNote').innerHTML = 'Modifié à la main : il ne suit plus les cases cochées. <a href="#" id="vReset">Revenir au mail proposé</a>'; bindReset(); saveSoon(); };
@@ -859,8 +806,8 @@ async function viewProfile() {
       const n = g.items.filter(([k]) => on.has(k)).length;
       return `<div class="ax" data-ax="${g.ax}" style="border-top:1px solid var(--line);padding:6px 0">
         <div style="display:flex;gap:8px;align-items:center"><label style="display:flex;gap:8px;align-items:center;margin:0;font-size:13px;cursor:pointer"><input type="checkbox" class="ax-all" ${n === g.items.length ? 'checked' : ''} data-part="${n > 0 && n < g.items.length ? 1 : 0}"> <b>${esc(g.label)}</b></label>
-          <span class="small muted ax-n">${n}/${g.items.length} constat(s)</span></div>
-        <details style="margin:2px 0 0 24px"><summary class="small" style="cursor:pointer;color:var(--muted)">Choisir constat par constat</summary>
+          <span class="small muted ax-n">${n} sur ${g.items.length}</span></div>
+        <details style="margin:2px 0 0 24px"><summary class="inl small">Choisir constat par constat</summary>
           <div class="trig">${g.items.map(([k, f]) => `<label><input type="checkbox" class="trig-i" value="${k}" ${on.has(k) ? 'checked' : ''}> ${esc(f.label)}${f.media ? ' <span class="mtag" style="margin:0">campagnes</span>' : ''}</label>`).join('')}</div></details>
       </div>`;
     }).join('') + `<div style="border-top:1px solid var(--line);padding:6px 0"><label style="display:flex;gap:8px;align-items:center;margin:0;font-size:13px;font-weight:400;cursor:pointer"><input type="checkbox" class="trig-i" value="*" ${on.has('*') ? 'checked' : ''}> Toujours proposée, même sans constat</label></div>`;
@@ -869,11 +816,10 @@ async function viewProfile() {
     <div style="display:flex;gap:8px;align-items:center"><input class="o-title" type="text" value="${esc(o.title || '')}" placeholder="Titre de l'offre" style="flex:1;font-weight:600"><input class="o-price" type="text" value="${esc(o.price || '')}" placeholder="Prix (facultatif)" style="width:180px"><button type="button" class="btn ghost sm o-del" title="Supprimer l'offre">✕</button></div>
     <input class="o-promise" type="text" value="${esc(o.promise || '')}" placeholder="Ce que ça apporte au client, en une phrase" style="margin-top:6px">
     <textarea class="o-deliv mail-ta" rows="3" placeholder="Contenu, une ligne par livrable" style="margin-top:6px">${esc(listOf(o.deliverables).join('\n'))}</textarea>
-    <div class="small" style="margin:8px 0 4px"><b>Se déclenche sur ces constats :</b></div>
-    ${trigEd(o)}
+    <details style="margin-top:8px"${o.title ? '' : ' open'}><summary class="inl small">Proposée selon ${listOf(o.triggers).includes('*') ? 'aucune condition (toujours)' : nb(listOf(o.triggers).length, 'constat')}</summary><div style="margin-top:8px">${trigEd(o)}</div></details>
   </div>`;
   $('#view').innerHTML = `
-    <h1>${admin ? 'Profil agence et offres' : 'Profil agence'}</h1>
+    <h1>${admin ? 'Agence et offres' : 'Agence'}</h1>
     <p class="sub">Ce qui apparaît chez le prospect : signature du rapport et des mails, ordre des constats${admin ? ', offres proposées' : ''}. ${P.custom ? '' : '<b>Profil par défaut</b> : enregistre pour le personnaliser.'}</p>
     <div class="card">
       <h2>Identité</h2>
@@ -890,7 +836,7 @@ async function viewProfile() {
       </div>` : '<p class="small muted" style="margin:12px 0 0">Les offres et les textes du mail sont gérés par un administrateur.</p>'}
     </div>
     ${admin ? `<div class="card">
-      <div class="section-t"><h2>Offres</h2><button type="button" class="btn ghost sm" id="oadd">+ Ajouter une offre</button></div>
+      <div class="section-t"><h2>Offres</h2><button type="button" class="btn ghost sm" id="oadd">Ajouter une offre</button></div>
       <p class="small muted">Chaque offre apparaît dans le rapport client, l'audit et le mail quand un de ses constats est relevé. Coche un axe pour prendre tous ses constats, ou ouvre le détail pour choisir. Aucun prix ni durée n'est affiché s'il n'est pas renseigné.</p>
       <div id="olist">${P.offers.map(offerEd).join('')}</div>
     </div>` : ''}
@@ -993,37 +939,30 @@ function pasteRows(e) {
 function pagesCount() {
   const el = document.getElementById('pcount'); if (!el) return;
   const plan = scanPlan(); const btn = document.querySelector('#f button[type=submit]');
-  if (!plan.length) { el.textContent = 'Renseigne le site à scanner.'; if (btn) btn.textContent = 'Lancer l\'audit'; return; }
+  if (!plan.length) { el.textContent = 'Renseigne le site à scanner.'; if (btn) btn.textContent = 'Lancer'; return; }
   const lbl = (u) => { try { const x = new URL(u); return x.hostname.replace(/^www\./, '') + (x.pathname === '/' ? '' : x.pathname); } catch (_) { return u; } };
   const one = (g) => `<b>${esc(g.domain)}</b> : départ ${esc(lbl(g.url))}${g.pages.length ? `, + ${g.pages.length} adresse(s) : ${esc(g.pages.map(lbl).join(', '))}` : ', le scan choisit jusqu\'à 3 pages clés'}`;
   el.innerHTML = plan.length === 1 ? `1 audit · ${one(plan[0])}` : `<b>${plan.length} audits enchaînés</b> (un domaine = un audit, consentement propre à chaque domaine)<ol style="margin:4px 0 0;padding-left:18px">${plan.map((g) => `<li>${one(g)}</li>`).join('')}</ol>`;
-  if (btn) btn.textContent = plan.length > 1 ? `Lancer les ${plan.length} audits` : 'Lancer l\'audit';
+  if (btn) btn.textContent = plan.length > 1 ? `Lancer les ${plan.length} sites` : 'Lancer';
 }
 
 // ============ Vues : formulaires ============
 function viewAudit() {
   $('#view').innerHTML = `
     <h1>Nouveau pré-diagnostic</h1>
-    <p class="sub">Trois passages sur le site (sans choix, après refus, après acceptation), puis le parcours cible : conformité, Consent Mode, signaux de conversion, collecte first-party.</p>
+    <p class="sub">Le site est visité trois fois : sans choix, après un refus, après acceptation. Compte 4 à 8 minutes.</p>
     <div class="tabs" style="margin:6px 0 16px"><a href="#audit" class="${'scan' === 'scan' ? 'on' : ''}" style="text-decoration:none">Scanner le site</a><a href="#import" class="${'scan' === 'import' ? 'on' : ''}" style="text-decoration:none">Importer des HAR</a></div>
-    <div class="grid2">
+    <div style="max-width:720px">
       <div class="card">
-        <h2>Nouveau scan</h2>
         <form id="f">
-          <label for="url">Site à scanner <span class="muted">(domaine ou page de départ)</span></label>
+          <label for="url" style="margin-top:0">Adresse du site</label>
           <input id="url" type="text" placeholder="https://www.site.fr" required autofocus oninput="pagesCount()" onpaste="pasteSite(event)">
-          <label>Autres adresses <span class="muted">(facultatif : pages, sous-domaines, autres domaines du même client)</span></label>
+          <label>Autres adresses <span class="muted" style="font-weight:400">facultatif</span></label>
           <input id="pages" type="hidden">
           <div id="prows">${scanPrefillRows()}</div>
-          <div style="display:flex;gap:10px;align-items:center;margin:4px 0 2px"><button type="button" class="btn ghost sm" onclick="addPageRow()">+ Ajouter une adresse</button><span class="small muted">ou colle plusieurs adresses d'un coup dans une ligne</span></div>
-          <div id="pcount" class="small" style="margin:8px 0 4px;padding:8px 10px;background:var(--bg);border-radius:8px">1 audit : le scan choisit jusqu'à 3 pages clés</div>
-          <div class="hint"><b>Sans autre adresse, le scan choisit lui-même jusqu'à 3 pages clés</b> dans les liens de la page de départ (devis, souscription, panier, réservation, contact, offre). Ajoute des adresses pour imposer des pages précises :
-            <ul class="list" style="margin:4px 0 0">
-              <li>e-commerce : une fiche produit et le panier ;</li>
-              <li>tourisme, billetterie : une page d'offre et la page de réservation ;</li>
-              <li>lead, assurance, B2B : le formulaire de contact ou de devis.</li>
-            </ul>
-            Le scan ne remplit aucun formulaire et n'achète rien : leads, achats et conversions améliorées restent à vérifier avec un <a href="#record">parcours enregistré</a>.</div>
+          <div style="display:flex;gap:10px;align-items:center;margin:4px 0 2px"><button type="button" class="btn ghost sm" onclick="addPageRow()" title="Ou colle plusieurs adresses d'un coup dans une ligne">Ajouter une adresse</button></div>
+          <div id="pcount" class="small" style="margin:8px 0 4px;padding:8px 10px;background:var(--bg);border-radius:8px">Sans autre adresse, jusqu'à 3 pages clés sont choisies automatiquement.</div>
+          <details style="margin-top:12px"><summary class="inl small">Options du scan</summary>
           <label class="check"><input id="headed" type="checkbox" checked> Navigateur visible <span class="muted">(recommandé : anti-bot et bandeaux résolus à la main)</span></label>
           <label class="check"><input id="chrome" type="checkbox"> Utiliser Chrome installé <span class="muted">(sites très protégés)</span></label>
           <label class="check"><input id="pdmchk" type="checkbox" checked> Analyser aussi la mesure des parcours <span class="muted">(events en place / manquants)</span></label>
@@ -1037,22 +976,23 @@ function viewAudit() {
             <label for="cx-conv">Conversion attendue <span class="muted">(nom de l'événement ou URL de confirmation)</span></label><input id="cx-conv" type="text" placeholder="generate_lead, /devis/confirmation">
             <label for="cx-notes">Notes</label><textarea id="cx-notes" class="mail-ta" rows="2" placeholder="Refonte prévue en mars, focus mobile…"></textarea>
           </div>
-          <div class="actions"><button class="btn" type="submit">Lancer l'audit</button></div>
+          </details>
+          <div class="actions"><button class="btn" type="submit">Lancer</button></div>
           <div class="err" id="err"></div>
         </form>
       </div>
-      <div class="card">
-        <h2>Comment ça se passe</h2>
+      <details class="card"><summary><b>Comment ça se passe</b></summary>
         <ol class="list">
           <li>Une fenêtre de navigateur s'ouvre trois fois, une par situation de consentement.</li>
           <li>Ne touche à rien, sauf si un message orange te le demande ici (vérification anti-bot ou bouton du bandeau à cliquer).</li>
           <li>Puis une 2e fenêtre parcourt quelques pages pour lire la mesure des parcours (dataLayer, tags).</li>
           <li>Compte 4 à 8 minutes avec les pages clés. Le rapport s'affiche ensuite automatiquement.</li>
           <li>Chaque situation est contrôlée (bouton trouvé, choix enregistré, balises après acceptation) : un scénario raté est signalé, jamais compté comme réussi.</li>
-          <li>Le scan ne remplit aucun formulaire et ne fait aucun achat : pour les conversions, complète avec un parcours enregistré.</li>
+          <li>Le scan ne remplit aucun formulaire et ne fait aucun achat : pour les conversions, complète avec un <a href="#record">parcours enregistré</a>.</li>
+          <li>Pour imposer des pages, ajoute leurs adresses : fiche produit et panier, page de réservation, formulaire de contact ou de devis.</li>
         </ol>
         <p class="hint" style="margin-top:14px">Site qui bloque tout ? Exporte les HAR depuis l'extension et passe par <a href="#import">Importer des HAR</a>.</p>
-      </div>
+      </details>
     </div>`;
   $('#f').onsubmit = async (e) => {
     e.preventDefault();
@@ -1074,13 +1014,13 @@ async function viewPlans() {
     const m = (t) => !q || String(t || '').toLowerCase().includes(q);
     const P = pl.filter((p) => m(p.project) || m(p.url) || m(p.id));
     const J = journeys.filter((j) => m(j.url));
-    $('#plist').innerHTML = `<div class="card" style="padding:6px 0"><div class="section-t" style="padding:10px 18px 0"><h2>Plans de marquage (${P.length})</h2><a class="btn sm" href="#pdm" style="text-decoration:none">+ Nouveau plan</a></div>
+    $('#plist').innerHTML = `<div class="card" style="padding:6px 0"><div class="section-t" style="padding:10px 18px 0"><h2>Plans de marquage (${P.length})</h2><span style="display:flex;gap:8px"><a class="btn sm" href="#pdm" style="text-decoration:none">Nouveau plan depuis un site</a><a class="btn ghost sm" href="#brief" style="text-decoration:none">Depuis un brief</a></span></div>
       ${P.length ? `<table class="suivi2"><thead><tr><th>Site ou projet</th><th style="width:170px">Créé le</th><th>Secteur</th><th style="width:110px">Events</th><th style="width:110px">Source</th></tr></thead><tbody>${P.map((p) => `<tr class="s2-row" data-go="plan/${encodeURIComponent(p.id)}"><td><b>${esc(p.project || host(p.url) || p.id)}</b></td><td>${fmtDate(p.generatedAt)}</td><td class="small">${esc(VERTICALS[p.vertical] || p.vertical || '-')}</td><td>${p.events}</td><td class="small">${p.source === 'brief' ? 'brief' : 'site'}</td></tr>`).join('')}</tbody></table>` : '<p class="muted" style="padding:14px 18px">Aucun plan.</p>'}</div>
-      <div class="card" style="padding:6px 0"><div class="section-t" style="padding:10px 18px 0"><h2>Parcours enregistrés (${J.length})</h2><a class="btn ghost sm" href="#record" style="text-decoration:none">+ Enregistrer un parcours</a></div>
+      <div class="card" style="padding:6px 0"><div class="section-t" style="padding:10px 18px 0"><h2>Parcours enregistrés (${J.length})</h2><a class="btn ghost sm" href="#record" style="text-decoration:none">Enregistrer un parcours</a></div>
       ${J.length ? `<table class="suivi2"><thead><tr><th>Site</th><th style="width:170px">Enregistré le</th><th style="width:110px">Étapes</th><th style="width:130px">Domaines</th></tr></thead><tbody>${J.map((j) => `<tr class="s2-row" data-go="journey/${encodeURIComponent(j.id)}"><td><b>${esc(host(j.url))}</b></td><td>${fmtDate(j.recordedAt)}</td><td>${j.steps}</td><td>${j.hosts}</td></tr>`).join('')}</tbody></table>` : '<p class="muted" style="padding:14px 18px">Aucun parcours.</p>'}</div>`;
     document.querySelectorAll('#plist [data-go]').forEach((tr) => { tr.onclick = () => go(tr.dataset.go); });
   };
-  $('#view').innerHTML = `<div class="head"><div><h1>Plans et parcours</h1><p class="sub">Tous les plans de marquage (depuis le site ou un brief) et les parcours enregistrés. Clique sur une ligne pour l'ouvrir.</p></div></div>
+  $('#view').innerHTML = `<div class="head"><div><h1>Plans de marquage</h1><p class="sub">Plans et parcours enregistrés.</p></div></div>
     <input id="pq" type="text" placeholder="Rechercher un site ou un projet" style="max-width:360px;margin-bottom:12px"><div id="plist"></div>`;
   $('#pq').oninput = (e) => { q = e.target.value.trim().toLowerCase(); draw(); };
   draw();
@@ -1330,7 +1270,7 @@ async function viewJourney(id) {
       ${j.hosts.map((h) => `<span class="tag mint">${esc(h.host)}</span>`).join('')}</div>
     </div>
     <div class="actions" style="margin-top:0">
-      ${j.mergedInto ? `<button class="btn sm" id="toplan">▤ Voir le plan mis à jour</button>` : ''}
+      ${j.mergedInto ? `<button class="btn sm" id="toplan">Voir le plan mis à jour</button>` : ''}
       <button class="btn ghost sm" id="again">● Nouveau parcours</button>
     </div></div>
     <div class="grid4" style="margin:20px 0">
@@ -1360,7 +1300,7 @@ function viewJob(id) {
     <div id="alert"></div>
     <div class="status" id="st"><div class="spin"></div><span>En cours…</span></div>
     <div id="steps"></div>
-    <details id="logd" open><summary class="small muted" style="cursor:pointer;margin:6px 0">Journal technique</summary><div class="log" id="log"></div></details>`;
+    <details id="logd" open><summary class="inl small" style="margin:6px 0">Journal technique</summary><div class="log" id="log"></div></details>`;
   // Suivi par étape du scan (lu dans le journal de capture.js) : sans choix → refus → acceptation → analyse → mesure des parcours
   const STEP_L = { preconsent: 'Sans choix du visiteur', refuse: 'Après « Tout refuser »', accept: 'Après acceptation', analyse: 'Analyse et rapport', pdm: 'Mesure des parcours' };
   const ST_L = { wait: ['En attente', 'na'], run: ['En cours', 'blue'], ok: ['Terminé', 'ok'], warn: ['À vérifier', 'warn'], action: ['Action requise', 'warn'], ko: ['Bloqué', 'ko'] };
@@ -1404,7 +1344,7 @@ function viewJob(id) {
     // v0.37.16 : arrêter un scan en cours, ou le retirer de la file (deux clics : le second confirme)
     // v0.37.34 : toute analyse en cours s'arrête (scan, ré-analyse, plan de marquage par objectif, plan depuis brief, import HAR)
     if (j.kind !== 'journey' && !j.done) {
-      const b = Object.assign(document.createElement('button'), { className: 'btn ghost sm', id: 'stopScan', textContent: j.queued ? '■ Retirer de la file' : (j.kind === 'scan' || j.kind === 'reanalyze') ? '■ Arrêter le scan' : '■ Arrêter l\'analyse' });
+      const b = Object.assign(document.createElement('button'), { className: 'btn ghost sm', id: 'stopScan', textContent: j.queued ? 'Retirer de la file' : (j.kind === 'scan' || j.kind === 'reanalyze') ? 'Arrêter le scan' : 'Arrêter l\'analyse' });
       b.onclick = async () => {
         if (!b.dataset.ok) { b.dataset.ok = '1'; b.textContent = j.queue && j.queue.rest && j.queue.rest.length ? `Confirmer : arrêter ce scan et les ${j.queue.rest.length} suivant(s)` : 'Confirmer l\'arrêt'; return; }
         b.disabled = true; b.textContent = 'Arrêt en cours…';
@@ -1413,7 +1353,7 @@ function viewJob(id) {
       $('#st').after(b); b.style.marginBottom = '14px';
     }
     if (j.kind === 'journey' && !j.done) {
-      const b = Object.assign(document.createElement('button'), { className: 'btn', textContent: '■ Terminer l\'enregistrement' });
+      const b = Object.assign(document.createElement('button'), { className: 'btn', textContent: 'Terminer l\'enregistrement' });
       b.onclick = async () => { b.disabled = true; b.textContent = 'Enregistrement…'; await api(`/api/jobs/${id}/stop`, { method: 'POST' }).catch(() => {}); };
       $('#st').after(b); b.style.marginBottom = '14px';
     }
@@ -1507,10 +1447,10 @@ const BATCH_ST = { queued: 'en attente', running: 'en cours', done: 'terminé', 
 const LV = { 'Élevé': 'e', Moyen: 'm', Faible: 'f' };
 // v0.37.28 : statut d'une étape, même échelle et mêmes couleurs que les niveaux des constats (Élevé rouge, Moyen orange, Faible gris)
 const STEP_ST = { prioritaire: ['s-todo', 'ko', 'Prioritaire'], 'à traiter': ['s-mid', 'warn', 'À traiter'], 'à vérifier': ['s-check', 'na', 'À vérifier'], 'en place': ['s-ok', 'ok', 'En place'], 'sans objet': ['s-na', 'na', 'Sans objet'] };
-const lvTag = (l) => `<span class="lv lv-${LV[l] || 'f'}">${esc(l)}</span>`;
+const lvTag = (l) => `<span class="lv-t ${LV[l] || 'f'}">${esc(l)}</span>`; // niveau d'un constat : du texte, la couleur pleine est réservée aux statuts
 const potClass = (p) => `p-${String(p || 'faible').toLowerCase()}`;
 function findingsList(fs, n) {
-  return `<ul class="fl">${listOf(fs).slice(0, n || 99).map((f) => `<li>${lvTag(f.level)}<span>${esc(f.label)}${f.detail ? ` <span class="muted">(${esc(f.detail)})</span>` : ''}</span>${f.media ? '<span class="mtag">campagnes</span>' : ''}</li>`).join('')}</ul>`;
+  return `<ul class="fl">${listOf(fs).slice(0, n || 99).map((f) => `<li>${lvTag(f.level)}<span>${esc(f.label)}${f.detail ? ` <span class="muted">(${esc(f.detail)})</span>` : ''}</span></li>`).join('')}</ul>`;
 }
 function openMail(p) {
   document.getElementById('mailModal') && document.getElementById('mailModal').remove();
@@ -1538,45 +1478,40 @@ async function loadProspect(id) {
     const T = p.target || { steps: [] };
     const SC = STEP_ST;
     const lab = Object.fromEntries(p.findings.map((f) => [f.id, f.label]));
-    const nx = T.steps.find((x) => x.id === T.next);
     const sig = T.steps.find((x) => x.id === 'signaux') || {};
-    const pub = p.adsTools.length ? `${p.adsTools.length} partenaire(s) publicitaire(s)` : sig.unproven ? 'publicité non vérifiée' : 'aucune balise publicitaire';
-    // v0.37.44 : combo cible en une ligne (statut et constat principal par étape), paliers de la collecte, prochaine étape
+    const pub = p.adsTools.length ? nb(p.adsTools.length, 'partenaire publicitaire', 'partenaires publicitaires') : sig.unproven ? 'publicité non vérifiée' : 'aucune balise publicitaire';
     const ti = T.tier;
-    // v0.37.47 : trois réponses d'abord (core/overview.js, mêmes textes que la première page du rapport)
+    // v0.37.48 : chaque information une seule fois. Combo cible = où en est le site ; « À corriger en premier » = quoi faire ;
+    // constats = la preuve. Mêmes textes que la première page du rapport (core/overview.js).
     const ov = p.overview || { families: [], situations: [] }; const prio = listOf(p.priorities); const toCheck = T.steps.filter((x) => x.status === 'à vérifier').map((x) => x.title);
-    const three = `<div class="three">
-      <section class="q"><h2>Qui est là ?</h2><dl>${ov.families.map((f) => `<dt>${esc(f.name)}</dt><dd>${esc(f.tools.join(', '))}</dd>`).join('') || '<dd class="muted">Aucun outil reconnu.</dd>'}</dl></section>
-      <section class="q"><h2>Que font-ils ?</h2><dl>${ov.situations.map((x) => `<dt>${esc(x.label)}</dt><dd>${esc(x.text)}</dd>`).join('')}</dl></section>
-      <section class="q"><h2>Que corriger en premier ?</h2>${prio.length ? `<ol>${prio.map((x) => { const c = SC[x.status] || SC['à vérifier']; return `<li><b>${esc(x.label)}</b> <span class="st ${c[1]}">${c[2]}</span><div class="muted">${esc(x.action || '')}</div></li>`; }).join('')}</ol>` : '<p class="small">Rien à corriger sur ce qui a pu être observé.</p>'}${toCheck.length ? `<p class="small muted" style="margin:0">Reste à vérifier : ${esc(toCheck.join(', '))}.</p>` : ''}</section></div>`;
-    opp.innerHTML = `${three}<div class="card" style="margin-top:18px"><div class="section-t"><h2>Combo cible</h2><span class="small muted">${T.done} / ${T.applicable} étape(s) en place · potentiel ${esc(p.potential)} · ${pub}</span></div>
-      <ol class="combo">${T.steps.map((st, i) => { const c = SC[st.status] || SC['à vérifier']; return `<li class="${c[0]}${st.id === T.next ? ' is-next' : ''}"><div class="combo-t">${i + 1}. ${esc(st.title)}</div><span class="st ${c[1]}">${c[2]}</span>
-        <div class="small">${esc(st.short)}${st.more ? ` <span class="muted">+ ${st.more} autre${st.more > 1 ? 's' : ''}</span>` : ''}</div></li>`; }).join('')}</ol>
+    HELP['Combo cible'] = `<b>Ce qui est attendu à chaque étape</b><br>${T.steps.map((st, i) => `${i + 1}. ${esc(st.goal)}`).join('<br>')}<br><br>Une étape prend le statut de son constat le plus grave.`;
+    HELP['Constats'] = `Clique sur un constat : ce qui est observé, l'impact et l'action.<br><br>« à confirmer » : reste dans le rapport, ne sort jamais dans le mail.<br><br>${esc(p.scoreRule)}`;
+    opp.innerHTML = `<div class="card"><div class="section-t"><h2>Combo cible</h2><span class="small muted">${T.done} étape${T.done > 1 ? 's' : ''} sur ${T.applicable} en place · potentiel ${esc(String(p.potential).toLowerCase())} · ${pub}</span></div>
+      <ol class="combo">${T.steps.map((st, i) => { const c = SC[st.status] || SC['à vérifier']; return `<li class="${c[0]}"><div class="combo-t">${i + 1}. ${esc(st.title)}</div><span class="st ${c[1]}">${c[2]}</span><div class="small">${esc(st.short)}</div></li>`; }).join('')}</ol>
       ${ti ? `<div class="tiers-h"><b>Paliers de la collecte</b> <span class="small muted">${esc(ti.detail)}${ti.others.length ? ` · aussi : ${ti.others.map((o) => `${esc(o.tool)} au palier ${o.tier}`).join(', ')}` : ''}</span></div>
-      <ol class="tiers">${ti.tiers.map((x, i) => { const n = i + 1; const here = n === ti.current; return `<li class="${here ? 'here' : ti.current && n < ti.current ? 'past' : ''}"${here ? ' aria-current="step"' : ''}><b>${n}. ${esc(x.label)}</b><span>${esc(x.safari)}</span>${here ? '<span class="tier-tag">vous êtes ici</span>' : ''}${n === ti.target && (!ti.current || ti.current < ti.target) ? '<span class="tier-tag goal">cible</span>' : ''}</li>`; }).join('')}</ol>` : ''}
-      ${nx ? `<div class="next-step"><b>Prochaine étape : ${esc(nx.title)}</b>${nx.action ? ` · ${esc(nx.action)}` : ''}</div>` : '<div class="next-step"><b>Toutes les étapes vérifiables de l\'extérieur sont en place.</b></div>'}
-      <details class="small combo-d"><summary>Ce qui est attendu à chaque étape</summary><ol>${T.steps.map((st) => `<li><b>${esc(st.title)} :</b> ${esc(st.goal)}</li>`).join('')}</ol></details></div>
-    <div class="card"><div class="section-t"><h2>Constats par étape</h2><span class="small muted">du plus urgent au moins urgent · clic sur un constat pour le détail : observé · impact · action</span></div>
+      <ol class="tiers">${ti.tiers.map((x, i) => { const n = i + 1; const here = n === ti.current; return `<li class="${here ? 'here' : ti.current && n < ti.current ? 'past' : ''}"${here ? ' aria-current="step"' : ''}><b>${n}. ${esc(x.label)}</b><span>${esc(x.safari)}</span>${here ? '<span class="tier-tag">vous êtes ici</span>' : ''}${n === ti.target && (!ti.current || ti.current < ti.target) ? '<span class="tier-tag goal">cible</span>' : ''}</li>`; }).join('')}</ol>` : ''}</div>
+    <div class="three">
+      <section class="q"><h2>À corriger en premier</h2>${prio.length ? `<ol>${prio.map((x) => `<li><b>${esc(x.step)}</b><div>${esc(x.action || x.label)}</div></li>`).join('')}</ol>` : '<p class="small">Rien à corriger sur ce qui a pu être observé.</p>'}${toCheck.length ? `<p class="small muted" style="margin:0">Reste à vérifier : ${esc(toCheck.join(', '))}.</p>` : ''}</section>
+      <section class="q"><h2>Outils du site</h2><dl>${ov.families.map((f) => `<dt>${esc(f.name)}</dt><dd>${esc(f.tools.join(', '))}</dd>`).join('') || '<dd class="muted">Aucun outil reconnu.</dd>'}</dl></section>
+      <section class="q"><h2>Ce qu'ils font</h2><dl>${ov.situations.map((x) => `<dt>${esc(x.label)}</dt><dd>${esc(x.text)}</dd>`).join('')}</dl></section></div>
+    <div class="card"><h2>Constats</h2>
       ${(() => {
-        // v0.37.40 (B28) : constats regroupés par étape : détecté, ce qu'il faut faire, offre liée ; ordre de gravité, parcours à égalité
+        // Constats regroupés par étape, dans l'ordre de gravité puis du parcours (B28) ; l'action est dans le détail de chaque constat
         if (!p.findings.length) return '<p class="muted">Aucun constat notable sur les pages analysées.</p>';
         const RK = { prioritaire: 0, 'à traiter': 1, 'à vérifier': 2, 'en place': 3, 'sans objet': 4 };
-        const fRow = (f) => `<details class="fnd"><summary>${lvTag(f.level)}<span>${esc(f.label)}</span>${f.proof === 'a_confirmer' ? '<span class="tag">à confirmer</span>' : ''}${f.media ? '<span class="mtag">campagnes</span>' : ''}</summary>
-        <div class="fnd-b"><span class="k">Observé</span><span>${esc(f.detail || 'voir les preuves détaillées')}</span>${f.impact ? `<span class="k">Impact</span><span>${esc(f.impact)}</span>` : ''}${f.action ? `<span class="k">Action</span><span>${esc(f.action)}</span>` : ''}</div></details>`;
+        const fRow = (f) => `<details class="fnd"><summary>${lvTag(f.level)}<span>${esc(f.label)}${f.proof === 'a_confirmer' ? ' <span class="small muted">à confirmer</span>' : ''}</span></summary>
+        <div class="fnd-b"><span class="k">Observé</span><span>${esc(f.detail || 'voir les preuves détaillées')}</span>${f.impact ? `<span class="k">Impact</span><span>${esc(f.impact)}${f.media ? ' Touche les campagnes.' : ''}</span>` : ''}${f.action ? `<span class="k">Action</span><span>${esc(f.action)}</span>` : ''}</div></details>`;
         const used = new Set();
         const groups = T.steps.map((st, i) => [st, i]).filter(([st]) => st.findings.length).sort((a, b) => (RK[a[0].status] - RK[b[0].status]) || (a[1] - b[1])).map(([st]) => {
           const fs = p.findings.filter((f) => st.findings.includes(f.id)); fs.forEach((f) => used.add(f.id)); const c = SC[st.status] || SC['à vérifier'];
-          return `<div class="grp ${c[0]}"><div class="grp-h"><b>${esc(st.title)}</b><span class="st ${c[1]}">${c[2]}</span></div>${fs.map(fRow).join('')}
-            ${st.action ? `<div class="small grp-l"><b>Ce qu'il faut faire :</b> ${esc(st.action)}</div>` : ''}
-            ${st.note ? `<div class="small muted grp-l"><b>Ce que ça change :</b> ${esc(st.note.change)}. <b>Ce que ça ne change pas :</b> ${esc(st.note.noChange)}.</div>` : ''}
-            ${(st.offers || []).length ? `<div class="small grp-l"><b>Offre liée :</b> ${st.offers.map((o) => `<span class="pill mint">${esc(o.title)}</span>`).join(' ')}</div>` : ''}</div>`; });
+          return `<div class="grp"><div class="grp-h"><h3 style="margin:0">${esc(st.title)}</h3><span class="st ${c[1]}">${c[2]}</span>${(st.offers || []).length ? `<span class="o">Offre : ${st.offers.map((o) => esc(o.title)).join(', ')}</span>` : ''}</div>${fs.map(fRow).join('')}
+            ${st.note ? `<details class="fnd"><summary><span class="lv-t f"></span><span class="muted">Ce que la correction change, et ne change pas</span></summary><div class="fnd-b"><span class="k">Change</span><span>${esc(st.note.change)}.</span><span class="k">Ne change pas</span><span>${esc(st.note.noChange)}.</span></div></details>` : ''}</div>`; });
         const rest = p.findings.filter((f) => !used.has(f.id));
-        return groups.join('') + (rest.length ? `<div class="grp"><div class="grp-h"><b>Performances et tests</b></div>${rest.map(fRow).join('')}</div>` : '');
-      })()}
-      <div class="small muted" style="margin-top:8px">Les constats « à confirmer » restent dans le rapport mais ne sortent jamais dans le mail. ${esc(p.scoreRule)}</div></div>`;
+        return groups.join('') + (rest.length ? `<div class="grp"><div class="grp-h"><h3 style="margin:0">Performances et tests</h3></div>${rest.map(fRow).join('')}</div>` : '');
+      })()}</div>`;
   }
   const dl = listOf(p.deadlines);
-  if (opp && dl.length) opp.insertAdjacentHTML('beforeend', `<div class="card"><div class="section-t"><h2>Échéances à venir</h2><span class="small muted">information, reprise dans le rapport, jamais dans le mail</span></div>
+  if (opp && dl.length) opp.insertAdjacentHTML('beforeend', `<div class="card"><h2>Échéances à venir</h2>
     ${dl.map((d) => `<details class="fnd"><summary><span class="tag">${esc(d.when)}</span><span>${esc(d.title)}</span></summary><div class="fnd-b"><span class="k">Observé</span><span>${esc(d.seen)}</span><span class="k">Ce qui change</span><span>${esc(d.text)}${d.extra ? ` ${esc(d.extra)}` : ''}</span><span class="k">Action</span><span>${esc(d.action)}</span><span class="k">Sources</span><span>${d.reported ? 'date annoncée par e-mail aux clients Google, rapportée par la presse ' : ''}${srcLinks(d.sources)}</span></div></details>`).join('')}</div>`);
   const ao = $('#agency-offers');
   if (ao) {
@@ -1612,45 +1547,42 @@ async function viewCapture(id) {
       <td class="small">${t.calls || 0} appel(s)${t.cookies && t.cookies.length ? `<div class="muted">${esc(t.cookies.join(', '))}</div>` : ''}</td></tr>`;
 
   $('#view').innerHTML = `
-    <a class="back" href="#suivi">← Suivi des sites</a>
+    <a class="back" href="#suivi">Retour aux sites</a>
     <div class="head">
       <div>
         <h1>${esc(host(s.url))}</h1>
-        <div class="meta">
-          <span class="tag">${fmtDate(s.capturedAt)}</span>
-          ${cmp ? `<span class="tag mint">CMP ${esc(cmp)}</span>` : s.cmp && s.cmp.name ? `<span class="tag mint">CMP ${esc(s.cmp.identified === false ? 'maison' : s.cmp.name)}</span>` : '<span class="tag">Aucune CMP détectée</span>'}
-          ${s.source === 'import' ? '<span class="tag">HAR importés</span>' : ''}
-          ${Object.values(scen).map((x) => x.protection).find(Boolean) ? `<span class="tag">Protection ${esc(Object.values(scen).map((x) => x.protection).find(Boolean))}</span>` : ''}
-          ${m.ga4Properties && m.ga4Properties.length ? `<span class="tag mono">${esc(m.ga4Properties.join(', '))}</span>` : ''}
-        </div>
+        <p class="note" style="margin:0">${(() => {
+          const pr = Object.values(scen).map((x) => x.protection).find(Boolean); const pg = scannedPages(s); const nm = cmp || (s.cmp && s.cmp.name && (s.cmp.identified === false ? 'maison' : s.cmp.name));
+          return [fmtDate(s.capturedAt), nm ? `bandeau cookies ${nm === 'maison' ? 'maison' : esc(nm)}` : 'aucun bandeau cookies détecté', s.source === 'import' ? 'HAR importés' : '', pr ? `protection ${esc(pr)}` : '',
+            s.conversionJourney ? `parcours de conversion enregistré le ${fmtDate(s.conversionJourney.recordedAt)}` : '',
+            pg.length ? `<span title="${esc(pg.map((x) => x.label).join('\n'))}">${pg.length} page${pg.length > 1 ? 's' : ''}</span> (<a href="#" onclick="event.preventDefault();rescanWithPages(${esc(JSON.stringify(JSON.stringify({ url: s.url, pages: pg.filter((x) => !x.start).map((x) => x.url), types: (s.context || {}).pageTypes || {}, context: s.context || null })))})">relancer</a>)` : ''].filter(Boolean).join(' · ');
+        })()}</p>
+        ${s.trackmapStale ? '<p class="note" style="margin:4px 0 0">Analyse faite avec une version antérieure. <button class="link" onclick="document.getElementById(\'re\').click()">Mettre à jour</button></p>' : ''}
       </div>
     </div>
-    ${s.conversionJourney ? `<div class="small muted" style="margin-top:10px">🛒 Parcours de conversion enregistré le ${fmtDate(s.conversionJourney.recordedAt)} (${(s.conversionJourney.steps || []).length} page(s)) : bloc « Parcours de conversion » dans le rapport client.</div>` : ''}
-    ${s.trackmapStale ? `<div class="small" style="margin-top:10px;color:#93370d">⚠ Analysé ${s.trackmapVersion ? `en v${esc(s.trackmapVersion)}` : 'avec une version antérieure de l\'outil'} : ré-analyse pour un rapport à jour (Autres actions ▸ Ré-analyser).</div>` : ''}
-    ${(() => { const pg = scannedPages(s); return pg.length ? `<div class="small muted" style="margin-top:10px">Pages scannées (${pg.length}) : ${pg.map((x) => `${esc(x.label)}`).join(' · ')} · <a href="#" onclick="event.preventDefault();rescanWithPages(${esc(JSON.stringify(JSON.stringify({ url: s.url, pages: scannedPages(s).filter((x) => !x.start).map((x) => x.url), types: (s.context || {}).pageTypes || {}, context: s.context || null })))})">relancer avec ces pages</a></div>` : ''; })()}
     <div class="actions" style="margin:16px 0 14px">
-      ${s.valid === false ? '' : `<a class="btn sm" href="/api/captures/${encodeURIComponent(id)}/report" target="_blank" rel="noopener" style="text-decoration:none">📄 Rapport client</a><a class="btn sm navy" href="#valider/${encodeURIComponent(id)}" style="text-decoration:none" title="Relire constats, points d'attention, recommandations et mail, puis noter l'envoi">✓ Valider avant envoi</a><button type="button" class="btn ghost sm" id="mailbtn" title="Mail d'approche prêt à copier dans Outlook (constats validés)">✉ Mail</button>`}
-      <details class="more"><summary class="btn ghost sm">Autres actions ▾</summary><div class="more-menu">
-        <div class="mm-t">Suivi</div>
-        <button type="button" id="sentrep" title="Note la version de l'outil : le suivi signale si le rapport a été corrigé depuis">✓ Noter : rapport envoyé au prospect</button>
-        <button type="button" id="re" title="Recalcule l'analyse à partir des captures de ce scan, sans relancer de navigateur">↻ Ré-analyser</button>
+      ${s.valid === false ? '' : `<a class="btn sm" href="/api/captures/${encodeURIComponent(id)}/report" target="_blank" rel="noopener" style="text-decoration:none">Voir le rapport</a><a class="btn ghost sm" href="#valider/${encodeURIComponent(id)}" style="text-decoration:none" title="Relire constats, points d'attention, recommandations et mail, puis noter l'envoi">Valider avant envoi</a>`}
+      <details class="more"><summary class="btn ghost sm">Autres actions</summary><div class="more-menu">
+        ${s.valid === false ? '' : '<button type="button" id="mailbtn" title="Mail d\'approche prêt à copier dans Outlook (constats validés)">Mail d\'approche</button>'}
+        <button type="button" id="sentrep" title="Note la version de l'outil : le suivi signale si le rapport a été corrigé depuis">Noter : rapport envoyé au prospect</button>
+        <button type="button" id="re" title="Recalcule l'analyse à partir des captures de ce scan, sans relancer de navigateur">Ré-analyser</button>
         <div class="mm-t">Approfondir</div>
-        <button type="button" id="convj" title="Une fenêtre s'ouvre : accepte le bandeau, puis fais le chemin (produit, panier, début de commande, sans payer ; ou formulaire avec des données de test) et ferme la fenêtre. Le parcours est rattaché à cet audit.">🛒 ${s.conversionJourney ? 'Refaire' : 'Enregistrer'} le parcours de conversion</button>
-        <a href="/api/captures/${encodeURIComponent(id)}/cro" target="_blank" rel="noopener" title="Page interne, jamais envoyée : où en est le site sur le combo cible, questions par étape, et questions CRO si un outil de test est en place">◎ Préparer le rendez-vous</a>
-        <button type="button" id="topdm" title="Plan de marquage complet déduit du site (mission)">▤ Plan de marquage détaillé</button>
+        <button type="button" id="convj" title="Une fenêtre s'ouvre : accepte le bandeau, puis fais le chemin (produit, panier, début de commande, sans payer ; ou formulaire avec des données de test) et ferme la fenêtre. Le parcours est rattaché à cet audit.">${s.conversionJourney ? 'Refaire' : 'Enregistrer'} le parcours de conversion</button>
+        <a href="/api/captures/${encodeURIComponent(id)}/cro" target="_blank" rel="noopener" title="Page interne, jamais envoyée : où en est le site sur le combo cible, questions par étape, et questions CRO si un outil de test est en place">Préparer le rendez-vous</a>
+        <button type="button" id="topdm" title="Plan de marquage complet déduit du site (mission)">Plan de marquage détaillé</button>
         <div class="mm-t">Fichiers</div>
-        <a href="/api/captures/${encodeURIComponent(id)}/download">⤓ Télécharger summary.json</a>
-        <button type="button" id="op">📂 Ouvrir le dossier</button>
+        <a href="/api/captures/${encodeURIComponent(id)}/download">Télécharger summary.json</a>
+        <button type="button" id="op">Ouvrir le dossier</button>
         <div class="mm-t">Supprimer</div>
-        <button type="button" id="delold">🗑 Les audits plus anciens de ce site</button>
-        <button type="button" id="del" style="color:#b42318">🗑 Cet audit</button>
+        <button type="button" id="delold">Les audits plus anciens de ce site</button>
+        <button type="button" id="del" style="color:#b42318">Cet audit</button>
       </div></details>
     </div>
     ${s.valid === false ? (() => {
       const sm = s.scanMode || {}; const prot = Object.values(scen).map((x) => x.protection).find(Boolean);
       const tried = s.scanMode ? `Scan fait en navigateur ${sm.headed ? 'visible' : 'invisible'}${sm.chrome ? ' avec Chrome installé' : ''}.` : '';
-      const next = !s.scanMode || !sm.headed ? { label: '↻ Relancer en navigateur visible', chrome: false, why: 'La plupart des protections laissent passer un navigateur visible ; si une vérification s\'affiche, résous-la dans la fenêtre.' }
-        : !sm.chrome ? { label: '↻ Relancer avec Chrome installé', chrome: true, why: 'Certaines protections bloquent le navigateur embarqué mais acceptent Chrome.' } : null;
+      const next = !s.scanMode || !sm.headed ? { label: 'Relancer en navigateur visible', chrome: false, why: 'La plupart des protections laissent passer un navigateur visible ; si une vérification s\'affiche, résous-la dans la fenêtre.' }
+        : !sm.chrome ? { label: 'Relancer avec Chrome installé', chrome: true, why: 'Certaines protections bloquent le navigateur embarqué mais acceptent Chrome.' } : null;
       return `<div class="card blocked-card"><h2 style="margin-top:0">Scan bloqué : aucun verdict</h2>
         <p>${prot ? `Le site est protégé par <b>${esc(prot)}</b>, qui a bloqué le navigateur automatisé. ` : ''}${esc(tried)}</p>
         <ul class="list">${listOf(s.invalidReason).map((r) => `<li>${esc(String(r).replace(/^preconsent\b/, 'Sans choix du visiteur').replace(/^refuse\b/, 'Après « Tout refuser »').replace(/^accept\b/, 'Après acceptation'))}</li>`).join('')}</ul>
@@ -1658,10 +1590,10 @@ async function viewCapture(id) {
         <div class="actions" style="margin:8px 0">${next ? `<button class="btn sm retry-scan" data-chrome="${next.chrome ? 1 : 0}">${next.label}</button>` : ''}<a class="btn ghost sm" href="#import" style="text-decoration:none">Importer des HAR</a></div>
         <p class="small muted">${next ? esc(next.why) + ' ' : ''}Si le site bloque toujours : exporte les HAR depuis le navigateur (sans choix, après refus, après acceptation) et importe-les.</p></div>`;
     })() : ''}
-    ${s.valid !== false && s.source !== 'extension' && Math.max(0, ...Object.values(scen).map((x) => listOf(x.pages).length)) <= 1 ? `<details class="cov1" id="cov1"><summary><b>Seule la page d'accueil a été analysée</b> : constats sur la conversion non fiables. <span class="cov1-more">Ajouter des pages ▾</span></summary>
+    ${s.valid !== false && s.source !== 'extension' && Math.max(0, ...Object.values(scen).map((x) => listOf(x.pages).length)) <= 1 ? `<details class="cov1" id="cov1"><summary><b>Seule la page d'accueil a été analysée</b> : constats sur la conversion non fiables. <span class="cov1-more">Ajouter des pages</span></summary>
       <div class="small" style="margin-top:6px">Ajoute la page clé du parcours (fiche produit et panier, réservation, formulaire de contact ou de devis) et relance. Le scan ne remplit pas les formulaires : pour vérifier un lead ou un achat, fais un <a href="#record">parcours enregistré</a>.</div>
       <div id="cov1sug" class="small cov1-sug"></div>
-      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><input id="cov1pages" type="text" placeholder="/reservation, /contact, /produit/x" style="flex:1;min-width:220px"><button class="btn sm" id="cov1go">↻ Relancer l'audit avec ces pages</button></div></details>` : ''}
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><input id="cov1pages" type="text" placeholder="/reservation, /contact, /produit/x" style="flex:1;min-width:220px"><button class="btn sm" id="cov1go">Relancer l'audit avec ces pages</button></div></details>` : ''}
     ${s.valid !== false && Object.values(s.scenarioChecks || {}).some((c) => c.status !== 'ok') ? (() => {
       const N = { preconsent: 'Sans choix du visiteur', refuse: 'Après « Tout refuser »', accept: 'Après acceptation' };
       const list = Object.entries(s.scenarioChecks).filter(([, c]) => c.status !== 'ok');
@@ -1669,13 +1601,13 @@ async function viewCapture(id) {
       return `<div class="banner-ko"${ko ? '' : ' style="background:var(--warn-bg);border-color:#f2c46d;color:#7a4b00"'}><b>${ko ? 'Scan incomplet : constats non fiables' : 'Scan à vérifier'}</b> avant d'envoyer le rapport ou le mail.
         <ul class="list">${list.map(([k, c]) => `<li><b>${esc(N[k] || k)}</b> : ${esc(c.reasons.join(' ; '))}</li>`).join('')}</ul>
         <div style="margin-top:6px">Relance en navigateur visible et fais le choix toi-même dans le bandeau si besoin.</div>
-        <div style="margin-top:8px"><button class="btn sm retry-scan" data-chrome="0">↻ Relancer en navigateur visible</button></div></div>`;
+        <div style="margin-top:8px"><button class="btn sm retry-scan" data-chrome="0">Relancer en navigateur visible</button></div></div>`;
     })() : ''}
     ${listOf(s.importWarnings).length ? `<div class="banner-ko"><b>HAR importés incomplets : verdicts partiels.</b><ul class="list">${s.importWarnings.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></div>` : s.valid !== false && m.acceptApplied === false ? `<div class="banner-ko"><b>Acceptation non appliquée : capture partielle.</b> Le bouton « Tout accepter » de la CMP n'a pas été trouvé ou n'a pas eu d'effet. Les contrôles après acceptation (Consent Mode, collecte, server-side, signaux publicitaires) sont marqués « à vérifier ».
-      <div style="margin-top:6px">Relance en navigateur visible et accepte toi-même la bannière, ou importe des HAR.</div>${s.scanMode && !s.scanMode.headed ? '<div style="margin-top:8px"><button class="btn sm retry-scan" data-chrome="0">↻ Relancer en navigateur visible</button></div>' : ''}</div>` : ''}
+      <div style="margin-top:6px">Relance en navigateur visible et accepte toi-même la bannière, ou importe des HAR.</div>${s.scanMode && !s.scanMode.headed ? '<div style="margin-top:8px"><button class="btn sm retry-scan" data-chrome="0">Relancer en navigateur visible</button></div>' : ''}</div>` : ''}
     ${s.valid === false ? '' : `
     <div id="opp"><p class="muted" style="margin-top:18px">Chargement…</p></div>
-    <details class="deeper" id="deeper"><summary>Aller plus loin <span class="small muted" style="font-weight:400">· offres, visiteurs non mesurés, évolution, conteneurs, preuves détaillées</span></summary>
+    <details class="deeper" id="deeper"><summary>Aller plus loin <span class="small muted" style="font-weight:400">Offres, visiteurs non mesurés, évolution, conteneurs, preuves</span></summary>
     <div id="agency-offers" style="margin-bottom:18px"></div>
     ${L ? (() => {
       // v0.37.27 : ce que deviennent les visiteurs qui refusent, outil par outil (plus de « ≈ 0 % perdu » : un ping sans cookie n'est pas une visite comptée)
@@ -1692,13 +1624,13 @@ async function viewCapture(id) {
         ${listOf(L.byTool).length ? `<table class="small"><thead><tr><th style="width:22%">Outil de mesure</th><th style="width:36%">Quand le visiteur refuse, l'outil…</th><th>Dans les rapports</th></tr></thead><tbody>${L.byTool.map((t) => { const [what, rep] = (REF[t.behavior] || REF.unknown)(t); return `<tr><td><b>${esc(t.tool)}</b></td><td>${esc(what)}</td><td>${esc(rep)}</td></tr>`; }).join('')}</tbody></table>` : '<p class="muted">Aucun outil de mesure d\'audience observé.</p>'}
         ${L.visitorId && L.visitorId.share > 0 ? `<h3 style="margin:14px 0 6px">Visiteurs Safari / iOS <span class="small muted" style="font-weight:400">· environ ${pct(L.visitorId.trafficShare || L.visitorId.share)} du trafic, qu'ils acceptent ou non</span></h3>
         <p class="small" style="margin:0">Identifiant visiteur limité à 7 jours : un visiteur qui revient après 7 jours compte comme nouveau. ${esc(L.visitorId.impact || '')}.</p>` : ''}
-        <div class="actions" style="margin-top:8px"><button type="button" class="btn ghost sm cal-cta" data-cal="1">${L.calibrated ? '✎ Modifier les chiffres du client' : '✎ Recaler avec les chiffres du client'}</button></div></div>`;
+        <div class="actions" style="margin-top:8px"><button type="button" class="btn ghost sm cal-cta" data-cal="1">${L.calibrated ? 'Modifier les chiffres du client' : 'Recaler avec les chiffres du client'}</button></div></div>`;
     })() : ''}
     <div id="compare"></div>
-    <h2 class="tech-h" style="margin-top:10px">Approfondir <span class="small muted" style="font-weight:400">· parcours, events par objectif, conteneurs</span></h2>
+    <h2 class="tech-h" style="margin-top:10px">Parcours et conteneurs</h2>
     <div id="journey"></div>
     <div id="containers"></div>
-    <h2 class="tech-h" style="margin-top:10px">Preuves détaillées <span class="small muted" style="font-weight:400">· repliées par défaut</span></h2>
+    <h2 class="tech-h" style="margin-top:10px">Preuves détaillées</h2>
     <div class="card tech" data-fold-default="closed">
       <div class="section-t"><h2>Contrôles techniques</h2><span class="small muted">contrôle par contrôle, avec la preuve observée</span></div>
       <table><thead><tr><th style="width:28%">Contrôle</th><th style="width:14%">Statut</th><th>Preuve</th></tr></thead><tbody>
@@ -1864,7 +1796,7 @@ async function renderJourney(s) {
   if (!meta) {
     el.innerHTML = `<div class="card"><div class="section-t"><h2>Events observés, par objectif</h2></div>
       <p class="muted">Pas encore analysée pour ce site : quels events business le site envoie déjà, lesquels manquent.</p>
-      <div class="actions"><button class="btn sm" id="jgo">Analyser la mesure des parcours</button></div></div>`;
+      <div class="actions"><button class="btn ghost sm" id="jgo">Analyser la mesure des parcours</button></div></div>`;
     $('#jgo').onclick = async () => { const { job } = await api('/api/pdm', { method: 'POST', body: JSON.stringify({ url: s.url, max: 8, headed: true }) }); go(`job/${job}`); };
     return;
   }
@@ -1972,7 +1904,7 @@ async function renderContainers(id) {
       if (it.kind === 'ca') return `<div style="margin-bottom:12px"><b>${esc(it.name)}</b>${head}<div class="small">${listOf((it.data || {}).events).length} event(s)</div><div class="small mono muted">${esc(listOf((it.data || {}).events).join(', '))}</div></div>`;
       return '';
     };
-    el.innerHTML = `<div class="card"><div class="section-t"><h2>Conteneurs de balises</h2><span><button class="btn ghost sm" id="ctfetch">⤓ Récupérer les conteneurs du site</button> <button class="btn ghost sm" id="ctimp">⇪ Importer un export</button></span></div>
+    el.innerHTML = `<div class="card"><div class="section-t"><h2>Conteneurs de balises</h2><span><button class="btn ghost sm" id="ctfetch">Récupérer les conteneurs du site</button> <button class="btn ghost sm" id="ctimp">Importer un export</button></span></div>
       <input type="file" id="ctfile" accept=".json,.js,.txt,application/json,text/javascript" hidden>
       <p class="small muted" style="margin:0 0 10px">GTM, Adobe Launch / Tags et Commander Act chargés pendant le scan, ou export fourni par le client (GTM JSON, bibliothèque Launch, conteneur Commander Act).</p>
       ${msg ? `<div class="small" style="margin-bottom:10px">${msg}</div>` : ''}
@@ -2027,7 +1959,7 @@ function gtmBlock(cid, g, seen) {
       ${(g.issues || []).map((i) => `<tr><td class="small"><b>${esc(i.label)}</b></td><td class="small"><span class="st ${i.level === 'ko' ? 'ko' : i.level === 'warn' ? 'warn' : 'na'}">${i.count}</span> <span class="muted">${esc(i.items.slice(0, 6).join(' · '))}${i.count > 6 ? '…' : ''}</span></td></tr>`).join('')}
       ${ga4.length ? `<tr><td class="small"><b>Events GA4 configurés</b><div class="muted">vert = vu pendant le crawl ou le parcours</div></td><td>${ga4.map((n) => `<span class="badge ${seen.has(n) ? 'b-exact' : 'b-none'}" style="display:inline-block;margin:0 4px 4px 0">${esc(n)}</span>`).join('')}</td></tr>` : ''}
     </tbody></table>
-    ${(g.tags || []).length ? `<details style="margin-top:6px"><summary class="small" style="cursor:pointer">Voir les ${g.tags.length} tags (${esc(g.source === 'export' ? 'export' : g.source)}${g.version ? ` · version ${esc(g.version)}` : ''})</summary>
+    ${(g.tags || []).length ? `<details style="margin-top:6px"><summary class="inl small">Voir les ${g.tags.length} tags (${esc(g.source === 'export' ? 'export' : g.source)}${g.version ? ` · version ${esc(g.version)}` : ''})</summary>
       <table style="margin-top:6px"><thead><tr><th>Tag</th><th>Type</th><th>Event</th><th>Déclencheurs</th><th>Consent.</th></tr></thead><tbody>
       ${g.tags.map((t) => `<tr${t.paused ? ' style="opacity:.5"' : ''}><td class="small">${esc(t.name)}${t.paused ? ' <span class="badge b-none">pause</span>' : ''}</td><td class="small">${esc(t.type)}</td><td class="small mono">${esc(t.event || '')}</td><td class="small">${esc(t.triggers.join(', '))}</td><td class="small">${esc({ needed: 'requis', notNeeded: 'non requis', notSet: '-' }[t.consent] || t.consent)}</td></tr>`).join('')}
       </tbody></table></details>` : ''}
@@ -2244,7 +2176,7 @@ async function viewPlan(id) {
   const refList = (list, fmt) => list.length ? `<ul class="list small" style="margin:6px 0 0">${list.slice(0, 25).map(fmt).join('')}${list.length > 25 ? `<li class="muted">… ${list.length - 25} de plus</li>` : ''}</ul>` : '<p class="small muted" style="margin:6px 0 0">-</p>';
   const sentTag = (x) => (x.sent ? ' <span class="st ok" style="font-size:10.5px">envoyé à GA4</span>' : '');
   const refCard = `<div class="card" id="refc">
-      <div class="section-t"><h2>Écarts avec le plan de marquage existant</h2><span>${G ? '<button class="btn ghost sm" id="refrep">⇪ Remplacer</button> <button class="btn ghost sm" id="refdel">Retirer</button>' : '<button class="btn sm" id="refimp">⇪ Importer le plan existant</button>'}</span></div>
+      <div class="section-t"><h2>Écarts avec le plan de marquage existant</h2><span>${G ? '<button class="btn ghost sm" id="refrep">Remplacer</button> <button class="btn ghost sm" id="refdel">Retirer</button>' : '<button class="btn sm" id="refimp">Importer le plan existant</button>'}</span></div>
       <input type="file" id="reffile" accept=".xlsx,.csv,.txt" hidden>
       ${!G ? '<p class="small muted" style="margin:0">Le client a déjà un plan de marquage ? Importe-le (Excel ou CSV) : TrackMap lit la colonne « Event » de chaque onglet (ou les events écrits dans le code dataLayer) et le compare à ce que le site envoie réellement.</p>' : `
       <p style="margin:0 0 10px"><b>${esc(G.filename)}</b> · ${G.total} event(s) lus · <span style="color:var(--ok)">${G.found.length} présents sur le site</span> · ${G.renamed.length} sous un autre nom · <span style="color:var(--ko)">${G.missing.length} prévus mais pas trouvés</span> · ${G.unplanned.length} envoyés par le site hors plan</p>
@@ -2265,7 +2197,7 @@ async function viewPlan(id) {
           ${c.hint ? `<div class="small muted" style="margin-top:4px">${esc(c.hint)}</div>` : ''}</td></tr>`).join('')}</tbody></table>` : ''}
           <label for="extra">Pages à ajouter</label>
           <input id="extra" type="text" placeholder="/panier, /commande/livraison, https://…">
-          <div class="actions"><button class="btn sm" id="rerun2">↻ Régénérer avec ces pages</button></div></div>
+          <div class="actions"><button class="btn sm" id="rerun2">Régénérer avec ces pages</button></div></div>
       </div>
       <p class="hint" style="margin-top:8px">Un event attendu sur une page non visitée (panier, achat, espace connecté) apparaît « Absent · page non visitée » : ajoute la page ou enregistre un parcours.</p>
     </div>`;
@@ -2283,13 +2215,13 @@ async function viewPlan(id) {
           ${d.consent && d.consent.cmp ? `<span class="tag">CMP ${esc(d.consent.cmp)}${d.consent.ok ? '' : ' (non acceptée)'}</span>` : ''}
         </div>
         ${v.forced ? `<div class="small muted" style="margin-top:8px">Secteur imposé (TrackMap avait déduit : ${esc(VERTICALS[v.detected] || v.detected || '-')})</div>` : (v.reasons || []).length ? `<div class="small muted" style="margin-top:8px">Secteur déduit de : ${esc(v.reasons.join(', '))} · pas le bon ? change-le, les events recommandés suivent</div>` : ''}
-        <div id="vchange" class="small" style="margin-top:8px;display:none">Les events recommandés dépendent du secteur. <button class="btn sm" id="vrerun">↻ Régénérer avec ce secteur</button></div>
+        <div id="vchange" class="small" style="margin-top:8px;display:none">Les events recommandés dépendent du secteur. <button class="btn sm" id="vrerun">Régénérer avec ce secteur</button></div>
       </div>
       <div class="actions" style="margin-top:0">
-        <button class="btn sm" id="dlxlsx">⤓ Plan de marquage (Excel)</button>
+        <button class="btn sm" id="dlxlsx">Plan de marquage (Excel)</button>
         <a class="btn ghost sm" href="/api/pdm/${encodeURIComponent(id)}/csv" style="text-decoration:none">CSV</a>
-        <button class="btn ghost sm" id="dljson">⤓ JSON</button>
-        ${isBrief ? '' : '<button class="btn ghost sm" id="rec">● Enregistrer un parcours</button><button class="btn ghost sm" id="rerun">↻ Régénérer</button>'}
+        <button class="btn ghost sm" id="dljson">JSON</button>
+        ${isBrief ? '' : '<button class="btn ghost sm" id="rec">● Enregistrer un parcours</button><button class="btn ghost sm" id="rerun">Régénérer</button>'}
       </div>
     </div>
 
@@ -2343,7 +2275,7 @@ async function viewPlan(id) {
       </div>
     </div>` : `<div>
       <div class="card">
-        <div class="section-t"><h2>Ce qui est déjà en place</h2><button class="btn ghost sm" id="impc">⇪ Importer un container</button></div>
+        <div class="section-t"><h2>Ce qui est déjà en place</h2><button class="btn ghost sm" id="impc">Importer un container</button></div>
         <input type="file" id="impfile" accept=".json,.js,.txt,application/json,text/javascript" hidden>
         <p class="hint" style="margin-top:-6px">Export GTM (JSON), fichier récupéré via GA4 Spy / GTM Spy / DevTools (gtm.js), bibliothèque Adobe Launch ou container Commander Act.</p>
         ${gtm.map(([cid, g]) => gtmBlock(cid, g, seenNames)).join('')}
