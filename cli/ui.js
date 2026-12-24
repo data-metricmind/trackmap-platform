@@ -970,6 +970,43 @@ const groupSites = (list) => {
       return json(res, 200, { job: job.id });
     }
 
+    // ----- Tests guidés (v0.38.0) : préparer, lancer, cocher « C'est fait », résultats -----
+    if (req.method === 'GET' && p === '/api/tests') {
+      const G = fresh('../core/guided'); const seen = new Set();
+      const rows = listCaptures().filter((c) => !c.broken && c.valid && c.host && !seen.has(c.host) && seen.add(c.host)).map((c) => {
+        const s = readSummary(c.id); const r = s && s.conversionJourney ? G.evaluate(s.conversionJourney, s) : null;
+        return { capture: c.id, host: c.host, capturedAt: c.capturedAt, result: r && { label: r.label, count: r.count, recordedAt: r.recordedAt } };
+      });
+      return json(res, 200, rows);
+    }
+    m = p.match(/^\/api\/captures\/([^/]+)\/tests$/);
+    if (m) {
+      const id = safeId(decodeURIComponent(m[1])); const s = id && readSummary(id); if (!s) return json(res, 404, { error: 'Audit introuvable' });
+      const G = fresh('../core/guided'); const run = [...jobs.values()].find((j) => j.guided && !j.done);
+      if (req.method === 'GET') {
+        return json(res, 200, { host: siteKey(s.url), url: s.url, types: G.TYPES, status: G.STATUS, proposed: G.proposeType(s), result: s.conversionJourney ? G.evaluate(s.conversionJourney, s) : null, running: run && run.capture === id ? { job: run.id, type: run.guided, marks: (() => { try { return Object.keys(JSON.parse(fs.readFileSync(run.marks, 'utf8'))); } catch (_) { return []; } })() } : null });
+      }
+      if (req.method === 'POST') {
+        const body = JSON.parse(await readBody(req) || '{}');
+        if (!G.TYPES[body.type]) return json(res, 400, { error: 'Choisis le type de parcours' });
+        if (run) return json(res, 409, { error: `Des tests sont déjà en cours sur ${siteKey(readSummary(run.capture).url)}` });
+        const marks = path.join(OUTPUT, `marks-${id}.json`); fs.mkdirSync(OUTPUT, { recursive: true }); fs.writeFileSync(marks, '{}');
+        const args = [s.url, '--for', id, '--guided', body.type, '--marks', marks]; if (body.chrome) args.push('--chrome');
+        const job = startJob('journey', `Tests guidés ${siteKey(s.url)}`, args, 'journey.js');
+        Object.assign(job, { capture: id, guided: body.type, marks });
+        return json(res, 200, { job: job.id });
+      }
+    }
+    m = p.match(/^\/api\/jobs\/(\d+)\/mark$/);
+    if (req.method === 'POST' && m) {
+      const job = jobs.get(m[1]); if (!job || job.done || !job.guided) return json(res, 404, { error: 'Tests terminés' });
+      const body = JSON.parse(await readBody(req) || '{}'); const G = require('../core/guided');
+      if (!G.TYPES[job.guided].tests.some((t) => t.id === body.test)) return json(res, 400, { error: 'Test inconnu' });
+      const all = JSON.parse(fs.readFileSync(job.marks, 'utf8')); if (body.done === false) delete all[body.test]; else all[body.test] = Date.now();
+      fs.writeFileSync(job.marks, JSON.stringify(all));
+      return json(res, 200, { ok: true });
+    }
+
     // ----- Parcours enregistré -----
     if (req.method === 'POST' && p === '/api/journey') {
       const body = JSON.parse(await readBody(req) || '{}');

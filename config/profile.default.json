@@ -29,6 +29,7 @@
         "ec_unverified",
         "consent_tags_unset",
         "conv_not_sent",
+        "conv_absent",
         "conv_dup",
         "conv_no_value",
         "conv_ads_missing"
@@ -106,6 +107,7 @@
         "legacy_ua",
         "landing_unmeasured",
         "conv_not_sent",
+        "conv_absent",
         "conv_dup"
       ]
     },

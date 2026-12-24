@@ -1,5 +1,16 @@
 # TrackMap — CHANGELOG
 
+## v0.38.0 (2026-12-24) · Tests guidés
+
+- Nouvelle entrée « Tests guidés » : tu fais les actions importantes dans une fenêtre (accepter les cookies, voir un produit, ajouter au panier, commander ; ou commencer et envoyer un formulaire) et TrackMap coche ce qu'il voit partir, en direct.
+- Quatre résultats, jamais confondus : Vérifié, Alerte (envoi absent, en double ou incomplet), À vérifier (un événement inconnu ou un envoi non lisible au même moment), Non testé (aucune conclusion).
+- Bouton « C'est fait » : à cliquer quand une ligne ne se coche pas après l'action. Sans lui, TrackMap n'affirme jamais qu'un envoi manque.
+- Piano Analytics est maintenant lu pendant les tests. Pour un autre outil connu mais non lisible, le résultat est « À vérifier ».
+- Envoyer un formulaire ou acheter crée un vrai contact ou une vraie commande : l'écran le rappelle, à faire seulement avec l'accord du client.
+- Les résultats alimentent le tableau « Parcours de conversion » du rapport. Une étape faite sans aucun envoi devient un constat « à confirmer » : dans le rapport, jamais dans le mail.
+- Rapport : la limite « aucun formulaire rempli » n'apparaît plus quand un test en a envoyé un.
+- Preuves détaillées : Meta sans identifiant d'événement est « À vérifier », comme dans le constat (c'était « À corriger »).
+
 ## v0.37.48 (2026-12-24) · Une interface plus claire
 
 - Une règle d'écran unique, écrite dans docs/VOCABULAIRE.md : une seule flèche, à droite, seulement sur ce qui se replie ; un seul bouton vert par écran ; la couleur pour les statuts ; pas d'icône décorative ; chaque information une seule fois.

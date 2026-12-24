@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // journey.js — Parcours enregistré (navigation manuelle dans une fenêtre visible)
 // Usage : node cli/journey.js <url> [--chrome] [--max 30] [--out ./output]
+// Tests guidés (v0.38.0) : --guided ecommerce|lead --marks <fichier des « C'est fait », écrit par l'interface>
 // Arrêt : fermer la fenêtre, Ctrl+C, ou bouton « Terminer » de l'interface (SIGINT).
 // Si un plan de marquage existe pour le même domaine racine, le parcours y est intégré.
 
@@ -34,8 +35,17 @@ process.on('SIGTERM', onStop);
     handleSIGHUP: false,
   });
   const context = await browser.newContext({ locale: 'fr-FR', timezoneId: 'Europe/Paris', viewport: null });
+  const guided = opt('guided', null); const marksFile = opt('marks', null); const { evaluate } = require('../core/guided');
+  const readMarks = (t0) => { try { return Object.entries(JSON.parse(fs.readFileSync(marksFile, 'utf8'))).map(([id, at]) => ({ id, t: at - t0 })); } catch (_) { return []; } };
+  // Suivi en direct : une ligne par changement, lue par l'interface
+  const last = {}; const onTick = guided ? ({ t0, pushes, hits, unread }) => {
+    const r = evaluate({ guided: { type: guided, marks: readMarks(t0) }, timeline: { pushes: pushes.filter((p) => p.event), hits, unread } }, null);
+    ((r || {}).tests || []).forEach((t) => { const k = `${t.status}|${t.detail}`; if (last[t.id] !== k && (last[t.id] || t.status !== 'non_teste')) { last[t.id] = k; console.log(`[test] ${t.id}|${k}`); } });
+  } : null;
   console.log(`▶ Parcours enregistré ${startUrl}`);
-  const result = await recordJourney(context, { startUrl, shouldStop: () => stop, maxMinutes: parseInt(opt('max', '30'), 10) });
+  const result = await recordJourney(context, { startUrl, shouldStop: () => stop, maxMinutes: parseInt(opt('max', '30'), 10), onTick });
+  if (guided) result.guided = { type: guided, marks: readMarks(result.t0) };
+  delete result.t0; if (marksFile) fs.rmSync(marksFile, { force: true });
   await browser.close().catch(() => {});
 
   const outDir = path.resolve(opt('out', './output'));
@@ -65,7 +75,9 @@ process.on('SIGTERM', onStop);
   }
   // v0.37.23 : parcours de conversion rattaché à un audit (captures/<id>/journey.json), lu par le rapport
   const forId = opt('for', null);
-  if (forId && /^[\w.-]+$/.test(forId)) {
+  const empty = guided && !(evaluate(result, null) || {}).done;
+  if (empty) console.log('Aucun test fait : les résultats précédents sont gardés.');
+  if (forId && !empty && /^[\w.-]+$/.test(forId)) {
     const d = path.resolve('./captures', forId);
     if (fs.existsSync(path.join(d, 'summary.json'))) { result.capture = forId; fs.writeFileSync(path.join(d, 'journey.json'), JSON.stringify(result)); console.log(`Parcours de conversion rattaché à l'audit ${forId}`); }
   }

@@ -4,6 +4,7 @@ const { esc, list, AXN } = require('./util');
 
 const CONV_RECO = {
   conv_not_sent: (f) => `Envoyer les étapes ${f.detail} (déjà préparées dans le dataLayer) à GA4 et aux plateformes publicitaires.`,
+  conv_absent: (f) => `Confirmer puis mesurer les étapes ${f.detail} : l'action a été faite pendant les tests, sans aucun envoi observé.`,
   conv_dup: (f) => `Supprimer le double envoi (${f.detail}) : une seule balise par événement et par plateforme.`,
   conv_no_value: (f) => `Compléter les envois du tunnel (${f.detail}) : valeur, devise et liste des produits.`,
   conv_ads_missing: () => 'Envoyer les étapes du tunnel au pixel Meta (AddToCart, InitiateCheckout ou Lead), avec le même event_id que l\'API Conversions si elle est utilisée.',
@@ -13,6 +14,8 @@ function addParcours(r, s, profile) {
   let cv; try { cv = require('../conversion').analyzeConversion(s.conversionJourney, s); } catch (_) { return r; }
   if (!cv) return r;
   r.convJourney = cv;
+  // v0.38.0 : la limite « aucun formulaire, aucun achat » n'est plus vraie quand les tests les ont faits
+  if (cv.steps.some((x) => ['generate_lead', 'purchase'].includes(x.id) && x.done)) r.limits = list(r.limits).map((x) => (/^Aucun formulaire n'a été rempli/.test(x) ? 'Le parcours de conversion a été testé une fois, avec des données de test : les autres formulaires et parcours ne sont pas vérifiés.' : x));
   const { FINDINGS, matchOffers } = require('../profile'); const W = { 'Élevé': 3, Moyen: 2, Faible: 1 };
   const known = new Set(list(r.findings).map((f) => f.id));
   cv.findings.forEach((f) => { if (!known.has(f.id)) r.findings.push({ ...(FINDINGS[f.id] || { label: f.id, axis: 'ads', media: true }), id: f.id, level: f.level, detail: f.detail }); });
@@ -24,8 +27,8 @@ function addParcours(r, s, profile) {
 function addParcoursHtml(html, r) {
   const cv = r && r.convJourney; if (!cv || !cv.type || typeof html !== 'string') return html;
   const tools = cv.tools.length ? cv.tools : ['GA4'];
-  const cell = (st, t) => (!st.done ? '<span class="muted">non testé</span>' : st.sent[t] ? (st.dup.includes(t) ? '<b>oui, en double</b>' : 'oui') : 'non');
-  const rows = cv.steps.map((st) => `<tr><td><b>${esc(st.label)}</b>${st.page ? `<div class="small muted">${esc(st.page)}</div>` : ''}</td><td>${st.done ? (st.pushed ? `oui <span class="small muted">${esc(st.pushedName)}</span>` : 'non') : '<span class="muted">non testé</span>'}</td>${tools.map((t) => `<td>${cell(st, t)}</td>`).join('')}<td class="small">${st.done && st.missing.length ? `sans ${esc(st.missing.join(', '))}` : ''}</td></tr>`).join('');
+  const cell = (st, t) => (!st.done ? (st.marked ? ((st.near.length || st.nearUnread.length) ? 'à vérifier' : '<b>non</b>') : '<span class="muted">non testé</span>') : st.sent[t] ? (st.dup.includes(t) ? '<b>oui, en double</b>' : 'oui') : 'non');
+  const rows = cv.steps.map((st) => `<tr><td><b>${esc(st.label)}</b>${st.page ? `<div class="small muted">${esc(st.page)}</div>` : ''}</td><td>${st.done ? (st.pushed ? `oui <span class="small muted">${esc(st.pushedName)}</span>` : 'non') : st.marked ? ((st.near.length || st.nearUnread.length) ? 'à vérifier' : '<b>non</b>') : '<span class="muted">non testé</span>'}</td>${tools.map((t) => `<td>${cell(st, t)}</td>`).join('')}<td class="small">${st.done && st.missing.length ? `sans ${esc(st.missing.join(', '))}` : st.marked && !st.done ? (st.near.length ? `action faite, événement à rapprocher : ${esc(st.near.slice(0, 3).join(', '))}` : st.nearUnread.length ? `action faite, envoi non lisible vers ${esc(st.nearUnread.slice(0, 3).join(', '))}` : 'action faite, aucun envoi observé') : ''}</td></tr>`).join('');
   const block = `<div class="long"><h2>Parcours de conversion</h2>
 <p>Parcours ${cv.type === 'ecommerce' ? 'd\'achat' : 'de formulaire'} rejoué dans un navigateur, ${cv.consentless ? '<b>sans consentement donné</b> (les outils qui attendent le choix n\'apparaissent pas)' : 'après acceptation des cookies'} : ce que le site prépare (dataLayer) et ce que chaque outil reçoit, étape par étape.</p>
 <table><thead><tr><th>Étape</th><th>dataLayer</th>${tools.map((t) => `<th>${esc(t)}</th>`).join('')}<th>Remarque</th></tr></thead><tbody>${rows}</tbody></table>

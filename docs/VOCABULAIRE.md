@@ -86,3 +86,14 @@ L'interface est montrée à des clients et partagée avec des consultants. Avant
 5. **Pas d'icône** devant un titre, une entrée de menu ou un bouton.
 6. **Une phrase d'aide au plus** sous un titre. Le reste va dans l'info-bulle « ? » ou dans un bloc replié.
 7. **On signale l'exception, pas la norme** : un site prêt n'affiche rien, un site à refaire l'affiche.
+
+## Tests guidés (v0.38.0)
+
+| Résultat | Ce que ça veut dire |
+|---|---|
+| Vérifié | L'action a été vue et envoyée à au moins un outil, complète et une seule fois |
+| Alerte | L'action a été faite, et l'envoi manque, part en double ou est incomplet |
+| À vérifier | L'action a été faite, mais un événement inconnu ou un envoi non lisible est parti au même moment |
+| Non testé | L'action n'a pas été faite : on n'en conclut rien |
+
+« Aucun envoi observé » ne s'écrit que si le consultant a cliqué « C'est fait » et que rien d'autre n'est parti.

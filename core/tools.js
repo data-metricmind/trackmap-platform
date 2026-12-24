@@ -62,4 +62,4 @@ function translate(event, tools = Object.keys(TOOLS)) {
   return Object.fromEntries(tools.map((t) => [t, TOOLS[t](event)]));
 }
 
-module.exports = { translate, aliasesFor, TOOLS };
+module.exports = { PIANO_STD, translate, aliasesFor, TOOLS };

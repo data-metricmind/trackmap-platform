@@ -105,6 +105,28 @@ fs.readdirSync(path.join(__dirname, 'fixtures')).filter((f) => f.endsWith('.summ
   for (let i = 0; i < z.readUInt16LE(end + 10); i++) { const len = z.readUInt16LE(o + 28); const at = z.readUInt32LE(o + 42); const size = z.readUInt32LE(o + 24); got.push([z.toString('utf8', o + 46, o + 46 + len), z.toString('utf8', at + 30 + len, at + 30 + len + size)].join('=')); o += 46 + len; }
   t(got.join() === 'a.pdf=un,é.pdf=deux' && o === end && crc32(Buffer.from('123456789')) === 0xcbf43926, 'Archive .zip illisible'); }
 
+// v0.38.0 : tests guidés. Quatre résultats jamais confondus ; « aucun envoi » seulement si l'action est déclarée faite et que rien n'est parti
+const { evaluate } = require('../core/guided'); const { parseHit } = require('../core/journey');
+const jy = (type, marks, pushes, hits, unread) => ({ guided: { type, marks }, timeline: { pushes: pushes || [], hits: hits || [], unread: unread || [] } });
+const res = (j, id) => evaluate(j, null).tests.find((x) => x.id === id); const mk = (id, t) => ({ id, t });
+const ga = (event, t, x) => ({ tool: 'GA4', event, t, url: 'https://x.fr/', gcs: 'G111', items: true, currency: 'EUR', value: '20', ...x });
+t(res(jy('ecommerce', []), 'add_to_cart').status === 'non_teste', 'Tests guidés : action non faite présentée comme un problème');
+t(res(jy('ecommerce', [mk('add_to_cart', 9000)]), 'add_to_cart').status === 'alerte', 'Tests guidés : action faite sans envoi non signalée');
+t(res(jy('ecommerce', [mk('add_to_cart', 9000)], [{ t: 8000, event: 'clic_panier' }]), 'add_to_cart').status === 'a_verifier', 'Tests guidés : événement inconnu au même moment, on ne conclut pas');
+t(res(jy('ecommerce', [mk('add_to_cart', 9000)], [{ t: 8000, event: 'page_view' }, { t: 8100, event: 'didomi-consent-changed' }]), 'add_to_cart').status === 'alerte', 'Tests guidés : page vue ou bandeau pris pour l\'action');
+t(res(jy('ecommerce', [mk('add_to_cart', 9000)], [], [], [{ t: 8000, tool: 'Matomo' }]), 'add_to_cart').status === 'a_verifier', 'Tests guidés : « aucun envoi » alors qu\'un outil non lu a reçu quelque chose');
+t(res(jy('ecommerce', [mk('view_item', 5000), mk('add_to_cart', 9000)], [{ t: 4000, event: 'clic_fiche' }]), 'add_to_cart').status === 'alerte', 'Tests guidés : événement d\'une action précédente compté pour la suivante');
+t(res(jy('ecommerce', [mk('add_to_cart', 9000)], [], [{ tool: 'Piano Analytics', event: 'product.page_display', t: 8000, url: 'https://x.fr/' }]), 'add_to_cart').status === 'alerte', 'Tests guidés : événement déjà attribué à une autre étape repris pour celle-ci');
+t(res(jy('ecommerce', [], [], [ga('add_to_cart', 100)]), 'add_to_cart').status === 'verifie', 'Tests guidés : envoi GA4 complet non vérifié');
+t(res(jy('ecommerce', [], [], [ga('add_to_cart', 100), ga('add_to_cart', 400)]), 'add_to_cart').status === 'alerte', 'Tests guidés : double envoi non signalé');
+t(res(jy('ecommerce', [], [{ t: 100, event: 'add_to_cart', data: { ecommerce: { currency: 'EUR', value: 2, items: [{}] } } }]), 'add_to_cart').status === 'alerte', 'Tests guidés : préparé mais jamais envoyé');
+t(res(jy('ecommerce', [], [], [{ tool: 'Piano Analytics', event: 'product.add_to_cart', t: 100, url: 'https://x.fr/' }]), 'add_to_cart').status === 'verifie', 'Tests guidés : Piano Analytics non reconnu');
+t(res(jy('lead', [mk('consent', 100)], [], [ga('page_view', 900, { gcs: 'G100' })]), 'consent').status === 'alerte' && res(jy('lead', [], [], [ga('page_view', 900, { gcs: 'G101' })]), 'consent').status === 'verifie', 'Tests guidés : accord du visiteur mal lu');
+t(parseHit({ url: () => 'https://stats.site.fr/event?s=123&idclient=a', postData: () => '{"events":[{"name":"product.add_to_cart"},{"name":"page.display"}]}' }).map((x) => x.event).join() === 'product.add_to_cart,page.display', 'Piano Analytics : envois non lus');
+{ const s = load('macif-v036'); s.conversionJourney = jy('lead', [mk('generate_lead', 9000)]); const p = prospectOf(s, P); const f = p.findings.find((x) => x.id === 'conv_absent');
+  t(f && !p.top.includes('conv_absent') && !/non mesurée/i.test(p.email.body), 'Tests guidés : étape non mesurée absente du rapport, ou sortie dans le mail'); }
+{ const s = load('macif-v036'); s.conversionJourney = jy('lead', [], [], [ga('generate_lead', 100)]); t(!/Aucun formulaire n'a été rempli/.test(textOf(R.renderReport(R.buildReport(s, P)))), 'Rapport : « aucun formulaire rempli » alors qu\'un test l\'a envoyé'); }
+
 errs.forEach((e) => console.log(`   ✗ ${e}`));
 console.log(`${errs.length ? '✗' : '✓'} Règles de cohérence : ${ok} OK, ${errs.length} en échec`);
 process.exit(errs.length ? 1 : 0);

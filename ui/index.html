@@ -225,6 +225,8 @@ select{font:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px s
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}.bar .end{margin-left:auto;display:flex;gap:8px;align-items:center}
 .link{background:none;border:0;padding:0;color:#00775c;font:inherit;text-decoration:underline;cursor:pointer}
 .note{font-size:13px;color:var(--muted);margin:0 0 14px}
+.tlist{margin:14px 0 0;padding-left:20px}.tlist li{margin:0 0 10px}.risk{color:#93370d}
+.trow{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.trow:first-of-type{border-top:0}.trow .ts{width:92px;flex:none}.trow .tx{flex:1;min-width:0;overflow-wrap:anywhere}
 .lv-t{display:inline-block;font-size:12px;font-weight:600;width:52px;flex:none}.lv-t.e{color:#b42318}.lv-t.m{color:#9a5b00}.lv-t.f{color:var(--muted);font-weight:400}
 .card.collapsed > :not(.fold-h){display:none}
 .card.collapsed > .fold-h{margin-bottom:0}
@@ -271,8 +273,9 @@ pre.code{background:var(--navy);color:#e3e5f0;border-radius:8px;padding:12px 14p
     <h4>Pré-diagnostic</h4>
     <button data-nav="suivi">Sites</button>
     <button data-nav="audit">Nouveau pré-diagnostic</button>
+    <h4>Audit</h4>
+    <button data-nav="tests">Tests guidés</button>
     <h4>À venir</h4>
-    <button class="soon" data-nav="avenir/tests">Tests guidés</button>
     <button class="soon" data-nav="avenir/connexions">Audit connecté</button>
     <button class="soon" data-nav="avenir/priorites">Priorités par IA</button>
     <button class="soon" data-nav="avenir/evolution">Évolution mensuelle</button>
@@ -461,6 +464,7 @@ const routes = {
   capture: viewCapture, suivi: viewSuivi, plan: viewPlan, job: viewJob, batch: viewBatchForm, lot: viewBatch, profile: viewProfile,
   valider: viewValidate, // v0.37.21
   avenir: viewSoon, // v0.37.47
+  tests: viewTests, // v0.38.0
 };
 function go(hash) { location.hash = hash; }
 // Entrée du menu allumée pour chaque page (v0.37.48 : menu à plat, sans groupes repliables)
@@ -499,9 +503,6 @@ async function refreshHistory() {
 // ============ À venir (v0.37.47) ============
 // Ce qui est prévu mais pas développé : dit clairement, avec ce qui marche déjà. Une fonction livrée sort de cette liste et du menu « À venir ».
 const SOON = {
-  tests: { title: 'Tests guidés', what: 'Une liste de tests selon le type de site : arriver d\'une campagne, voir le formulaire ou le produit, commencer, terminer, refaire en refusant les cookies. Chaque test se coche quand l\'action est vue.',
-    gain: 'Savoir si les actions importantes sont vraiment envoyées. Un test non fait s\'affiche « non testé », jamais comme une erreur.',
-    now: 'Tu peux déjà enregistrer un parcours à la main : ouvre un audit, puis Autres actions, « Enregistrer le parcours de conversion ».' },
   connexions: { title: 'Audit connecté', what: 'Avec un accès en lecture donné par le client : GA4 d\'abord, puis Google Tag Manager et Piano Analytics. Google Ads plus tard. Le plan de marquage du client peut servir de référence.',
     gain: 'Suivre une action de bout en bout : prévue, envoyée par le site, reçue par l\'outil.',
     now: 'Tu peux déjà importer un conteneur GTM, Adobe Launch ou Commanders Act depuis un audit, dans « Aller plus loin ».' },
@@ -512,6 +513,65 @@ const SOON = {
     gain: 'Une raison concrète de recontacter un prospect, et la preuve avant / après chez un client. Ce n\'est pas de la surveillance en continu.',
     now: 'Tu peux déjà comparer deux audits d\'un même site : ouvre le plus récent, puis « Aller plus loin ».' },
 };
+// ============ Tests guidés (v0.38.0) ============
+const TEST_ST = { verifie: 'ok', alerte: 'ko', a_verifier: 'na' };
+const testPill = (st, labels) => (TEST_ST[st] ? `<span class="st ${TEST_ST[st]}">${esc(labels[st])}</span>` : `<span class="small muted">${esc(labels.non_teste)}</span>`);
+const testCount = (c) => [c.alerte ? nb(c.alerte, 'alerte') : '', c.a_verifier ? `${c.a_verifier} à vérifier` : '', c.verifie ? nb(c.verifie, 'vérifié') : '', c.non_teste ? nb(c.non_teste, 'non testé') : ''].filter(Boolean).join(', ');
+async function viewTests(id) {
+  if (!id) {
+    const rows = await api('/api/tests');
+    $('#view').innerHTML = `<h1>Tests guidés</h1><p class="sub">Tu fais les actions importantes sur le site, TrackMap vérifie qu'elles sont envoyées aux outils.</p>
+      <div class="card" style="padding:6px 0">${rows.length ? `<table class="suivi2"><thead><tr><th>Site</th><th>Dernier résultat</th><th style="width:150px"></th></tr></thead><tbody>${rows.map((r) => `<tr><td><b>${esc(r.host)}</b></td><td>${r.result ? `${esc(testCount(r.result.count))}<div class="small muted">${esc(r.result.label)}, ${fmtDate(r.result.recordedAt)}</div>` : '<span class="muted">Pas encore testé</span>'}</td><td class="s2-act"><a class="btn ghost sm" style="text-decoration:none" href="#tests/${encodeURIComponent(r.capture)}">${r.result ? 'Ouvrir' : 'Commencer'}</a></td></tr>`).join('')}</tbody></table>` : '<p class="muted" style="padding:14px 18px">Fais d\'abord un pré-diagnostic : les tests partent de là.</p>'}</div>`;
+    return;
+  }
+  const d = await api(`/api/captures/${encodeURIComponent(id)}/tests`);
+  let type = (d.running && d.running.type) || (d.result && d.result.type) || d.proposed || null;
+  const top = (sub) => `<a class="back" href="#capture/${encodeURIComponent(id)}">Retour à ${esc(d.host)}</a><h1>Tests guidés</h1><p class="sub">${sub}</p>`;
+  const prepare = () => {
+    $('#view').innerHTML = `${top(`${esc(d.host)}. Une fenêtre s'ouvre : tu navigues, les tests se cochent tout seuls.`)}
+      <div style="max-width:720px"><div class="card"><label style="margin-top:0">Type de parcours</label>
+        <div class="seg" id="ttype">${Object.entries(d.types).map(([k, t]) => `<button type="button" data-t="${k}" class="${k === type ? 'on' : ''}">${esc(t.label)}</button>`).join('')}</div>
+        ${type ? `<ol class="tlist">${d.types[type].tests.map((t) => `<li><b>${esc(t.label)}</b><div class="small muted">${esc(t.how)}</div>${t.risk ? `<div class="small risk">${esc(t.risk)} : seulement avec l'accord du client. Sinon, saute ce test.</div>` : ''}</li>`).join('')}</ol>
+        <div class="actions"><button class="btn" id="tgo">Ouvrir la fenêtre</button>${d.result ? '<button class="btn ghost sm" id="tback">Voir les derniers résultats</button>' : ''}</div>` : '<p class="small muted" style="margin:10px 0 0">Choisis le parcours principal du site.</p>'}<div class="err" id="err"></div></div></div>`;
+    document.querySelectorAll('#ttype button').forEach((b) => { b.onclick = () => { type = b.dataset.t; prepare(); }; });
+    if ($('#tback')) $('#tback').onclick = results;
+    if ($('#tgo')) $('#tgo').onclick = async (e) => { e.target.disabled = true; try { const { job } = await api(`/api/captures/${encodeURIComponent(id)}/tests`, { method: 'POST', body: JSON.stringify({ type }) }); live(job, []); } catch (err) { e.target.disabled = false; $('#err').textContent = err.message; } };
+  };
+  const live = (job, already) => {
+    const T = d.types[type].tests; const st = Object.fromEntries(T.map((t) => [t.id, { status: 'non_teste', detail: '' }])); const marked = new Set(already);
+    $('#view').innerHTML = `${top(`${esc(d.host)}. Fais les actions dans la fenêtre, dans l'ordre. Si une ligne ne se coche pas, clique sur « C'est fait » juste après l'action : sans ça, on ne peut pas dire qu'un envoi manque.`)}
+      <div class="card" id="tlive"></div><div class="actions"><button class="btn" id="tend">Terminer</button><span class="small muted">Tu peux sauter un test : il restera « non testé ».</span></div>
+      <details id="logd" style="margin-top:18px"><summary class="inl small">Journal technique</summary><div class="log" id="log" style="height:260px;margin-top:8px"></div></details>`;
+    const draw = () => {
+      if (!$('#tlive')) return;
+      $('#tlive').innerHTML = T.map((t) => { const x = st[t.id]; const wait = x.status === 'non_teste'; const mk = marked.has(t.id); return `<div class="trow"><div class="ts">${wait ? `<span class="small muted">${mk ? 'Contrôle…' : 'En attente'}</span>` : testPill(x.status, d.status)}</div><div class="tx"><b>${esc(t.label)}</b><div class="small muted">${esc(x.detail || t.how)}</div>${wait && t.risk ? `<div class="small risk">${esc(t.risk)} : accord du client nécessaire.</div>` : ''}</div>${wait || mk ? `<button type="button" class="btn ghost sm" data-m="${t.id}">${mk ? 'Annuler' : 'C\'est fait'}</button>` : ''}</div>`; }).join('');
+      document.querySelectorAll('#tlive [data-m]').forEach((b) => { b.onclick = async () => { const k = b.dataset.m; const on = !marked.has(k); b.disabled = true; try { await api(`/api/jobs/${job}/mark`, { method: 'POST', body: JSON.stringify({ test: k, done: on }) }); if (on) marked.add(k); else marked.delete(k); } catch (err) { toast(err.message); } draw(); }; });
+    };
+    draw();
+    $('#tend').onclick = async (e) => { e.target.disabled = true; e.target.textContent = 'Enregistrement…'; await api(`/api/jobs/${job}/stop`, { method: 'POST' }).catch(() => {}); };
+    const src = new EventSource(`/api/jobs/${job}/stream`); current = src;
+    src.addEventListener('line', (e) => {
+      const line = String(JSON.parse(e.data).line || ''); const m = line.match(/^\[test\] (\w+)\|(\w+)\|(.*)$/);
+      if (m && st[m[1]]) { st[m[1]] = { status: m[2], detail: m[3] }; draw(); } else if (line && $('#log')) { const el = document.createElement('div'); el.textContent = line; $('#log').appendChild(el); $('#log').scrollTop = 1e6; }
+    });
+    src.addEventListener('done', (e) => {
+      src.close(); if (current === src) current = null;
+      if (JSON.parse(e.data).code !== 0) { if ($('#tend')) $('#tend').remove(); if ($('#logd')) $('#logd').open = true; toast('Les tests se sont arrêtés : voir le journal technique'); return; }
+      viewTests(id).catch((err) => toast(err.message));
+    });
+  };
+  const results = () => {
+    const r = d.result; const order = { alerte: 0, a_verifier: 1, verifie: 2, non_teste: 3 };
+    $('#view').innerHTML = `${top(`${esc(d.host)}, ${esc(r.label.toLowerCase())}, testé le ${fmtDate(r.recordedAt)}.`)}
+      <div class="card"><h2>${esc(testCount(r.count))}</h2>
+        ${[...r.tests].sort((a, b) => order[a.status] - order[b.status]).map((t) => `<div class="trow"><div class="ts">${testPill(t.status, d.status)}</div><div class="tx"><b>${esc(t.label)}</b>${t.detail ? `<div class="small muted">${esc(t.detail)}</div>` : ''}</div></div>`).join('')}
+        ${r.count.non_teste ? '<p class="small muted" style="margin:12px 0 0">Non testé : l\'action n\'a pas été faite, on n\'en conclut rien.</p>' : ''}</div>
+      <div class="actions"><a class="btn" href="/api/captures/${encodeURIComponent(id)}/report" target="_blank" rel="noopener" style="text-decoration:none">Voir le rapport</a><button class="btn ghost" id="tredo">Refaire les tests</button></div>`;
+    $('#tredo').onclick = prepare;
+  };
+  if (d.running) live(d.running.job, d.running.marks); else if (d.result) results(); else prepare();
+}
+
 function viewSoon(id) {
   const f = SOON[id]; if (!f) { go('suivi'); return; }
   $('#view').innerHTML = `<div class="head"><div><h1>${esc(f.title)} <span class="tag">à venir</span></h1><p class="sub">Pas encore développé. Voici ce qui est prévu.</p></div></div>
@@ -986,7 +1046,7 @@ function viewAudit() {
           <li>Puis une 2e fenêtre parcourt quelques pages pour lire la mesure des parcours (dataLayer, tags).</li>
           <li>Compte 4 à 8 minutes avec les pages clés. Le rapport s'affiche ensuite automatiquement.</li>
           <li>Chaque situation est contrôlée (bouton trouvé, choix enregistré, balises après acceptation) : un scénario raté est signalé, jamais compté comme réussi.</li>
-          <li>Le scan ne remplit aucun formulaire et ne fait aucun achat : pour les conversions, complète avec un <a href="#record">parcours enregistré</a>.</li>
+          <li>Le scan ne remplit aucun formulaire et ne fait aucun achat : pour les conversions, complète avec les <a href="#tests">tests guidés</a>.</li>
           <li>Pour imposer des pages, ajoute leurs adresses : fiche produit et panier, page de réservation, formulaire de contact ou de devis.</li>
         </ol>
         <p class="hint" style="margin-top:14px">Site qui bloque tout ? Exporte les HAR depuis l'extension et passe par <a href="#import">Importer des HAR</a>.</p>
@@ -1554,7 +1614,7 @@ async function viewCapture(id) {
         <p class="note" style="margin:0">${(() => {
           const pr = Object.values(scen).map((x) => x.protection).find(Boolean); const pg = scannedPages(s); const nm = cmp || (s.cmp && s.cmp.name && (s.cmp.identified === false ? 'maison' : s.cmp.name));
           return [fmtDate(s.capturedAt), nm ? `bandeau cookies ${nm === 'maison' ? 'maison' : esc(nm)}` : 'aucun bandeau cookies détecté', s.source === 'import' ? 'HAR importés' : '', pr ? `protection ${esc(pr)}` : '',
-            s.conversionJourney ? `parcours de conversion enregistré le ${fmtDate(s.conversionJourney.recordedAt)}` : '',
+            s.conversionJourney ? `<a href="#tests/${encodeURIComponent(id)}">tests faits le ${fmtDate(s.conversionJourney.recordedAt)}</a>` : '',
             pg.length ? `<span title="${esc(pg.map((x) => x.label).join('\n'))}">${pg.length} page${pg.length > 1 ? 's' : ''}</span> (<a href="#" onclick="event.preventDefault();rescanWithPages(${esc(JSON.stringify(JSON.stringify({ url: s.url, pages: pg.filter((x) => !x.start).map((x) => x.url), types: (s.context || {}).pageTypes || {}, context: s.context || null })))})">relancer</a>)` : ''].filter(Boolean).join(' · ');
         })()}</p>
         ${s.trackmapStale ? '<p class="note" style="margin:4px 0 0">Analyse faite avec une version antérieure. <button class="link" onclick="document.getElementById(\'re\').click()">Mettre à jour</button></p>' : ''}
@@ -1567,7 +1627,7 @@ async function viewCapture(id) {
         <button type="button" id="sentrep" title="Note la version de l'outil : le suivi signale si le rapport a été corrigé depuis">Noter : rapport envoyé au prospect</button>
         <button type="button" id="re" title="Recalcule l'analyse à partir des captures de ce scan, sans relancer de navigateur">Ré-analyser</button>
         <div class="mm-t">Approfondir</div>
-        <button type="button" id="convj" title="Une fenêtre s'ouvre : accepte le bandeau, puis fais le chemin (produit, panier, début de commande, sans payer ; ou formulaire avec des données de test) et ferme la fenêtre. Le parcours est rattaché à cet audit.">${s.conversionJourney ? 'Refaire' : 'Enregistrer'} le parcours de conversion</button>
+        <a href="#tests/${encodeURIComponent(id)}" title="Faire les actions importantes dans une fenêtre et vérifier ce qui est envoyé">Tests guidés</a>
         <a href="/api/captures/${encodeURIComponent(id)}/cro" target="_blank" rel="noopener" title="Page interne, jamais envoyée : où en est le site sur le combo cible, questions par étape, et questions CRO si un outil de test est en place">Préparer le rendez-vous</a>
         <button type="button" id="topdm" title="Plan de marquage complet déduit du site (mission)">Plan de marquage détaillé</button>
         <div class="mm-t">Fichiers</div>
@@ -1591,7 +1651,7 @@ async function viewCapture(id) {
         <p class="small muted">${next ? esc(next.why) + ' ' : ''}Si le site bloque toujours : exporte les HAR depuis le navigateur (sans choix, après refus, après acceptation) et importe-les.</p></div>`;
     })() : ''}
     ${s.valid !== false && s.source !== 'extension' && Math.max(0, ...Object.values(scen).map((x) => listOf(x.pages).length)) <= 1 ? `<details class="cov1" id="cov1"><summary><b>Seule la page d'accueil a été analysée</b> : constats sur la conversion non fiables. <span class="cov1-more">Ajouter des pages</span></summary>
-      <div class="small" style="margin-top:6px">Ajoute la page clé du parcours (fiche produit et panier, réservation, formulaire de contact ou de devis) et relance. Le scan ne remplit pas les formulaires : pour vérifier un lead ou un achat, fais un <a href="#record">parcours enregistré</a>.</div>
+      <div class="small" style="margin-top:6px">Ajoute la page clé du parcours (fiche produit et panier, réservation, formulaire de contact ou de devis) et relance. Le scan ne remplit pas les formulaires : pour vérifier un lead ou un achat, fais les <a href="#tests">tests guidés</a>.</div>
       <div id="cov1sug" class="small cov1-sug"></div>
       <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><input id="cov1pages" type="text" placeholder="/reservation, /contact, /produit/x" style="flex:1;min-width:220px"><button class="btn sm" id="cov1go">Relancer l'audit avec ces pages</button></div></details>` : ''}
     ${s.valid !== false && Object.values(s.scenarioChecks || {}).some((c) => c.status !== 'ok') ? (() => {
@@ -1634,7 +1694,7 @@ async function viewCapture(id) {
     <div class="card tech" data-fold-default="closed">
       <div class="section-t"><h2>Contrôles techniques</h2><span class="small muted">contrôle par contrôle, avec la preuve observée</span></div>
       <table><thead><tr><th style="width:28%">Contrôle</th><th style="width:14%">Statut</th><th>Preuve</th></tr></thead><tbody>
-        ${combo.checks.map((c) => `<tr><td><b>${esc(c.label)}</b></td><td>${stBadge(c.status)}</td><td class="ev">${esc(c.evidence)}${srcLinks(SOURCES && SOURCES.byCheck[c.id])}</td></tr>`).join('')}
+        ${combo.checks.map((c) => `<tr><td><b>${esc(c.label)}</b></td><td>${stBadge(c.id === 'meta_capi' && c.status === 'ko' ? 'à vérifier' : c.status)}</td><td class="ev">${esc(c.evidence)}${srcLinks(SOURCES && SOURCES.byCheck[c.id])}</td></tr>`).join('')}
       </tbody></table>
     </div>
     <div class="card tech" data-fold-default="closed">
@@ -1689,8 +1749,6 @@ async function viewCapture(id) {
   document.querySelectorAll('[data-cal]').forEach((b) => { b.onclick = (e) => { e.preventDefault(); openCalibration(id, L, BENCH, cmp); }; });
   // v0.37.18 : version du rapport envoyé notée dans le suivi (pour savoir s'il a été corrigé depuis)
   $('#sentrep').onclick = async () => { const h = (() => { try { return new URL(s.url).hostname.replace(/^www\./, '').toLowerCase(); } catch (_) { return null; } })(); if (!h) return; try { await api(`/api/suivi/${encodeURIComponent(h)}`, { method: 'POST', body: JSON.stringify({ sent: true, capture: id }) }); toast('Noté : rapport envoyé (version actuelle de l\'outil)'); } catch (err) { toast(err.message); } };
-  // v0.37.23 : parcours de conversion rattaché à l'audit
-  $('#convj').onclick = async () => { try { const r = await api('/api/journey', { method: 'POST', body: JSON.stringify({ url: s.url, capture: id }) }); toast('Fenêtre ouverte : accepte le bandeau puis fais le parcours'); go(`job/${r.job}`); } catch (err) { toast(err.message); } };
   $('#re').onclick = async () => { const { job } = await api(`/api/captures/${encodeURIComponent(id)}/reanalyze`, { method: 'POST' }); go(`job/${job}`); };
   if (s.valid !== false && s.measurement) loadProspect(id);
   if (s.valid !== false && s.measurement) renderCompare(id).catch(() => {});

@@ -10,6 +10,8 @@ const STEPS = {
     { id: 'begin_checkout', label: 'Début de commande', dl: /^(begin_checkout|checkout|beginCheckout|initiate_checkout|checkout_start)$/i, ga4: ['begin_checkout'], meta: ['InitiateCheckout'], adobe: /scCheckout/, tiktok: ['InitiateCheckout'], pin: ['checkout'], key: true },
     { id: 'add_shipping_info', label: 'Livraison', dl: /^(add_shipping_info|shipping|checkout_shipping)$/i, ga4: ['add_shipping_info'], meta: [], adobe: null, tiktok: [], pin: [] },
     { id: 'add_payment_info', label: 'Paiement', dl: /^(add_payment_info|payment|checkout_payment)$/i, ga4: ['add_payment_info'], meta: ['AddPaymentInfo'], adobe: null, tiktok: ['AddPaymentInfo'], pin: [] },
+    // v0.38.0 : tests guidés seulement, avec l'accord du client (une vraie commande)
+    { id: 'purchase', label: 'Achat', dl: /^(purchase|transaction|order_complete|order_confirmation|achat|commande_validee|commande_confirmee)$/i, ga4: ['purchase'], meta: ['Purchase'], adobe: /(^|[\s,])purchase/, tiktok: ['CompletePayment', 'PlaceAnOrder', 'Purchase'], pin: [], key: true, guidedOnly: true },
   ],
   lead: [
     // v0.37.24 : formulaires, devis et souscriptions nommés « <parcours>_entree / _parcours / _confirmation » (assurance, banque : mcf_lead_entree, wcb_entree…)
@@ -18,13 +20,18 @@ const STEPS = {
     { id: 'generate_lead', label: 'Envoi du formulaire', dl: /^(generate_lead|form_submit|formSubmit|lead|sign_up|demande_devis|contact_submit|formulaire_envoye|quote_complete|([a-z]+_)?(lead|formulaire|form|devis|quote|souscription|wcb|rdv|etude|contact)_(confirmation|envoi|submit|valide))$/i, ga4: ['generate_lead', 'form_submit', 'sign_up', 'quote_complete'], meta: ['Lead', 'CompleteRegistration', 'SubmitApplication', 'Contact'], adobe: null, tiktok: ['SubmitForm', 'CompleteRegistration', 'Contact'], pin: ['lead', 'signup'], key: true },
   ],
 };
-const TOOLS = ['GA4', 'Google Ads', 'Floodlight', 'Meta', 'Adobe Analytics', 'TikTok', 'Pinterest'];
+const { PIANO_STD } = require('./tools');
+const TOOLS = ['GA4', 'Piano Analytics', 'Google Ads', 'Floodlight', 'Meta', 'Adobe Analytics', 'TikTok', 'Pinterest'];
 const list = (x) => (Array.isArray(x) ? x : []);
 const host = (u) => { try { const x = new URL(u); return x.hostname.replace(/^www\./, '') + x.pathname; } catch (_) { return String(u || ''); } };
+
+// Événements qui partent sur toutes les pages ou avec le bandeau : ils ne disent rien de l'action faite (tests guidés)
+const NOISE = /^(page.?view.*|page\.display|virtual_page_view|user_engagement|scroll|session_start|first_visit|remarketing|gtm\..*|consent.*|.*(didomi|axeptio|onetrust|cookie|cmp|trustcommander).*|web.?vitals|LCP|CLS|INP|FCP|TTFB)$/i;
 
 // Une étape a-t-elle été envoyée à tel outil ? (hit horodaté du parcours)
 function hitMatches(h, st) {
   if (h.tool === 'GA4') return st.ga4.includes(h.event);
+  if (h.tool === 'Piano Analytics') return st.ga4.some((e) => PIANO_STD[e] === h.event || e === h.event) || st.dl.test(String(h.event).replace(/\./g, '_'));
   if (h.tool === 'Meta') return st.meta.includes(h.event);
   if (h.tool === 'TikTok') return st.tiktok.includes(h.event);
   if (h.tool === 'Pinterest') return st.pin.includes(String(h.event || '').toLowerCase());
@@ -38,15 +45,16 @@ function analyzeConversion(journey, summary) {
   // v0.37.24 : le type se lit dans le dataLayer et la mesure d'audience (GA4, Adobe), jamais sur un seul envoi publicitaire
   // (un InitiateCheckout Meta sur une page de souscription ne fait pas d'un assureur un site e-commerce)
   const pushHas = (st) => pushes.some((p) => p.event && st.dl.test(p.event));
-  const measHas = (st) => hits.some((h) => /^(GA4|Adobe)/.test(h.tool) && hitMatches(h, st));
+  const measHas = (st) => hits.some((h) => /^(GA4|Adobe|Piano)/.test(h.tool) && hitMatches(h, st));
   const isEco = STEPS.ecommerce.some((st) => pushHas(st) || measHas(st));
   const isLead = STEPS.lead.some((st) => pushHas(st) || measHas(st)) || hits.some((h) => STEPS.lead.some((st) => hitMatches(h, st)));
-  const type = isEco ? 'ecommerce' : isLead ? 'lead' : null;
+  const guided = journey.guided || null; const marks = list(guided && guided.marks).slice().sort((a, b) => a.t - b.t); // v0.38.0 : « C'est fait » du consultant
+  const type = guided && STEPS[guided.type] ? guided.type : isEco ? 'ecommerce' : isLead ? 'lead' : null;
   if (!type) return { type: null, steps: [], findings: [], note: 'Aucune étape de conversion reconnue pendant le parcours (ni panier, ni commande, ni formulaire).' };
   const toolsOnSite = new Set(hits.map((h) => (h.tool === 'Adobe Web SDK' ? 'Adobe Analytics' : h.tool)));
   const adsOnSite = new Set(list(((summary || {}).measurement || {}).adsAccepted).concat(list((summary || {}).adsTools)));
   // Conversions Google Ads / Floodlight : rattachées à l'étape la plus récente (poussée ou envoi GA4) partie dans les 5 s avant elles
-  const base = STEPS[type].map((st) => { const P = pushes.filter((p) => p.event && st.dl.test(p.event)); const H = hits.filter((h) => hitMatches(h, st)); return { st, P, H, anchors: [...P.map((p) => p.t), ...H.filter((h) => h.tool === 'GA4').map((h) => h.t)] }; });
+  const base = STEPS[type].filter((st) => !st.guidedOnly || guided).map((st) => { const P = pushes.filter((p) => p.event && st.dl.test(p.event)); const H = hits.filter((h) => hitMatches(h, st)); return { st, P, H, anchors: [...P.map((p) => p.t), ...H.filter((h) => h.tool === 'GA4').map((h) => h.t)] }; });
   const owner = (h) => { let best = null; base.forEach((b, i) => b.anchors.forEach((t) => { if (h.t >= t && h.t - t <= 5000 && (!best || t > best.t)) best = { i, t }; })); return best ? best.i : -1; };
   const adsAll = hits.filter((h) => (h.tool === 'Google Ads' && !/^(remarketing|page_view|user_engagement)$/.test(h.event || '')) || h.tool === 'Floodlight');
   const steps = base.map(({ st, P, H }, idx) => {
@@ -63,7 +71,13 @@ function analyzeConversion(journey, summary) {
     const missing = type !== 'ecommerce' || st.id === 'view_cart' ? [] : g.length
       ? [g.some((h) => h.items) ? null : 'produits', g.some((h) => h.currency) ? null : 'devise', st.id === 'view_item' || g.some((h) => h.value != null) ? null : 'valeur'].filter(Boolean)
       : ec ? [items && items.length ? null : 'produits', ec.currency ? null : 'devise', st.id === 'view_item' || ec.value != null ? null : 'valeur'].filter(Boolean) : [];
-    return { id: st.id, label: st.label, key: !!st.key, done, pushed: P.length, pushedName: P[0] ? P[0].event : null, sent, dup, missing, page: (P[0] || all[0]) ? host((P[0] || all[0]).url) : null };
+    // Action déclarée faite : autres événements partis entre le « C'est fait » précédent et celui-ci (60 s au plus)
+    const mi = marks.findIndex((x) => x.id === st.id); const mk = marks[mi] || null;
+    const from = mk ? Math.max(mk.t - 60000, mi > 0 ? marks[mi - 1].t : 0) : 0; const known = (x) => base.some((b) => (x.tool ? hitMatches(x, b.st) : b.st.dl.test(x.event))); // déjà attribué à une autre étape
+    const near = mk && !done ? [...new Set([...pushes, ...hits].filter((x) => x.t >= from && x.t <= mk.t + 3000 && x.event && !NOISE.test(x.event) && !known(x)).map((x) => x.event))] : [];
+    // Outils qui ont reçu quelque chose dans les 5 s avant « C'est fait », sans qu'on sache lire quoi
+    const nearUnread = mk && !done ? [...new Set(list(journey.timeline.unread).filter((x) => x.t >= Math.max(from, mk.t - 5000) && x.t <= mk.t + 3000).map((x) => x.tool))] : [];
+    return { id: st.id, label: st.label, key: !!st.key, marked: !!mk, near, nearUnread, done, pushed: P.length, pushedName: P[0] ? P[0].event : null, sent, dup, missing, page: (P[0] || all[0]) ? host((P[0] || all[0]).url) : null };
   });
 
   const findings = []; const add = (id, level, detail, why) => { if (!findings.some((f) => f.id === id)) findings.push({ id, level, detail, why }); };
@@ -76,13 +90,15 @@ function analyzeConversion(journey, summary) {
   if (noVal.length) add('conv_no_value', 'Moyen', noVal.map((s) => `${s.label.toLowerCase()} sans ${s.missing.join(', ')}`).join(' ; '), 'Sans valeur, devise ou produits, les outils publicitaires ne peuvent ni optimiser sur la valeur ni recibler les produits vus.');
   const metaOnSite = toolsOnSite.has('Meta') || [...adsOnSite].some((t) => /Meta/.test(t));
   if (metaOnSite && doneKey.length && !doneKey.some((s) => s.sent.Meta)) add('conv_ads_missing', 'Moyen', `Meta : aucun ${type === 'ecommerce' ? 'AddToCart / InitiateCheckout' : 'Lead'} pendant le tunnel`, 'Le pixel Meta est présent sur le site mais ne reçoit aucune étape du tunnel : ses campagnes optimisent sans signal de conversion intermédiaire.');
+  const absent = steps.filter((s) => s.key && s.marked && !s.done && !s.near.length && !s.nearUnread.length);
+  if (absent.length) add('conv_absent', 'Moyen', absent.map((s) => s.label.toLowerCase()).join(', '), 'Action faite pendant les tests, sans aucun envoi observé.');
   const consentless = hits.filter((h) => h.tool === 'GA4').length && hits.filter((h) => h.tool === 'GA4').every((h) => h.gcs === 'G100');
   return {
     type, steps, findings,
     tools: TOOLS.filter((t) => steps.some((s) => s.sent[t])),
     consentless: !!consentless,
     recordedAt: journey.recordedAt || null,
-    note: type === 'ecommerce' ? 'Parcours arrêté avant le paiement : l\'achat lui-même n\'est pas testé (pas de commande réelle).' : steps.some((x) => x.id === 'generate_lead' && x.done) ? 'Formulaire envoyé avec des données de test.' : 'Formulaire commencé mais pas envoyé : la confirmation n\'est pas testée.',
+    note: type === 'ecommerce' ? (steps.some((x) => x.id === 'purchase' && x.done) ? 'Commande de test passée avec l\'accord du client.' : 'Parcours arrêté avant le paiement : l\'achat lui-même n\'est pas testé (pas de commande réelle).') : steps.some((x) => x.id === 'generate_lead' && x.done) ? 'Formulaire envoyé avec des données de test.' : 'Formulaire commencé mais pas envoyé : la confirmation n\'est pas testée.',
   };
 }
 

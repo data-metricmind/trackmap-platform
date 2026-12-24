@@ -71,6 +71,9 @@ function parseHit(req) {
     out.push({ tool: 'Adobe Analytics', id: u.pathname.split('/')[3], host: u.hostname, event: p.get('pe') ? `link:${p.get('pev2') || p.get('pe')}` : 'page view', events: p.get('events') || null, pageName: p.get('pageName') || null });
   } else if (/\/ee\/.*\/v1\/(interact|collect)|edge\.adobedc\.net/.test(url)) {
     try { (JSON.parse(req.postData() || '{}').events || []).forEach((e) => out.push({ tool: 'Adobe Web SDK', host: u.hostname, event: (e.xdm && e.xdm.eventType) || 'event' })); } catch (_) { /* corps illisible */ }
+  } else if (/\/event$/.test(u.pathname) && (q.has('s') || q.has('idclient'))) {
+    // v0.38.0 : Piano Analytics (collecte sur son domaine ou sur un relais du site) : { events: [{ name, data }] }
+    try { (JSON.parse(req.postData() || '{}').events || []).forEach((e) => { if (e && e.name) out.push({ tool: 'Piano Analytics', id: q.get('s'), host: u.hostname, event: String(e.name) }); }); } catch (_) { /* corps illisible : relevé comme envoi non lu */ }
   } else if (/facebook\.com\/tr/.test(url) && q.get('ev')) {
     out.push({ tool: 'Meta', id: q.get('id'), host: u.hostname, event: q.get('ev') });
   // v0.37.23 : Google Ads (conversion ; le remarketing de chaque page est marqué comme tel), Floodlight, TikTok, Pinterest
@@ -90,13 +93,20 @@ function parseHit(req) {
 
 const VISITOR_COOKIES = /^(_ga|_ga_[A-Z0-9]+|FPID|AMCV_.+|s_ecid|_fbp|_gcl_au|s_vi|_pk_id\..+|_pcid|atuserid)$/;
 
+// v0.38.0 : envoi d'un outil connu dont on ne sait pas lire le contenu. Sert à ne jamais dire « aucun envoi » à tort dans les tests guidés
+function unreadHit(req) {
+  if (!['xhr', 'fetch', 'ping', 'image', 'other', 'beacon'].includes(req.resourceType())) return null;
+  let v; try { v = require('./vendors').resolveVendor(req.url()); } catch (_) { return null; }
+  return v && v.source !== 'fallback' && /^(Analytics|Ads)$/.test(v.category || '') ? v.tool : null;
+}
+
 /**
  * @param {import('playwright').BrowserContext} context
  * @param {object} opts { startUrl, log, shouldStop() }
  */
-async function recordJourney(context, { startUrl, log = console.log, shouldStop = () => false, maxMinutes = 30 }) {
+async function recordJourney(context, { startUrl, log = console.log, shouldStop = () => false, maxMinutes = 30, onTick = null }) {
   const t0 = Date.now();
-  const pushes = []; const hits = []; const steps = []; const hosts = {};
+  const pushes = []; const hits = []; const unread = []; const steps = []; const hosts = {};
   let lastUrl = null;
 
   await context.exposeBinding('__tmReport', (_src, d) => {
@@ -116,7 +126,9 @@ async function recordJourney(context, { startUrl, log = console.log, shouldStop 
   };
   page.on('framenavigated', (f) => { if (f === page.mainFrame()) step(f.url()); });
   page.on('request', (req) => {
-    for (const h of parseHit(req)) { hits.push({ t: Date.now() - t0, url: page.url(), ...h }); log(`  ◆ ${h.tool} → ${h.event}`); }
+    const read = parseHit(req);
+    if (!read.length && unread.length < 1000) { const tool = unreadHit(req); if (tool) unread.push({ t: Date.now() - t0, tool }); }
+    for (const h of read) { hits.push({ t: Date.now() - t0, url: page.url(), ...h }); log(`  ◆ ${h.tool} → ${h.event}`); }
   });
   // Routes SPA en hash (#/…) : pas de navigation → on surveille l'URL
   const poll = setInterval(() => { try { step(page.url()); } catch (_) { /* page fermée */ } }, 500);
@@ -131,6 +143,7 @@ async function recordJourney(context, { startUrl, log = console.log, shouldStop 
   context.on('close', () => { closed = true; });
   while (!closed && !shouldStop() && Date.now() - t0 < maxMinutes * 60000) {
     await new Promise((r) => setTimeout(r, 1500));
+    if (onTick) { try { onTick({ t0, pushes, hits, unread }); } catch (_) { /* le suivi en direct ne bloque jamais l'enregistrement */ } }
     try {
       const h = new URL(page.url()).hostname;
       if (hosts[h] && !checked.has(h)) {
@@ -145,7 +158,9 @@ async function recordJourney(context, { startUrl, log = console.log, shouldStop 
   }
   clearInterval(poll);
   const cookies = await context.cookies().catch(() => []);
-  return analyze({ startUrl, steps, pushes, hits, hosts, cookies, durationMs: Date.now() - t0 });
+  const res = { ...analyze({ startUrl, steps, pushes, hits, hosts, cookies, durationMs: Date.now() - t0 }), t0 };
+  res.timeline.unread = unread;
+  return res;
 }
 
 function analyze({ startUrl, steps, pushes, hits, hosts, cookies, durationMs }) {
