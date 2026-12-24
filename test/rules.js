@@ -128,7 +128,7 @@ t(parseHit({ url: () => 'https://stats.site.fr/event?s=123&idclient=a', postData
 { const s = load('macif-v036'); s.conversionJourney = jy('lead', [], [], [ga('generate_lead', 100)]); t(!/Aucun formulaire n'a été rempli/.test(textOf(R.renderReport(R.buildReport(s, P)))), 'Rapport : « aucun formulaire rempli » alors qu\'un test l\'a envoyé'); }
 
 // Typologies : chaque test a une étape à contrôler ; les sites déjà faits ne sont jamais devinés ; un site neutre reste « à choisir »
-{ const G = require('../core/guided'); const { STEPS } = require('../core/conversion');
+{ const G = { ...require('../core/guided'), ...require('../core/sites') }; const { STEPS } = require('../core/conversion');
   Object.entries(G.TYPES).forEach(([k, x]) => t(x.tests.every((y) => y.id === 'consent' || STEPS[k].some((z) => z.id === y.id)), `Parcours ${k} : un test n'a pas d'étape`));
   Object.entries(G.SITES).forEach(([k, x]) => t([x.main, ...x.also].every((y) => G.TYPES[y]), `Typologie ${k} : parcours inconnu`));
   const at = (url, pages, ctx, saved) => { const r = G.proposeSite({ url, scenarios: { accept: { pages: pages || [] } }, context: ctx }, saved); return r && r.id; };
@@ -141,6 +141,21 @@ t(res(jy('booking', [], [], [ga('add_to_cart', 100, { items: false, currency: nu
 t(res(jy('signup', [], [], [ga('sign_up', 100)]), 'sign_up').status === 'verifie' && res(jy('content', [mk('outbound_click', 900)], [], []), 'outbound_click').status === 'alerte', 'Compte ou marque : résultat faux');
 { const s = load('macif-v036'); s.conversionJourneys = [jy('quote', [mk('quote_complete', 9000)]), jy('lead', [mk('generate_lead', 9000)])]; const r = R.buildReport(s, P); const x = textOf(R.renderReport(r)); const f = r.findings.filter((y) => y.id === 'conv_absent');
   t(/Parcours de conversion : devis/.test(x) && /Parcours de conversion : demande de contact/.test(x) && f.length === 1 && /tarif/.test(f[0].detail) && /formulaire/.test(f[0].detail), 'Deux parcours testés : un seul dans le rapport, ou constat en double'); }
+
+// v0.38.1 : mots par type de site. Les constats ne bougent pas ; un type deviné n'écrit rien ; « Pour vous » ne donne aucun chiffre inventé
+{ const S = require('../core/sites'); const base = load('macif-v036'); const as = (x) => ({ ...JSON.parse(JSON.stringify(base)), siteType: x });
+  const f = prospectOf(as('finance'), P); const v = prospectOf(as('tourisme'), P); const m = prospectOf(as('marque'), P);
+  t(JSON.stringify(f.findings) === JSON.stringify(v.findings) && JSON.stringify(f.target) === JSON.stringify(m.target), 'Type de site : un constat ou un statut change');
+  const facts = (x) => x.email.body.split('\n').filter((l) => l.startsWith('- ')).join(); t(facts(f) === facts(v) && facts(f) === facts(m), 'Type de site : un fait du mail change');
+  t(/demandes et souscriptions/.test(f.email.subject) && /réservations/.test(v.email.subject) && /campagnes$/.test(m.email.subject), 'Type de site : objet du mail non adapté');
+  t(/Pour vous/.test(textOf(R.renderReport(R.buildReport(as('tourisme'), P)))) && !/Pour vous/.test(textOf(R.renderReport(R.buildReport(as('marque'), P)))), 'Type de site : « Pour vous » absent, ou écrit pour une marque');
+  t(S.wordsFor({ url: 'https://www.exemple.fr/', scenarios: { accept: { pages: ['https://www.exemple.fr/panier'] } } }) === null, 'Type de site : un type deviné sert dans un texte client');
+  Object.values(S.WORDS).forEach((w) => Object.keys(REG).forEach((id) => { const x = S.forYou(id, w); t(!x || !/\d+ ?%|—|–/.test(x), `Pour vous ${id} : chiffre ou tiret long`); })); }
+{ // Un nouveau scan reprend les tests de moins de 30 jours du même site, jamais ceux d'un autre, ni par-dessus un test déjà fait
+  const os = require('os'); const d = fs.mkdtempSync(path.join(os.tmpdir(), 'tm-')); const put = (dir, f, o) => { fs.mkdirSync(path.join(d, dir), { recursive: true }); fs.writeFileSync(path.join(d, dir, f), JSON.stringify(o)); };
+  put('a', 'summary.json', {}); put('a', 'journey-lead.json', { url: 'https://www.x.fr/', recordedAt: '2026-12-10T00:00:00Z' }); put('a', 'journey-quote.json', { url: 'https://x.fr/', recordedAt: '2026-10-01T00:00:00Z' }); put('b', 'journey-booking.json', { url: 'https://y.fr/', recordedAt: '2026-12-10T00:00:00Z' });
+  put('n', 'summary.json', { url: 'https://x.fr/', capturedAt: '2026-12-20T00:00:00Z' }); const { carryTests } = require('../core/carry');
+  t(carryTests(path.join(d, 'n')).join() === 'journey-lead.json' && carryTests(path.join(d, 'n')).length === 0, 'Nouveau scan : tests guidés mal repris'); fs.rmSync(d, { recursive: true, force: true }); }
 
 errs.forEach((e) => console.log(`   ✗ ${e}`));
 console.log(`${errs.length ? '✗' : '✓'} Règles de cohérence : ${ok} OK, ${errs.length} en échec`);

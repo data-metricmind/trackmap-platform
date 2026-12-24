@@ -105,6 +105,10 @@ L'interface est montrée à des clients et partagée avec des consultants. Avant
 | Logiciel, abonnement, compte en ligne | Création de compte | Contact, devis | Qonto |
 | Marque ou média | Contenu et marque | Contact, achat | Teisseire |
 
-Définition : `SITES` et `TYPES` dans `core/guided.js` ; sites déjà classés : `config/typologies.json`.
+Définition : `SITES` et `WORDS` dans `core/sites.js`, `TYPES` dans `core/guided.js` ; sites déjà classés : `config/typologies.json`.
 
 « Aucun envoi observé » ne s'écrit que si le consultant a cliqué « C'est fait » et que rien d'autre n'est parti.
+
+## Mots par type de site (v0.38.1)
+
+Le type de site adapte l'objet et l'introduction du mail et la ligne « Pour vous » de la première page. Il ne change jamais un constat, un niveau, un statut ni une phrase factuelle. Il n'est utilisé que s'il est sûr : choisi sur la page d'audit, saisi au scan, importé ou déjà classé. « Pour vous » dit « peuvent » : le volume n'est pas mesuré.

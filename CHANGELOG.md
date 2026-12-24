@@ -1,5 +1,14 @@
 # TrackMap — CHANGELOG
 
+## v0.38.1 (2026-12-24) · Le rapport parle le métier du client
+
+- Première page du rapport : une ligne « Pour vous » par priorité, dans les mots du métier (réservations pour un parc, demandes et souscriptions pour un assureur, ventes pour une boutique, demandes de contact, créations de compte).
+- Mail d'approche : objet et introduction adaptés de la même façon. Les constats cités ne changent pas d'un mot.
+- Type de site visible et modifiable en haut de la page d'audit. S'il n'est pas sûr, TrackMap ne devine pas : le texte général reste.
+- La typologie d'une liste CSV importée est utilisée.
+- Un nouveau scan reprend les tests guidés déjà faits sur le même site depuis moins de 30 jours ; le rapport indique alors leur date.
+- Aucun constat, niveau ou statut ne dépend du type de site.
+
 ## v0.38.0 (2026-12-24) · Tests guidés
 
 - Nouvelle entrée « Tests guidés » : tu fais les actions importantes dans une fenêtre et TrackMap coche ce qu'il voit partir, en direct.

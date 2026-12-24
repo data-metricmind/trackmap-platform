@@ -14,7 +14,7 @@ const CONV_RECO = {
 function addParcours(r, s, profile) {
   const all = s ? (list(s.conversionJourneys).length ? s.conversionJourneys : [s.conversionJourney].filter(Boolean)) : [];
   if (!r || !all.length) return r;
-  const cvs = all.map((j) => { try { return { ...require('../conversion').analyzeConversion(j, s), guided: !!j.guided }; } catch (_) { return null; } }).filter((x) => x && x.steps);
+  const cvs = all.map((j) => { try { return { ...require('../conversion').analyzeConversion(j, s), guided: !!j.guided, before: j.recordedAt && s.capturedAt && j.recordedAt < s.capturedAt }; } catch (_) { return null; } }).filter((x) => x && x.steps);
   if (!cvs.length) return r;
   r.convJourneys = cvs; [r.convJourney] = cvs;
   const merged = {}; const RANK = { 'Élevé': 3, Moyen: 2, Faible: 1 };
@@ -41,7 +41,7 @@ function parcoursBlock(cv) {
   const cell = (st, t) => (!st.done ? (st.marked ? ((st.near.length || st.nearUnread.length) ? 'à vérifier' : '<b>non</b>') : '<span class="muted">non testé</span>') : st.sent[t] ? (st.dup.includes(t) ? '<b>oui, en double</b>' : 'oui') : 'non');
   const rows = cv.steps.map((st) => `<tr><td><b>${esc(st.label)}</b>${st.page ? `<div class="small muted">${esc(st.page)}</div>` : ''}</td><td>${st.done ? (st.pushed ? `oui <span class="small muted">${esc(st.pushedName)}</span>` : 'non') : st.marked ? ((st.near.length || st.nearUnread.length) ? 'à vérifier' : '<b>non</b>') : '<span class="muted">non testé</span>'}</td>${tools.map((t) => `<td>${cell(st, t)}</td>`).join('')}<td class="small">${st.done && st.missing.length ? `sans ${esc(st.missing.join(', '))}` : st.marked && !st.done ? (st.near.length ? `action faite, événement à rapprocher : ${esc(st.near.slice(0, 3).join(', '))}` : st.nearUnread.length ? `action faite, envoi non lisible vers ${esc(st.nearUnread.slice(0, 3).join(', '))}` : 'action faite, aucun envoi observé') : ''}</td></tr>`).join('');
   return `<div class="long"><h2>Parcours de conversion${cv.guided ? ` : ${esc(LABELS[cv.type])}` : ''}</h2>
-<p>Parcours ${cv.guided ? '' : cv.type === 'ecommerce' ? 'd\'achat ' : 'de formulaire '}rejoué dans un navigateur, ${cv.consentless ? '<b>sans consentement donné</b> (les outils qui attendent le choix n\'apparaissent pas)' : 'après acceptation des cookies'} : ce que le site prépare (dataLayer) et ce que chaque outil reçoit, étape par étape.</p>
+<p>Parcours ${cv.guided ? '' : cv.type === 'ecommerce' ? 'd\'achat ' : 'de formulaire '}rejoué dans un navigateur${cv.before ? ` le ${new Date(cv.recordedAt).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris' })}, avant les autres relevés de ce rapport` : ''}, ${cv.consentless ? '<b>sans consentement donné</b> (les outils qui attendent le choix n\'apparaissent pas)' : 'après acceptation des cookies'} : ce que le site prépare (dataLayer) et ce que chaque outil reçoit, étape par étape.</p>
 <table><thead><tr><th>Étape</th><th>dataLayer</th>${tools.map((t) => `<th>${esc(t)}</th>`).join('')}<th>Remarque</th></tr></thead><tbody>${rows}</tbody></table>
 <p class="small muted">oui : reçu · en double : reçu deux fois pour une seule action · non : rien reçu · non testé : étape non faite pendant le parcours. Google Ads et Floodlight : envois partis dans les 5 secondes qui suivent l'étape. ${esc(cv.note)}</p></div>
 `;

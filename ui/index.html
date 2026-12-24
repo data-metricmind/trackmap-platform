@@ -221,7 +221,9 @@ h2.fold-h{display:flex;align-items:center}.section-t.fold-h{justify-content:flex
 @media (max-width:1240px){aside{width:212px}.wrap{padding:24px 20px 60px}.suivi2.sites{min-width:800px}.suivi2.sites .c-pot{display:none}.card{overflow-x:auto}}
 details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px}details>summary::-webkit-details-marker{display:none}
 details>summary.inl{display:inline-flex;color:var(--muted)}details>summary.inl::after{margin-left:2px}
-select{font:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;max-width:100%}
+select.sm{padding:3px 6px;font-size:12.5px}
+select:not(.sm){padding:7px 9px}
+select{font:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;max-width:100%}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}.bar .end{margin-left:auto;display:flex;gap:8px;align-items:center}
 .link{background:none;border:0;padding:0;color:#00775c;font:inherit;text-decoration:underline;cursor:pointer}
 .note{font-size:13px;color:var(--muted);margin:0 0 14px}
@@ -1552,7 +1554,7 @@ async function loadProspect(id) {
     opp.innerHTML = `<div class="card"><div class="section-t"><h2>Combo cible</h2><span class="small muted">${T.done} étape${T.done > 1 ? 's' : ''} sur ${T.applicable} en place · potentiel ${esc(String(p.potential).toLowerCase())} · ${pub}</span></div>
       <ol class="combo">${T.steps.map((st, i) => { const c = SC[st.status] || SC['à vérifier']; return `<li class="${c[0]}"><div class="combo-t">${i + 1}. ${esc(st.title)}</div><span class="st ${c[1]}">${c[2]}</span><div class="small">${esc(st.short)}</div></li>`; }).join('')}</ol></div>
     <div class="three">
-      <section class="q"><h2>À corriger en premier</h2>${prio.length ? `<ol>${prio.map((x) => `<li><b>${esc(x.step)}</b><div>${esc(x.action || x.label)}</div></li>`).join('')}</ol>` : '<p class="small">Rien à corriger sur ce qui a pu être observé.</p>'}${toCheck.length ? `<p class="small muted" style="margin:0">Reste à vérifier : ${esc(toCheck.join(', '))}.</p>` : ''}</section>
+      <section class="q"><h2>À corriger en premier</h2>${prio.length ? `<ol>${prio.map((x) => `<li><b>${esc(x.step)}</b><div>${esc(x.action || x.label)}</div>${x.forYou ? `<div class="small muted">Pour le client : ${esc(x.forYou)}</div>` : ''}</li>`).join('')}</ol>` : '<p class="small">Rien à corriger sur ce qui a pu être observé.</p>'}${toCheck.length ? `<p class="small muted" style="margin:0">Reste à vérifier : ${esc(toCheck.join(', '))}.</p>` : ''}</section>
       <section class="q"><h2>Outils du site</h2><dl>${ov.families.map((f) => `<dt>${esc(f.name)}</dt><dd>${esc(f.tools.join(', '))}</dd>`).join('') || '<dd class="muted">Aucun outil reconnu.</dd>'}</dl></section>
       <section class="q"><h2>Ce qu'ils font</h2><dl>${ov.situations.map((x) => `<dt>${esc(x.label)}</dt><dd>${esc(x.text)}</dd>`).join('')}</dl></section></div>
     <div class="card"><h2>Constats</h2>
@@ -1622,6 +1624,7 @@ async function viewCapture(id) {
             s.conversionJourney ? `<a href="#tests/${encodeURIComponent(id)}">tests faits le ${fmtDate(s.conversionJourney.recordedAt)}</a>` : '',
             pg.length ? `<span title="${esc(pg.map((x) => x.label).join('\n'))}">${pg.length} page${pg.length > 1 ? 's' : ''}</span> (<a href="#" onclick="event.preventDefault();rescanWithPages(${esc(JSON.stringify(JSON.stringify({ url: s.url, pages: pg.filter((x) => !x.start).map((x) => x.url), types: (s.context || {}).pageTypes || {}, context: s.context || null })))})">relancer</a>)` : ''].filter(Boolean).join(' · ');
         })()}</p>
+        ${s.siteTypes ? `<p class="note" style="margin:6px 0 0"><label for="stype" style="display:inline;font-weight:400;margin:0">Type de site</label> <select id="stype" class="sm" title="Adapte les mots du rapport et du mail, et les parcours à tester. Aucun constat ne change.">${s.siteType ? '' : '<option value="">À choisir</option>'}${Object.entries(s.siteTypes).map(([k, l]) => `<option value="${k}"${k === s.siteType ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></p>` : ''}
         ${s.trackmapStale ? '<p class="note" style="margin:4px 0 0">Analyse faite avec une version antérieure. <button class="link" onclick="document.getElementById(\'re\').click()">Mettre à jour</button></p>' : ''}
       </div>
     </div>
@@ -1754,6 +1757,7 @@ async function viewCapture(id) {
   document.querySelectorAll('[data-cal]').forEach((b) => { b.onclick = (e) => { e.preventDefault(); openCalibration(id, L, BENCH, cmp); }; });
   // v0.37.18 : version du rapport envoyé notée dans le suivi (pour savoir s'il a été corrigé depuis)
   $('#sentrep').onclick = async () => { const h = (() => { try { return new URL(s.url).hostname.replace(/^www\./, '').toLowerCase(); } catch (_) { return null; } })(); if (!h) return; try { await api(`/api/suivi/${encodeURIComponent(h)}`, { method: 'POST', body: JSON.stringify({ sent: true, capture: id }) }); toast('Noté : rapport envoyé (version actuelle de l\'outil)'); } catch (err) { toast(err.message); } };
+  if ($('#stype')) $('#stype').onchange = async (e) => { try { await api(`/api/captures/${encodeURIComponent(id)}/site`, { method: 'POST', body: JSON.stringify({ site: e.target.value }) }); toast('Type de site enregistré : rapport et mail adaptés'); viewCapture(id); } catch (err) { toast(err.message); } };
   $('#re').onclick = async () => { const { job } = await api(`/api/captures/${encodeURIComponent(id)}/reanalyze`, { method: 'POST' }); go(`job/${job}`); };
   if (s.valid !== false && s.measurement) loadProspect(id);
   if (s.valid !== false && s.measurement) renderCompare(id).catch(() => {});

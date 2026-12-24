@@ -3,6 +3,7 @@
 // priorités tirées des étapes (core/target.js), dans l'ordre décidé le 14/12 (gravité, puis ordre du parcours).
 const { byGravity, unreliableScenarios } = require('./target');
 const { REGISTRY } = require('./findings');
+const { forYou } = require('./sites');
 const list = (a) => (Array.isArray(a) ? a : []);
 const uniq = (a) => [...new Set(a.filter(Boolean))];
 
@@ -26,9 +27,9 @@ function buildOverview({ s, m, cmp, rows, refuseTested }) {
 }
 
 // À l'affichage (la relecture avant envoi a pu écarter des constats) : 3 priorités au plus, une par étape à traiter
-function priorities(target) {
+function priorities(target, words) {
   return byGravity(list((target || {}).steps)).filter((x) => ['prioritaire', 'à traiter'].includes(x.status)).slice(0, 3)
-    .map((x) => { const lead = x.lead ? REGISTRY[x.lead] : null; return { step: x.title, status: x.status, label: x.short, impact: lead ? lead.impact : x.impact, action: x.action }; });
+    .map((x) => { const lead = x.lead ? REGISTRY[x.lead] : null; return { step: x.title, status: x.status, label: x.short, impact: lead ? lead.impact : x.impact, action: x.action, forYou: forYou(x.lead, words) }; });
 }
 
 // Phrase d'une situation, commune au rapport et à la page d'audit

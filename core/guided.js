@@ -6,6 +6,7 @@
 //   non_teste   : rien vu et personne n'a dit avoir fait l'action : aucune conclusion
 // « Fait » vient de deux sources : l'événement lui-même, ou le consultant qui clique « C'est fait » (journey.guided.marks).
 const { analyzeConversion } = require('./conversion');
+const { SITES, proposeSite } = require('./sites');
 const list = (a) => (Array.isArray(a) ? a : []);
 
 const CONSENT = { id: 'consent', label: 'Accepter les cookies', how: 'Clique sur « Tout accepter » dans le bandeau.' };
@@ -63,18 +64,6 @@ const TYPES = {
   ] },
 };
 
-// Typologies : quel parcours tester en premier, et lesquels en plus. Définies à partir des sites déjà analysés (24/12).
-// rx : adresse du site et pages scannées ; une page compte une fois.
-const SITES = {
-  finance: { label: 'Assurance, banque, crédit', main: 'quote', also: ['lead', 'signup'], rx: /assur|mutuelle|banq|bank|credit|pret-|epargne|carte-de-paiement/i },
-  tourisme: { label: 'Tourisme, loisirs, réservation', main: 'booking', also: ['lead', 'ecommerce'], rx: /billet|reserv|booking|ticket|sejour|hotel|hebergement|parc\b|camping|croisiere|visite/i },
-  ecommerce: { label: 'E-commerce', main: 'ecommerce', also: ['lead', 'signup'], rx: /panier|\bcart\b|basket|checkout|boutique|\bshop|\/products?\/|\/produits?\/|\/collections?\//i },
-  service: { label: 'Immobilier, service, B2B', main: 'lead', also: ['quote', 'booking'], rx: /immobilier|\bdevis|rendez-vous|\brdv\b|artisan|depannage/i },
-  logiciel: { label: 'Logiciel, abonnement, compte en ligne', main: 'signup', also: ['lead', 'quote'], rx: /pricing|tarifs|essai|trial|sign-?up|inscription|ouvrir-un-compte|compte-pro|facturation|business-account/i },
-  marque: { label: 'Marque ou média', main: 'content', also: ['lead', 'ecommerce'], rx: /blog|article|magazine|actualite|recette|conseil|nos-marques|ou-acheter/i },
-};
-const KNOWN = require('../config/typologies.json');
-const FROM_CONTEXT = [[/assurance|banque|mutuelle/i, 'finance'], [/r[ée]servation|tourisme/i, 'tourisme'], [/commerce/i, 'ecommerce'], [/leads/i, 'service'], [/abonnement|saas/i, 'logiciel'], [/contenu|m[ée]dia/i, 'marque']];
 const STATUS = { verifie: 'Vérifié', alerte: 'Alerte', a_verifier: 'À vérifier', non_teste: 'Non testé' };
 const MEASURE = /^(GA4|Adobe|Piano)/;
 
@@ -111,18 +100,6 @@ function evaluate(journey, summary) {
   });
   const count = Object.fromEntries(Object.keys(STATUS).map((k) => [k, tests.filter((t) => t.status === k).length]));
   return { type, label: TYPES[type].label, tests, count, recordedAt: journey.recordedAt || null, done: tests.some((t) => t.status !== 'non_teste') };
-}
-
-// Typologie proposée, avec sa raison : choix déjà fait pour ce site, type saisi au scan, site déjà classé (config/typologies.json), sinon adresses des pages scannées. null si rien ne ressort (le consultant choisit)
-function proposeSite(s, saved = {}) {
-  let host = ''; try { host = new URL(s.url).hostname.replace(/^www\./, ''); } catch (_) { /* adresse illisible */ }
-  if (SITES[saved[host]]) return { id: saved[host], why: 'choix fait pour ce site' };
-  const ctx = ((s || {}).context || {}).siteType || ''; const c = FROM_CONTEXT.find(([rx]) => rx.test(ctx));
-  if (c) return { id: c[1], why: 'type de site saisi au moment du scan' };
-  const known = KNOWN[host.split('.').slice(-2)[0]]; if (SITES[known]) return { id: known, why: 'site déjà classé' };
-  const pages = [...new Set([(s || {}).url, ...Object.values((s || {}).scenarios || {}).flatMap((x) => list(x.pages))].filter(Boolean))];
-  const r = Object.entries(SITES).map(([id, x]) => { const hit = pages.map((u) => (decodeURIComponent(u).replace(/^https?:\/\/(www\.)?/, '').match(x.rx) || [])[0]).filter(Boolean); return { id, n: hit.length, words: [...new Set(hit.map((w) => w.toLowerCase()))] }; }).sort((a, b) => b.n - a.n);
-  return r[0].n && (!r[1] || r[0].n > r[1].n) ? { id: r[0].id, why: `d'après les pages scannées (${r[0].words.slice(0, 3).join(', ')})` } : null;
 }
 
 // Résultats de tous les parcours testés sur un audit, le plus récent en premier

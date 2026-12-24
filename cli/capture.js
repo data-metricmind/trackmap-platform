@@ -587,6 +587,9 @@ function siteCmp(results) {
   try { const cf = path.join(outDir, 'calibration.json'); if (fs.existsSync(cf)) require('../core/loss').applyToSummary(summary, JSON.parse(fs.readFileSync(cf, 'utf8')), require('../core/benchmarks')); } catch (_) {}
   fs.writeFileSync(path.join(outDir, 'summary.json'), JSON.stringify(summary, null, 2));
 
+  // v0.38.1 : tests guidés déjà faits sur ce site (30 jours au plus) repris dans ce nouvel audit
+  try { const kept = require('../core/carry').carryTests(path.resolve(outDir)); if (kept.length) console.log(`Tests guidés repris du précédent audit : ${kept.length}`); } catch (_) { /* sans effet sur le scan */ }
+
   const m = summary.measurement;
   if (!m.error) {
     console.log('\n— Mode de collecte —');
