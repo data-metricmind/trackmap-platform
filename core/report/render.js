@@ -2,6 +2,22 @@
 // Extrait de core/report.js (v0.37.29) sans changement de comportement.
 const { esc, list, AXN, STATUS } = require('./util');
 const { shownOffers } = require('../profile');
+const SOURCES = require('../../config/sources.json').sources;
+const { priorities, situationTxt } = require('../overview');
+
+// v0.37.47 : première page, à lire en 30 secondes : où en est le site, que corriger en premier, qui est là et ce que font les outils
+function essentiel(r) {
+  const steps = list((r.target || {}).steps); if (!steps.length || !r.overview) return '';
+  const P = priorities(r.target); const st = (x) => STATUS[x] || STATUS['à vérifier'];
+  const check = steps.filter((x) => x.status === 'à vérifier').map((x) => x.title);
+  return `<section class="ess"><h2>L'essentiel</h2>
+<ol class="lad">${steps.map((x, i) => `<li class="lad-${st(x.status)[0]}"><b>${i + 1}. ${esc(x.title)}</b><span class="lvl lvl-${st(x.status)[0]}">${st(x.status)[1]}</span></li>`).join('')}</ol>
+<h3>${P.length > 1 ? `Les ${P.length} points à corriger en premier` : P.length ? 'Le point à corriger en premier' : 'Points à corriger'}</h3>
+${P.length ? `<ol class="prio">${P.map((x) => `<li><b>${esc(x.label)}</b><span>${esc(x.impact || '')}</span>${x.action ? `<span><b>À faire :</b> ${esc(x.action)}</span>` : ''}</li>`).join('')}</ol>` : '<p>Aucun point à corriger sur ce qui a pu être observé de l\'extérieur.</p>'}
+${check.length ? `<p class="small">Reste à vérifier : ${esc(check.join(', '))}.</p>` : ''}
+<div class="ess2"><div><h3>Les outils du site</h3><dl>${r.overview.families.map((f) => `<dt>${esc(f.name)}</dt><dd>${esc(f.tools.slice(0, 5).join(', '))}${f.tools.length > 5 ? ` et ${f.tools.length - 5} autre${f.tools.length > 6 ? 's' : ''}` : ''}</dd>`).join('') || '<dd>Aucun outil reconnu.</dd>'}</dl></div>
+<div><h3>Ce qu'ils font</h3><dl>${r.overview.situations.map((x) => `<dt>${esc(x.label)}</dt><dd>${esc(situationTxt(x))}</dd>`).join('')}</dl></div></div></section>`;
+}
 
 const table7 = (table, head, rows) => table(head, rows).replace('<table>', '<table class="t7">');
 
@@ -69,6 +85,9 @@ select{font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:
 .small{color:var(--muted);font-size:12.5px;margin:4px 0}
 @page{size:A4;margin:14mm 0}
 @media print{body{background:#fff}.bar{display:none}.doc{box-shadow:none;margin:0;max-width:none;padding:0 15mm;border-radius:0}tr,pre{break-inside:avoid}h2.annex{break-before:page}h2,h3{break-after:avoid;break-inside:avoid}.t7{table-layout:fixed}.t7 td,.t7 th{overflow-wrap:anywhere}.t7 th:nth-child(1){width:16%}.t7 th:nth-child(2){width:16%}.t7 th:nth-child(3){width:15%}.t7 th:nth-child(4),.t7 th:nth-child(5){width:14%}.t7 th:nth-child(6){width:13%}.t7 th:nth-child(7){width:12%}.t7 th{overflow-wrap:normal}table{font-size:11.5px}th,td{padding:6px 7px;hyphens:auto;overflow-wrap:break-word}th{font-size:10.5px}h2::after,h3::after{content:'';display:block;height:90px;margin-bottom:-90px}select{border:0;appearance:none;-webkit-appearance:none;padding:0}}
+.ess{break-after:page}.lad{list-style:none;margin:10px 0 18px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.lad li{border:1px solid var(--line);border-top:4px solid #9CA3AF;border-radius:0 0 8px 8px;padding:10px 12px}.lad b{display:block;font-size:13px;margin-bottom:6px;min-height:2.6em}.lad-h{border-top-color:#DC2626!important}.lad-m{border-top-color:#D97706!important}.lad-ok{border-top-color:#16A34A!important}
+.prio{margin:8px 0 14px;padding:0;list-style:none;counter-reset:p}.prio li{counter-increment:p;position:relative;padding:8px 0 8px 36px;border-bottom:1px solid var(--line);break-inside:avoid}.prio li::before{content:counter(p);position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:700;text-align:center;line-height:24px}.prio li>b,.prio li>span{display:block}.prio li>span{font-size:13.5px;margin-top:2px}
+.ess2{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:16px}.ess2 dl{margin:0;font-size:12.5px;line-height:1.45}.ess2 dt,.ess2 dd{display:inline;margin:0}.ess2 dt{color:var(--muted)}.ess2 dt::after{content:" : "}.ess2 dd::after{content:"";display:block;height:6px}@media screen and (max-width:700px){.lad,.ess2{grid-template-columns:1fr 1fr}}
 .stp{margin:14px 0;padding:10px 14px;border:1px solid #E5E7EB;border-left:4px solid #9CA3AF;border-radius:8px;break-inside:avoid}.stp-h{border-left-color:#DC2626}.stp-m{border-left-color:#D97706}.stp-ok{border-left-color:#16A34A}.stp h3{margin:0 0 6px;font-size:16px}.stp h3 .lvl{margin-left:8px;font-size:12px;vertical-align:middle}.stp p{margin:4px 0}
 </style></head><body>
 <div class="bar"><button onclick="window.print()">Enregistrer en PDF</button><span>Texte modifiable directement dans la page avant export · les statuts se choisissent dans les menus</span></div>
@@ -76,6 +95,7 @@ select{font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:
 <h1>${r.angle === 'media' ? 'Audit signaux publicitaires &amp; tracking' : 'Audit consentement &amp; tracking'} : ${esc(r.domain)}</h1>
 <div class="by">${esc(dateTxt)} · ${esc(author)}</div>
 
+${essentiel(r)}
 <h2>Synthèse</h2>
 ${(() => {
   // v0.37.28 : synthèse = étapes du parcours cible, même statut et même couleur que la page d'audit
@@ -121,6 +141,12 @@ ${strong.map((o) => `<div class="offer2"><h3>${esc(o.title)}${o.price ? ` <span 
 
 ${r.outside.length ? `<h2>Observations hors périmètre</h2><ul>${r.outside.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
 
+${list(r.deadlines).length ? `<h2>Échéances à venir</h2>
+<p>Changements annoncés par Google qui peuvent concerner votre site, d'après ce que nous y avons observé. Ce ne sont pas des anomalies : ils sont à anticiper.</p>
+${r.deadlines.map((d) => `<div class="stp"><h3>${esc(d.when)} : ${esc(d.title)}</h3>
+<p><b>Pourquoi vous :</b> ${esc(d.seen)}.</p><p><b>Ce qui change :</b> ${esc(d.text)}${d.extra ? ` ${esc(d.extra)}` : ''}</p><p><b>À faire :</b> ${esc(d.action)}</p>
+<p class="small">${d.reported ? 'Date annoncée par Google à ses clients par e-mail, rapportée par la presse spécialisée. ' : ''}Sources : ${d.sources.map((k) => SOURCES[k]).filter(Boolean).map((x) => `<a href="${esc(x.url)}">${esc(x.publisher)}</a>`).join(', ')}.</p></div>`).join('')}` : ''}
+
 <h2>Périmètre et limites</h2>
 <ul>${r.limits.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
 ${annexHtml(r.annex, table)}
@@ -137,9 +163,10 @@ const renderReportFull = renderReport;
 // Exécuté dans la page du rapport (injecté tel quel) : marque les parties détaillées et gère la bascule
 function reportModesClient() {
   var doc = document.querySelector('article.doc'); if (!doc) return;
-  var KEEP = /^(Synthèse|Recommandations|Notre accompagnement|Périmètre et limites)/;
+  var KEEP = /^(Recommandations|Notre accompagnement|Échéances à venir|Périmètre et limites)/;
   var keep = true; var sec = ''; var limDone = false;
   Array.prototype.slice.call(doc.children).forEach(function (el) {
+    if (el.tagName === 'SECTION') return; // « L'essentiel » : dans les deux versions
     if (el.tagName === 'H2') { sec = el.textContent.trim(); keep = KEEP.test(sec); }
     if (!keep) { el.classList.add('long'); return; }
     if (/^Recommandations/.test(sec) && el.tagName === 'TABLE' && el.tBodies[0]) {

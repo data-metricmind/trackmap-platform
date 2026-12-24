@@ -6,6 +6,7 @@ const { load, shownOffers } = require('./profile');
 // Poids, phrases du mail et choix des constats du mail : registre unique core/findings.js
 const { WEIGHT, EMAIL_TXT, topFindings, REGISTRY } = require('./findings');
 const { computeTarget } = require('./target');
+const { priorities, situationTxt } = require('./overview');
 
 function score(findings) {
   const pts = (findings || []).reduce((s, f) => s + (WEIGHT[f.level] || 1), 0);
@@ -60,6 +61,9 @@ function prospectOf(summary, profile, review) {
     target: computeTarget(r, summary), // v0.37.27 : parcours cible en 4 étapes
     top: topFindings(r).map((f) => f.label),
     offers: shownOffers(r.offers).map((o) => o.title), // v0.37.43 : les mêmes que dans le rapport, dans le même ordre
+    overview: r.overview ? { families: r.overview.families, situations: r.overview.situations.map((x) => ({ id: x.id, label: x.label, seen: x.seen, active: x.tools.length > 0, text: situationTxt(x) })) } : null, // v0.37.47
+    priorities: priorities(r.target),
+    deadlines: r.deadlines || [], // v0.37.45 : jamais dans le mail
     email: emailFor(r, P),
   };
 }
