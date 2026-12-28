@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-11-15",
+  "verifiedAt": "2026-12-15",
   "note": "Sources officielles d'abord (éditeur, régulateur), explications de prestataires ensuite. Revérifier tous les 3 mois.",
   "sources": {
     "webkit_7days": {
@@ -109,30 +109,97 @@
       "publisher": "Google",
       "date": "2026-11",
       "url": "https://support.google.com/tagmanager/answer/4620708?hl=en"
+    },
+    "cnil_simplifiees_2026_11": {
+      "title": "CNIL : 38 nouvelles sanctions en procédure simplifiée (juin à oct. 2026), dont une douzaine pour cookies",
+      "publisher": "CNIL",
+      "date": "2026-11",
+      "url": "https://www.cnil.fr/fr/38-sanctions-simplifiees"
+    },
+    "google_sst_ip": {
+      "title": "Google : IP address redaction for server-side tagging (masquer l'adresse IP)",
+      "publisher": "Google",
+      "date": "2026-11",
+      "url": "https://support.google.com/tagmanager/answer/18646937"
+    },
+    "ppc_sgtm_ip": {
+      "title": "PPC Land : les balises pub Google reçoivent l'IP complète dans sGTM à partir du 11/01/2027 (e-mail Google du 02/11/2026)",
+      "publisher": "PPC Land",
+      "date": "2026-11",
+      "url": "https://ppc.land/google-ad-tags-gain-full-visitor-ip-addresses-in-server-side-gtm-in-2027/"
+    },
+    "ga_ip_ads_2027": {
+      "title": "Google : Updates to Google Analytics Data Controls (IP transmise au compte Google Ads lié ; date non précisée sur la page)",
+      "publisher": "Google",
+      "date": "2026",
+      "url": "https://support.google.com/analytics/answer/17016975"
+    },
+    "ppc_ga_ip_ads": {
+      "title": "PPC Land : IP Google Analytics utilisable par Google Ads à partir du 01/02/2027 en Europe (e-mail Google du 02/12/2026)",
+      "publisher": "PPC Land",
+      "date": "2026-12",
+      "url": "https://ppc.land/google-ads-gets-european-visitor-ip-addresses-from-analytics-in-2027/"
+    },
+    "google_unsupported_install": {
+      "title": "Google : installation non prise en charge (balise G-, AW- ou DC- chargée par gtm.js)",
+      "publisher": "Google",
+      "date": "2026",
+      "url": "https://support.google.com/tagmanager/answer/17231523"
+    },
+    "ga4_dedup_multisource": {
+      "title": "Google Analytics : déduplication des achats multi-sources par transaction_id (bêta)",
+      "publisher": "Google",
+      "date": "2026-12",
+      "url": "https://support.google.com/analytics/answer/16391665"
+    },
+    "webkit_identity": {
+      "title": "WebKit : Blocking Identity Resolution Infrastructure (Safari 27)",
+      "publisher": "Apple / WebKit",
+      "date": "2026-10",
+      "url": "https://webkit.org/blog/18438/blocking-identity-resolution-infrastructure/"
+    },
+    "stape_release": {
+      "title": "Stape : notes de version (CMP intégrée, TikTok Gateway déprécié)",
+      "publisher": "Stape",
+      "date": "2026-12",
+      "url": "https://stape.io/helpdesk/documentation/release-notes"
+    },
+    "apple_gpc_safari": {
+      "title": "Apple : Use Global Privacy Control in Safari (27.3, désactivé par défaut)",
+      "publisher": "Apple",
+      "date": "2026-12",
+      "url": "https://support.apple.com/en-us/149195"
     }
   },
   "byCheck": {
     "cmp": [
-      "cnil_cookies"
+      "cnil_cookies",
+      "cnil_simplifiees_2026_11",
+      "stape_release"
     ],
     "consent_mode": [
       "google_consent",
       "cnil_audience"
     ],
     "consent_default": [
-      "google_consent_setup"
+      "google_consent_setup",
+      "google_unsupported_install"
     ],
     "pre_consent": [
       "cnil_cookies",
       "cnil_audience",
       "cnil_youtube",
       "cnil_replay",
-      "cnil_fnac_2026"
+      "cnil_fnac_2026",
+      "cnil_simplifiees_2026_11"
     ],
     "compliance": [
       "cnil_cookies",
       "cnil_replay",
-      "cnil_fnac_2026"
+      "cnil_fnac_2026",
+      "cnil_simplifiees_2026_11",
+      "ga_ip_ads_2027",
+      "ppc_ga_ip_ads"
     ],
     "first_party": [
       "webkit_cname",
@@ -140,7 +207,9 @@
       "addingwell_ip"
     ],
     "server_side": [
-      "google_sst"
+      "google_sst",
+      "google_sst_ip",
+      "ppc_sgtm_ip"
     ],
     "visitor_id": [
       "webkit_7days",
@@ -166,7 +235,10 @@
     ],
     "collect_reliable": [
       "google_sst",
-      "google_gtm_release"
+      "google_gtm_release",
+      "google_unsupported_install",
+      "ga4_dedup_multisource",
+      "webkit_identity"
     ],
     "legacy_ua": [
       "google_ua_sunset"
@@ -178,13 +250,17 @@
       "cnil_audience",
       "google_consent",
       "cnil_replay",
-      "cnil_fnac_2026"
+      "cnil_fnac_2026",
+      "cnil_simplifiees_2026_11",
+      "ga_ip_ads_2027",
+      "ppc_ga_ip_ads"
     ],
     "first_party_collection": [
       "webkit_7days",
       "webkit_cname",
       "webkit_ip",
-      "google_sst"
+      "google_sst",
+      "google_sst_ip"
     ],
     "ads_signals": [
       "google_ec",

@@ -102,7 +102,7 @@
     if (user.role === 'admin') {
       routes.comptes = viewComptes;
       // v0.37.30 : la gestion des comptes rejoint « Réglages », en bas du menu
-      $('.nav').insertAdjacentHTML('beforeend', '<button class="sub" data-nav="comptes"><span class="ic">›</span>Utilisateurs</button>');
+      $('.nav').insertAdjacentHTML('beforeend', '<button data-nav="comptes">Utilisateurs</button>');
       $('[data-nav="comptes"]').onclick = () => go('comptes');
       if (location.hash.replace(/^#\/?/, '').split('/')[0] === 'comptes') render();
     }

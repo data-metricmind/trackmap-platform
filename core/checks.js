@@ -17,10 +17,12 @@ function run(evs, { tool = 'ga4', grid = null } = {}) {
   const noGrid = new Set();
   const noGridEvents = [];
   const notSnake = [];
+  const names = [];
 
   for (const e of evs) {
     const params = e.params || [];
     const name = e.existing && ['variant', 'equivalent'].includes(e.existing.match) && e.existing.keepName ? e.existing.name : e.event;
+    names.push(name);
     // Piano : la notation pointée (click.action, av.play) est le format natif de l'outil, pas une erreur
     if (!SNAKE.test(name) && !(tool === 'piano' && PIANO_EVENT.test(name))) notSnake.push(name);
     if (NEEDS_ID.has(e.event) && !params.includes('transaction_id')) add('bloquant', e.event, 'Conversion sans transaction_id : dédoublonnage impossible.');
@@ -35,6 +37,13 @@ function run(evs, { tool = 'ga4', grid = null } = {}) {
     if (adobe && grid && grid.events && !['view_item', 'add_to_cart', 'remove_from_cart', 'view_cart', 'begin_checkout', 'purchase', 'page_view'].includes(e.event) && !grid.events[e.event]) {
       noGridEvents.push(e.existing && e.existing.keepName ? e.existing.name : e.event);
     }
+  }
+
+  // v0.37.45 : GA4 rapproche les achats de plusieurs sources par transaction_id (bêta, 11/12/2026). Ne vaut pas pour Google Ads.
+  if (tool === 'ga4') {
+    if (evs.some((e) => e.event === 'purchase')) add('info', 'purchase', 'transaction_id : même valeur dans le navigateur, le serveur et le CRM, jamais vide ni générique. GA4 s\'en sert pour ne compter qu\'un achat envoyé par plusieurs sources ; cette règle ne s\'applique pas à Google Ads.');
+    const refunds = [...new Set(names.filter((n) => n !== 'refund' && /refund|rembours/i.test(n)))];
+    if (refunds.length) add('à corriger', refunds.join(', '), 'Événement de remboursement : le nommer exactement « refund », sinon GA4 ne le reconnaît pas.');
   }
 
   if (notSnake.length) add('à corriger', notSnake.join(', '), 'Events hors snake_case : à harmoniser, ou à conserver volontairement et mapper dans le TMS.');

@@ -155,10 +155,22 @@ function readPlan(f) {
   return d;
 }
 
+// Type de site choisi dans les tests guidés, par domaine
+const TYPOS = path.join(OUTPUT, 'typologies.json');
+const siteTypes = () => {
+  const { fromLabel } = require('../core/sites'); let saved = {}; try { saved = JSON.parse(fs.readFileSync(TYPOS, 'utf8')); } catch (_) { /* aucun choix fait */ }
+  const csv = {}; try { Object.entries(readSuivi()).forEach(([h, f]) => { const id = fromLabel(f.typologie); if (id) csv[h] = id; }); } catch (_) { /* suivi illisible */ }
+  return { ...csv, ...saved };
+};
+const saveSiteType = (host, id) => { let cur = {}; try { cur = JSON.parse(fs.readFileSync(TYPOS, 'utf8')); } catch (_) { /* premier choix */ } fs.mkdirSync(OUTPUT, { recursive: true }); fs.writeFileSync(TYPOS, JSON.stringify({ ...cur, [host]: id }, null, 2)); };
+
 function readSummary(id) {
   let s; try { s = JSON.parse(fs.readFileSync(path.join(CAPTURES, id, 'summary.json'), 'utf8')); } catch (_) { return null; }
   // v0.37.23 : parcours de conversion rattaché à l'audit (cli/journey.js --for)
-  try { s.conversionJourney = JSON.parse(fs.readFileSync(path.join(CAPTURES, id, 'journey.json'), 'utf8')); } catch (_) { /* pas de parcours */ }
+  // v0.38.0 : un fichier par parcours testé (journey-<parcours>.json), en plus de l'ancien journey.json
+  try { s.conversionJourneys = fs.readdirSync(path.join(CAPTURES, id)).filter((f) => /^journey(-[a-z]+)?\.json$/.test(f)).sort().map((f) => { try { return JSON.parse(fs.readFileSync(path.join(CAPTURES, id, f), 'utf8')); } catch (_) { return null; } }).filter(Boolean); } catch (_) { s.conversionJourneys = []; }
+  [s.conversionJourney] = s.conversionJourneys;
+  { const S = fresh('../core/sites'); s.site = S.proposeSite(s, siteTypes()); s.siteType = s.site && s.site.sure ? s.site.id : null; s.siteTypes = Object.fromEntries(Object.entries(S.SITES).map(([k, x]) => [k, x.label])); }
   return s;
 }
 
@@ -375,7 +387,7 @@ const server = http.createServer(async (req, res) => {
         const s = readSummary(id);
         delete require.cache[require.resolve('../core/benchmarks')];
         LOSS.applyToSummary(s, cal, require('../core/benchmarks'));
-        fs.writeFileSync(path.join(CAPTURES, id, 'summary.json'), JSON.stringify(s, null, 2));
+        { const { conversionJourney, conversionJourneys, site, siteType, siteTypes: _t, ...own } = s; fs.writeFileSync(path.join(CAPTURES, id, 'summary.json'), JSON.stringify(own, null, 2)); } // sans ce que readSummary ajoute à la lecture
         return json(res, 200, cal || {});
       }
     }
@@ -435,6 +447,27 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
       const P0 = fresh('../core/profile').load();
       return res.end(R.renderReport(R.applyReview(R.buildReport(s, P0), readReview(id), P0)));
+    }
+
+    // v0.37.47 : plusieurs rapports à la fois (cochés dans le suivi) : un PDF, ou un .zip au-delà
+    if (req.method === 'POST' && p === '/api/reports/pdf') {
+      const b = JSON.parse(await readBody(req) || '{}'); const ids = [...new Set((Array.isArray(b.captures) ? b.captures : []).map(String))];
+      if (!ids.length) return json(res, 400, { error: 'Aucun rapport coché' });
+      if (ids.length > 20) return json(res, 400, { error: '20 rapports à la fois au maximum' });
+      const R = fresh('../core/report'); const P0 = fresh('../core/profile').load(); const jobsPdf = []; const skipped = [];
+      ids.forEach((x) => {
+        const id = safeId(x); const s = id && readSummary(id);
+        if (!s || !s.measurement || s.valid === false) { skipped.push(s ? siteKey(s.url) : x); return; }
+        const base = `rapport-${siteKey(s.url)}-${String(s.capturedAt || '').slice(0, 10)}`.replace(/[^\w.-]/g, '_');
+        const n = jobsPdf.filter((y) => y.base === base).length;
+        jobsPdf.push({ base, name: `${base}${n ? `-${n + 1}` : ''}.pdf`, html: R.renderReport(R.applyReview(R.buildReport(s, P0), readReview(id), P0)) });
+      });
+      if (!jobsPdf.length) return json(res, 400, { error: 'Aucun des audits cochés ne permet de produire un rapport (scan bloqué ou incomplet)' });
+      const pdfs = await require('../core/pdf').htmlToPdf(jobsPdf.map((x) => x.html), { court: b.court === true });
+      const one = pdfs.length === 1; const data = one ? pdfs[0] : require('../core/zip').zip(jobsPdf.map((x, i) => ({ name: x.name, data: pdfs[i] })));
+      const name = one ? jobsPdf[0].name : `rapports-${new Date().toISOString().slice(0, 10)}.zip`;
+      res.writeHead(200, { 'Content-Type': one ? 'application/pdf' : 'application/zip', 'Content-Length': data.length, 'Content-Disposition': `attachment; filename="${name}"`, 'X-Skipped': encodeURIComponent(skipped.join(', ')) });
+      return res.end(data);
     }
 
     if (req.method === 'GET' && p === '/api/validations') return json(res, 200, vlogSummary());
@@ -947,6 +980,52 @@ const groupSites = (list) => {
       fs.writeFileSync(f, JSON.stringify({ name: String(body.name || '').slice(0, 80), brief: String(body.brief || '').slice(0, 60000), files }));
       const job = startJob('brief', `Plan depuis brief ${body.name || ''}`.trim(), [f], 'brief-pdm.js');
       return json(res, 200, { job: job.id });
+    }
+
+    // ----- Tests guidés (v0.38.0) : préparer, lancer, cocher « C'est fait », résultats -----
+    if (req.method === 'GET' && p === '/api/tests') {
+      const G = fresh('../core/guided'); const seen = new Set();
+      const rows = listCaptures().filter((c) => !c.broken && c.valid && c.host && !seen.has(c.host) && seen.add(c.host)).map((c) => {
+        const s = readSummary(c.id); const site = s && s.site;
+        return { capture: c.id, host: c.host, capturedAt: c.capturedAt, site: site ? s.siteTypes[site.id] : null, results: s ? G.evaluateAll(s).map((r) => ({ label: r.label, count: r.count, recordedAt: r.recordedAt })) : [] };
+      });
+      return json(res, 200, rows);
+    }
+    // v0.38.1 : type de site choisi sur la page d'audit (mots du rapport et du mail, parcours à tester)
+    m = p.match(/^\/api\/captures\/([^/]+)\/site$/);
+    if (req.method === 'POST' && m) {
+      const id = safeId(decodeURIComponent(m[1])); const s = id && readSummary(id); if (!s) return json(res, 404, { error: 'Audit introuvable' });
+      const body = JSON.parse(await readBody(req) || '{}'); if (!s.siteTypes[body.site]) return json(res, 400, { error: 'Type de site inconnu' });
+      saveSiteType(siteKey(s.url), body.site);
+      return json(res, 200, { ok: true });
+    }
+    m = p.match(/^\/api\/captures\/([^/]+)\/tests$/);
+    if (m) {
+      const id = safeId(decodeURIComponent(m[1])); const s = id && readSummary(id); if (!s) return json(res, 404, { error: 'Audit introuvable' });
+      const G = fresh('../core/guided'); const run = [...jobs.values()].find((j) => j.guided && !j.done);
+      if (req.method === 'GET') {
+        return json(res, 200, { host: siteKey(s.url), url: s.url, types: G.TYPES, sites: Object.fromEntries(Object.entries(fresh('../core/sites').SITES).map(([k, x]) => [k, { label: x.label, main: x.main, also: x.also }])), status: G.STATUS, proposed: s.site, results: G.evaluateAll(s), running: run && run.capture === id ? { job: run.id, type: run.guided, marks: (() => { try { return Object.keys(JSON.parse(fs.readFileSync(run.marks, 'utf8'))); } catch (_) { return []; } })() } : null });
+      }
+      if (req.method === 'POST') {
+        const body = JSON.parse(await readBody(req) || '{}');
+        if (!G.TYPES[body.type]) return json(res, 400, { error: 'Choisis le type de parcours' });
+        if (run) return json(res, 409, { error: `Des tests sont déjà en cours sur ${siteKey(readSummary(run.capture).url)}` });
+        if (require('../core/sites').SITES[body.site]) saveSiteType(siteKey(s.url), body.site);
+        const marks = path.join(OUTPUT, `marks-${id}.json`); fs.mkdirSync(OUTPUT, { recursive: true }); fs.writeFileSync(marks, '{}');
+        const args = [s.url, '--for', id, '--guided', body.type, '--marks', marks]; if (body.chrome) args.push('--chrome');
+        const job = startJob('journey', `Tests guidés ${siteKey(s.url)}`, args, 'journey.js');
+        Object.assign(job, { capture: id, guided: body.type, marks });
+        return json(res, 200, { job: job.id });
+      }
+    }
+    m = p.match(/^\/api\/jobs\/(\d+)\/mark$/);
+    if (req.method === 'POST' && m) {
+      const job = jobs.get(m[1]); if (!job || job.done || !job.guided) return json(res, 404, { error: 'Tests terminés' });
+      const body = JSON.parse(await readBody(req) || '{}'); const G = require('../core/guided');
+      if (!G.TYPES[job.guided].tests.some((t) => t.id === body.test)) return json(res, 400, { error: 'Test inconnu' });
+      const all = JSON.parse(fs.readFileSync(job.marks, 'utf8')); if (body.done === false) delete all[body.test]; else all[body.test] = Date.now();
+      fs.writeFileSync(job.marks, JSON.stringify(all));
+      return json(res, 200, { ok: true });
     }
 
     // ----- Parcours enregistré -----

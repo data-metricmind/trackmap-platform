@@ -230,6 +230,8 @@ function harCookies(har) {
 // --- Origine des tags : qui a chargé quoi (initiateurs CDP de la capture, ou _initiator des HAR exportés par Chrome) ---
 const CONTAINER_RX = [
   [(u) => /gtm\.js$/.test(u.pathname) && /^GTM-/.test(u.searchParams.get('id') || ''), (u) => u.searchParams.get('id'), 'GTM'],
+  // v0.37.45 : balise Google (G-, AW-, DC-) chargée par le script de GTM : installation que Google ne prendra plus en charge (core/deadlines.js)
+  [(u) => /gtm\.js$/.test(u.pathname) && /^(G|AW|DC)-/.test(u.searchParams.get('id') || ''), (u) => u.searchParams.get('id'), 'Google tag', 'gtm.js'],
   [(u) => /\/gtag\/js$/.test(u.pathname) && u.searchParams.get('id'), (u) => u.searchParams.get('id'), 'Google tag'],
   [(u) => /adobedtm\.com$/.test(u.hostname) || /\/launch-[\w-]+(\.min)?\.js$/.test(u.pathname), (u) => `Launch ${u.pathname.split('/').pop()}`, 'Adobe Launch'],
   [(u) => /tagcommander\.com$|commander1\.com$/.test(u.hostname) || /\/tc_[\w]+\.js$/.test(u.pathname), (u) => `Commander Act ${u.pathname.split('/').pop()}`, 'Commander Act'],
@@ -237,7 +239,7 @@ const CONTAINER_RX = [
 function containerOfUrl(url) {
   let u; try { u = new URL(url); } catch (_) { return null; }
   const hit = CONTAINER_RX.find(([m]) => m(u));
-  return hit ? { id: hit[1](u), type: hit[2] } : null;
+  return hit ? { id: hit[1](u), type: hit[2], ...(hit[3] ? { loader: hit[3] } : {}) } : null;
 }
 function initiatorMap(hars, cdpMaps) {
   const map = {};
@@ -599,4 +601,4 @@ async function analyzeMeasurement(p) {
   };
 }
 
-module.exports = { analyzeMeasurement, VENDORS, trackersIn };
+module.exports = { containerOfUrl, analyzeMeasurement, VENDORS, trackersIn };

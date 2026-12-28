@@ -16,6 +16,8 @@ L'ordre est le même quel que soit l'angle du profil agence (média ou conformit
 
 ### Paliers de la collecte (étape 4)
 
+À l'écran, ces paliers s'affichent uniquement dans les constats de l'étape 4 (« Collecte aujourd'hui… À viser… »), jamais sous les 4 étapes : on les confondait avec elles.
+
 | Palier | Nom | Safari |
 |---|---|---|
 | 1 | Domaine tiers | 7 jours |
@@ -72,3 +74,41 @@ La gravité passe d'abord, quelle que soit l'étape. À gravité égale, l'ordre
 Statut d'une étape = son constat le plus grave (Élevé : Prioritaire, Moyen : À traiter, Faible : À vérifier). Prochaine étape = la plus grave ; à égalité, la première du parcours. Les offres suivent le même ordre.
 
 Repères de sanctions CNIL : uniquement des décisions publiées par la CNIL (core/benchmarks.js, avec la source), affichés seulement si le site présente le même type de manquement.
+
+## Charte d'écran (v0.37.48)
+
+L'interface est montrée à des clients et partagée avec des consultants. Avant d'ajouter un élément, vérifier :
+
+1. **Une information, un endroit.** Combo cible : où en est le site. « À corriger en premier » : quoi faire. Constats : la preuve.
+2. **Une seule flèche**, à droite, et seulement sur ce qui se replie. Rien d'ouvert par défaut n'a de flèche. Pas de « tout replier ».
+3. **Un seul bouton vert par écran** : l'action attendue. Les autres sont blancs ; les actions rares vont dans « Autres actions ».
+4. **La couleur pleine est réservée aux statuts** (Prioritaire, À traiter, À vérifier, En place). Le niveau d'un constat est un mot, sans pastille.
+5. **Pas d'icône** devant un titre, une entrée de menu ou un bouton.
+6. **Une phrase d'aide au plus** sous un titre. Le reste va dans l'info-bulle « ? » ou dans un bloc replié.
+7. **On signale l'exception, pas la norme** : un site prêt n'affiche rien, un site à refaire l'affiche.
+
+## Tests guidés (v0.38.0)
+
+| Résultat | Ce que ça veut dire |
+|---|---|
+| Vérifié | L'action a été vue et envoyée à au moins un outil, complète et une seule fois |
+| Alerte | L'action a été faite, et l'envoi manque, part en double ou est incomplet |
+| À vérifier | L'action a été faite, mais un événement inconnu ou un envoi non lisible est parti au même moment |
+| Non testé | L'action n'a pas été faite : on n'en conclut rien |
+
+| Type de site | Parcours principal | À tester aussi | Sites déjà vus |
+|---|---|---|---|
+| Assurance, banque, crédit | Devis ou souscription | Contact, création de compte | Macif, Generali, Aesio, Cofidis, Monabanq, American Express |
+| Tourisme, loisirs, réservation | Réservation | Contact, achat | Thoiry |
+| E-commerce | Achat en ligne | Contact, création de compte | Mustela |
+| Immobilier, service, B2B | Demande de contact | Devis, réservation | Cogedim |
+| Logiciel, abonnement, compte en ligne | Création de compte | Contact, devis | Qonto |
+| Marque ou média | Contenu et marque | Contact, achat | Teisseire |
+
+Définition : `SITES` et `WORDS` dans `core/sites.js`, `TYPES` dans `core/guided.js` ; sites déjà classés : `config/typologies.json`.
+
+« Aucun envoi observé » ne s'écrit que si le consultant a cliqué « C'est fait » et que rien d'autre n'est parti.
+
+## Mots par type de site (v0.38.1)
+
+Le type de site adapte l'objet et l'introduction du mail et la ligne « Pour vous » de la première page. Il ne change jamais un constat, un niveau, un statut ni une phrase factuelle. Il n'est utilisé que s'il est sûr : choisi sur la page d'audit, saisi au scan, importé ou déjà classé. « Pour vous » dit « peuvent » : le volume n'est pas mesuré.

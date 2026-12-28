@@ -23,8 +23,9 @@ const rootDomain = (host) => {
 
 (async () => {
   const host = new URL(startUrl).hostname;
+  const HEADED = args.includes('--headed') && !process.env.TRACKMAP_HEADLESS; // serveur sans écran : navigateur invisible
   const browser = await chromium.launch({
-    headless: !args.includes('--headed'),
+    headless: !HEADED,
     executablePath: process.env.CHROMIUM_PATH || undefined,
     channel: process.env.CHROMIUM_PATH ? undefined : (args.includes('--chrome') ? 'chrome' : undefined),
     args: ['--disable-blink-features=AutomationControlled'],
@@ -37,7 +38,7 @@ const rootDomain = (host) => {
     rootDomain: rootDomain(host),
     maxPages: parseInt(opt('max', '15'), 10),
     wait: parseInt(opt('wait', '3000'), 10),
-    headed: args.includes('--headed'),
+    headed: HEADED,
     extraPages: (opt('pages', '') || '').split(',').filter(Boolean).map((p) => (p.startsWith('http') ? p : new URL(p, startUrl).href)),
     vertical: opt('vertical', '') || undefined, // secteur imposé par le consultant (sinon déduit)
   });

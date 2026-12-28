@@ -81,7 +81,7 @@ function computeTarget(r, summary) {
     // Une ligne par étape : le constat le plus grave (les autres sont dans « Constats par étape »)
     const lead = strong[0] || fs[0];
     const short = unseen.length ? `Non observé de façon fiable ${unseen.map((k) => SITUATION[k]).join(' ni ')}` : lead ? (REGISTRY[lead.id] || {}).label : status === 'sans objet' ? 'Étape non concernée' : 'Rien à signaler';
-    return { id: st.id, title: st.title, goal: st.goal, short, more: unseen.length ? 0 : Math.max(0, fs.length - 1), unproven: unseen.length > 0,
+    return { id: st.id, title: st.title, goal: st.goal, short, lead: !unseen.length && lead ? lead.id : null, more: unseen.length ? 0 : Math.max(0, fs.length - 1), unproven: unseen.length > 0,
       seen: unseen.length ? `Le site n'a pas pu être observé de façon fiable ${unseen.map((k) => SITUATION[k]).join(' ni ')}` : sy ? sy.seen : null,
       impact: unseen.length ? 'Aucune conclusion sur cette étape tant que ce point n\'est pas contrôlé' : sy ? sy.impact : null,
       status, findings: fs.map((f) => f.id), action: unseen.length ? `Contrôler cette étape ${unseen.map((k) => SITUATION[k]).join(' et ')}.` : strong[0] ? (REGISTRY[strong[0].id] || {}).action : fs[0] ? (REGISTRY[fs[0].id] || {}).action : null,

@@ -1,6 +1,7 @@
 // report/signaux.js — Étape 3, Signaux de conversion : partenaires publicitaires, Meta, conversions améliorées.
 // Extrait de buildReport (core/report.js, v0.37.29) sans changement de comportement : reçoit ce qui a été calculé avant, rend ce qui sert après.
 const { list, join } = require('./util');
+const { IDENTITY_TOOLS } = require('../vendors');
 
 // v0.37.43 : état de Meta. Un doublon n'est constaté que si les deux envois sont visibles (pixel et passerelle) sans identifiant commun ;
 // tout le reste dépend d'un envoi serveur invisible depuis le navigateur : à confirmer, jamais dans le mail.
@@ -35,6 +36,8 @@ function signaux(ctx) {
     rows4.push({ item: 'Partenaires publicitaires après acceptation', finding: `${adsAccepted.length} : ${join(adsAccepted.map((r) => r.tool))}`, status: adsAccepted.length > 6 ? 'Optimisable' : 'En place' });
     const meta = metaState(checks.meta_capi, m);
     if (meta) rows4.push({ item: 'Meta : déduplication navigateur / serveur', kind: 'meta', state: meta, finding: META_TXT[meta], status: meta === 'doublon' ? 'Manquant' : 'À confirmer' });
+    const idr = adsAccepted.map((r) => r.tool).filter((t) => IDENTITY_TOOLS.includes(t));
+    if (idr.length) rows4.push({ item: 'Outils de résolution d\'identité', finding: `${join(idr)} : depuis Safari 27, Apple bloque les services qui transforment un e-mail en identifiant publicitaire. D'après des tests publiés, ces outils sont concernés : leur absence sur Safari n'est pas un défaut de marquage`, status: 'À vérifier' });
     const ec0 = checks.enhanced_conversions;
     // Ancien verdict (≤ v0.26) : « ok » sur la seule présence du paramètre em → non vérifié sur une conversion
     const ec = ec0 && ec0.status === 'ok' && /^Paramètre em détecté$/.test(ec0.evidence || '') ? { ...ec0, status: 'partiel' } : ec0;

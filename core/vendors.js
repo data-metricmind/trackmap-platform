@@ -21,6 +21,13 @@ const VENDOR_MAP = [
   { patterns: ["webyn.ai"], tool:"Webyn (optimisation IA)", category:"CRO", label:"WEBYN" },
   { patterns: ["/event?s=","idclient="], tool:"Piano Analytics", category:"Analytics", label:"PA" },
 
+  // ─── Résolution d'identité (v0.37.45) : transforment un e-mail en identifiant publicitaire. « .ad.gt/ » et non « ad.gt » : load.gtm.site.com contient « ad.gt » ───
+  { patterns: ["rlcdn.com","pippio.com"], tool:"LiveRamp", category:"Ads", label:"LR" },
+  { patterns: ["id5-sync.com"], tool:"ID5", category:"Ads", label:"ID5" },
+  { patterns: [".ad.gt/"], tool:"Audigent", category:"Ads", label:"AUD" },
+  { patterns: ["uidapi.com"], tool:"Unified ID 2.0", category:"Ads", label:"UID2" },
+  { patterns: ["permutive.com","permutive.app"], tool:"Permutive", category:"Ads", label:"PERM" },
+
   // ─── CMP ────────────────────────────────────────────────────────────────────
   { patterns: ["commanders1.com","privacy.commander1.com","trustcommander.net","commander1.com"], tool:"Commanders Act", category:"CMP", label:"CA" },
   { patterns: ["/cdp/events","/cdp/","/data/dms","cdn.tagcommander.com"], tool:"Commanders Act CDP", category:"Analytics", label:"CA" },
@@ -292,6 +299,9 @@ function extractToolId(toolName, url) {
   } catch { return null; }
 }
 
+// Outils de résolution d'identité, bloqués par Safari 27 (WebKit, 19/10/2026 ; domaines relevés par des tests publiés, liste non publiée par Apple)
+const IDENTITY_TOOLS = ['LiveRamp', 'ID5', 'Audigent', 'Unified ID 2.0', 'Permutive'];
+
 function resolveVendor(url, userRules = []) {
   let hostname = "", pathname = "", search = "";
   try {
@@ -485,5 +495,5 @@ function detectAdvancedSetup(requests, siteDomain, consentMode) {
 
 // ─── Export Node (TrackMap CLI) — même base que l'extension DevTools ─────────
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { VENDOR_MAP, CMS_PATTERNS, resolveVendor, isCMPUrl, detectCMS, extractToolId, NOISE_PATTERNS };
+  module.exports = { IDENTITY_TOOLS, VENDOR_MAP, CMS_PATTERNS, resolveVendor, isCMPUrl, detectCMS, extractToolId, NOISE_PATTERNS };
 }

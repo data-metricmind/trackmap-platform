@@ -3,7 +3,7 @@
 Plateforme locale de pré-audit consentement, tracking et signaux publicitaires, par Metricmind.
 On donne l'adresse d'un site ; TrackMap le scanne dans trois situations (sans choix, après « Tout refuser », après « Tout accepter »), établit des constats prouvés et produit un rapport client (PDF) et un mail d'approche.
 
-Usage secondaire (« Missions ») : plan de marquage à partir du site (reverse-PDM), d'un conteneur importé, d'un parcours enregistré ou d'un brief.
+Usage secondaire (« Plans de marquage ») : plan de marquage à partir du site (reverse-PDM), d'un conteneur importé, d'un parcours enregistré ou d'un brief.
 
 ## Installation
 
